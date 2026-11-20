@@ -1,0 +1,43 @@
+{% if topic == 'summary' %}
+这次发走了 {{ shipped }} 票货，{% if fleet %}{{ fleet }} 辆车{% endif %}一共跑了 {{ trips }} 趟。||这批货分 {{ trips }} 趟发走，共 {{ shipped }} 票{% if fleet %}，用的是 {{ fleet }} 辆车{% endif %}。
+{% if wait is not none %}车到场后，每趟平均等了 {{ wait }} 分钟才开始装货。{% endif %}
+{% if cargo_hours is defined and cargo_hours is not none %}货这边，有 {{ cargo_orders }} 票已发走的货能对上时间。从整票备齐到运它的车开始装，每票平均等了 {{ cargo_hours }} 小时。{% endif %}
+{% if space is defined and space is not none %}按每趟车算，货物平均占车厢空间的 {{ space }}%。{% endif %}
+{% elif topic == 'count' %}
+{% if fleet_asked %}{% if fleet is not none %}这批货一共用了 {{ fleet }} 辆车。{% else %}档案缺少能区分每辆车的编号，只能查到一共跑了 {{ trips }} 趟。{% endif %}{% elif trips_asked %}这批货一共发了 {{ trips }} 趟车。{% else %}这批货已经发走 {{ shipped }} 票。{% endif %}
+{% elif topic == 'space' %}
+{% if space is not none %}各趟车分别计算货物占车厢的比例，再取平均，结果是 {{ space }}%。||把每趟车装货占用的空间比例加起来取平均，得到 {{ space }}%。
+{% else %}这份记录缺少完整的货物尺寸或车厢尺寸，暂时算不出空间利用率。{% endif %}
+{% if why %}可以从单车装载图查看空位分布。这份汇总没有记录每趟车留下空位的具体原因。{% endif %}
+{% elif topic == 'wait' %}
+{% if wait is none %}到场和开装的时间对不上，算不出车等了多久。{% else %}{{ who }}{% if who[-1].isascii() %} {% endif %}到场后，{{ avg }}等了 {{ wait }} 分钟才开始装货。||从到场算到开始装货，{{ who }}{{ avg }}等了 {{ wait }} 分钟。{% endif %}
+{% elif topic == 'cargo_wait' %}
+{% if hours is none %}{{ subject }}没有能对上时间的已发运整票记录。要算货等了多久，需要知道整票货什么时候备齐、运它的车什么时候开始装。{% elif order %}{{ subject }}从整票备齐到运它的车开始装，等了 {{ hours }} 小时。{% elif longest %}{{ subject }}等得最久的是 {{ longest }} 这票货，从整票备齐到运它的车开始装，等了 {{ hours }} 小时。{% else %}{{ subject }}有 {{ count }} 票已发走的货能对上时间。从整票备齐到运它的车开始装，每票平均等了 {{ hours }} 小时。||{{ subject }}从整票备齐到运它的车开始装，平均每票等了 {{ hours }} 小时。我按能对上时间的 {{ count }} 票已发运货来算。{% endif %}
+{% elif topic == 'opening' %}
+{% if decision_time %}{{ decision_time }}，调度决定让 {{ trip }} 开始装车。||调度定下来让 {{ trip }} 开装，是在 {{ decision_time }}。{% endif %}
+{% if start %}回放记下这趟车开始装货的时间是 {{ start }}。{% elif cutoff %}截至 {{ cutoff }}，回放还没有这趟车开始装货的记录。{% else %}这份回放缺少这趟车开始装货的时间。{% endif %}
+{% elif topic == 'cost' %}
+{% if cost is not none %}本次档案记录的运输与等待费用合计 {{ cost }} 元。{% else %}这份作业档案没有记下本次运输和等待的总费用。{% endif %}
+{% if savings %}要算省了多少钱，还需要相同订单和费用口径下的对照金额。{% endif %}
+{% elif topic == 'vehicle' %}
+{{ lane }}线路的 {{ vehicle }}，{% if step is not none %}按当前装车步骤已展示 {{ count }} 个装载单元{% else %}整趟车共安排了 {{ count }} 个装载单元{% endif %}。
+{% if cargo %}你选中的货物是 {{ cargo }}，排在第 {{ seq }} 个装车。{% endif %}
+{% elif topic == 'economic_start' %}
+{{ when }}，{{ lane }}线这车的货量已经达到半车条件。{{ orders }} 票货的运费合计 {{ receipt }} 元，扣掉车费 {{ quote }} 元和车辆等待费 {{ wait }} 元，预计还剩 {{ margin }} 元。达到提前开装所需的 3,000 元，调度就安排开装了。
+{% elif topic == 'decision' %}
+{% if decision %}{% if when is defined %}{{ when }}，{% else %}当时{% endif %}{{ action }}{% if trip is defined and trip %}，车次是 {{ trip }}{% endif %}。{{ reason }}{% else %}截至所选时刻，还没有记录调度决定。{% endif %}
+{% elif topic == 'progress' %}
+截至 {{ time }}，{% if lane is defined and lane %}{{ lane }}线{% endif %}已有 {{ departed }} 趟车离场，累计装上车 {{ count }} 个装载单元。||到 {{ time }} 为止，{% if lane is defined and lane %}{{ lane }}线{% endif %}已经装车 {{ count }} 个单元，离场 {{ departed }} 趟。
+{% elif topic == 'compare' %}
+这份方案发了 {{ trips }} 趟，对照方案发了 {{ other }} 趟。||同一批订单，当前方案发了 {{ trips }} 趟，对照方案发了 {{ other }} 趟。
+{% if wait is not none and otherwait is not none %}从到场到开装，两份方案平均分别等了 {{ wait }} 分钟和 {{ otherwait }} 分钟。{% endif %}
+{% elif topic == 'risk' %}
+{{ finding }}||{{ alternative }}
+{{ advice }}
+{% elif topic == 'risks' %}
+{% if titles %}{% if confirmed %}检查发现 {{ confirmed }} 项问题。{% endif %}{% if pending %}还有 {{ pending }} 项需要核对。{% endif %}{{ titles }}。{% else %}本次检查没有列出需要跟进的项目。{% endif %}
+{% elif topic == 'order' %}
+{{ lane }}线路的订单 {{ order }} 共有 {{ count }} 条货物记录。{% if vehicles %}装车记录对应 {{ vehicles }}。{% endif %}
+{% else %}
+{{ message }}
+{% endif %}

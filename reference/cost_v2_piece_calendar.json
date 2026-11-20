@@ -1,0 +1,21 @@
+{
+  "schema": "loadagent-cost-v2-site-v1",
+  "id": "SHOWCASE-PIECE-CALENDAR-SIM",
+  "version": 1,
+  "label": "双月台 · 逐件协同仿真",
+  "scope": "SIMULATION",
+  "description": "每件货分别预留供托叉车和 B2 共用通道。两个月台各有独立装车设备。",
+  "staging_layout": "three-access-aisles-v1",
+  "trip_quote_class": "REGIONAL",
+  "handling_rule": "SYNTHETIC_TEXT_V1",
+  "rolling_search": {
+    "orders": 4,
+    "vehicles": 3,
+    "seconds": 2
+  },
+  "working_docks": [
+    1,
+    7
+  ],
+  "piece_calendar": true
+}

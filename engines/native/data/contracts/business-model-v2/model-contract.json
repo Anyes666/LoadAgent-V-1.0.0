@@ -1,0 +1,138 @@
+{
+  "schema": "loadagent-business-model-design-v2",
+  "version": "2.0",
+  "date": "2026-10-30",
+  "status": "MODEL_DESIGN_ONLY",
+  "runtime_import_supported": false,
+  "scope": {
+    "station_count": 1,
+    "main_lane_count": 1,
+    "shared_resource_counterexample_lanes": 2,
+    "completion": "WHOLE_ORDER_DEPARTED_FROM_ORIGIN_STATION",
+    "vehicle_reuse": "EXPLICIT_RETURN_EVENT_ONLY",
+    "physical_detail": "EXISTING_PACKING_AND_COARSE_RESOURCES"
+  },
+  "evidence_kinds": [
+    "ENTERPRISE_RECORD",
+    "CONTRACT_CONFIRMED",
+    "CODE_DEFAULT",
+    "ILLUSTRATIVE_ASSUMPTION",
+    "UNVERIFIED"
+  ],
+  "data_statuses": [
+    "KNOWN",
+    "ASSUMED",
+    "UNKNOWN",
+    "NOT_APPLICABLE"
+  ],
+  "vehicle_commitment_statuses": [
+    "UNCOMMITTED",
+    "COMMITTED",
+    "UNKNOWN"
+  ],
+  "cargo_location_states": [
+    "GROUND",
+    "HANDLING",
+    "ONBOARD",
+    "DEPARTED"
+  ],
+  "capacity_states": [
+    "WORK",
+    "COMMITTED_IDLE",
+    "GENERAL_IDLE",
+    "UNAVAILABLE",
+    "UNKNOWN"
+  ],
+  "ledgers": [
+    "OPERATING_OBLIGATIONS",
+    "RESOURCE_CAPACITY",
+    "SERVICE_PERFORMANCE"
+  ],
+  "ledger_roles": [
+    "CASH_INCREMENT",
+    "FIXED_RESOURCE_ALLOCATION",
+    "OPPORTUNITY_ANALYSIS",
+    "USAGE_ONLY"
+  ],
+  "time_convention": {
+    "timezone": "Asia/Shanghai",
+    "interval": "[start,end)",
+    "service_window_endpoint": "EXPLICIT_PER_RULE",
+    "time_axes": [
+      "occurred_at",
+      "recorded_at",
+      "visible_at"
+    ]
+  },
+  "decision_contract": {
+    "information": "NON_ANTICIPATIVE",
+    "service_set": "FIXED_ORIGINAL_ORDERS",
+    "hard_constraints": [
+      "SAFETY",
+      "WHOLE_ORDER_SAME_TRIP",
+      "RESOURCE_CAPACITY",
+      "DECLARED_STATION_SERVICE"
+    ],
+    "primary": "KNOWN_OPERATING_INCREMENTAL_COST_AFTER_EQUAL_SERVICE",
+    "secondary_priority": [
+      "READY_CARGO_WAIT",
+      "VEHICLE_COMMITTED_IDLE"
+    ],
+    "unknown_cost": "CONDITIONAL_OR_INCOMPLETE_RANKING",
+    "hard_infeasible": "REPORT_SHORTFALL_NO_PRICE_OVERRIDE",
+    "out_of_horizon": "RETAIN_TERMINAL_OBLIGATIONS"
+  },
+  "duplicate_key": [
+    "cost_component_id",
+    "liable_subject_id",
+    "responsibility_interval",
+    "usage_ref",
+    "origin_budget_ref"
+  ],
+  "capacity_identity": "PRACTICAL_SUPPLY=WORK+COMMITTED_IDLE+GENERAL_IDLE",
+  "capacity_cost_identity": "SUPPLY_COST=TASK_WORK_ALLOCATION+TASK_IDLE_ALLOCATION+UNUSED_CAPACITY_COST",
+  "cash_identity": "ORDER_ALLOCATIONS+UNALLOCATED=KNOWN_OPERATING_OBLIGATIONS_NET_OF_DECLARED_REFUNDS",
+  "implementation_batches": [
+    {
+      "batch": "v2.1",
+      "scope": [
+        "READY_EVENTS",
+        "VEHICLE_COMMITMENT",
+        "BILLING_RESPONSIBILITY",
+        "CANCELLATION_TERMS"
+      ],
+      "status": "DESIGN"
+    },
+    {
+      "batch": "v2.2",
+      "scope": [
+        "PRACTICAL_CAPACITY",
+        "UNUSED_CAPACITY",
+        "CARGO_LOCATION",
+        "SERVICE_CONTRACTS"
+      ],
+      "status": "DESIGN"
+    },
+    {
+      "batch": "v2.3",
+      "scope": [
+        "FIXED_SERVICE_COMPARISON",
+        "RATE_SENSITIVITY",
+        "POLICY_DOMAIN"
+      ],
+      "status": "DESIGN"
+    }
+  ],
+  "existing_implemented_contract": "loadagent-business-ledger-v2",
+  "preserved_reference_registers": [
+    "data/contracts/business-model-v1/rule-registry-v1.json"
+  ],
+  "references": [
+    {
+      "title": "Rethinking Activity-Based Costing",
+      "url": "https://www.library.hbs.edu/working-knowledge/rethinking-activity-based-costing",
+      "date": "2005-01-24",
+      "use": "Practical supply capacity, resource rate, usage and unused capacity; business decisions are project design"
+    }
+  ]
+}

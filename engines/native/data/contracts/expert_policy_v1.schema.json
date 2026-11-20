@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-expert-policy-v1",
+  "title": "LoadAgent governed expert loading rule",
+  "type": "object",
+  "required": [
+    "rule_id",
+    "revision",
+    "status",
+    "applicable_categories",
+    "conditions",
+    "approvals"
+  ],
+  "properties": {
+    "rule_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["DRAFT", "REVIEWED", "APPROVED", "RETIRED"]},
+    "applicable_categories": {"type": "array", "items": {"type": "string"}},
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "operator"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1},
+          "operator": {"enum": ["EQ", "IN", "EXISTS", "GT", "GTE", "LT", "LTE"]},
+          "value": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "allowed_orientations": {"type": "array", "items": {"type": "string"}},
+    "bottom_required": {"type": ["boolean", "null"]},
+    "pressure_limit_kg": {"type": ["number", "null"], "minimum": 0},
+    "anti_roll_required": {"type": ["boolean", "null"]},
+    "tie_down_required": {"type": ["boolean", "null"]},
+    "forklift_directions": {"type": "array", "items": {"type": "string"}},
+    "unload_sequence_policy": {"type": ["string", "null"]},
+    "manual_review_level": {"type": "string"},
+    "effective_from": {"type": ["string", "null"], "format": "date-time"},
+    "effective_until": {"type": ["string", "null"], "format": "date-time"},
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "actor_id", "approved_at", "evidence_sha256"],
+        "properties": {
+          "role": {"enum": ["MASTER_OPERATOR", "FORKLIFT_OPERATOR", "SAFETY_OFFICER"]},
+          "actor_id": {"type": "string", "minLength": 1},
+          "approved_at": {"type": "string", "format": "date-time"},
+          "evidence_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

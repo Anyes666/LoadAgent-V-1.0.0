@@ -1,0 +1,80 @@
+{
+  "lane_id": "LY-BJ",
+  "origin": "临沂",
+  "destination": "北京",
+  "distance_km": 345.0,
+  "backhaul_probability": 0.75,
+  "backhaul_revenue_mean": 2486.0,
+  "rate_table": {
+    "bulk_per_piece_yuan": 8.0,
+    "heavy_rate_by_total_kg": [
+      [20, 232.0],
+      [80, 218.0],
+      [300, 187.0],
+      [500, 182.0],
+      [800, 172.0],
+      [3000, 156.0],
+      [null, 130.0]
+    ],
+    "light_rate_by_total_m3": [
+      [5.0, 52.0],
+      [null, 47.0]
+    ],
+    "urgent_surcharge_ratio": 0.10
+  },
+  "vehicle_types": [
+    {
+      "vehicle_type_id": "6.8米",
+      "vehicle_type": "6.8米",
+      "inner_length_cm": 680,
+      "inner_width_cm": 245,
+      "inner_height_cm": 300,
+      "max_weight_kg": 10000,
+      "volume_m3": 50,
+      "density_ratio": 5.0,
+      "quote": {"avg": 2000, "min": null, "max": null, "source": "临沂调研平均运费（最低/最高待补全）"},
+      "xz_freight_yuan": 2041,
+      "fixed_cost": 2000
+    },
+    {
+      "vehicle_type_id": "9.6米",
+      "vehicle_type": "9.6米",
+      "inner_length_cm": 960,
+      "inner_width_cm": 245,
+      "inner_height_cm": 300,
+      "max_weight_kg": 18000,
+      "volume_m3": 71,
+      "density_ratio": 3.94,
+      "quote": {"avg": 2183, "min": null, "max": null, "source": "临沂调研平均运费（最低/最高待补全）"},
+      "xz_freight_yuan": 2263,
+      "fixed_cost": 2183
+    },
+    {
+      "vehicle_type_id": "13.75米",
+      "vehicle_type": "13.75米",
+      "inner_length_cm": 1375,
+      "inner_width_cm": 245,
+      "inner_height_cm": 300,
+      "max_weight_kg": 33000,
+      "volume_m3": 101,
+      "density_ratio": 3.06,
+      "quote": {"avg": 2396, "min": null, "max": null, "source": "临沂调研平均运费（最低/最高待补全）"},
+      "xz_freight_yuan": 2471,
+      "fixed_cost": 2396
+    },
+    {
+      "vehicle_type_id": "17.5米",
+      "vehicle_type": "17.5米",
+      "inner_length_cm": 1750,
+      "inner_width_cm": 245,
+      "inner_height_cm": 300,
+      "max_weight_kg": 40000,
+      "volume_m3": 131,
+      "density_ratio": 3.28,
+      "quote": {"avg": 2658, "min": null, "max": null, "source": "临沂调研平均运费（最低/最高待补全）"},
+      "xz_freight_yuan": 2740,
+      "fixed_cost": 2658
+    }
+  ],
+  "notes": "车辆运费为临沂调研真实值（freight=运输运费，xz_freight=含装卸费总运费，作车辆成本用 freight）；货物运价表与回程概率/收益仍为论文模拟参数，待调研补全。"
+}

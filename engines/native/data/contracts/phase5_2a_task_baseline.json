@@ -1,0 +1,36 @@
+{
+  "contract_version": "phase5.2a-v1",
+  "recorded_at": "2026-07-12T15:19:08.3772785+08:00",
+  "git_status": [],
+  "source": {
+    "path": "data/sample/linyisvehices.csv",
+    "size": 37762,
+    "sha256": "0fab9c6e334d6c9af148cbdcbdefcde451454aab6886c8fe4727d283af02d7af",
+    "columns": [
+      "vehicle_id",
+      "vehicle_type",
+      "inner_length_cm",
+      "inner_width_cm",
+      "inner_height_cm",
+      "max_weight_kg",
+      "notes"
+    ]
+  },
+  "protected_file_hashes": {
+    "data/sample/linyisvehices.csv": "0fab9c6e334d6c9af148cbdcbdefcde451454aab6886c8fe4727d283af02d7af",
+    "app.py": "f50026b3104763c783b87dc17ec8f988a32df0eb94cd78a6f9d5841fb67210a0",
+    "src/planner.py": "87a5fc59d86f6c45157ddfdcb674dea0683a988bb6ef2ff7505024ee540da79b",
+    "src/operator_console.py": "3c6ec69bda27ef421cb78fcdd6fdd8acdc287d264da279f84b3375e27dd85309",
+    "src/operator_application.py": "9546c0913a5dc7369735737691b704af5801f8e8983e21955b8fd3941ee26ad3",
+    "config.json": "285533581f7b48045552dd056de3ed1884eb86afd2af0c771ad8aa1d261f2ff3"
+  },
+  "approved_new_paths": [
+    "src/vehicle_data_contract.py",
+    "scripts/build_phase5_2a_vehicle_contract.py",
+    "scripts/verify_phase5_2a_vehicle_contract.py",
+    "tests/test_vehicle_data_contract_phase5_2a.py",
+    "data/contracts/",
+    "docs/Phase5.2A_VehicleDataContract.md",
+    "docs/Phase5.2A_VehicleDataAudit.md"
+  ]
+}

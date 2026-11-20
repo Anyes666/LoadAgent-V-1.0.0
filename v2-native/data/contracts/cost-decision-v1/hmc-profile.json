@@ -1,0 +1,25 @@
+{
+  "schema": "loadagent-cost-profile-v1",
+  "version": "HMC-DC-01-COST-01-v1",
+  "basis_ref": "HMC-DC-01/data/cost_terms.json",
+  "evidence": "SCENARIO_DESIGN",
+  "status": "ACTIVE",
+  "currency": "CNY",
+  "obligation_scope": "NEW_ACCEPTED_TRIPS",
+  "obligation_scope_evidence": "COST-01_CONTROLLED_SCENARIO_ASSUMPTION",
+  "wait_rate_cents_per_hour": 12000,
+  "free_wait_seconds": 1800,
+  "trip_defaults_cents": {"TRUNK": 220000, "REGIONAL": 90000},
+  "cancel_before_start_cents": 20000,
+  "external_rescue_cents": 8000,
+  "quote_includes": ["driver", "fuel", "tolls"],
+  "internal_supply": {
+    "labor_cents_per_person_paid_hour": 3500,
+    "labor_practical_factor": 0.85,
+    "amr_cents_per_unit_day": 16000,
+    "building_cents_per_m2_day": 60
+  },
+  "general_review_seconds": 300,
+  "wait_horizons_minutes": [0, 15, 30],
+  "limits": {"orders": 6, "vehicles": 6, "candidates": 256, "states": 10000, "seconds": 20}
+}

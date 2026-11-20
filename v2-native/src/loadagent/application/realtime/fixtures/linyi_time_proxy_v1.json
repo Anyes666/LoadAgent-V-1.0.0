@@ -1,0 +1,86 @@
+{
+  "version": "linyi-time-proxy-v1",
+  "scope": "ANONYMIZED_TIME_PROXY_NOT_ACTUAL_ARRIVAL",
+  "order_proxy_field": "开单时间",
+  "vehicle_proxy_field": "创建时间（按任务去重取最早）",
+  "order_samples": 3210,
+  "vehicle_samples": 79,
+  "order_hour_counts": [
+    37,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    18,
+    113,
+    170,
+    261,
+    220,
+    211,
+    219,
+    313,
+    395,
+    401,
+    430,
+    257,
+    122,
+    31,
+    8,
+    3,
+    1
+  ],
+  "vehicle_hour_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    7,
+    4,
+    4,
+    7,
+    6,
+    9,
+    10,
+    6,
+    5,
+    7,
+    1,
+    2,
+    5,
+    2,
+    1
+  ],
+  "sources": [
+    {
+      "sha256": "85a1dee64d8d51d941d57785bad4675e9be8cfcefb6c900860adf7c5c3a82e22",
+      "role": "order_time_proxy"
+    },
+    {
+      "sha256": "4f0802bf5f4b3f81709ef73c8507c66cba72943c6b7c78a88daa176f53d8318b",
+      "role": "vehicle_time_proxy"
+    },
+    {
+      "sha256": "256ee14c0c747003b4582abc2819b4a1461c59577cdee6815470a53d9cac0aaa",
+      "role": "vehicle_time_proxy"
+    },
+    {
+      "sha256": "19d663cc03ca07d5b486f17656205f3f5784d9a451ef9eb2af5ae99f33cae238",
+      "role": "not_used_no_arrival_times"
+    }
+  ],
+  "not_calibrated": [
+    "actual_arrival",
+    "joint_cargo_vehicle_arrival",
+    "weekend",
+    "seasonality",
+    "daily_throughput"
+  ],
+  "privacy": "Only aggregate hour counts and input hashes; no identifiers, destinations, prices or contacts."
+}

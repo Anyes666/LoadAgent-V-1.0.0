@@ -1,0 +1,22 @@
+{
+  "schema": "loadagent-task-evaluation-input-v1",
+  "observed_at": "2026-10-30T10:00:00+08:00",
+  "coverage": "COMPLETE",
+  "context": {
+    "scenario_id": "ILLUSTRATIVE-CANCELLED-TASK",
+    "scope_id": "QUOTE-AND-WAIT",
+    "rule_version": "task-responsibility-v1",
+    "service_deadlines": {"O": "2026-10-30T10:00:00+08:00"}
+  },
+  "events": [
+    {"id": "COMMIT", "kind": "VEHICLE_COMMITTED", "at": "2026-10-30T08:00:00+08:00", "visible_at": "2026-10-30T08:00:00+08:00", "source_ref": "ILLUSTRATIVE-CASE", "trip_id": "T", "vehicle_id": "V", "orders": {"O": ["O-1", "O-2"]}},
+    {"id": "ARRIVE", "kind": "VEHICLE_ARRIVED", "at": "2026-10-30T08:30:00+08:00", "visible_at": "2026-10-30T08:30:00+08:00", "source_ref": "ILLUSTRATIVE-CASE", "vehicle_id": "V"},
+    {"id": "BILL", "kind": "BILLING_STARTED", "at": "2026-10-30T08:45:00+08:00", "visible_at": "2026-10-30T08:45:00+08:00", "source_ref": "ILLUSTRATIVE-CASE", "trip_id": "T", "vehicle_id": "V"},
+    {"id": "CANCEL", "kind": "TASK_CANCELLED", "at": "2026-10-30T09:00:00+08:00", "visible_at": "2026-10-30T09:00:00+08:00", "source_ref": "ILLUSTRATIVE-CASE", "trip_id": "T", "vehicle_id": "V"},
+    {"id": "RELEASE", "kind": "VEHICLE_RELEASED", "at": "2026-10-30T09:40:00+08:00", "visible_at": "2026-10-30T09:40:00+08:00", "source_ref": "ILLUSTRATIVE-CASE", "trip_id": "T", "vehicle_id": "V"}
+  ],
+  "terms": [
+    {"id": "QUOTE", "trip_id": "T", "kind": "FIXED", "component_id": "VEHICLE_QUOTE", "payer": "STATION", "payee": "CARRIER", "basis_ref": "ILLUSTRATIVE-QUOTE", "trigger_kind": "VEHICLE_COMMITTED", "amount_cents": 200000},
+    {"id": "WAIT", "trip_id": "T", "kind": "TIME", "component_id": "VEHICLE_WAIT", "payer": "STATION", "payee": "CARRIER", "basis_ref": "ILLUSTRATIVE-WAIT", "start_kind": "BILLING_STARTED", "end_kind": "VEHICLE_RELEASED", "rate_cents_per_hour": 12000, "free_seconds": 900}
+  ]
+}

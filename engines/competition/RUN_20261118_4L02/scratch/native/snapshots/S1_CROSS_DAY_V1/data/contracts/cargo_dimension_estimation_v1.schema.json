@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-cargo-dimension-estimation-v1",
+  "title": "LoadAgent simulation-only cargo dimension estimate",
+  "type": "object",
+  "required": [
+    "template_version", "cargo_name", "normalized_category", "measure_method",
+    "dimension_confidence", "status", "nominal_cm", "low_cm", "high_cm",
+    "need_manual_check", "estimate_sha256"
+  ],
+  "properties": {
+    "template_version": {"const": "synthetic-name-dimensions-v1"},
+    "cargo_name": {"type": "string"},
+    "normalized_category": {"type": "string", "minLength": 1},
+    "measure_method": {"const": "estimated_name"},
+    "dimension_confidence": {"enum": ["low", "medium"]},
+    "status": {"enum": ["ESTIMATED_FOR_SIMULATION", "MANUAL_DIMENSION_REVIEW"]},
+    "nominal_cm": {"$ref": "#/$defs/dimensions"},
+    "low_cm": {"$ref": "#/$defs/dimensions"},
+    "high_cm": {"$ref": "#/$defs/dimensions"},
+    "need_manual_check": {"const": true},
+    "estimate_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  },
+  "$defs": {
+    "dimensions": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "number", "exclusiveMinimum": 0}
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "ESTIMATED_FOR_SIMULATION"}}},
+      "then": {
+        "properties": {
+          "nominal_cm": {"type": "array"},
+          "low_cm": {"type": "array"},
+          "high_cm": {"type": "array"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "MANUAL_DIMENSION_REVIEW"}}},
+      "then": {
+        "properties": {
+          "nominal_cm": {"type": "null"},
+          "low_cm": {"type": "null"},
+          "high_cm": {"type": "null"}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

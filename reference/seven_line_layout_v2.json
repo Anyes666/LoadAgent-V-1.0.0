@@ -1,0 +1,719 @@
+{
+  "schema": "loadagent-centre-layout-v2-design",
+  "status": "PROPOSED",
+  "units": "m",
+  "building": {
+    "x": [
+      -42,
+      42
+    ],
+    "z": [
+      -27,
+      27
+    ],
+    "area_m2": 4536,
+    "floor_y": 1.2
+  },
+  "yard": {
+    "x": [
+      -80,
+      80
+    ],
+    "z": [
+      -36,
+      36
+    ],
+    "ground_y": 0
+  },
+  "zones": [
+    {
+      "id": "RECEIVE",
+      "x": [
+        -42,
+        -30
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "AISLE-A",
+      "x": [
+        -30,
+        -24
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "COLLECT",
+      "x": [
+        -24,
+        -4
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "AISLE-B",
+      "x": [
+        -4,
+        2
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "BUFFER",
+      "x": [
+        2,
+        20
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "AISLE-C",
+      "x": [
+        20,
+        26
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    },
+    {
+      "id": "SHIP",
+      "x": [
+        26,
+        42
+      ],
+      "z": [
+        -27,
+        27
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "SP-01",
+      "display_name": "专线01",
+      "source_lane_id": null,
+      "z": -18,
+      "band": [
+        -24,
+        -21,
+        20,
+        6
+      ],
+      "dock_id": "OUT-01",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        -18
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        -20.25
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        -20.25
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        -18
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          -20.25
+        ],
+        [
+          -20,
+          1.2,
+          -20.25
+        ],
+        [
+          -18,
+          1.2,
+          -20.25
+        ],
+        [
+          -16,
+          1.2,
+          -20.25
+        ],
+        [
+          -14,
+          1.2,
+          -20.25
+        ],
+        [
+          -12,
+          1.2,
+          -20.25
+        ],
+        [
+          -10,
+          1.2,
+          -20.25
+        ],
+        [
+          -8,
+          1.2,
+          -20.25
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-02",
+      "display_name": "专线02",
+      "source_lane_id": null,
+      "z": -12,
+      "band": [
+        -24,
+        -15,
+        20,
+        6
+      ],
+      "dock_id": "OUT-02",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        -12
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        -14.25
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        -14.25
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        -12
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          -14.25
+        ],
+        [
+          -20,
+          1.2,
+          -14.25
+        ],
+        [
+          -18,
+          1.2,
+          -14.25
+        ],
+        [
+          -16,
+          1.2,
+          -14.25
+        ],
+        [
+          -14,
+          1.2,
+          -14.25
+        ],
+        [
+          -12,
+          1.2,
+          -14.25
+        ],
+        [
+          -10,
+          1.2,
+          -14.25
+        ],
+        [
+          -8,
+          1.2,
+          -14.25
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-03",
+      "display_name": "专线03",
+      "source_lane_id": null,
+      "z": -6,
+      "band": [
+        -24,
+        -9,
+        20,
+        6
+      ],
+      "dock_id": "OUT-03",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        -6
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        -8.25
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        -8.25
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        -6
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          -8.25
+        ],
+        [
+          -20,
+          1.2,
+          -8.25
+        ],
+        [
+          -18,
+          1.2,
+          -8.25
+        ],
+        [
+          -16,
+          1.2,
+          -8.25
+        ],
+        [
+          -14,
+          1.2,
+          -8.25
+        ],
+        [
+          -12,
+          1.2,
+          -8.25
+        ],
+        [
+          -10,
+          1.2,
+          -8.25
+        ],
+        [
+          -8,
+          1.2,
+          -8.25
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-04",
+      "display_name": "专线04",
+      "source_lane_id": null,
+      "z": 0,
+      "band": [
+        -24,
+        -3,
+        20,
+        6
+      ],
+      "dock_id": "OUT-04",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        0
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        -2.25
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        -2.25
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        0
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          -2.25
+        ],
+        [
+          -20,
+          1.2,
+          -2.25
+        ],
+        [
+          -18,
+          1.2,
+          -2.25
+        ],
+        [
+          -16,
+          1.2,
+          -2.25
+        ],
+        [
+          -14,
+          1.2,
+          -2.25
+        ],
+        [
+          -12,
+          1.2,
+          -2.25
+        ],
+        [
+          -10,
+          1.2,
+          -2.25
+        ],
+        [
+          -8,
+          1.2,
+          -2.25
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-05",
+      "display_name": "专线05",
+      "source_lane_id": null,
+      "z": 6,
+      "band": [
+        -24,
+        3,
+        20,
+        6
+      ],
+      "dock_id": "OUT-05",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        6
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        3.75
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        3.75
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        6
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          3.75
+        ],
+        [
+          -20,
+          1.2,
+          3.75
+        ],
+        [
+          -18,
+          1.2,
+          3.75
+        ],
+        [
+          -16,
+          1.2,
+          3.75
+        ],
+        [
+          -14,
+          1.2,
+          3.75
+        ],
+        [
+          -12,
+          1.2,
+          3.75
+        ],
+        [
+          -10,
+          1.2,
+          3.75
+        ],
+        [
+          -8,
+          1.2,
+          3.75
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-06",
+      "display_name": "专线06",
+      "source_lane_id": null,
+      "z": 12,
+      "band": [
+        -24,
+        9,
+        20,
+        6
+      ],
+      "dock_id": "OUT-06",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        12
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        9.75
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        9.75
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        12
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          9.75
+        ],
+        [
+          -20,
+          1.2,
+          9.75
+        ],
+        [
+          -18,
+          1.2,
+          9.75
+        ],
+        [
+          -16,
+          1.2,
+          9.75
+        ],
+        [
+          -14,
+          1.2,
+          9.75
+        ],
+        [
+          -12,
+          1.2,
+          9.75
+        ],
+        [
+          -10,
+          1.2,
+          9.75
+        ],
+        [
+          -8,
+          1.2,
+          9.75
+        ]
+      ]
+    },
+    {
+      "line_id": "SP-07",
+      "display_name": "专线07",
+      "source_lane_id": null,
+      "z": 18,
+      "band": [
+        -24,
+        15,
+        20,
+        6
+      ],
+      "dock_id": "OUT-07",
+      "dock_rear_anchor": [
+        42.5,
+        1.35,
+        18
+      ],
+      "west_transfer": [
+        -5.3,
+        1.2,
+        15.75
+      ],
+      "east_transfer": [
+        4.7,
+        1.2,
+        15.75
+      ],
+      "outbound_handoff": [
+        32,
+        1.2,
+        18
+      ],
+      "slot_centres": [
+        [
+          -22,
+          1.2,
+          15.75
+        ],
+        [
+          -20,
+          1.2,
+          15.75
+        ],
+        [
+          -18,
+          1.2,
+          15.75
+        ],
+        [
+          -16,
+          1.2,
+          15.75
+        ],
+        [
+          -14,
+          1.2,
+          15.75
+        ],
+        [
+          -12,
+          1.2,
+          15.75
+        ],
+        [
+          -10,
+          1.2,
+          15.75
+        ],
+        [
+          -8,
+          1.2,
+          15.75
+        ]
+      ]
+    }
+  ],
+  "receiving": [
+    {
+      "id": "IN-01",
+      "z": -12,
+      "enabled_initially": true
+    },
+    {
+      "id": "IN-02",
+      "z": 0,
+      "enabled_initially": true
+    },
+    {
+      "id": "IN-03",
+      "z": 12,
+      "enabled_initially": false
+    }
+  ],
+  "slot_count_default": 56,
+  "slot_count_configurable": [
+    56,
+    70
+  ],
+  "storage_capacity_validation": "PENDING_HU_COMPOSITION_AND_PEAK_INVENTORY",
+  "charging": {
+    "x": [
+      3,
+      18
+    ],
+    "z": [
+      -26.5,
+      -21.5
+    ],
+    "ports": 2
+  },
+  "unassigned": {
+    "x": [
+      -41,
+      -31
+    ],
+    "z": [
+      18.5,
+      22
+    ]
+  },
+  "exception": {
+    "x": [
+      -41,
+      -31
+    ],
+    "z": [
+      22.5,
+      26
+    ]
+  },
+  "rack_groups": 2,
+  "actors": {
+    "forklifts": 3,
+    "amr": 2,
+    "pallet_jack": 2
+  },
+  "carrier_interface": {
+    "source_amr_top_approx": 0.29,
+    "source_pallet_height_approx": 0.15,
+    "proposed_clearance": 0.36,
+    "proposed_amr_lift_stroke": 0.1,
+    "source_lift_stroke": 0.06,
+    "validation": "REQUIRED_BEFORE_MODEL_ACCEPTANCE"
+  },
+  "vehicle_floor_default": {
+    "value": 1.35,
+    "basis": "DISPLAY_DEFAULT"
+  },
+  "resource_rules": {
+    "one_actor_one_task": true,
+    "one_dock_one_vehicle": true,
+    "local_access_mutex": true,
+    "initial_loading_teams_target": 2,
+    "initial_preparation_bays_target": 1
+  },
+  "colour": {
+    "building": "#f8fbff",
+    "collect": "#eaf3fd",
+    "buffer": "#edf7f3",
+    "aisle": "#e7edf4"
+  }
+}

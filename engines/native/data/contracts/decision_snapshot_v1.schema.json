@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-decision-snapshot-v1",
+  "title": "LoadAgent immutable decision-time snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "batch_id",
+    "decision_at",
+    "trigger",
+    "source_replay_snapshot_sha256",
+    "source_event_ids",
+    "active_orders",
+    "available_vehicles",
+    "vehicle_load_states",
+    "candidate_selection",
+    "data_quality_status",
+    "economics_status",
+    "evidence_label",
+    "optimization_status",
+    "production_release_allowed",
+    "snapshot_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "loadagent-decision-snapshot-v1"},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "batch_id": {"type": "string", "minLength": 1},
+    "lane_id": {"type": ["string", "null"]},
+    "decision_at": {"type": "string", "format": "date-time"},
+    "trigger": {
+      "type": "object",
+      "required": ["event_id", "event_type", "sequence"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "event_type": {
+          "enum": [
+            "ORDER_ARRIVED",
+            "CARGO_READY",
+            "VEHICLE_AVAILABLE",
+            "LOAD_EVENT",
+            "TICK",
+            "HISTORICAL_DISPATCH"
+          ]
+        },
+        "sequence": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "source_replay_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "source_event_ids": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "active_orders": {"type": "array", "items": {"type": "object"}},
+    "available_vehicles": {"type": "array", "items": {"type": "object"}},
+    "vehicle_load_states": {"type": "array", "items": {"type": "object"}},
+    "candidate_selection": {"type": "object"},
+    "data_quality_status": {"type": "string", "minLength": 1},
+    "economics_status": {
+      "enum": ["KNOWN", "PROFIT_NOT_DETERMINABLE", "NO_SAFE_CANDIDATE"]
+    },
+    "evidence_label": {
+      "enum": [
+        "NON_ENTERPRISE_FIXTURE",
+        "HISTORICAL_REPLAY",
+        "SHADOW_TRIAL",
+        "FIELD_EXECUTED"
+      ]
+    },
+    "optimization_status": {"const": "BLOCKED_DATA_ACCESS"},
+    "production_release_allowed": {"const": false},
+    "snapshot_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

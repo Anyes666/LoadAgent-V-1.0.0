@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-load-event-v1",
+  "title": "LoadAgent append-only vehicle load event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "vehicle_id",
+    "event_type",
+    "occurred_at",
+    "expected_version",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "vehicle_id": {"type": "string", "minLength": 1},
+    "event_type": {
+      "enum": [
+        "RESERVE",
+        "START_LOADING",
+        "LOAD_CARGO",
+        "LOCK_CARGO",
+        "REQUEST_REHANDLE",
+        "SEAL",
+        "DISPATCH"
+      ]
+    },
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "expected_version": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "previous_event_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "event_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

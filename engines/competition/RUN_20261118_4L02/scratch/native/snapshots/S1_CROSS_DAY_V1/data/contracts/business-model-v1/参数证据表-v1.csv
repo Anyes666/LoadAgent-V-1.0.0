@@ -1,0 +1,63 @@
+﻿参数ID,参数,值,单位,状态,证据类型,适用范围,依据与统计口径,来源,补充或更新方式,负责角色
+P-UTIL-MIN,普通发运逐车最低利用率,0.8,比例,CONFIRMED,CODE_DEFAULT,DAY_S1；CAL普通提交,"逐车max(实际容积率,实际载重率)；显式合同时可覆盖。",src/loadagent/application/dispatch/contracts.py:21,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-TRIGGER-FULL,满载触发阈值,0.9,比例,CONFIRMED,CODE_DEFAULT,DAY_S1；CAL触发与等待时点,DAY单车先按计划量触发，再过实际装载门禁；CAL预约按候选实际量判断triggered。,src/loadagent/application/dispatch/contracts.py:22,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-R011,R011容积报告阈值,0.8,比例,CONFIRMED,CODE_DEFAULT,几何后检,纯容积；低于阈值返回report_only。,src/loadagent/domain/rules/rule_engine.py:1010 check_loading_rate_threshold,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-SUPPORT,R010底面几何支撑率,0.8,比例,CONFIRMED,CODE_DEFAULT,几何后检,离地货物底面与支撑面的XY并集；低于阈值返回info。,src/loadagent/domain/rules/rule_engine.py:954 check_full_support,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-HEAVY,R007重货重量界限,200,kg/件,CONFIRMED,CODE_DEFAULT,几何后检,实际条件为重量≥200kg；上置建议为info。,src/loadagent/domain/rules/rule_engine.py:716 check_heavy_bottom,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-CGX,R008纵向重心区间,"[0.3,0.7]",车厢内长比例,CONFIRMED,CODE_DEFAULT,几何后检,超出区间返回warn，进入放行拦截。,src/loadagent/domain/rules/rule_engine.py:828 check_center_of_gravity,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-CGY,R008横向重心区间,"[0.2,0.8]",车厢内宽比例,CONFIRMED,CODE_DEFAULT,几何后检,只有水平重心范围；轴荷和动力稳定性另需数据及模型。,src/loadagent/domain/rules/rule_engine.py:828 check_center_of_gravity,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-HAZ-GAP,R013危险/普通货物间距,20,cm,CONFIRMED,CODE_DEFAULT,几何后检,当前XY包围盒最短距离启发式；企业危险品兼容规则待补。,src/loadagent/domain/rules/rule_engine.py:1106 check_hazardous_isolation,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-CYL-FLOOR,R014圆柱落地比较容差,0.001,cm,CONFIRMED,CODE_DEFAULT,圆柱几何后检,z>0.001触发离地违规；朝向和上方禁载还由其他几何约束处理。,src/loadagent/domain/rules/rule_engine.py:1182 check_nonstandard_secure,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-DELAY-DAYS,普通货延期天数上限,1,日,CONFIRMED,CODE_DEFAULT,DAY默认规则,按到达日、deadline_day及收工事件处理；与连续48h合同分开。,src/loadagent/application/dispatch/contracts.py:23,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-DAY-START,默认日开始时刻,7,本地小时,CONFIRMED,CODE_DEFAULT,DAY模拟窗口,模拟日窗口默认起点。,src/loadagent/application/dispatch/contracts.py:18,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-DAY-END,默认日结束时刻,21,本地小时,CONFIRMED,CODE_DEFAULT,DAY模拟窗口,有合同时可由合同截点覆盖。,src/loadagent/application/dispatch/contracts.py:19,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-BENEFIT-ZERO,普通方案效益比较界限,0,模拟货币/方案,CONFIRMED,CODE_DEFAULT,DAY_S1普通门禁,benefit必须严格>0；当前按收入、可选返程收益、车费口径计算。,src/loadagent/application/dispatch/dispatch_engine.py:1596 _passes_gate,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-MAX-HOURS,在站截止时长上限,48,h,CONFIRMED,CODE_DEFAULT,CAL_V2_48H_3000,warehouse_scan_at起算；可显式给更早截止。,src/loadagent/application/realtime/calendar_business.py:37,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-SPREAD,普通车次运费差额门槛,3000,元/车次,CONFIRMED,CODE_DEFAULT,CAL_V2_48H_3000,已归属运费减该车次全包车费≥3000；额外等待等费用另列。,src/loadagent/application/realtime/calendar_business.py:212 evaluate_vehicle,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-LOAD-SECONDS,固定装车节拍默认值,30,s/模拟货件,CONFIRMED,CODE_DEFAULT,CAL fixed模式,可显式覆盖，分档模式另有逐件时长；搬运单元与企业计费件需映射。,src/loadagent/application/realtime/calendar_operations.py:16,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-DEPART-SECONDS,装完待离场默认时长,30,s/车次,CONFIRMED,CODE_DEFAULT,CAL fixed模式,装完后至模拟离场的默认等待，可显式覆盖。,src/loadagent/application/realtime/calendar_operations.py:16,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-BAY-PER-LANE,当前模拟工位配置,1,工位/线,CONFIRMED,CODE_DEFAULT,CAL作业层,每线一套虚拟装车资源；独立班组、共享叉车尚无完整日历。,src/loadagent/application/realtime/calendar_operations.py:4,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-SETTLE,合并到货静默窗口,2,s,CONFIRMED,CODE_DEFAULT,CAL预约,合成场景的有限静默窗口；不是企业班期。,src/loadagent/application/realtime/calendar_release_timing.py:13,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-SEARCH-SECONDS,候选求解默认预算,30,s/轮,CONFIRMED,CODE_DEFAULT,DispatchEngine默认,实际入口可显式传入；回退共用本轮剩余预算。,src/loadagent/application/dispatch/dispatch_engine.py:430 __init__,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-FALLBACK-REFILL,每车型回退重填上限,8,次,CONFIRMED,CODE_DEFAULT,DAY_S1整票单车BlockSpace回退,保持原规则的有界候选扩展。,src/loadagent/application/dispatch/dispatch_engine.py:1347 _whole_order_fallback,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-FALLBACK-DEPTH,回退排除路径深度上限,2,票,CONFIRMED,CODE_DEFAULT,DAY_S1整票单车BlockSpace回退,每条排除路径最多排除两票，再重填。,src/loadagent/application/dispatch/dispatch_engine.py:1347 _whole_order_fallback,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-FALLBACK-CALLS,回退新增几何调用总上限,3,次/轮,CONFIRMED,CODE_DEFAULT,DAY_S1整票单车BlockSpace回退,所有候选车型共享；不改变利用率或整票要求。,src/loadagent/application/dispatch/dispatch_engine.py:1395 propose_candidates,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-PRECOMPUTE-SECONDS,非归档阶段耗时保护,180,s/阶段,CONFIRMED,CODE_DEFAULT,计划推演计算保护,后台阶段预算；与业务观察时长不同。,src/loadagent/application/simulation/precompute_runtime.py:279 _watch,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-FINALIZE-SECONDS,归档阶段耗时保护,5,s/阶段,CONFIRMED,CODE_DEFAULT,计划推演FINALIZING,仍可能在业务时间100%时归档失败。,src/loadagent/application/simulation/precompute_runtime.py:279 _watch,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-WORKER-MEMORY,推演worker内存保护,1073741824,byte,CONFIRMED,CODE_DEFAULT,计划推演计算保护,worker RSS>1GiB触发失败。,src/loadagent/application/simulation/precompute_runtime.py:279 _watch,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-ARCHIVE-BYTES,推演归档体积上限,67108864,byte,CONFIRMED,CODE_DEFAULT,推演导出,64MiB归档预算；不是待配货物容量。,src/loadagent/exports/precompute_archive.py:21,运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。,开发者
+P-CONFIG-LANES,当前本机启用线路数,7,线,CONFIRMED,CONFIG_SNAPSHOT,本机固定仓库合成场景,2026-10-29配置快照；车次数与物理车辆数量分开。,runtime_config:lanes,后续生成输入记录配置指纹，研究线路不自动添加到产品。,开发者
+P-CONFIG-FLEET,当前本机初始车池,50,辆,CONFIRMED,CONFIG_SNAPSHOT,本机固定仓库合成场景,2026-10-29配置快照；车次数与物理车辆数量分开。,runtime_config:lanes,后续生成输入记录配置指纹，研究线路不自动添加到产品。,开发者
+P-ENT-ORDERS,清除合计行后的运单数,64887,票,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,7个原表共64894行，剔除7个合计行；其他质量标记仍保留。,enterprise_review:cargo.detail_rows,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-PIECES,同一开单样本件数,990664,件,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,跨27个开单日期的样本总量。,enterprise_review:cargo.total_pieces,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-BILL-DAYS,开单日期数量,27,日,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,用于开单群体统计，不代替真实到货日历。,enterprise_review:cargo.billing_days,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-BILL-DAILY,按开单群体平均件数,36691.2593,件/开单日,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,990664÷27；到货流仍须重新校验。,enterprise_review:cargo.daily_pieces_by_billing_cohort,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-ARRIVAL-DATES,入库字段跨越日期数,41,日,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,入库字段范围2025-06-04至2025-09-06；存在补录/异常待核。,enterprise_review:cargo.warehouse_date_count,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-DWELL-VALID,非负且非缺失在库时长记录数,47114,票,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,47114/64887=72.61%；缺失1494、倒挂16279；装车时刻与离场分开。,enterprise_review:cargo.valid_dwell_rows,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-DWELL-ORDER,有效子集票加权在库均时,11.1205739,h,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,有效47114票的票均值。,enterprise_review:cargo.dwell_mean_order_h,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-DWELL-PIECE,有效子集件加权在库均时,8.94168153,h,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,用有效子集件数加权；与开单日到货率混乘不能确定全网库存。,enterprise_review:cargo.dwell_mean_piece_h,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-TRIPS,按现有分类得到的干线记录数,1088,车次记录,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,按原分析的到站/网点规则区分干线与短驳；同车牌可有多车次。,enterprise_review:vehicles.TRUNK.rows,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-COST-COVERAGE,干线车费非空覆盖,0.90625,比例,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,986/1088=90.625%；只说明有字段，仍需核实报价包含与付款。,enterprise_review:vehicles.TRUNK.cost_coverage,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-PIECES-PER-TRIP,干线每车次均件数,737.085478,件/车次,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,801949件÷1088条干线车次；与全体均值分开。,enterprise_review:vehicles.TRUNK.mean_pieces,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-QUOTE-MEDIAN,干线已填车费中位,7000,元/车次,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,986条有车费记录的中位数；不能除以在途时长得到等待单价。,enterprise_review:vehicles.TRUNK.cost_median,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-VOLUME,干线历史平均实载方量,72.8489127,m³/车次,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,历史实载均值；容量必须由车辆内尺寸得到。,enterprise_review:vehicles.TRUNK.mean_volume_m3,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-ENT-WEIGHT,干线历史平均实载重量,23.8686503,t/车次,CONFIRMED,ENTERPRISE_COHORT_STATISTIC,原分析对应样本及筛选条件,历史实载均值；核载需要具体车辆主数据。,enterprise_review:vehicles.TRUNK.mean_weight_t,取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。,数据分析负责人
+P-STATION-MAP,真实始发场站及线路映射,,映射表,MISSING,ENTERPRISE_REQUIRED,单站业务边界,待补：同一场站、专线、到站与网点的对应关系,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,企业运营负责人
+P-SERVICE-SET,本轮承诺完成的服务集合,,订单集合+截止时刻,MISSING,ENTERPRISE_REQUIRED,所有策略比较,待补：逐票纳入原因、观察终点后处理及截止,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,业务负责人
+P-ARRIVAL-STREAM,可信到场及决策可见事件流,,带时区时间戳,MISSING,ENTERPRISE_REQUIRED,单站时间标定,待补：到场/扫描/可配/补录字段定义及样例,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,企业系统负责人
+P-PACKAGING,包装组与搬运单元主数据,,件/托盘/捆+cm+kg,MISSING,ENTERPRISE_REQUIRED,三维与节拍,待补：尺寸、重量、数量映射、禁压、朝向、堆码、卸序及依据,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,仓库现场负责人
+P-VEHICLE-SPEC,实际可用车次及车辆容量,,m、kg、时间戳,MISSING,ENTERPRISE_REQUIRED,运力及容量筛选,待补：具体内长宽高、核载、可用时段、物理车与车次映射,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,车队/承运商
+P-CUTOFF,逐线截单和发车安排,,本地时刻+有效期,MISSING,ENTERPRISE_REQUIRED,班期候选模型,待补：记录在当时已知的班期与变更，不用事后发车反推已知计划,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,调度负责人
+P-RESOURCE-CALENDAR,工位、班组和设备日历,,套、人数、可用区间,MISSING,ENTERPRISE_REQUIRED,资源预约,待补：共享关系、班次、已有占用及各资源释放事件,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,现场负责人
+P-LOAD-OBSERVED,实际搬运作业时长分布,,s/搬运单元,MISSING,ENTERPRISE_REQUIRED,装车耗时标定,待补：按包装、工具、班组记录实际开始/完成；再定串并行关系,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,现场负责人
+P-WAIT-FREE,额外等待免费时长及起止,,min/车次+事件,MISSING,ENTERPRISE_REQUIRED,车辆等待应付,待补：报价包含范围、到场/排队/装车起止、免费与封顶条款,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,采购/财务
+P-WAIT-RATE,超免费期车辆等待单价,,元/车·h,MISSING,ENTERPRISE_REQUIRED,额外付款义务,待补：合同阶梯、计时进位、付款方和生效期,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,采购/财务
+P-CARGO-TIME,货物占用或迟延收费依据,,元/吨·h或合同单位,MISSING,ENTERPRISE_REQUIRED,货物时间责任,待补：货值/暂存收费/赔付条款，按实际适用类型分列,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,财务/客服
+P-BAY-RATE,工位费率及包含项,,元/工位·h,MISSING,ENTERPRISE_REQUIRED,费用分摊或额外租赁,待补：区分固定分摊与额外付款；核实是否含人工设备,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,财务/现场负责人
+P-LABOR-RATE,人工费率及班组组成,,元/人·h、人数,MISSING,ENTERPRISE_REQUIRED,人工占用与加班,待补：正常工时、加班、班组人员、包含项,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,人事/现场负责人
+P-VEHICLE-REUSE,车辆周转再次可用规则,,h/车次+地点,MISSING,ENTERPRISE_REQUIRED,物理车辆日历,待补：在途、卸货、回程/接续和再次可用事件,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,车队负责人
+P-HAZ-COMPAT,实际危险品及不相容货物矩阵,,分类兼容矩阵,MISSING,ENTERPRISE_REQUIRED,特殊货物准入,待补：分类、资质、承运限制与现场隔离依据；替代泛化20cm建议前需明确版本,docs/business/始发站干线配载业务模型-v1.md:263,采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。,安全负责人
+P-EX-FREE,说明例子的免费等待,15,min,ESTIMATED,ILLUSTRATIVE_ASSUMPTION,业务模型第11节两票手算例,为验证规则语义专门设定的数字。,docs/business/始发站干线配载业务模型-v1.md:237,正式输入使用已确认合同/实测数据；不作为系统默认。,开发者
+P-EX-RATE,说明例子的等待费率,120,元/车·h,ESTIMATED,ILLUSTRATIVE_ASSUMPTION,业务模型第11节两票手算例,为验证规则语义专门设定的数字。,docs/business/始发站干线配载业务模型-v1.md:237,正式输入使用已确认合同/实测数据；不作为系统默认。,开发者
+P-EX-LOAD,说明例子的装车时长,30,min,ESTIMATED,ILLUSTRATIVE_ASSUMPTION,业务模型第11节两票手算例,为验证规则语义专门设定的数字。,docs/business/始发站干线配载业务模型-v1.md:237,正式输入使用已确认合同/实测数据；不作为系统默认。,开发者
+P-EX-POST,说明例子的装完等待,10,min,ESTIMATED,ILLUSTRATIVE_ASSUMPTION,业务模型第11节两票手算例,为验证规则语义专门设定的数字。,docs/business/始发站干线配载业务模型-v1.md:237,正式输入使用已确认合同/实测数据；不作为系统默认。,开发者

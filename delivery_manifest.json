@@ -1,0 +1,51 @@
+{
+  "task": "SHOWCASE-UI-01",
+  "date": "2026-11-04T22:46:31.552315+08:00",
+  "mode": "ISOLATED_SHOWCASE_UI01",
+  "status": "PASS",
+  "input_contract": "showcase-ui01-v1",
+  "seed": null,
+  "code_hashes": {
+    ".gitignore": "55a27b844915bbaa5cb15c7930a997010fb8d69ed535a5e8d3ea13b2c12fe743",
+    "backend.py": "35242a2e3273f6c71482ce91bdff2b78c5ca8580e311e9af69fad6d2ef43776f",
+    "index.html": "9d660bfe171956f86ef175d6a501d4ef08590b455d2eaa24d0b0eacbd616c638",
+    "launch.py": "cc2c0f161d4e77209f0f2244b31eae7fd0480405cab0033bae2ae927c3d5cb1d",
+    "package-lock.json": "382e32ddf8226ba3f17d926ebe2693a518676e2d1040b99c01a0db0f713fd429",
+    "package.json": "e711a8bb3583fc8e3e4a750a9308a3f2e563f0a3ac4d0b1a93910bdc3d811c8a",
+    "prepare_lineage.py": "c27770d7714b5cc157a14e1ae662d1d572bb7de28521da1de9c21c6b2b552053",
+    "requirements.txt": "06d28d69e958deafb09f0a44fcae9b548f15e4debc14ebc39aad5f0934856fbf",
+    "tsconfig.json": "4ff5375d85e409e84f7aed9ae4243da1838a52a86f0af335607dcdc83ddbb67f",
+    "UI01_BROWSER_ACCEPTANCE.md": "c0a5d1e995f12bc28024c5d37346f18a91b82a352373e346fdacd320bce13490",
+    "UI01_CHANGELOG.md": "c82528913e34c21f50db953cd686af7fdd6caae80ca8ebd6448fa083555905bc",
+    "UI01_DATA_CONTRACT.md": "adf02a54b547d32e3a2750f45a029652b418abf055249c84816a209791fd0c86",
+    "UI01_DATA_ISOLATION.md": "d73b9f9f337270511829fb7c2465097338a88cc45d48455ed1382cadd447ffbc",
+    "UI01_IMPLEMENTATION_REPORT.md": "55740ac6dbda6b363a6527e2b0cd8050fe38384b46938c587757fead2debb3ed",
+    "vite.config.ts": "c23642988c2c96505e8ee5cb87cacf87aa97cf00663a4a3061af041a25fed12a",
+    "启动独立展示工作台.bat": "9d60136edf9d7c51176f2e08f199d0d53bea4ad526bd8b99c77210fd6fe8ae8d",
+    "src\\main.tsx": "dcd1f14e30727d0fa05c294791ccfde9212a44131ad73f40e5929418c2ae4218",
+    "src\\style.css": "3c91d5d7dd48c1588bff6266b794140bb8440da74d9b2185610e874dd8ae4e91",
+    "src\\vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "tests\\browser_acceptance.py": "87222b8a83c88f2f0fc13c8c2f7f386cdf81639aa7af5fff21b84d7e5b8543bc",
+    "tests\\restart_layout.py": "c3a857f5a098e0d961459465f47de343fbd516b4462b57fee348e1fead40ab18",
+    "tests\\test_intake.py": "d8d465135e0a4d23bc366b3cebcf0f6f7cfc28c27d3bc55724c71c993c987c89"
+  },
+  "commands": [
+    "npm install --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "python -B -m unittest discover -s tests -v",
+    "python -B tests/browser_acceptance.py <SIM-27D-candidate>",
+    "python -B tests/restart_layout.py"
+  ],
+  "evidence": "acceptance/RUN_20261104_224126",
+  "retained_failure": "acceptance/RUN_20261104_224014/results.json",
+  "ui": "http://127.0.0.1:8611",
+  "api_health": {
+    "app": "showcase-ui01",
+    "port": 8612,
+    "status": "ok"
+  },
+  "saved_datasets": 7,
+  "run_statuses": [
+    "未开始"
+  ]
+}

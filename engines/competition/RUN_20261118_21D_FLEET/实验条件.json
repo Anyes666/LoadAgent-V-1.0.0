@@ -1,0 +1,31 @@
+{
+  "日期": "2025-07-05至25开单，随后48小时收尾",
+  "共用订单": 4006,
+  "可建模": 4002,
+  "缺体积": 4,
+  "场景": {
+    "BASE": 16,
+    "LOW": 8,
+    "HIGH": 24
+  },
+  "策略": [
+    "S1",
+    "COST"
+  ],
+  "订单哈希": "229d301f2dd10bd50fc3bc34ff32bd4865b54f904d9a4761eca13113de72d46a",
+  "源码哈希": {
+    "batch_pack.py": "8ecfc61df9350d9a812b709461beb4900ef26cf3a351f914f5db060129bd71d4",
+    "cost_policy.py": "8e238787c2ad844b892324f9be3ab66e7fb6533f4661c261d8c311b5f5d69362",
+    "independent_check.py": "98984bd38e65e02745053029baefc31fdc2a02b7807c95a21fd0e60fa9673e3f",
+    "input.py": "2bcfd3f66fed2e6849763b8b84d7b71333023bc04dfdaffe7b1700a5d6eee53a",
+    "reserve_check.py": "2d70f5555f1e97895940d6d023e7d91244b55ca738bf600cb1ac7eb49484387e",
+    "reserve_policy.py": "bdb264a28617fba770f35cd2f23647ad74120dcb56310e84dd4492353e7c267e",
+    "reserve_world.py": "52c2fd49707667e38dc7feb0a34721789d89dbf58dccb5a6651242ace2abcd6a",
+    "run.py": "9549a257cc7ef8188a2e0f558707a72b2eaec93ff201ec04942be00c2a7482e1",
+    "s1_policy.py": "b7ef959bae1e53376b63e04e11bc389187ebf5e94b8302cb7a6a408baca70d03",
+    "shared_sim.py": "0ae2560fc333c7c162a8fd1f97d1713a9339cb674d9327a2965195f0fa0128d1",
+    "summary.py": "846a1115ec025455ab12b83e6b6b188b0347862c1630989de869a84d75a5a55e"
+  },
+  "分母": "全部4006票；均值与分位数仅对已发票计算；RMST48另列",
+  "主比较": "同运力两策略比较；先看发运量及积压，再比成本"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "SOCIAL_FLEET_VEHICLE_CATALOG_V1",
+  "version": 1,
+  "mode": "SIMULATED",
+  "quote_unit": "CNY_PER_TRANSPORT_TASK",
+  "primary_quote": "freight",
+  "vehicles": [
+    {"id": "V1", "label": "6.8米×1", "volume_m3": 50, "max_weight_kg": 10000, "freight": 2000, "xz_freight": 2041},
+    {"id": "V2", "label": "9.6米×1", "volume_m3": 71, "max_weight_kg": 18000, "freight": 2183, "xz_freight": 2263},
+    {"id": "V3", "label": "13.75米×1", "volume_m3": 101, "max_weight_kg": 33000, "freight": 2396, "xz_freight": 2471},
+    {"id": "V4", "label": "17.5米×1", "volume_m3": 131, "max_weight_kg": 40000, "freight": 2658, "xz_freight": 2740}
+  ]
+}

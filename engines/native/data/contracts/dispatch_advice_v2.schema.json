@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-dispatch-advice-v2",
+  "title": "LoadAgent immutable rolling dispatch advice with matched recourse",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "status",
+    "source_snapshot_sha256",
+    "recommended_alternative_id",
+    "alternatives",
+    "forecast_scenario_set_sha256",
+    "economics_version",
+    "business_contract_version",
+    "solver_config_sha256",
+    "generated_at",
+    "valid_until",
+    "evidence_label",
+    "assurance_labels",
+    "production_release_allowed",
+    "advice_sha256"
+  ],
+  "properties": {
+    "contract_version": {"const": "loadagent-dispatch-advice-v2"},
+    "status": {
+      "enum": [
+        "ADVICE_READY",
+        "STALE_ADVICE",
+        "FORECAST_NOT_READY",
+        "PROFIT_NOT_DETERMINABLE",
+        "SLA_SEMANTICS_MISSING",
+        "NO_SAFE_DISPATCH_CANDIDATE",
+        "TIME_BUDGET_EXCEEDED",
+        "MANUAL_LOAD_REVIEW"
+      ]
+    },
+    "source_snapshot_sha256": {"$ref": "#/$defs/sha256"},
+    "recommended_alternative_id": {"type": ["string", "null"], "minLength": 1},
+    "alternatives": {"type": "array", "items": {"$ref": "#/$defs/alternative"}},
+    "forecast_scenario_set_sha256": {
+      "anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+    },
+    "economics_version": {"type": "string", "minLength": 1},
+    "business_contract_version": {"type": "string", "minLength": 1},
+    "solver_config_sha256": {"$ref": "#/$defs/sha256"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "valid_until": {"type": "string", "format": "date-time"},
+    "evidence_label": {
+      "enum": ["NON_ENTERPRISE_FIXTURE", "HISTORICAL_REPLAY", "SHADOW_TRIAL", "FIELD_EXECUTED"]
+    },
+    "assurance_labels": {
+      "const": [
+        "RESEARCH_PROTOTYPE",
+        "NON_ENTERPRISE_FIXTURE",
+        "NO_GO_PRODUCTION_AUTOMATION",
+        "field_operator_signoff=NOT_RUN"
+      ]
+    },
+    "production_release_allowed": {"const": false},
+    "advice_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "optionalNumber": {"type": ["number", "null"]},
+    "optionalNonNegativeNumber": {"type": ["number", "null"], "minimum": 0},
+    "matchedRecoursePoint": {
+      "type": "object",
+      "required": [
+        "quantile_label",
+        "wait_economics_sha256",
+        "now_immediate_economics_sha256",
+        "now_recourse_economics_sha256",
+        "wait_profit_yuan",
+        "now_immediate_profit_yuan",
+        "now_recourse_profit_yuan"
+      ],
+      "properties": {
+        "quantile_label": {"enum": ["P10", "P50", "P90"]},
+        "wait_economics_sha256": {"$ref": "#/$defs/sha256"},
+        "now_immediate_economics_sha256": {"$ref": "#/$defs/sha256"},
+        "now_recourse_economics_sha256": {"$ref": "#/$defs/sha256"},
+        "wait_profit_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "now_immediate_profit_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "now_recourse_profit_yuan": {"$ref": "#/$defs/optionalNumber"}
+      },
+      "additionalProperties": false
+    },
+    "alternative": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "alternative_id",
+        "action",
+        "current_order_ids",
+        "current_cargo_ids",
+        "current_cargo_piece_count",
+        "vehicle_type_ids",
+        "forecast_additional_cargo_count",
+        "forecast_additional_volume_m3",
+        "forecast_additional_weight_kg",
+        "forecast_additional_revenue_yuan",
+        "contribution_profit_p10_yuan",
+        "contribution_profit_p50_yuan",
+        "contribution_profit_p90_yuan",
+        "incremental_profit_vs_now_p50_yuan",
+        "sla_breach_probability",
+        "cost_completeness",
+        "feasibility_scope",
+        "reason_codes",
+        "matched_recourse_status",
+        "matched_recourse_points",
+        "alternative_sha256"
+      ],
+      "properties": {
+        "contract_version": {"const": "loadagent-dispatch-alternative-v2"},
+        "alternative_id": {"type": "string", "minLength": 1},
+        "action": {"enum": ["DISPATCH_NOW", "WAIT", "MANUAL_LOAD_REVIEW"]},
+        "wait_minutes": {"type": "integer", "minimum": 1},
+        "candidate_id": {"type": "string", "minLength": 1},
+        "current_order_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "current_cargo_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "current_cargo_piece_count": {"type": "integer", "minimum": 0},
+        "vehicle_type_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "forecast_additional_cargo_count": {"type": ["integer", "null"], "minimum": 0},
+        "forecast_additional_volume_m3": {"$ref": "#/$defs/optionalNonNegativeNumber"},
+        "forecast_additional_weight_kg": {"$ref": "#/$defs/optionalNonNegativeNumber"},
+        "forecast_additional_revenue_yuan": {"$ref": "#/$defs/optionalNonNegativeNumber"},
+        "contribution_profit_p10_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "contribution_profit_p50_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "contribution_profit_p90_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "incremental_profit_vs_now_p50_yuan": {"$ref": "#/$defs/optionalNumber"},
+        "sla_breach_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "cost_completeness": {"enum": ["COMPLETE", "MISSING_REQUIRED"]},
+        "feasibility_scope": {"enum": ["CURRENT_3D_RULE_VERIFIED", "CAPACITY_ECONOMIC_FORECAST", "MANUAL_REVIEW_ONLY"]},
+        "reason_codes": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "matched_recourse_status": {"enum": ["READY", "BASELINE_NOT_READY", "NOT_APPLICABLE"]},
+        "matched_recourse_points": {"type": "array", "items": {"$ref": "#/$defs/matchedRecoursePoint"}},
+        "alternative_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"action": {"const": "WAIT"}}, "required": ["action"]},
+          "then": {
+            "required": ["wait_minutes"],
+            "properties": {
+              "feasibility_scope": {"const": "CAPACITY_ECONOMIC_FORECAST"},
+              "forecast_additional_cargo_count": {"type": "integer", "minimum": 0},
+              "forecast_additional_volume_m3": {"type": "number", "minimum": 0},
+              "forecast_additional_weight_kg": {"type": "number", "minimum": 0},
+              "forecast_additional_revenue_yuan": {"type": "number", "minimum": 0}
+            },
+            "not": {"required": ["candidate_id"]}
+          }
+        },
+        {
+          "if": {"properties": {"action": {"const": "DISPATCH_NOW"}}, "required": ["action"]},
+          "then": {
+            "required": ["candidate_id"],
+            "properties": {
+              "feasibility_scope": {"const": "CURRENT_3D_RULE_VERIFIED"},
+              "forecast_additional_cargo_count": {"type": "null"},
+              "forecast_additional_volume_m3": {"type": "null"},
+              "forecast_additional_weight_kg": {"type": "null"},
+              "forecast_additional_revenue_yuan": {"type": "null"},
+              "matched_recourse_status": {"const": "NOT_APPLICABLE"},
+              "matched_recourse_points": {"maxItems": 0}
+            },
+            "not": {"required": ["wait_minutes"]}
+          }
+        },
+        {
+          "if": {"properties": {"action": {"const": "MANUAL_LOAD_REVIEW"}}, "required": ["action"]},
+          "then": {
+            "properties": {
+              "feasibility_scope": {"const": "MANUAL_REVIEW_ONLY"},
+              "forecast_additional_cargo_count": {"type": "null"},
+              "forecast_additional_volume_m3": {"type": "null"},
+              "forecast_additional_weight_kg": {"type": "null"},
+              "forecast_additional_revenue_yuan": {"type": "null"},
+              "matched_recourse_points": {"maxItems": 0}
+            },
+            "not": {"required": ["wait_minutes"]}
+          }
+        },
+        {
+          "if": {"properties": {"matched_recourse_status": {"const": "READY"}}, "required": ["matched_recourse_status"]},
+          "then": {
+            "properties": {
+              "action": {"const": "WAIT"},
+              "matched_recourse_points": {
+                "type": "array",
+                "prefixItems": [
+                  {"allOf": [{"$ref": "#/$defs/matchedRecoursePoint"}, {"properties": {"quantile_label": {"const": "P10"}}}]},
+                  {"allOf": [{"$ref": "#/$defs/matchedRecoursePoint"}, {"properties": {"quantile_label": {"const": "P50"}}}]},
+                  {"allOf": [{"$ref": "#/$defs/matchedRecoursePoint"}, {"properties": {"quantile_label": {"const": "P90"}}}]}
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"matched_recourse_status": {"const": "BASELINE_NOT_READY"}}, "required": ["matched_recourse_status"]},
+          "then": {
+            "properties": {
+              "action": {"const": "WAIT"},
+              "matched_recourse_points": {"maxItems": 0}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"matched_recourse_status": {"const": "NOT_APPLICABLE"}}, "required": ["matched_recourse_status"]},
+          "then": {
+            "properties": {
+              "matched_recourse_points": {"maxItems": 0}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

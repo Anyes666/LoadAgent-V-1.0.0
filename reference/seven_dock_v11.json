@@ -1,0 +1,13 @@
+{
+  "version": "SOCIAL_SEVEN_V11",
+  "mode": "SIMULATION",
+  "origin": "2025-07-09T00:00:00+08:00",
+  "input_sha256": "83b78d04181cf9676e21ff4bd444cb5cc7483f6346d4265135b223a966271769",
+  "pool_sha256": "230292d4264106cf11c095976a4f9863a1758225cfb2dcfec93cd260aeb2d61e",
+  "fleet": 5,
+  "window": 30,
+  "multiplier": 1,
+  "tolerance": 0.05,
+  "qualification": "OPTIONAL_SIMULATION",
+  "calibration_run": "QUAL_20261118110256"
+}

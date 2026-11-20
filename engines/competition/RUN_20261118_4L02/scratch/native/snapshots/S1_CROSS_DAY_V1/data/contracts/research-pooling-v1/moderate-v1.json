@@ -1,0 +1,158 @@
+{
+  "schema": "research-pooling-policy-v1",
+  "permission_id": "SIM-POOL-MODERATE",
+  "permission_version": "B3A2-MODERATE-1.0.0",
+  "design_freeze_status": "FROZEN_RESEARCH_ASSUMPTION_FOR_REVIEW",
+  "assumption_status": "ASSUMED",
+  "runtime_consumed": false,
+  "permission_source": {
+    "kind": "ASSUMED_RESEARCH_POLICY",
+    "enterprise_confirmed": false,
+    "ref": "pooling-policy-v1.md",
+    "parent_policy_id": "SIM-POOL-MODERATE",
+    "parent_policy_version": "1.0.0-DESIGN",
+    "parent_file_sha256": "b75608bbbf4155eb9b52b182a9f01f1f28141d86cc4285a8e4e09756dcdf1d08"
+  },
+  "valid_from": "2026-11-01T00:00:00+08:00",
+  "valid_to": "2026-12-01T00:00:00+08:00",
+  "visible_at": "2026-11-01T00:00:00+08:00",
+  "scope": {
+    "mode": "SIMULATION",
+    "scenario_ids": [
+      "B3A2-DESIGN",
+      "B3A2-B1-RAW",
+      "B3A2-B1-PROJECTION"
+    ],
+    "lane_ids": [
+      "L-DEMO",
+      "LANE-01"
+    ],
+    "cross_lane_groups": "DENY"
+  },
+  "required_order_fields": [
+    "order_id",
+    "customer_id",
+    "owner_id",
+    "destination_id",
+    "province_id",
+    "lane_id",
+    "unload_sequence"
+  ],
+  "dimensions": {
+    "customer_id": {
+      "SAME": "ALLOW",
+      "CROSS": "ALLOW"
+    },
+    "owner_id": {
+      "SAME": "ALLOW",
+      "CROSS": "DENY"
+    },
+    "province_id": {
+      "SAME": "ALLOW",
+      "CROSS": "DENY"
+    },
+    "destination_id": {
+      "SAME": "ALLOW",
+      "CROSS": "ALLOW"
+    }
+  },
+  "group_limits": {
+    "max_customers": 2,
+    "max_owners": 1,
+    "max_provinces": 1,
+    "max_destinations": 2
+  },
+  "destination_catalog": {
+    "version": "B3A2-ABCD-12-v1",
+    "classification": "ASSUMED",
+    "nodes": [
+      {
+        "province_id": "A",
+        "destination_id": "A1",
+        "local_template_rank": 1
+      },
+      {
+        "province_id": "A",
+        "destination_id": "A2",
+        "local_template_rank": 2
+      },
+      {
+        "province_id": "A",
+        "destination_id": "A3",
+        "local_template_rank": 3
+      },
+      {
+        "province_id": "B",
+        "destination_id": "B1",
+        "local_template_rank": 1
+      },
+      {
+        "province_id": "B",
+        "destination_id": "B2",
+        "local_template_rank": 2
+      },
+      {
+        "province_id": "B",
+        "destination_id": "B3",
+        "local_template_rank": 3
+      },
+      {
+        "province_id": "C",
+        "destination_id": "C1",
+        "local_template_rank": 1
+      },
+      {
+        "province_id": "C",
+        "destination_id": "C2",
+        "local_template_rank": 2
+      },
+      {
+        "province_id": "C",
+        "destination_id": "C3",
+        "local_template_rank": 3
+      },
+      {
+        "province_id": "D",
+        "destination_id": "D1",
+        "local_template_rank": 1
+      },
+      {
+        "province_id": "D",
+        "destination_id": "D2",
+        "local_template_rank": 2
+      },
+      {
+        "province_id": "D",
+        "destination_id": "D3",
+        "local_template_rank": 3
+      }
+    ]
+  },
+  "route_template": {
+    "route_id": "R-B3A2-ALL12",
+    "version": "1.0.0",
+    "ordered_nodes": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3",
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "classification": "ASSUMED",
+    "revisits_allowed": false,
+    "rank_semantics": "filter selected nodes, then compress to per-trip ranks; retain source order declaration"
+  },
+  "identity_relationship": "Explicit independent customer/owner declarations; no owner-to-customer inference",
+  "missing_or_conflicting_evidence": "UNKNOWN",
+  "reliable_deny_before_unknown": true,
+  "single_order_identity_requirement": "same required fields; no missing-identity exemption",
+  "first_B3b_enumeration_scope": "same_province_same_lane_only",
+  "content_hash": "91198a19c58426ab3d6ac5ce4d02f649ab0a1909319b9b0cba393548a85ed7dc"
+}

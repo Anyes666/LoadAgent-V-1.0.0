@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-data-ready-contract-v1",
+  "title": "LoadAgent data-ready operational record",
+  "type": "object",
+  "required": ["schema_version", "entity_type", "entity_id", "source"],
+  "properties": {
+    "schema_version": {
+      "const": "loadagent-operational-data-v1"
+    },
+    "entity_type": {
+      "enum": [
+        "ORDER",
+        "CARGO_ITEM",
+        "VEHICLE",
+        "VEHICLE_AVAILABILITY",
+        "LOAD_EVENT",
+        "MANUAL_ADJUSTMENT",
+        "COST_RECORD",
+        "CANDIDATE_PLAN",
+        "DECISION_SNAPSHOT",
+        "DECISION_OUTCOME"
+      ]
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "geometry_level": {
+      "enum": ["G0", "G1", "G2", "G3"]
+    },
+    "geometry_source": {
+      "type": ["string", "null"]
+    },
+    "geometry_confidence": {
+      "enum": ["UNKNOWN", "DECLARED", "VERIFIED"]
+    },
+    "placement_resolution": {
+      "enum": ["UNKNOWN", "ZONE", "EXACT"]
+    },
+    "money": {
+      "$ref": "#/$defs/money"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["source_system", "source_record_id", "revision"],
+      "properties": {
+        "source_system": {"type": "string", "minLength": 1},
+        "source_record_id": {"type": "string", "minLength": 1},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "revision": {"type": "integer", "minimum": 1},
+        "confidence": {"enum": ["UNKNOWN", "DECLARED", "VERIFIED"]}
+      },
+      "additionalProperties": false
+    },
+    "money": {
+      "type": "object",
+      "required": ["status", "amount_yuan"],
+      "properties": {
+        "status": {"enum": ["KNOWN", "MISSING", "NOT_APPLICABLE"]},
+        "amount_yuan": {"type": ["number", "null"]},
+        "evidence_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "KNOWN"}}},
+          "then": {"properties": {"amount_yuan": {"type": "number"}}},
+          "else": {"properties": {"amount_yuan": {"type": "null"}}}
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

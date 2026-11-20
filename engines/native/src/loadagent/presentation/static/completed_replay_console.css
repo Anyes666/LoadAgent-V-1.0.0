@@ -1,0 +1,107 @@
+/* Scoped to the BAT workbench. Playback and its data remain in the JS component. */
+[data-testid="stAppViewContainer"] { background: #f3f6fa; }
+[data-testid="stMainBlockContainer"] { padding: 1.5rem 1.5rem 2rem; max-width: none; }
+[data-testid="stHeader"] { background: transparent; height: 0; }
+[data-testid="stToolbar"] { display: none; }
+[data-testid="stMain"] h1 { font-size: 26px; font-weight: 650; line-height: 1.35; padding: 0; letter-spacing: -.5px; color: #182d49; }
+[data-testid="stMain"] [data-testid="stVerticalBlock"] { gap: .65rem; }
+[data-testid="stCaptionContainer"] { color: #62748a; font-size: 12px; }
+[data-testid="stSidebar"] { background: #fff; border-right: 1px solid #dce4ee; min-width: 224px; max-width: 224px; }
+[data-testid="stSidebarContent"] { padding: 0; }
+[data-testid="stSidebarHeader"] { height: 28px; min-height: 28px; }
+[data-testid="stSidebarUserContent"] { padding: .5rem 16px 1rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .9rem; }
+.replay-brand { display:flex; align-items:center; gap:10px; padding:4px 0 20px; color:#153258; }
+.replay-brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:9px; background:#1764d9; color:white; font-size:25px; font-weight:700; }
+.replay-brand strong { display:block; font-size:21px; letter-spacing:-.5px; }
+.replay-brand small { display:block; font-size:11px; color:#7c8da2; margin-top:2px; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap:6px; }
+[data-testid="stSidebar"] [role="radiogroup"] label { padding:10px 8px; border-radius:6px; margin:0; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:#eaf2ff; color:#175fc3; }
+[data-testid="stSidebar"] input { font-size:11px; }
+[data-testid="stSidebar"] [data-testid="stAlert"] { font-size:12px; background:#f0f6ff; }
+[data-testid="stMetric"] { padding:12px 16px; border:1px solid #dce4ee; border-radius:8px; background:#fff; min-height:88px; }
+[data-testid="stMetricLabel"] { font-size:12px; color:#62748a; }
+[data-testid="stMetricValue"] { font-size:25px; color:#183b65; font-variant-numeric:tabular-nums; }
+[data-testid="stExpander"] { background:#fff; border-color:#dce4ee; }
+@media(max-width:900px) {
+ [data-testid="stMainBlockContainer"] { padding:1rem; }
+ [data-testid="stMain"] h1 { font-size:22px; }
+ [data-testid="stMetric"] { padding:10px; }
+ [data-testid="stMetricValue"] { font-size:21px; }
+}
+
+[data-testid="stSidebar"] hr { margin: .5rem 0; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { font-size: 13px; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) input { accent-color: #1764d9; }
+
+@media (min-width:901px) and (max-width:1200px) {
+ [data-testid="stMetric"] { padding:12px 10px; }
+ [data-testid="stMetricValue"] { font-size:18px; }
+}
+
+/* The BAT workbench uses a light surface even when Streamlit follows a dark OS theme. */
+[data-testid="stAppViewContainer"] { color-scheme:light; color:#243b53; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stExpander"] summary { color:#243b53; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p { color:#1454aa; font-weight:600; }
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p { color:#52657b; }
+.replay-brand small { color:#52657b; }
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="base-input"],
+[data-testid="stSidebar"] input { background:#f4f7fb; color:#243b53; -webkit-text-fill-color:#243b53; }
+[data-testid="stSidebar"] [data-baseweb="input"] { border-color:#b8c8dc; }
+[data-testid="stSidebar"] button { background:#fff; color:#243b53; border-color:#b8c8dc; }
+[data-testid="stSidebar"] button:hover { background:#eaf2ff; color:#1454aa; border-color:#1764d9; }
+[data-testid="stSidebar"] [data-testid="stAlert"] { background:#eaf2ff; color:#184f8f; }
+[data-testid="stSidebar"] [data-testid="stAlert"] p { color:#184f8f; }
+[data-testid="stExpander"] summary:hover { color:#1454aa; }
+
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] { opacity:1; }
+
+/* Separate fragment panel under the replay; long answers wrap, never ellipsize. */
+.st-key-replay-evidence-assistant { background:#fff; border:1px solid #cad9eb; border-radius:10px; padding:20px; margin-top:12px; color:#243b53; }
+.st-key-replay-evidence-assistant h3 { color:#183b65; font-size:21px; padding:0; }
+.st-key-replay-evidence-assistant p, .st-key-replay-evidence-assistant label, .st-key-replay-evidence-assistant textarea { font-size:14px; line-height:1.7; }
+.st-key-replay-evidence-assistant [data-testid="stCaptionContainer"] p { font-size:12px; }
+.st-key-replay-evidence-assistant [data-testid="stWidgetLabel"] p { color:#243b53; }
+.st-key-replay-evidence-assistant [data-baseweb="select"] > div,
+.st-key-replay-evidence-assistant [data-baseweb="textarea"], .st-key-replay-evidence-assistant textarea { background:#f5f8fc; color:#243b53; border-color:#bdcde0; }
+.st-key-replay-evidence-assistant [data-baseweb="select"] span { color:#243b53; white-space:normal; overflow-wrap:anywhere; text-overflow:clip; }
+.st-key-replay-evidence-assistant textarea { -webkit-text-fill-color:#243b53; }
+.st-key-replay-evidence-assistant button[kind="primaryFormSubmit"] { background:#1764d9; color:#fff; border-color:#1764d9; }
+.st-key-replay-evidence-assistant button[kind="primaryFormSubmit"] p { color:#fff !important; }
+.st-key-replay-evidence-assistant [data-testid="stChatMessage"] { background:#f3f7fc; border:1px solid #e0e8f1; }
+.st-key-replay-evidence-assistant [data-testid="stChatMessage"] p { color:#243b53; overflow-wrap:anywhere; white-space:normal; text-overflow:clip; }
+.st-key-replay-evidence-assistant [data-testid="stAlert"] { background:#edf4ff; }
+.st-key-replay-evidence-assistant [data-testid="stAlert"] p { color:#244c77; }
+.st-key-replay-evidence-assistant [data-testid="stMarkdownContainer"] { overflow-wrap:anywhere; }
+.st-key-replay-evidence-assistant [data-baseweb="select"] svg { color:#52657b; fill:currentColor; }
+.st-key-replay-evidence-assistant [data-testid="stDownloadButton"] button { background:#eef4fc; color:#174c87; border:1px solid #b7cbe3; }
+.st-key-replay-evidence-assistant [data-testid="stDownloadButton"] button p { color:#174c87 !important; }
+
+/* Employee conversation follows the existing operator console's left/right bubbles. */
+.st-key-replay-dialogue-history { background:#f1f4f7; }
+[class*="st-key-replay-employee-"] { background:#d8f4c9; border:1px solid #b8dfaa; border-radius:12px 12px 2px 12px; padding:12px 16px; margin:8px 0; }
+[class*="st-key-replay-engineer-"] { background:#fff; border:1px solid #d9e2ec; border-radius:12px 12px 12px 2px; padding:14px 18px; margin:8px 0 14px; }
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] { background:#fff; border:1px solid #a9bfd9; border-radius:10px; }
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] textarea { background:#fff; color:#243b53; font-size:15px; line-height:1.6; }
+.st-key-replay-evidence-assistant [data-testid="stChatInputSubmitButton"] { background:#167442; color:#fff; }
+.st-key-replay-evidence-assistant [data-testid="stChatInputSubmitButton"] svg { color:#fff; fill:currentColor; }
+.st-key-replay-evidence-assistant button[kind="secondary"] { background:#f6f9fd; border-color:#b8cce1; color:#244c77; }
+.st-key-replay-evidence-assistant button[kind="secondary"] p { color:#244c77 !important; }
+.st-key-replay-evidence-assistant button:disabled { opacity:0.6; }
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] textarea::placeholder { color:#52657b; -webkit-text-fill-color:#52657b; }
+.st-key-replay-evidence-assistant [data-testid="stExpander"] { background:#f8fafc; border:1px solid #e0e7ef; }
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] [data-baseweb="base-input"],
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] [data-baseweb="textarea"],
+.st-key-replay-evidence-assistant [data-testid="stChatInput"] > div { background:#fff; }
+.replay-key-status { font-size:13px; line-height:1.6; padding:8px 12px; border-radius:7px; border:1px solid #c5d5e7; background:#f1f6fc; color:#244c77; }
+.replay-key-status.available { color:#135c38; background:#edf8f1; border-color:#b6ddc5; }
+.replay-key-status.unavailable { color:#8a4b16; background:#fff6e9; border-color:#ead1af; }
+.st-key-replay-evidence-assistant [data-testid="stChatInput"]:focus-within { border-color:#228b55; box-shadow:0 0 0 1px #bce0c9; }

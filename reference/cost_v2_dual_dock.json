@@ -1,0 +1,20 @@
+{
+  "schema": "loadagent-cost-v2-site-v1",
+  "id": "SHOWCASE-DUAL-DOCK-SIM",
+  "version": 1,
+  "label": "单日运营 · 双月台仿真",
+  "scope": "SIMULATION",
+  "description": "两座作业月台各配独立装车设备，共用供托、B2及交接通道。",
+  "staging_layout": "three-access-aisles-v1",
+  "trip_quote_class": "REGIONAL",
+  "handling_rule": "SYNTHETIC_TEXT_V1",
+  "rolling_search": {
+    "orders": 4,
+    "vehicles": 3,
+    "seconds": 2
+  },
+  "working_docks": [
+    1,
+    7
+  ]
+}

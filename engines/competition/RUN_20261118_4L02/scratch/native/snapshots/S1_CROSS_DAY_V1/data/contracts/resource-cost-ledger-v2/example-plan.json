@@ -1,0 +1,234 @@
+{
+  "contract_version": "loadagent-calendar-plan-v2",
+  "events": [
+    {
+      "event_id": "A",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "内蒙古",
+      "at": "2026-10-29T08:00:00+08:00",
+      "payload": {
+        "order_id": "A",
+        "cargo_name": "说明包装",
+        "actual_destination": "集宁站点",
+        "quantity": 4,
+        "unit_length_m": 1.6,
+        "unit_width_m": 1.2,
+        "unit_height_m": 3,
+        "unit_weight_kg": 300,
+        "can_rotate": true,
+        "can_stack": false,
+        "category": "general",
+        "shape": "box",
+        "dimension_source": "synthetic",
+        "hazardous_status": "non_hazardous",
+        "packaging_status": "intact",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate",
+        "order_freight_yuan": 2600,
+        "freight_status": "RECORDED",
+        "dispatch_deadline_at": "2026-10-29T10:00:00+08:00"
+      }
+    },
+    {
+      "event_id": "V",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "内蒙古",
+      "at": "2026-10-29T08:30:00+08:00",
+      "payload": {
+        "vehicle_id": "V",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "actual_destination": "集宁站点",
+        "vehicle_cost_yuan": 2000,
+        "vehicle_cost_status": "RECORDED",
+        "quote_ref": "FIXTURE-QUOTE-V"
+      }
+    },
+    {
+      "event_id": "B",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "内蒙古",
+      "at": "2026-10-29T09:00:00+08:00",
+      "payload": {
+        "order_id": "B",
+        "cargo_name": "说明包装",
+        "actual_destination": "集宁站点",
+        "quantity": 4,
+        "unit_length_m": 1.6,
+        "unit_width_m": 1.2,
+        "unit_height_m": 3,
+        "unit_weight_kg": 300,
+        "can_rotate": true,
+        "can_stack": false,
+        "category": "general",
+        "shape": "box",
+        "dimension_source": "synthetic",
+        "hazardous_status": "non_hazardous",
+        "packaging_status": "intact",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate",
+        "order_freight_yuan": 2600,
+        "freight_status": "RECORDED",
+        "dispatch_deadline_at": "2026-10-29T10:00:00+08:00"
+      }
+    }
+  ],
+  "operations": {
+    "load_seconds": 225,
+    "departure_seconds": 600,
+    "rolling_matching_enabled": true,
+    "resource_profile": {
+      "schema": "loadagent-resource-profile-v1",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "evidence_ref": "RESOURCE-HAND-CASE",
+      "pools": [
+        {
+          "id": "CREW",
+          "kind": "LABOR",
+          "capacity": 2,
+          "windows": [
+            {
+              "start": "2026-10-29T09:00:00+08:00",
+              "end": "2026-10-31T08:00:00+08:00"
+            }
+          ]
+        },
+        {
+          "id": "FORKLIFT",
+          "kind": "EQUIPMENT",
+          "capacity": 1,
+          "windows": [
+            {
+              "start": "2026-10-29T09:00:00+08:00",
+              "end": "2026-10-31T08:00:00+08:00"
+            }
+          ]
+        }
+      ],
+      "requirements": {
+        "集宁站点": [
+          {
+            "pool_id": "CREW",
+            "units": 2,
+            "release_at": "LOADING_COMPLETED"
+          },
+          {
+            "pool_id": "FORKLIFT",
+            "units": 1,
+            "release_at": "LOADING_COMPLETED"
+          }
+        ]
+      }
+    }
+  },
+  "accounting": {
+    "schema": "loadagent-business-ledger-v2",
+    "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+    "evidence_ref": "HAND-CALCULATION-NOT-ENTERPRISE-RATES",
+    "allocation_basis": "weight",
+    "operator_id": "STATION",
+    "carrier_id": "CARRIER",
+    "rules": [
+      {
+        "id": "WAIT",
+        "subject": "vehicle",
+        "phases": [
+          "WAITING"
+        ],
+        "treatment": "PAYABLE",
+        "rate_yuan_per_unit_hour": 120,
+        "free_minutes": 15,
+        "payer": "STATION",
+        "payee": "CARRIER",
+        "basis_ref": "ILLUSTRATIVE/WAIT",
+        "included_in": null,
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      },
+      {
+        "id": "ON-VEHICLE",
+        "subject": "vehicle",
+        "phases": [
+          "LOADING",
+          "POST_LOAD"
+        ],
+        "treatment": "INCLUDED",
+        "rate_yuan_per_unit_hour": null,
+        "free_minutes": 0,
+        "payer": "STATION",
+        "payee": "CARRIER",
+        "basis_ref": "ILLUSTRATIVE/ON-VEHICLE",
+        "included_in": "VEHICLE_QUOTE",
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      },
+      {
+        "id": "GOODS",
+        "subject": "cargo",
+        "phases": [
+          "WAITING",
+          "LOADING",
+          "POST_LOAD"
+        ],
+        "treatment": "ALLOCATION",
+        "rate_yuan_per_unit_hour": 0.6,
+        "free_minutes": 0,
+        "payer": "STATION",
+        "payee": "INTERNAL-RESOURCE",
+        "basis_ref": "ILLUSTRATIVE/GOODS",
+        "included_in": null,
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      },
+      {
+        "id": "BAY",
+        "subject": "bay",
+        "phases": [
+          "LOADING",
+          "POST_LOAD"
+        ],
+        "treatment": "ALLOCATION",
+        "rate_yuan_per_unit_hour": 60,
+        "free_minutes": 0,
+        "payer": "STATION",
+        "payee": "INTERNAL-RESOURCE",
+        "basis_ref": "ILLUSTRATIVE/BAY",
+        "included_in": null,
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      },
+      {
+        "id": "PEOPLE",
+        "subject": "pool:CREW",
+        "phases": [
+          "OCCUPIED"
+        ],
+        "treatment": "ALLOCATION",
+        "rate_yuan_per_unit_hour": 30,
+        "free_minutes": 0,
+        "payer": "STATION",
+        "payee": "INTERNAL-RESOURCE",
+        "basis_ref": "ILLUSTRATIVE/PEOPLE",
+        "included_in": null,
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      },
+      {
+        "id": "MACHINE",
+        "subject": "pool:FORKLIFT",
+        "phases": [
+          "OCCUPIED"
+        ],
+        "treatment": "ALLOCATION",
+        "rate_yuan_per_unit_hour": 40,
+        "free_minutes": 0,
+        "payer": "STATION",
+        "payee": "INTERNAL-RESOURCE",
+        "basis_ref": "ILLUSTRATIVE/MACHINE",
+        "included_in": null,
+        "effective_from": "2026-10-29T08:00:00+08:00",
+        "effective_until": "2026-10-31T08:00:00+08:00"
+      }
+    ]
+  }
+}

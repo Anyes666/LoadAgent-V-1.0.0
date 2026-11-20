@@ -1,0 +1,1445 @@
+{
+  "schema_version": "loadagent-business-model-catalog-v1",
+  "revision": 1,
+  "date": "2026-10-29",
+  "mode": "DOCUMENTATION_CATALOG",
+  "business_model": "始发站干线配载业务模型-v1",
+  "state": "REVIEW_DRAFT",
+  "runtime_consumed": false,
+  "rule_changes_applied": false,
+  "sources": {
+    "rules": {
+      "path": "src/loadagent/domain/rules/rule_engine.py",
+      "sha256": "9f0413050689c672e2c770ed388fa093d3220b7ea1bfdbc6461659d837c3cbec",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "benefit": {
+      "path": "src/loadagent/domain/benefit/dispatch_rules.py",
+      "sha256": "b257330cb7e7668744e7892b649e6c8a23a65be5104021d5a08d5e7344b157f8",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "defaults": {
+      "path": "src/loadagent/application/dispatch/contracts.py",
+      "sha256": "85da264d5cd2ab34e7a39b5e043cc550dc4169bd440889937dec537c29c44aea",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "engine": {
+      "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+      "sha256": "5dc9de8e6801aca204f556d3aa7b6f8b8971754b5022182ce67cb811813f03de",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "pool": {
+      "path": "src/loadagent/application/dispatch/cargo_pool.py",
+      "sha256": "921e4ecd4424330343487ab3aef1dd0605c1088a0aed9650b79b710ffa360cf8",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "interactive": {
+      "path": "src/loadagent/application/dispatch/interactive.py",
+      "sha256": "92c72a0624631a961dfd1d98236ae64e21d42c90eb34b945884cb694016af182",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "calendar": {
+      "path": "src/loadagent/application/realtime/calendar_business.py",
+      "sha256": "a3bdfb5f45eb42984f45d6cfa660a112a8358565b9570340d85e4a2c863768c6",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "plan": {
+      "path": "src/loadagent/application/realtime/calendar_plan.py",
+      "sha256": "ed43a9e0ebae1790a47c3ab3ecce8fcff96b4b1c9c4592d9e10b5bdbf09175fd",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "operations": {
+      "path": "src/loadagent/application/realtime/calendar_operations.py",
+      "sha256": "ef601ea4334ca68562bd93871940d2c8025f2b37c595b0ce185b36dd5d7a2059",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "release": {
+      "path": "src/loadagent/application/realtime/calendar_release_timing.py",
+      "sha256": "3f6d782a8eab7b0953a5019a8713fb53f49bd0de532523d882b83a8a59713fc9",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "reserve": {
+      "path": "src/loadagent/application/realtime/calendar_reservations.py",
+      "sha256": "c78df68629072b1dc096b1ce259e96525a369ace3e5d28eeb87ec2b7372d8604",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "precompute": {
+      "path": "src/loadagent/application/simulation/precompute_runtime.py",
+      "sha256": "a5e22f7c71cd0d4702ca079b70ac934858b99dae59eaff8eb26efb98cc7fb4ab",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "archive": {
+      "path": "src/loadagent/exports/precompute_archive.py",
+      "sha256": "d04eab70587566f170e0737f0ec2a283d74f92d8ecb9e8b0c1572d19c7629748",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "money_template": {
+      "path": "data/contracts/business_contract_template_v1.json",
+      "sha256": "551cb36348804d982670f0e7b0cbc18ac72b66f1c3a7b839af7c688bd50bd811",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "model": {
+      "path": "docs/business/始发站干线配载业务模型-v1.md",
+      "sha256": "99d0d4a3e775faf10c9a923a742b92beb6d3edbd92100019035cb6d27e50b4f1",
+      "kind": "MODEL_DESIGN"
+    },
+    "whole_contract": {
+      "path": "docs/contracts/whole-order-same-vehicle-v1.md",
+      "sha256": "aea05a2a4be885f85276907b531d792a1362287210908f5c7ea7ac863916558d",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "gate_contract": {
+      "path": "docs/contracts/dispatch-gates-and-audit-v1.md",
+      "sha256": "60dd87450b1202ba96bcc3b2acaa70a08de8fe34aed4a2fe63dc1dbe75dea2f0",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "cylinder_contract": {
+      "path": "docs/contracts/cylinder-order-geometry-v1.md",
+      "sha256": "f189a04a904178c00596352a0bbdbadab9beea54a30944c07ee480f2ab6cff6b",
+      "kind": "REPOSITORY_SOURCE"
+    },
+    "enterprise_review": {
+      "kind": "PRIVATE_AGGREGATE_EVIDENCE",
+      "logical_path": "artifacts/business-model-review/RUN_20261029_174044_enterprise-calibration/verification.json",
+      "availability": "outer project supplied explicitly to verifier",
+      "scope": "仅使用 cargo、vehicles 的已复算聚合；provided_csv 是修正前快照，停用"
+    },
+    "enterprise_lanes": {
+      "kind": "PRIVATE_AGGREGATE_EVIDENCE",
+      "logical_path": "deliverables/enterprise-data-analysis/附件2_线路画像.csv",
+      "availability": "outer project supplied explicitly to verifier",
+      "scope": "本轮读取的修正版57行；只做聚合核对"
+    },
+    "runtime_config": {
+      "kind": "LOCAL_CONFIG_SNAPSHOT",
+      "logical_path": ".loadagent/workbench/warehouse-config.json",
+      "availability": "outer project supplied explicitly to verifier",
+      "scope": "本机合成场景配置，核对日期2026-10-29"
+    }
+  },
+  "catalog": "parameters",
+  "records": [
+    {
+      "id": "P-UTIL-MIN",
+      "name": "普通发运逐车最低利用率",
+      "value": 0.8,
+      "unit": "比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1；CAL普通提交",
+      "basis": "逐车max(实际容积率,实际载重率)；显式合同时可覆盖。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "defaults",
+          "path": "src/loadagent/application/dispatch/contracts.py",
+          "symbol": null,
+          "anchor": "MIN_UTILIZATION_H =",
+          "line": 21
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-TRIGGER-FULL",
+      "name": "满载触发阈值",
+      "value": 0.9,
+      "unit": "比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1；CAL触发与等待时点",
+      "basis": "DAY单车先按计划量触发，再过实际装载门禁；CAL预约按候选实际量判断triggered。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "defaults",
+          "path": "src/loadagent/application/dispatch/contracts.py",
+          "symbol": null,
+          "anchor": "DISPATCH_UTILIZATION =",
+          "line": 22
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-R011",
+      "name": "R011容积报告阈值",
+      "value": 0.8,
+      "unit": "比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "纯容积；低于阈值返回report_only。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_loading_rate_threshold",
+          "anchor": null,
+          "line": 1010
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-SUPPORT",
+      "name": "R010底面几何支撑率",
+      "value": 0.8,
+      "unit": "比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "离地货物底面与支撑面的XY并集；低于阈值返回info。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_full_support",
+          "anchor": null,
+          "line": 954
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-HEAVY",
+      "name": "R007重货重量界限",
+      "value": 200,
+      "unit": "kg/件",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "实际条件为重量≥200kg；上置建议为info。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_heavy_bottom",
+          "anchor": null,
+          "line": 716
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CGX",
+      "name": "R008纵向重心区间",
+      "value": [
+        0.3,
+        0.7
+      ],
+      "unit": "车厢内长比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "超出区间返回warn，进入放行拦截。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_center_of_gravity",
+          "anchor": null,
+          "line": 828
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CGY",
+      "name": "R008横向重心区间",
+      "value": [
+        0.2,
+        0.8
+      ],
+      "unit": "车厢内宽比例",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "只有水平重心范围；轴荷和动力稳定性另需数据及模型。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_center_of_gravity",
+          "anchor": null,
+          "line": 828
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-HAZ-GAP",
+      "name": "R013危险/普通货物间距",
+      "value": 20,
+      "unit": "cm",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "几何后检",
+      "basis": "当前XY包围盒最短距离启发式；企业危险品兼容规则待补。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_hazardous_isolation",
+          "anchor": null,
+          "line": 1106
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CYL-FLOOR",
+      "name": "R014圆柱落地比较容差",
+      "value": 0.001,
+      "unit": "cm",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "圆柱几何后检",
+      "basis": "z>0.001触发离地违规；朝向和上方禁载还由其他几何约束处理。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "rules",
+          "path": "src/loadagent/domain/rules/rule_engine.py",
+          "symbol": "check_nonstandard_secure",
+          "anchor": null,
+          "line": 1182
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-DELAY-DAYS",
+      "name": "普通货延期天数上限",
+      "value": 1,
+      "unit": "日",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY默认规则",
+      "basis": "按到达日、deadline_day及收工事件处理；与连续48h合同分开。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "defaults",
+          "path": "src/loadagent/application/dispatch/contracts.py",
+          "symbol": null,
+          "anchor": "MAX_DELAY_DAYS =",
+          "line": 23
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-DAY-START",
+      "name": "默认日开始时刻",
+      "value": 7,
+      "unit": "本地小时",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY模拟窗口",
+      "basis": "模拟日窗口默认起点。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "defaults",
+          "path": "src/loadagent/application/dispatch/contracts.py",
+          "symbol": null,
+          "anchor": "DEFAULT_DAY_START_HOUR =",
+          "line": 18
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-DAY-END",
+      "name": "默认日结束时刻",
+      "value": 21,
+      "unit": "本地小时",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY模拟窗口",
+      "basis": "有合同时可由合同截点覆盖。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "defaults",
+          "path": "src/loadagent/application/dispatch/contracts.py",
+          "symbol": null,
+          "anchor": "DEFAULT_DAY_END_HOUR =",
+          "line": 19
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-BENEFIT-ZERO",
+      "name": "普通方案效益比较界限",
+      "value": 0,
+      "unit": "模拟货币/方案",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1普通门禁",
+      "basis": "benefit必须严格>0；当前按收入、可选返程收益、车费口径计算。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "engine",
+          "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+          "symbol": "_passes_gate",
+          "anchor": null,
+          "line": 1596
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-MAX-HOURS",
+      "name": "在站截止时长上限",
+      "value": 48,
+      "unit": "h",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL_V2_48H_3000",
+      "basis": "warehouse_scan_at起算；可显式给更早截止。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "calendar",
+          "path": "src/loadagent/application/realtime/calendar_business.py",
+          "symbol": null,
+          "anchor": "\"max_warehouse_hours\": 48",
+          "line": 37
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-SPREAD",
+      "name": "普通车次运费差额门槛",
+      "value": 3000,
+      "unit": "元/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL_V2_48H_3000",
+      "basis": "已归属运费减该车次全包车费≥3000；额外等待等费用另列。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "calendar",
+          "path": "src/loadagent/application/realtime/calendar_business.py",
+          "symbol": "evaluate_vehicle",
+          "anchor": null,
+          "line": 212
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-LOAD-SECONDS",
+      "name": "固定装车节拍默认值",
+      "value": 30,
+      "unit": "s/模拟货件",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL fixed模式",
+      "basis": "可显式覆盖，分档模式另有逐件时长；搬运单元与企业计费件需映射。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "operations",
+          "path": "src/loadagent/application/realtime/calendar_operations.py",
+          "symbol": null,
+          "anchor": "DEFAULT_SETTINGS =",
+          "line": 16
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-DEPART-SECONDS",
+      "name": "装完待离场默认时长",
+      "value": 30,
+      "unit": "s/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL fixed模式",
+      "basis": "装完后至模拟离场的默认等待，可显式覆盖。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "operations",
+          "path": "src/loadagent/application/realtime/calendar_operations.py",
+          "symbol": null,
+          "anchor": "DEFAULT_SETTINGS =",
+          "line": 16
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-BAY-PER-LANE",
+      "name": "当前模拟工位配置",
+      "value": 1,
+      "unit": "工位/线",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL作业层",
+      "basis": "每线一套虚拟装车资源；独立班组、共享叉车尚无完整日历。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "operations",
+          "path": "src/loadagent/application/realtime/calendar_operations.py",
+          "symbol": null,
+          "anchor": "One simulated forklift/bay per lane.",
+          "line": 4
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-SETTLE",
+      "name": "合并到货静默窗口",
+      "value": 2,
+      "unit": "s",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "CAL预约",
+      "basis": "合成场景的有限静默窗口；不是企业班期。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "release",
+          "path": "src/loadagent/application/realtime/calendar_release_timing.py",
+          "symbol": null,
+          "anchor": "SETTLE_SECONDS =",
+          "line": 13
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-SEARCH-SECONDS",
+      "name": "候选求解默认预算",
+      "value": 30,
+      "unit": "s/轮",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DispatchEngine默认",
+      "basis": "实际入口可显式传入；回退共用本轮剩余预算。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "engine",
+          "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+          "symbol": "__init__",
+          "anchor": null,
+          "line": 430
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-FALLBACK-REFILL",
+      "name": "每车型回退重填上限",
+      "value": 8,
+      "unit": "次",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1整票单车BlockSpace回退",
+      "basis": "保持原规则的有界候选扩展。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "engine",
+          "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+          "symbol": "_whole_order_fallback",
+          "anchor": null,
+          "line": 1347
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-FALLBACK-DEPTH",
+      "name": "回退排除路径深度上限",
+      "value": 2,
+      "unit": "票",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1整票单车BlockSpace回退",
+      "basis": "每条排除路径最多排除两票，再重填。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "engine",
+          "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+          "symbol": "_whole_order_fallback",
+          "anchor": null,
+          "line": 1347
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-FALLBACK-CALLS",
+      "name": "回退新增几何调用总上限",
+      "value": 3,
+      "unit": "次/轮",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "DAY_S1整票单车BlockSpace回退",
+      "basis": "所有候选车型共享；不改变利用率或整票要求。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "engine",
+          "path": "src/loadagent/application/dispatch/dispatch_engine.py",
+          "symbol": "propose_candidates",
+          "anchor": null,
+          "line": 1395
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-PRECOMPUTE-SECONDS",
+      "name": "非归档阶段耗时保护",
+      "value": 180,
+      "unit": "s/阶段",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "计划推演计算保护",
+      "basis": "后台阶段预算；与业务观察时长不同。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "precompute",
+          "path": "src/loadagent/application/simulation/precompute_runtime.py",
+          "symbol": "_watch",
+          "anchor": null,
+          "line": 279
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-FINALIZE-SECONDS",
+      "name": "归档阶段耗时保护",
+      "value": 5,
+      "unit": "s/阶段",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "计划推演FINALIZING",
+      "basis": "仍可能在业务时间100%时归档失败。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "precompute",
+          "path": "src/loadagent/application/simulation/precompute_runtime.py",
+          "symbol": "_watch",
+          "anchor": null,
+          "line": 279
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-WORKER-MEMORY",
+      "name": "推演worker内存保护",
+      "value": 1073741824,
+      "unit": "byte",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "计划推演计算保护",
+      "basis": "worker RSS>1GiB触发失败。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "precompute",
+          "path": "src/loadagent/application/simulation/precompute_runtime.py",
+          "symbol": "_watch",
+          "anchor": null,
+          "line": 279
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ARCHIVE-BYTES",
+      "name": "推演归档体积上限",
+      "value": 67108864,
+      "unit": "byte",
+      "status": "CONFIRMED",
+      "evidence_type": "CODE_DEFAULT",
+      "applies_to": "推演导出",
+      "basis": "64MiB归档预算；不是待配货物容量。",
+      "missing_or_update_action": "运行时覆盖值随输入或已批准合同记录；企业适用性另行标定。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "archive",
+          "path": "src/loadagent/exports/precompute_archive.py",
+          "symbol": null,
+          "anchor": "MAX_BYTES =",
+          "line": 21
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CONFIG-LANES",
+      "name": "当前本机启用线路数",
+      "value": 7,
+      "unit": "线",
+      "status": "CONFIRMED",
+      "evidence_type": "CONFIG_SNAPSHOT",
+      "applies_to": "本机固定仓库合成场景",
+      "basis": "2026-10-29配置快照；车次数与物理车辆数量分开。",
+      "missing_or_update_action": "后续生成输入记录配置指纹，研究线路不自动添加到产品。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "runtime_config",
+          "field": "lanes"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CONFIG-FLEET",
+      "name": "当前本机初始车池",
+      "value": 50,
+      "unit": "辆",
+      "status": "CONFIRMED",
+      "evidence_type": "CONFIG_SNAPSHOT",
+      "applies_to": "本机固定仓库合成场景",
+      "basis": "2026-10-29配置快照；车次数与物理车辆数量分开。",
+      "missing_or_update_action": "后续生成输入记录配置指纹，研究线路不自动添加到产品。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "runtime_config",
+          "field": "lanes"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-ORDERS",
+      "name": "清除合计行后的运单数",
+      "value": 64887,
+      "unit": "票",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "7个原表共64894行，剔除7个合计行；其他质量标记仍保留。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.detail_rows"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-PIECES",
+      "name": "同一开单样本件数",
+      "value": 990664,
+      "unit": "件",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "跨27个开单日期的样本总量。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.total_pieces"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-BILL-DAYS",
+      "name": "开单日期数量",
+      "value": 27,
+      "unit": "日",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "用于开单群体统计，不代替真实到货日历。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.billing_days"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-BILL-DAILY",
+      "name": "按开单群体平均件数",
+      "value": 36691.25925925926,
+      "unit": "件/开单日",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "990664÷27；到货流仍须重新校验。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.daily_pieces_by_billing_cohort"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-ARRIVAL-DATES",
+      "name": "入库字段跨越日期数",
+      "value": 41,
+      "unit": "日",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "入库字段范围2025-06-04至2025-09-06；存在补录/异常待核。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.warehouse_date_count"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-DWELL-VALID",
+      "name": "非负且非缺失在库时长记录数",
+      "value": 47114,
+      "unit": "票",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "47114/64887=72.61%；缺失1494、倒挂16279；装车时刻与离场分开。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.valid_dwell_rows"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-DWELL-ORDER",
+      "name": "有效子集票加权在库均时",
+      "value": 11.12057387990359,
+      "unit": "h",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "有效47114票的票均值。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.dwell_mean_order_h"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-DWELL-PIECE",
+      "name": "有效子集件加权在库均时",
+      "value": 8.94168152776744,
+      "unit": "h",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "用有效子集件数加权；与开单日到货率混乘不能确定全网库存。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "cargo.dwell_mean_piece_h"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-TRIPS",
+      "name": "按现有分类得到的干线记录数",
+      "value": 1088,
+      "unit": "车次记录",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "按原分析的到站/网点规则区分干线与短驳；同车牌可有多车次。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.rows"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-COST-COVERAGE",
+      "name": "干线车费非空覆盖",
+      "value": 0.90625,
+      "unit": "比例",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "986/1088=90.625%；只说明有字段，仍需核实报价包含与付款。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.cost_coverage"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-PIECES-PER-TRIP",
+      "name": "干线每车次均件数",
+      "value": 737.0854779411765,
+      "unit": "件/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "801949件÷1088条干线车次；与全体均值分开。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.mean_pieces"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-QUOTE-MEDIAN",
+      "name": "干线已填车费中位",
+      "value": 7000,
+      "unit": "元/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "986条有车费记录的中位数；不能除以在途时长得到等待单价。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.cost_median"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-VOLUME",
+      "name": "干线历史平均实载方量",
+      "value": 72.84891268382353,
+      "unit": "m³/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "历史实载均值；容量必须由车辆内尺寸得到。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.mean_volume_m3"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ENT-WEIGHT",
+      "name": "干线历史平均实载重量",
+      "value": 23.868650340073533,
+      "unit": "t/车次",
+      "status": "CONFIRMED",
+      "evidence_type": "ENTERPRISE_COHORT_STATISTIC",
+      "applies_to": "原分析对应样本及筛选条件",
+      "basis": "历史实载均值；核载需要具体车辆主数据。",
+      "missing_or_update_action": "取得单站、时间与车次映射后重算；当前只作样本证据，不自动写成运行参数。",
+      "owner": "数据分析负责人",
+      "source_refs": [
+        {
+          "source_id": "enterprise_review",
+          "field": "vehicles.TRUNK.mean_weight_t"
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-STATION-MAP",
+      "name": "真实始发场站及线路映射",
+      "value": null,
+      "unit": "映射表",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "单站业务边界",
+      "basis": "待补：同一场站、专线、到站与网点的对应关系",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "企业运营负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-SERVICE-SET",
+      "name": "本轮承诺完成的服务集合",
+      "value": null,
+      "unit": "订单集合+截止时刻",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "所有策略比较",
+      "basis": "待补：逐票纳入原因、观察终点后处理及截止",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "业务负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-ARRIVAL-STREAM",
+      "name": "可信到场及决策可见事件流",
+      "value": null,
+      "unit": "带时区时间戳",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "单站时间标定",
+      "basis": "待补：到场/扫描/可配/补录字段定义及样例",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "企业系统负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-PACKAGING",
+      "name": "包装组与搬运单元主数据",
+      "value": null,
+      "unit": "件/托盘/捆+cm+kg",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "三维与节拍",
+      "basis": "待补：尺寸、重量、数量映射、禁压、朝向、堆码、卸序及依据",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "仓库现场负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-VEHICLE-SPEC",
+      "name": "实际可用车次及车辆容量",
+      "value": null,
+      "unit": "m、kg、时间戳",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "运力及容量筛选",
+      "basis": "待补：具体内长宽高、核载、可用时段、物理车与车次映射",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "车队/承运商",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CUTOFF",
+      "name": "逐线截单和发车安排",
+      "value": null,
+      "unit": "本地时刻+有效期",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "班期候选模型",
+      "basis": "待补：记录在当时已知的班期与变更，不用事后发车反推已知计划",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "调度负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-RESOURCE-CALENDAR",
+      "name": "工位、班组和设备日历",
+      "value": null,
+      "unit": "套、人数、可用区间",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "资源预约",
+      "basis": "待补：共享关系、班次、已有占用及各资源释放事件",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "现场负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-LOAD-OBSERVED",
+      "name": "实际搬运作业时长分布",
+      "value": null,
+      "unit": "s/搬运单元",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "装车耗时标定",
+      "basis": "待补：按包装、工具、班组记录实际开始/完成；再定串并行关系",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "现场负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-WAIT-FREE",
+      "name": "额外等待免费时长及起止",
+      "value": null,
+      "unit": "min/车次+事件",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "车辆等待应付",
+      "basis": "待补：报价包含范围、到场/排队/装车起止、免费与封顶条款",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "采购/财务",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-WAIT-RATE",
+      "name": "超免费期车辆等待单价",
+      "value": null,
+      "unit": "元/车·h",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "额外付款义务",
+      "basis": "待补：合同阶梯、计时进位、付款方和生效期",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "采购/财务",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-CARGO-TIME",
+      "name": "货物占用或迟延收费依据",
+      "value": null,
+      "unit": "元/吨·h或合同单位",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "货物时间责任",
+      "basis": "待补：货值/暂存收费/赔付条款，按实际适用类型分列",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "财务/客服",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-BAY-RATE",
+      "name": "工位费率及包含项",
+      "value": null,
+      "unit": "元/工位·h",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "费用分摊或额外租赁",
+      "basis": "待补：区分固定分摊与额外付款；核实是否含人工设备",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "财务/现场负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-LABOR-RATE",
+      "name": "人工费率及班组组成",
+      "value": null,
+      "unit": "元/人·h、人数",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "人工占用与加班",
+      "basis": "待补：正常工时、加班、班组人员、包含项",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "人事/现场负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-VEHICLE-REUSE",
+      "name": "车辆周转再次可用规则",
+      "value": null,
+      "unit": "h/车次+地点",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "物理车辆日历",
+      "basis": "待补：在途、卸货、回程/接续和再次可用事件",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "车队负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-HAZ-COMPAT",
+      "name": "实际危险品及不相容货物矩阵",
+      "value": null,
+      "unit": "分类兼容矩阵",
+      "status": "MISSING",
+      "evidence_type": "ENTERPRISE_REQUIRED",
+      "applies_to": "特殊货物准入",
+      "basis": "待补：分类、资质、承运限制与现场隔离依据；替代泛化20cm建议前需明确版本",
+      "missing_or_update_action": "采集并核对上述资料；受影响计算标明缺口，用量可先记录，金额保持null。",
+      "owner": "安全负责人",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 12.",
+          "line": 263
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-EX-FREE",
+      "name": "说明例子的免费等待",
+      "value": 15,
+      "unit": "min",
+      "status": "ESTIMATED",
+      "evidence_type": "ILLUSTRATIVE_ASSUMPTION",
+      "applies_to": "业务模型第11节两票手算例",
+      "basis": "为验证规则语义专门设定的数字。",
+      "missing_or_update_action": "正式输入使用已确认合同/实测数据；不作为系统默认。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 11.",
+          "line": 237
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-EX-RATE",
+      "name": "说明例子的等待费率",
+      "value": 120,
+      "unit": "元/车·h",
+      "status": "ESTIMATED",
+      "evidence_type": "ILLUSTRATIVE_ASSUMPTION",
+      "applies_to": "业务模型第11节两票手算例",
+      "basis": "为验证规则语义专门设定的数字。",
+      "missing_or_update_action": "正式输入使用已确认合同/实测数据；不作为系统默认。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 11.",
+          "line": 237
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-EX-LOAD",
+      "name": "说明例子的装车时长",
+      "value": 30,
+      "unit": "min",
+      "status": "ESTIMATED",
+      "evidence_type": "ILLUSTRATIVE_ASSUMPTION",
+      "applies_to": "业务模型第11节两票手算例",
+      "basis": "为验证规则语义专门设定的数字。",
+      "missing_or_update_action": "正式输入使用已确认合同/实测数据；不作为系统默认。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 11.",
+          "line": 237
+        }
+      ],
+      "formula": null
+    },
+    {
+      "id": "P-EX-POST",
+      "name": "说明例子的装完等待",
+      "value": 10,
+      "unit": "min",
+      "status": "ESTIMATED",
+      "evidence_type": "ILLUSTRATIVE_ASSUMPTION",
+      "applies_to": "业务模型第11节两票手算例",
+      "basis": "为验证规则语义专门设定的数字。",
+      "missing_or_update_action": "正式输入使用已确认合同/实测数据；不作为系统默认。",
+      "owner": "开发者",
+      "source_refs": [
+        {
+          "source_id": "model",
+          "path": "docs/business/始发站干线配载业务模型-v1.md",
+          "symbol": null,
+          "anchor": "## 11.",
+          "line": 237
+        }
+      ],
+      "formula": null
+    }
+  ]
+}

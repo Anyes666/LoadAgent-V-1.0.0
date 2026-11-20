@@ -1,0 +1,35 @@
+{
+  "schema_version": "loadagent-business-contract-v1",
+  "contract_id": "",
+  "revision": 1,
+  "status": "BLOCKED_DATA_ACCESS",
+  "lane_id": "",
+  "timezone": "Asia/Shanghai",
+  "effective_from": null,
+  "effective_until": null,
+  "fulfillment": {
+    "same_day_service_levels": [],
+    "latest_dispatch_time": null,
+    "default_max_carryover_days": null,
+    "breach_cost_yuan_per_order": null,
+    "waiting_cost_yuan_per_order_hour": null
+  },
+  "pooling": {
+    "allow_cross_customer": null,
+    "allow_cross_destination": null,
+    "allow_order_split": null,
+    "max_destinations_per_dispatch": null
+  },
+  "driver_windows": [],
+  "dock_windows": [],
+  "b004": {
+    "threshold": null,
+    "calibration_status": "BLOCKED_DATA_ACCESS",
+    "evidence_sha256": null
+  },
+  "approval": {
+    "approved_by": null,
+    "approved_at": null,
+    "evidence_sha256": null
+  }
+}

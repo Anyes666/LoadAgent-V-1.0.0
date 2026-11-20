@@ -1,0 +1,16 @@
+{
+  "schema": "loadagent-cost-v2-site-v1",
+  "id": "SHOWCASE-DAY-SIM",
+  "version": 3,
+  "label": "单日运营 · 仿真配置 v3",
+  "scope": "SIMULATION",
+  "description": "基于已有合成计价合同，所有车次使用统一仿真报价。北京时次日零点收班，允许订单积压。",
+  "staging_layout": "three-access-aisles-v1",
+  "trip_quote_class": "REGIONAL",
+  "handling_rule": "SYNTHETIC_TEXT_V1",
+  "rolling_search": {
+    "orders": 4,
+    "vehicles": 3,
+    "seconds": 2
+  }
+}

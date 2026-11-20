@@ -1,0 +1,254 @@
+{
+  "schema": "warehouse-execution-p1-c-v1",
+  "start_at": "2026-11-12T08:00:00+08:00",
+  "horizon_at": "2026-11-12T09:20:00+08:00",
+  "equipment": {
+    "feeder_mps": 1.2,
+    "loader_mps": 0.8,
+    "rack_lift_mps": 0.25,
+    "pick_seconds": 5,
+    "handoff_seconds": 4,
+    "place_seconds": 6,
+    "departure_check_seconds": 20,
+    "unload_seconds": 20,
+    "loader_max_gross_kg": 200,
+    "loader_lift_max_m": 2.5
+  },
+  "pieces": [
+    {
+      "id": "HU-A1",
+      "order": "TEST-O1",
+      "arrival_at": "2026-11-12T08:00:10+08:00",
+      "slot": "R03-B05-L2",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 180,
+      "placement_m": [
+        4.2,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V01"
+    },
+    {
+      "id": "HU-A2",
+      "order": "TEST-O1",
+      "arrival_at": "2026-11-12T08:00:20+08:00",
+      "slot": "R03-B06-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 36,
+      "placement_m": [
+        3,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V01"
+    },
+    {
+      "id": "HU-B1",
+      "order": "TEST-O2",
+      "arrival_at": "2026-11-12T08:01:20+08:00",
+      "slot": "R03-B07-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 42,
+      "placement_m": [
+        1.8,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V01"
+    },
+    {
+      "id": "HU-B2",
+      "order": "TEST-O2",
+      "arrival_at": "2026-11-12T08:02:15+08:00",
+      "slot": "R03-B08-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 42,
+      "placement_m": [
+        0.6,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V01"
+    },
+    {
+      "id": "HU-7-1",
+      "order": "TEST-O3",
+      "arrival_at": "2026-11-12T08:02:25+08:00",
+      "slot": "R03-B09-L2",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 36,
+      "placement_m": [
+        4.2,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V07"
+    },
+    {
+      "id": "HU-7-2",
+      "order": "TEST-O3",
+      "arrival_at": "2026-11-12T08:03:25+08:00",
+      "slot": "R03-B10-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 36,
+      "placement_m": [
+        3,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V07"
+    },
+    {
+      "id": "HU-7-3",
+      "order": "TEST-O4",
+      "arrival_at": "2026-11-12T08:04:25+08:00",
+      "slot": "R03-B11-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 42,
+      "placement_m": [
+        1.8,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V07"
+    },
+    {
+      "id": "HU-7-4",
+      "order": "TEST-O4",
+      "arrival_at": "2026-11-12T08:05:25+08:00",
+      "slot": "R03-B12-L1",
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "kg": 42,
+      "placement_m": [
+        0.6,
+        0.94,
+        0
+      ],
+      "vehicle": "TEST-V07"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "TEST-V01",
+      "dock": 1,
+      "lane": "TEST-LANE",
+      "arrival_at": "2026-11-12T08:02:00+08:00",
+      "cutoff_at": "2026-11-12T09:20:00+08:00",
+      "inner_m": [
+        5.4,
+        2.3,
+        2.4
+      ],
+      "max_kg": 500,
+      "max_m3": 24
+    },
+    {
+      "id": "TEST-V07",
+      "dock": 7,
+      "lane": "TEST-LANE-7",
+      "arrival_at": "2026-11-12T08:02:00+08:00",
+      "cutoff_at": "2026-11-12T09:20:00+08:00",
+      "inner_m": [
+        5.4,
+        2.3,
+        2.4
+      ],
+      "max_kg": 500,
+      "max_m3": 24
+    }
+  ],
+  "delay": {
+    "piece": "HU-7-2",
+    "seconds": 25
+  },
+  "anomalies": {
+    "quarantine": {
+      "id": "HU-C-DAMAGED",
+      "order": "TEST-C-DAMAGED",
+      "slot": "R03-B13-L1",
+      "arrival_at": "2026-11-12T08:03:05+08:00",
+      "kg": 40,
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "placement_m": [
+        4.2,
+        0.94,
+        0
+      ]
+    },
+    "incomplete_present": {
+      "id": "HU-C-PRESENT",
+      "order": "TEST-C-INCOMPLETE",
+      "slot": "R03-B14-L1",
+      "arrival_at": "2026-11-12T08:04:10+08:00",
+      "kg": 40,
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "placement_m": [
+        3.0,
+        0.94,
+        0
+      ]
+    },
+    "overweight": {
+      "id": "HU-C-OVER",
+      "order": "TEST-C-OVER",
+      "slot": "R03-B15-L1",
+      "arrival_at": "2026-11-12T08:02:30+08:00",
+      "kg": 180.01,
+      "size_m": [
+        0.6,
+        0.42,
+        0.35
+      ],
+      "placement_m": [
+        0.6,
+        0.94,
+        0
+      ]
+    },
+    "missing_piece_id": "HU-C-MISSING",
+    "cancel_piece": "HU-7-1",
+    "late_pickup_piece": "HU-A1",
+    "late_pickup_seconds": 40
+  }
+}

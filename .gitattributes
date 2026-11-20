@@ -1,0 +1,2 @@
+# Hash-based source identities use exact file bytes on every checkout.
+* -text

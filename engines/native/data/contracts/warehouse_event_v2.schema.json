@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-warehouse-event-v2",
+  "title": "LoadAgent deterministic warehouse business event",
+  "type": "object",
+  "required": [
+    "contract_version", "event_id", "scenario_id", "event_type",
+    "entity_type", "entity_id", "simulated_at", "recorded_at", "priority",
+    "source_sequence", "source", "actor_role", "planned_or_actual",
+    "idempotency_key", "causation_id", "correlation_id", "payload", "event_sha256"
+  ],
+  "properties": {
+    "contract_version": {"const": "loadagent-warehouse-event-v2"},
+    "event_id": {"type": "string", "minLength": 1},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "event_type": {
+      "enum": [
+        "TICK", "ORDER_ARRIVED", "CARGO_READY", "VEHICLE_AVAILABLE",
+        "HISTORICAL_DISPATCH", "LOAD_DECISION_CREATED", "LOAD_BLOCKED",
+        "LOAD_APPROVED", "CARGO_LOAD_STARTED", "CARGO_LOADED",
+        "REVIEW_RECOMMENDED", "OPERATOR_ADJUSTED", "SEAL_APPROVED",
+        "DISPATCH_APPROVED", "SIMULATED_DISPATCHED"
+      ]
+    },
+    "entity_type": {"type": "string", "minLength": 1},
+    "entity_id": {"type": "string", "minLength": 1},
+    "simulated_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 80},
+    "source_sequence": {"type": "integer", "minimum": 0},
+    "source": {"enum": ["ENTERPRISE_HISTORY", "SYNTHETIC", "OPERATOR", "SYSTEM_DERIVED"]},
+    "actor_role": {"type": "string", "minLength": 1},
+    "planned_or_actual": {"enum": ["PLANNED", "ACTUAL", "NOT_APPLICABLE"]},
+    "idempotency_key": {"type": "string", "minLength": 1},
+    "causation_id": {"type": ["string", "null"]},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "payload": {"type": "object"},
+    "event_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

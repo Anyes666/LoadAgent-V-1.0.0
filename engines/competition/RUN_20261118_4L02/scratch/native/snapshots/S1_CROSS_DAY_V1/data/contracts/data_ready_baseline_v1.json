@@ -1,0 +1,31 @@
+{
+  "contract_version": "loadagent-data-ready-baseline-v1",
+  "captured_at": "2026-08-21T00:36:00+08:00",
+  "evidence_scope": "ENGINEERING_REGRESSION_ONLY",
+  "production_effect_claim": false,
+  "legacy_behavior_requirement": "UNCHANGED_WHEN_DATA_READY_DISABLED",
+  "safe_runtime": {
+    "enabled": false,
+    "decision_mode": "shadow",
+    "writeback_enabled": false,
+    "solver_effect_mode": "adapter_only",
+    "optimization_gate": "BLOCKED_DATA_ACCESS"
+  },
+  "baseline_tests": [
+    "tests/unit/test_business_contract.py",
+    "tests/unit/test_contract_driven_dispatch.py",
+    "tests/unit/test_dynamic_dispatch_v1.py",
+    "tests/unit/test_shadow_trial_contract.py"
+  ],
+  "baseline_observation": {
+    "status": "PASS",
+    "passed": 22,
+    "failed": 0,
+    "runner": "python -m pytest"
+  },
+  "protected_modules": [
+    "src/loadagent/application/dispatch/dispatch_engine.py",
+    "src/loadagent/application/dispatch/incremental_3d_validation.py",
+    "src/loadagent/domain/packing/scoring.py"
+  ]
+}

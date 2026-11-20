@@ -1,0 +1,719 @@
+{
+  "schema": "loadagent-business-model-microcases-v2",
+  "status": "MODEL_ARITHMETIC_ONLY",
+  "time_origin": "2026-10-30T08:00:00+08:00",
+  "time_unit": "minutes_from_origin",
+  "money_unit": "integer_cents",
+  "case_count": 23,
+  "cases": [
+    {
+      "id": "M01",
+      "kind": "vehicle",
+      "title": "提前到车但自由可用，不生成任务等待费",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "arrival": 0,
+        "available": 0,
+        "commitment_status": "UNCOMMITTED",
+        "committed": null,
+        "bill_status": "NO_CHARGE",
+        "bill_start": null,
+        "free_minutes": 15,
+        "rate_cents_per_hour": 12000,
+        "wait_segment_end": 30
+      },
+      "expected": {
+        "onsite_wait_minutes": 30,
+        "task_wait_minutes": 0,
+        "general_idle_minutes": 30,
+        "bill_minutes": 0,
+        "payable_cents": 0,
+        "status": "KNOWN"
+      }
+    },
+    {
+      "id": "M02",
+      "kind": "vehicle",
+      "title": "任务空等与现金责任分开",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "arrival": 0,
+        "available": 0,
+        "commitment_status": "COMMITTED",
+        "committed": 0,
+        "bill_status": "NO_CHARGE",
+        "bill_start": null,
+        "free_minutes": 15,
+        "rate_cents_per_hour": 12000,
+        "wait_segment_end": 30
+      },
+      "expected": {
+        "onsite_wait_minutes": 30,
+        "task_wait_minutes": 30,
+        "general_idle_minutes": 0,
+        "bill_minutes": 0,
+        "payable_cents": 0,
+        "status": "KNOWN"
+      }
+    },
+    {
+      "id": "M03",
+      "kind": "vehicle",
+      "title": "到场、承诺、收费责任三个起点",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "arrival": 0,
+        "available": 0,
+        "commitment_status": "COMMITTED",
+        "committed": 10,
+        "bill_status": "KNOWN",
+        "bill_start": 20,
+        "free_minutes": 15,
+        "rate_cents_per_hour": 12000,
+        "wait_segment_end": 50
+      },
+      "expected": {
+        "onsite_wait_minutes": 50,
+        "task_wait_minutes": 40,
+        "general_idle_minutes": 10,
+        "bill_minutes": 15,
+        "payable_cents": 3000,
+        "status": "KNOWN"
+      }
+    },
+    {
+      "id": "M04",
+      "kind": "vehicle",
+      "title": "责任未知不能当免费或有责",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "arrival": 0,
+        "available": 0,
+        "commitment_status": "UNKNOWN",
+        "committed": null,
+        "bill_status": "UNKNOWN",
+        "bill_start": null,
+        "free_minutes": 15,
+        "rate_cents_per_hour": null,
+        "wait_segment_end": 30
+      },
+      "expected": {
+        "onsite_wait_minutes": 30,
+        "task_wait_minutes": null,
+        "general_idle_minutes": null,
+        "bill_minutes": null,
+        "payable_cents": null,
+        "status": "INCOMPLETE_RESPONSIBILITY"
+      }
+    },
+    {
+      "id": "M05",
+      "kind": "capacity",
+      "title": "供给成本按可供能力定价，闲置单列",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "period_minutes": 660,
+        "supply_cost_cents": 120000,
+        "capacity_windows": [
+          [
+            0,
+            600,
+            1
+          ]
+        ],
+        "activities": [
+          [
+            0,
+            60,
+            1,
+            "WORK"
+          ],
+          [
+            60,
+            90,
+            1,
+            "COMMITTED_IDLE"
+          ],
+          [
+            90,
+            600,
+            1,
+            "GENERAL_IDLE"
+          ],
+          [
+            600,
+            660,
+            1,
+            "UNAVAILABLE"
+          ]
+        ]
+      },
+      "expected": {
+        "available_unit_minutes": 600,
+        "work": 60,
+        "task_idle": 30,
+        "general_idle": 510,
+        "unavailable": 60,
+        "unknown": 0,
+        "rate_cents_per_unit_minute": "200",
+        "work_cost_cents": 12000,
+        "task_idle_cost_cents": 6000,
+        "unused_cost_cents": 102000,
+        "status": "BALANCED"
+      }
+    },
+    {
+      "id": "M06",
+      "kind": "capacity",
+      "title": "无任务时全部供给成本留在未使用能力",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "period_minutes": 600,
+        "supply_cost_cents": 120000,
+        "capacity_windows": [
+          [
+            0,
+            600,
+            1
+          ]
+        ],
+        "activities": [
+          [
+            0,
+            600,
+            1,
+            "GENERAL_IDLE"
+          ]
+        ]
+      },
+      "expected": {
+        "available_unit_minutes": 600,
+        "work": 0,
+        "task_idle": 0,
+        "general_idle": 600,
+        "unavailable": 0,
+        "unknown": 0,
+        "rate_cents_per_unit_minute": "200",
+        "work_cost_cents": 0,
+        "task_idle_cost_cents": 0,
+        "unused_cost_cents": 120000,
+        "status": "BALANCED"
+      }
+    },
+    {
+      "id": "M07",
+      "kind": "capacity",
+      "title": "多人资源按人分钟核算",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "period_minutes": 480,
+        "supply_cost_cents": 96000,
+        "capacity_windows": [
+          [
+            0,
+            480,
+            2
+          ]
+        ],
+        "activities": [
+          [
+            0,
+            60,
+            2,
+            "WORK"
+          ],
+          [
+            60,
+            480,
+            2,
+            "GENERAL_IDLE"
+          ]
+        ]
+      },
+      "expected": {
+        "available_unit_minutes": 960,
+        "work": 120,
+        "task_idle": 0,
+        "general_idle": 840,
+        "unavailable": 0,
+        "unknown": 0,
+        "rate_cents_per_unit_minute": "100",
+        "work_cost_cents": 12000,
+        "task_idle_cost_cents": 0,
+        "unused_cost_cents": 84000,
+        "status": "BALANCED"
+      }
+    },
+    {
+      "id": "M08",
+      "kind": "capacity",
+      "title": "未知能力片段不补成一般闲置",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "period_minutes": 600,
+        "supply_cost_cents": 120000,
+        "capacity_windows": [
+          [
+            0,
+            600,
+            1
+          ]
+        ],
+        "activities": [
+          [
+            0,
+            60,
+            1,
+            "WORK"
+          ],
+          [
+            60,
+            90,
+            1,
+            "COMMITTED_IDLE"
+          ],
+          [
+            90,
+            120,
+            1,
+            "UNKNOWN"
+          ],
+          [
+            120,
+            600,
+            1,
+            "GENERAL_IDLE"
+          ]
+        ]
+      },
+      "expected": {
+        "available_unit_minutes": 600,
+        "work": 60,
+        "task_idle": 30,
+        "general_idle": 480,
+        "unavailable": 0,
+        "unknown": 30,
+        "rate_cents_per_unit_minute": "200",
+        "work_cost_cents": 12000,
+        "task_idle_cost_cents": 6000,
+        "unused_cost_cents": 96000,
+        "status": "INCOMPLETE_CLASSIFICATION"
+      }
+    },
+    {
+      "id": "M09",
+      "kind": "capacity",
+      "title": "无可供能力时不除零",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "period_minutes": 60,
+        "supply_cost_cents": 12000,
+        "capacity_windows": [],
+        "activities": [
+          [
+            0,
+            60,
+            1,
+            "UNAVAILABLE"
+          ]
+        ]
+      },
+      "expected": {
+        "available_unit_minutes": 0,
+        "work": 0,
+        "task_idle": 0,
+        "general_idle": 0,
+        "unavailable": 60,
+        "unknown": 0,
+        "rate_cents_per_unit_minute": null,
+        "work_cost_cents": null,
+        "task_idle_cost_cents": null,
+        "unused_cost_cents": null,
+        "status": "NO_PRACTICAL_CAPACITY"
+      }
+    },
+    {
+      "id": "M10",
+      "kind": "cargo",
+      "title": "上车后的停留不继续收地面暂存费",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "volume_m3": 2,
+        "arrived": 0,
+        "ready": 30,
+        "handling_started": 60,
+        "placed": 75,
+        "departed": 120,
+        "deadline": 180,
+        "storage_rate_cents_per_m3_hour": 100
+      },
+      "expected": {
+        "preparation_minutes": 30,
+        "ready_wait_minutes": 30,
+        "ground_minutes": 60,
+        "handling_minutes": 15,
+        "onboard_minutes": 45,
+        "residence_minutes": 120,
+        "storage_cents": 200,
+        "late_minutes": 0
+      }
+    },
+    {
+      "id": "M11",
+      "kind": "service",
+      "title": "等待但未违约不产生违约费用",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "wait_minutes": 90,
+        "departed": 120,
+        "deadline": 180,
+        "mode": "HARD",
+        "window": null,
+        "window_fee_cents": null,
+        "lateness_fee": null
+      },
+      "expected": {
+        "wait_minutes": 90,
+        "late_minutes": 0,
+        "window_missed": false,
+        "service_status": "MET",
+        "penalty_cents": 0,
+        "fee_status": "NO_BREACH"
+      }
+    },
+    {
+      "id": "M12",
+      "kind": "service",
+      "title": "错过班期可能放大迟延，无条款不造罚金",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "wait_minutes": 10,
+        "departed": 360,
+        "deadline": 180,
+        "mode": "HARD",
+        "window": {
+          "start": 0,
+          "end": 60,
+          "end_inclusive": true
+        },
+        "window_fee_cents": null,
+        "lateness_fee": null
+      },
+      "expected": {
+        "wait_minutes": 10,
+        "late_minutes": 180,
+        "window_missed": true,
+        "service_status": "HARD_FAILED",
+        "penalty_cents": null,
+        "fee_status": "NO_FEE_RULE"
+      }
+    },
+    {
+      "id": "M13",
+      "kind": "service",
+      "title": "明确允许晚发时按合同收费一次",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "wait_minutes": 10,
+        "departed": 90,
+        "deadline": 60,
+        "mode": "SOFT_CONTRACT",
+        "window": {
+          "start": 0,
+          "end": 60,
+          "end_inclusive": true
+        },
+        "window_fee_cents": 20000,
+        "lateness_fee": {
+          "grace_minutes": 10,
+          "fixed_cents": 50000
+        }
+      },
+      "expected": {
+        "wait_minutes": 10,
+        "late_minutes": 30,
+        "window_missed": true,
+        "service_status": "SOFT_BREACHED",
+        "penalty_cents": 70000,
+        "fee_status": "DECLARED_RULES"
+      }
+    },
+    {
+      "id": "M14",
+      "kind": "cancel",
+      "title": "取消总责任代替已确认责任，不能再加全包价",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "quote_cents": 200000,
+        "previous_obligation_cents": 10000,
+        "cancel_total_cents": 30000,
+        "committed": 10,
+        "cancelled": 40
+      },
+      "expected": {
+        "task_idle_minutes": 30,
+        "final_obligation_cents": 30000,
+        "additional_obligation_cents": 20000,
+        "refund_entitlement_cents": 0
+      }
+    },
+    {
+      "id": "M15",
+      "kind": "cancel",
+      "title": "取消后有退费权时单列负向变化",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "quote_cents": 200000,
+        "previous_obligation_cents": 50000,
+        "cancel_total_cents": 30000,
+        "committed": 10,
+        "cancelled": 40
+      },
+      "expected": {
+        "task_idle_minutes": 30,
+        "final_obligation_cents": 30000,
+        "additional_obligation_cents": 0,
+        "refund_entitlement_cents": 20000
+      }
+    },
+    {
+      "id": "M16",
+      "kind": "components",
+      "title": "同一人工时段的基本分摊与加班增量可并存",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "rows": [
+          {
+            "component_id": "BASE_WAGE",
+            "budget_ref": "B1",
+            "subject": "CREW",
+            "interval": [
+              0,
+              60
+            ],
+            "role": "FIXED_RESOURCE_ALLOCATION",
+            "cents": 3000,
+            "usage_ref": "CREW-ASSIGNMENT-1"
+          },
+          {
+            "component_id": "OVERTIME_PREMIUM",
+            "budget_ref": "B2",
+            "subject": "CREW",
+            "interval": [
+              0,
+              60
+            ],
+            "role": "CASH_INCREMENT",
+            "cents": 1000,
+            "usage_ref": "CREW-ASSIGNMENT-1"
+          }
+        ]
+      },
+      "expected": {
+        "status": "VALID",
+        "decision_increment_cents": 1000,
+        "resource_allocation_cents": 3000
+      }
+    },
+    {
+      "id": "M17",
+      "kind": "components",
+      "title": "同一预算成分重复扣除必须拒绝",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "rows": [
+          {
+            "component_id": "BASE_WAGE",
+            "budget_ref": "B1",
+            "subject": "CREW",
+            "interval": [
+              0,
+              60
+            ],
+            "role": "FIXED_RESOURCE_ALLOCATION",
+            "cents": 3000,
+            "usage_ref": "CREW-ASSIGNMENT-1"
+          },
+          {
+            "component_id": "BASE_WAGE",
+            "budget_ref": "B1",
+            "subject": "CREW",
+            "interval": [
+              0,
+              60
+            ],
+            "role": "CASH_INCREMENT",
+            "cents": 3000,
+            "usage_ref": "CREW-ASSIGNMENT-1"
+          }
+        ]
+      },
+      "expected": {
+        "status": "DUPLICATE_COST_COMPONENT",
+        "decision_increment_cents": null,
+        "resource_allocation_cents": null
+      }
+    },
+    {
+      "id": "M18",
+      "kind": "ranking",
+      "title": "少服务不能靠低费用取胜",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "required_orders": 2,
+        "a": {
+          "complete_on_time": 2,
+          "cost_cents": 203000
+        },
+        "b": {
+          "complete_on_time": 1,
+          "cost_cents": 100000
+        }
+      },
+      "expected": {
+        "status": "INCOMPARABLE_SERVICE",
+        "cheaper_incomplete_not_selected": true
+      }
+    },
+    {
+      "id": "M19",
+      "kind": "sensitivity",
+      "title": "有收费责任时的到车报价临界值",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "early_quote_cents": 200000,
+        "jit_quote_cents": 205000,
+        "chargeable_wait_minutes": 5,
+        "rate_yuan_per_hour_interval": [
+          0,
+          1200
+        ]
+      },
+      "expected": {
+        "threshold_yuan_per_hour": "600",
+        "status": "CONDITIONAL_ON_RATE",
+        "early_wins_below": true,
+        "jit_wins_above": true
+      }
+    },
+    {
+      "id": "M20",
+      "kind": "visibility",
+      "title": "仿真知道未来到货不允许策略提前选货",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "decision_minute": 20,
+        "orders": [
+          {
+            "id": "NOW",
+            "arrived": 10,
+            "visible": 10
+          },
+          {
+            "id": "FUTURE",
+            "arrived": 50,
+            "visible": 50
+          }
+        ],
+        "selected": [
+          "FUTURE"
+        ]
+      },
+      "expected": {
+        "eligible_ids": [
+          "NOW"
+        ],
+        "status": "FUTURE_INPUT_REJECTED"
+      }
+    },
+    {
+      "id": "M21",
+      "kind": "service",
+      "title": "未完成票只报告已观察超期，不造最终离场",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "wait_minutes": 100,
+        "departed": null,
+        "observed": 100,
+        "deadline": 60,
+        "mode": "HARD",
+        "window": null,
+        "window_fee_cents": null,
+        "lateness_fee": null
+      },
+      "expected": {
+        "wait_minutes": 100,
+        "late_minutes": null,
+        "censored_late_minutes": 40,
+        "window_missed": null,
+        "service_status": "INCOMPLETE_OVERDUE",
+        "penalty_cents": null,
+        "fee_status": "UNSETTLED"
+      }
+    },
+    {
+      "id": "M22",
+      "kind": "vehicle",
+      "title": "承诺可早于到场，现场占用从实际可用后计",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "arrival": 20,
+        "available": 20,
+        "commitment_status": "COMMITTED",
+        "committed": 0,
+        "bill_status": "KNOWN",
+        "bill_start": 20,
+        "free_minutes": 15,
+        "rate_cents_per_hour": 12000,
+        "wait_segment_end": 50
+      },
+      "expected": {
+        "onsite_wait_minutes": 30,
+        "task_wait_minutes": 30,
+        "general_idle_minutes": 0,
+        "bill_minutes": 15,
+        "payable_cents": 3000,
+        "status": "KNOWN"
+      }
+    },
+    {
+      "id": "M23",
+      "kind": "components",
+      "title": "同一费用成分部分时间重叠也不能重复归集",
+      "evidence_kind": "ILLUSTRATIVE_ASSUMPTION",
+      "inputs": {
+        "rows": [
+          {
+            "component_id": "BASE_WAGE",
+            "budget_ref": "B1",
+            "subject": "CREW",
+            "usage_ref": "CREW-ASSIGNMENT-1",
+            "interval": [
+              0,
+              60
+            ],
+            "role": "FIXED_RESOURCE_ALLOCATION",
+            "cents": 3000
+          },
+          {
+            "component_id": "BASE_WAGE",
+            "budget_ref": "B1",
+            "subject": "CREW",
+            "usage_ref": "CREW-ASSIGNMENT-1",
+            "interval": [
+              30,
+              90
+            ],
+            "role": "FIXED_RESOURCE_ALLOCATION",
+            "cents": 3000
+          }
+        ]
+      },
+      "expected": {
+        "status": "DUPLICATE_COST_COMPONENT",
+        "decision_increment_cents": null,
+        "resource_allocation_cents": null
+      }
+    }
+  ]
+}

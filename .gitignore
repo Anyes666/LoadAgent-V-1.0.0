@@ -1,0 +1,42 @@
+node_modules/
+dist/
+runtime/
+/exports/
+__pycache__/
+# Large local evidence and acceptance batches
+/artifacts/*
+!/artifacts/README.md
+acceptance/
+# Rebuild with: npm run build:offline
+assets/offline/
+
+# Local tooling, evidence and private material
+.Codex/
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite3-wal
+*.sqlite-shm
+*.sqlite3-shm
+*.db
+*.log
+deliverables/
+assets/3d-review/
+assets/ui02-p0-r2/
+
+# Local enterprise lineage and historical replay/fixtures
+/reference/verified_lineage.json
+/public/experiments/4L02/
+/tests/测试/
+**/data/contracts/linyi_150_vehicle_pool_baseline.csv
+**/data/contracts/linyi_vehicle_type_master_baseline.csv
+**/data/contracts/vehicle_type_master_phase5_2.csv
+**/data/contracts/vehicle_type_review_phase5_2.csv
+
+# Local-only enterprise research references
+**/fixtures/enterprise_arrival_reference_v1.json
+**/fixtures/enterprise_order_reference_manifest_v2.json

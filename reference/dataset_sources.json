@@ -1,0 +1,70 @@
+{
+  "cde6f56697bae24a915f3ae45174ab147a3521a94312828364b1c6966dca3ff9": {"source_kind":"SYNTHETIC_DEMO","source_label":"合成演示数据","source_description":"30 票现场示例，订单和收入均为构造数据。"},
+  "230292d4264106cf11c095976a4f9863a1758225cfb2dcfec93cd260aeb2d61e": {
+    "source_kind": "ENTERPRISE_HISTORICAL", "source_label": "企业历史 · 7天复现",
+    "source_description": "7月9日至15日四方向货物到场记录。车辆供给、货物尺寸与报价为仿真条件；车辆按策略叫车。"
+  },
+  "3e9471ae9925c8365f8b44d13efcfca8fddd53dbfa46412d31caa4a8af22b725": {
+    "source_kind": "ENTERPRISE_HISTORICAL", "source_label": "企业历史 · 21天复现",
+    "source_description": "7月5日至25日四方向完整需求。4票缺体积保留在输入中。车辆供给、货物尺寸与报价为仿真条件；车辆按策略叫车。"
+  },
+  "5dd4c87075c973f4ac376e481ef85fe9f86553f6aa44bbae7277417126c90f5c": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224014\\synthetic_dual_sheet.xlsx"
+  },
+  "7a043729f314e863edccf2864ef31bde2c50241ecc0d04042baaa45663fd0085": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224014\\synthetic_dataset_B.xlsx"
+  },
+  "407c595187738bf25e1fff4c9c1a12d9744ce8dd0499822e955c57e7a3ad12cd": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224014\\synthetic_invalid.xlsx"
+  },
+  "6d83db0a0eef5a5173dbe5ea2aaa004aa2e571c2a279757e74aaf95d768d82f5": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224126\\synthetic_dual_sheet.xlsx"
+  },
+  "a92724c4d4208d52cec1564eec0196526ea62d01a705f3c876e202a1a08475c5": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224126\\synthetic_dataset_B.xlsx"
+  },
+  "149e1c14a0289b497de6f5d732862e631718edece396fc564153762999ac0fb8": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "合成计划，用于体验导入与查询",
+    "source_basis": "acceptance\\RUN_20261104_224126\\synthetic_invalid.xlsx"
+  },
+  "916d5479cfd45b9ecf2b19dfbd9291619d61d2d29ac90a51a00ad26ff9fab53e": {
+    "source_kind": "ENTERPRISE_HISTORICAL",
+    "source_label": "企业历史数据",
+    "source_description": "SIM-27D-4LANE · 仅货物预览 · 尺寸为模拟尺寸",
+    "source_basis": "已核验候选文件指纹与逐票入库时间血缘"
+  },
+  "78a7715556697a47ea119d64816e15e8472dd25acb3348097985e4c849c1ab31": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "独立三票全流程测试计划 · 17件 · 明确参考计费与业务属性",
+    "source_basis": "acceptance\\UI02_SMOKE_20261104\\synthetic_ui02_full_flow.xlsx"
+  },
+  "e5834f0c2187101c6e04cb193d184d8399a25ea6a59b176e7beba578ff7c1b8f": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "2000票18车 · 商贸物流合成仿真",
+    "source_description": "原工作簿说明明确标识为单日演示计划。按原件 SHA-256 登记。"
+  },
+  "e34294b23a1d5d890acfcbafd5a3234666f71486d538742945d531fe4c40a710": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "2000票多品类合成展示",
+    "source_description": "固定种子20261112，六类不同尺寸货物、7专线、68辆车的合成场景",
+    "source_basis": "artifacts\\s1-2000-demo\\20261112-154728\\create_mixed_plan.py"
+  }
+}

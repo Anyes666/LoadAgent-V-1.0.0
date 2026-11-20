@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-forecast-scenario-set-v1",
+  "title": "LoadAgent causal aggregate forecast scenario set",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "status",
+    "lane_id",
+    "decision_at",
+    "training_cutoff_at",
+    "horizons_minutes",
+    "model_version",
+    "feature_version",
+    "minimum_sample_size",
+    "model_sha256",
+    "input_sha256",
+    "sample_size",
+    "missing_rate",
+    "calibration_status",
+    "calibration_sample_size",
+    "calibration_mean_absolute_error",
+    "scenarios",
+    "reason_codes",
+    "evidence_label",
+    "assurance_labels",
+    "optimization_status",
+    "production_release_allowed",
+    "forecast_scenario_set_sha256"
+  ],
+  "properties": {
+    "contract_version": {"const": "loadagent-forecast-scenario-set-v1"},
+    "status": {"enum": ["FORECAST_READY", "FORECAST_NOT_READY"]},
+    "lane_id": {"type": "string", "minLength": 1},
+    "decision_at": {"type": "string", "format": "date-time"},
+    "training_cutoff_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "horizons_minutes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "model_version": {"type": "string", "minLength": 1},
+    "feature_version": {"type": "string", "minLength": 1},
+    "minimum_sample_size": {"type": "integer", "minimum": 1},
+    "model_sha256": {"$ref": "#/$defs/sha256"},
+    "input_sha256": {"$ref": "#/$defs/sha256"},
+    "sample_size": {"type": "integer", "minimum": 0},
+    "missing_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "calibration_status": {"enum": ["NOT_RUN", "CALIBRATED"]},
+    "calibration_sample_size": {"type": "integer", "minimum": 0},
+    "calibration_mean_absolute_error": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/scenario"}
+    },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "evidence_label": {
+      "enum": [
+        "NON_ENTERPRISE_FIXTURE",
+        "HISTORICAL_REPLAY",
+        "SHADOW_TRIAL",
+        "FIELD_EXECUTED"
+      ]
+    },
+    "assurance_labels": {
+      "const": [
+        "RESEARCH_PROTOTYPE",
+        "NON_ENTERPRISE_FIXTURE",
+        "NO_GO_PRODUCTION_AUTOMATION",
+        "field_operator_signoff=NOT_RUN"
+      ]
+    },
+    "optimization_status": {"const": "BLOCKED_DATA_ACCESS"},
+    "production_release_allowed": {"const": false},
+    "forecast_scenario_set_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "FORECAST_READY"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "training_cutoff_at": {"type": "string", "format": "date-time"},
+          "scenarios": {"minItems": 3},
+          "reason_codes": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "FORECAST_NOT_READY"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "scenarios": {"maxItems": 0},
+          "reason_codes": {"minItems": 1}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "scenario": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "scenario_id",
+        "horizon_minutes",
+        "quantile_label",
+        "probability",
+        "forecast_bucket_key",
+        "forecast_cargo_count",
+        "forecast_volume_m3",
+        "forecast_weight_kg",
+        "forecast_revenue_yuan",
+        "urgent_cargo_count",
+        "deadline_within_window_count",
+        "vehicle_available_probability",
+        "forecast_scenario_sha256"
+      ],
+      "properties": {
+        "contract_version": {"const": "loadagent-forecast-scenario-v1"},
+        "scenario_id": {"type": "string", "minLength": 1},
+        "horizon_minutes": {"type": "integer", "minimum": 1},
+        "quantile_label": {"enum": ["P10", "P50", "P90"]},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "forecast_bucket_key": {"type": "string", "minLength": 1},
+        "forecast_cargo_count": {"type": "integer", "minimum": 0},
+        "forecast_volume_m3": {"type": "number", "minimum": 0},
+        "forecast_weight_kg": {"type": "number", "minimum": 0},
+        "forecast_revenue_yuan": {"type": "number", "minimum": 0},
+        "urgent_cargo_count": {"type": "integer", "minimum": 0},
+        "deadline_within_window_count": {"type": "integer", "minimum": 0},
+        "vehicle_available_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "forecast_scenario_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

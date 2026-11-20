@@ -1,0 +1,117 @@
+{
+    "algorithm": {
+        "mode": "multi_start",
+        "local": {
+            "strategy": "shelf",
+            "sorting": "default"
+        },
+        "agent_system": {
+            "strategy": "height_map",
+            "sorting": "conflict_priority"
+        },
+        "block_space": {
+            "strategy": "remaining_space",
+            "sorting": "destination_lifo"
+        },
+        "multi_start": {
+            "candidate_solvers": [
+                "block_space",
+                "bldf",
+                "shelf"
+            ],
+            "sorting_strategies": [
+                "destination_lifo",
+                "density_balance",
+                "heavy_first",
+                "volume_first",
+                "fragile_last"
+            ]
+        },
+        "remote": {
+            "url": "http://localhost:8080/solve_loading_plan",
+            "timeout_seconds": 30,
+            "retry_count": 2,
+            "fallback_to_local": true
+        }
+    },
+    "auto_retry": true,
+    "max_retries": 3,
+    "vehicle_strategy": "min_feasible_first",
+    "multi_vehicle_search": false,
+    "vehicle_search": {
+        "beam_width": 3
+    },
+    "regular_lane_patterns": {
+        "enabled": true,
+        "time_limit_seconds": 15.0
+    },
+    "sorting_strategy": "heavy_first",
+    "algo_mode": "multi_start",
+    "rules": {
+        "enabled": ["R001", "R002", "R003", "R004", "R005", "R006", "R007", "R008", "R009", "R010", "R011", "R012", "R013", "R014"],
+        "heavy_threshold_kg": 200
+    },
+    "output": {
+        "dir": "配载方案"
+    },
+    "audit": {
+        "enabled": true,
+        "dir": "运行审计",
+        "online_retention_days": 30
+    },
+    "llm": {
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "enabled": true,
+        "timeout_seconds": 12,
+        "max_retries": 1,
+        "temperature": 0,
+        "stream": false,
+        "thinking": "disabled",
+        "automatic_retry": false,
+        "final_text_generation": true,
+        "business_fact_access": true,
+        "grounded_chat": {
+            "mode": "tool_lookup",
+            "include_full_package_context": true,
+            "store_raw_question": false
+        },
+        "report_polish": {
+            "mode": "grounded_sections"
+        }
+    },
+    "data_checker": {
+        "max_dim_warn_cm": 1000,
+        "max_weight_warn_kg": 5000,
+        "block_on_warning": false
+    },
+    "ui": {
+        "workflow_mode": "legacy_tabs",
+        "dispatch_mode": "dynamic"
+    },
+    "enterprise_shadow": {
+        "database_path": ".loadagent/loadagent_shadow_v1.sqlite3",
+        "busy_timeout_ms": 5000
+    },
+    "data_ready_v1": {
+        "enabled": false,
+        "decision_mode": "shadow",
+        "writeback_enabled": false,
+        "solver_effect_mode": "adapter_only",
+        "optimization_gate": "BLOCKED_DATA_ACCESS"
+    },
+    "rolling_dispatch_v1": {
+        "enabled": false,
+        "mode": "shadow",
+        "heartbeat_minutes": 15,
+        "horizons_minutes": [0, 60, 120, 240],
+        "writeback_enabled": false,
+        "execution_scope": "SIMULATION",
+        "optimization_gate": "BLOCKED_DATA_ACCESS"
+    },
+    "mes_v2_shadow": {
+        "enabled": false,
+        "time_budget_seconds": 30,
+        "audit_dir": "运行审计/mes_v2_shadow"
+    }
+}

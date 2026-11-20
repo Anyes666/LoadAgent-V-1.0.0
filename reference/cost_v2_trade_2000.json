@@ -1,0 +1,23 @@
+{
+  "schema": "loadagent-cost-v2-site-v1",
+  "id": "SHOWCASE-TRADE-2000-SIM",
+  "version": 1,
+  "label": "商贸物流 2000 票 · 双月台合成仿真",
+  "scope": "SIMULATION",
+  "description": "仅适用于已登记的 2000 票原工作簿。按易碎处理，禁止堆叠、旋转和承压。当前规则无法表达的特殊装载要求进入人工待处理。费用、截止和设备节拍采用明确标记的仿真假设。",
+  "staging_layout": "three-access-aisles-v1",
+  "trip_quote_class": "REGIONAL",
+  "handling_rule": "TRADE_DEMO_CONSERVATIVE_V1",
+  "rolling_search": {
+    "orders": 4,
+    "vehicles": 3,
+    "seconds": 2
+  },
+  "working_docks": [
+    1,
+    7
+  ],
+  "piece_calendar": true,
+  "lateral_balance": true,
+  "dataset_sha256": "e5834f0c2187101c6e04cb193d184d8399a25ea6a59b176e7beba578ff7c1b8f"
+}

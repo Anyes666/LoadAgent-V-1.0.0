@@ -1,0 +1,690 @@
+{
+  "key": "RUN-905a5d49431d",
+  "run_id": "RUN-905a5d49431d",
+  "dataset_id": "DS-76ae80d79402",
+  "start": 1751324455.0,
+  "end": 1751328091.0,
+  "zones": 1,
+  "params": {
+    "forklifts": 2,
+    "pick_seconds": 40,
+    "putaway_seconds": 40,
+    "storage_mode": "direct",
+    "unload_seconds": 20
+  },
+  "cargo": [
+    {
+      "arrival": 1751324460.0,
+      "dimension_source": "synthetic",
+      "id": "C0001",
+      "lane": "沈阳",
+      "level": 0,
+      "load_start": 1751328015.0,
+      "loaded_at": 1751328051.0,
+      "move_start": 1751324480.0,
+      "order": "000001",
+      "pick_start": 1751327920.0,
+      "quantity": 10,
+      "rack_id": "DIRECT",
+      "row": 2,
+      "sheet": "货物到场计划",
+      "slot": [
+        17,
+        0,
+        -8
+      ],
+      "slot_id": "DIRECT-STAGING",
+      "staged_at": 1751327960.0,
+      "stored_at": 1751324480.0,
+      "type": "普通货物",
+      "unloaded_at": 1751324480.0,
+      "vehicle_id": "V0001",
+      "volume": 10.0,
+      "waybill": "W0001",
+      "weight": 100.0,
+      "zone": 0
+    },
+    {
+      "arrival": 1751324520.0,
+      "dimension_source": "synthetic",
+      "id": "C0002",
+      "lane": "沈阳",
+      "level": 0,
+      "load_start": 1751328000.0,
+      "loaded_at": 1751328024.0,
+      "move_start": 1751324540.0,
+      "order": "000002",
+      "pick_start": 1751327880.0,
+      "quantity": 5,
+      "rack_id": "DIRECT",
+      "row": 3,
+      "sheet": "货物到场计划",
+      "slot": [
+        17,
+        0,
+        -8
+      ],
+      "slot_id": "DIRECT-STAGING",
+      "staged_at": 1751327920.0,
+      "stored_at": 1751324540.0,
+      "type": "普通货物",
+      "unloaded_at": 1751324540.0,
+      "vehicle_id": "V0001",
+      "volume": 5.0,
+      "waybill": "W0002",
+      "weight": 50.0,
+      "zone": 0
+    },
+    {
+      "arrival": 1751324580.0,
+      "dimension_source": "synthetic",
+      "id": "C0003",
+      "lane": "沈阳",
+      "level": 0,
+      "load_start": 1751328003.0,
+      "loaded_at": 1751328015.0,
+      "move_start": 1751324600.0,
+      "order": "000003",
+      "pick_start": 1751327883.0,
+      "quantity": 2,
+      "rack_id": "DIRECT",
+      "row": 4,
+      "sheet": "货物到场计划",
+      "slot": [
+        17,
+        0,
+        -8
+      ],
+      "slot_id": "DIRECT-STAGING",
+      "staged_at": 1751327923.0,
+      "stored_at": 1751324600.0,
+      "type": "普通货物",
+      "unloaded_at": 1751324600.0,
+      "vehicle_id": "V0001",
+      "volume": 2.0,
+      "waybill": "W0003",
+      "weight": 20.0,
+      "zone": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "arrival": 1751328000.0,
+      "departure": 1751328061.0,
+      "departure_basis": {
+        "original_at": "2025-07-01T00:01:01+00:00",
+        "service": "COST_NATIVE",
+        "timing": "显式仿真作业参数"
+      },
+      "dock": 1,
+      "id": "V0001",
+      "lane": "沈阳",
+      "load_start": 1751328000.0,
+      "loaded_at": 1751328051.0,
+      "type": "6.8米",
+      "volume": 18.0,
+      "weight": 10000.0
+    }
+  ],
+  "tasks": [
+    {
+      "cargo_id": "C0002",
+      "end": 1751327920.0,
+      "forklift_id": "FL-01",
+      "home": [
+        -18,
+        0,
+        10
+      ],
+      "id": "T0000001",
+      "kind": "PICK",
+      "origin": [
+        17,
+        0,
+        -8
+      ],
+      "start": 1751327880.0,
+      "target": [
+        18,
+        0,
+        -7
+      ]
+    },
+    {
+      "cargo_id": "C0003",
+      "end": 1751327923.0,
+      "forklift_id": "FL-02",
+      "home": [
+        -18,
+        0,
+        12
+      ],
+      "id": "T0000002",
+      "kind": "PICK",
+      "origin": [
+        17,
+        0,
+        -8
+      ],
+      "start": 1751327883.0,
+      "target": [
+        18,
+        0,
+        -7
+      ]
+    },
+    {
+      "cargo_id": "C0001",
+      "end": 1751327960.0,
+      "forklift_id": "FL-01",
+      "home": [
+        18,
+        0,
+        -7
+      ],
+      "id": "T0000003",
+      "kind": "PICK",
+      "origin": [
+        17,
+        0,
+        -8
+      ],
+      "start": 1751327920.0,
+      "target": [
+        18,
+        0,
+        -7
+      ]
+    }
+  ],
+  "events": [
+    {
+      "at": 1751324460.0,
+      "cargo_id": "C0001",
+      "id": "E0000001",
+      "kind": "CARGO_ARRIVAL",
+      "source_kind": "INPUT_PLAN",
+      "source_ref": {
+        "original_at": "2025-07-01T07:01:00+08:00",
+        "row": 2,
+        "sheet": "货物到场计划"
+      }
+    },
+    {
+      "at": 1751324460.0,
+      "cargo_id": "C0001",
+      "id": "E0000002",
+      "kind": "UNLOAD",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324480.0,
+      "cargo_id": "C0001",
+      "id": "E0000003",
+      "kind": "RECEIVE",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324480.0,
+      "cargo_id": "C0001",
+      "id": "E0000004",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324520.0,
+      "cargo_id": "C0002",
+      "id": "E0000005",
+      "kind": "CARGO_ARRIVAL",
+      "source_kind": "INPUT_PLAN",
+      "source_ref": {
+        "original_at": "2025-07-01T07:02:00+08:00",
+        "row": 3,
+        "sheet": "货物到场计划"
+      }
+    },
+    {
+      "at": 1751324520.0,
+      "cargo_id": "C0002",
+      "id": "E0000006",
+      "kind": "UNLOAD",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324540.0,
+      "cargo_id": "C0002",
+      "id": "E0000007",
+      "kind": "RECEIVE",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324540.0,
+      "cargo_id": "C0002",
+      "id": "E0000008",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324580.0,
+      "cargo_id": "C0003",
+      "id": "E0000009",
+      "kind": "CARGO_ARRIVAL",
+      "source_kind": "INPUT_PLAN",
+      "source_ref": {
+        "original_at": "2025-07-01T07:03:00+08:00",
+        "row": 4,
+        "sheet": "货物到场计划"
+      }
+    },
+    {
+      "at": 1751324580.0,
+      "cargo_id": "C0003",
+      "id": "E0000010",
+      "kind": "UNLOAD",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324600.0,
+      "cargo_id": "C0003",
+      "id": "E0000011",
+      "kind": "RECEIVE",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751324600.0,
+      "cargo_id": "C0003",
+      "id": "E0000012",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751327880.0,
+      "cargo_id": "C0002",
+      "id": "E0000014",
+      "kind": "PICK",
+      "source_kind": "VIRTUAL_WAREHOUSE",
+      "task_id": "T0000001"
+    },
+    {
+      "at": 1751327883.0,
+      "cargo_id": "C0003",
+      "id": "E0000026",
+      "kind": "PICK",
+      "source_kind": "VIRTUAL_WAREHOUSE",
+      "task_id": "T0000002"
+    },
+    {
+      "at": 1751327920.0,
+      "cargo_id": "C0002",
+      "id": "E0000015",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751327920.0,
+      "cargo_id": "C0001",
+      "id": "E0000032",
+      "kind": "PICK",
+      "source_kind": "VIRTUAL_WAREHOUSE",
+      "task_id": "T0000003"
+    },
+    {
+      "at": 1751327923.0,
+      "cargo_id": "C0003",
+      "id": "E0000027",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751327960.0,
+      "cargo_id": "C0001",
+      "id": "E0000033",
+      "kind": "STAGED",
+      "source_kind": "VIRTUAL_WAREHOUSE"
+    },
+    {
+      "at": 1751328000.0,
+      "id": "E0000013",
+      "kind": "VEHICLE_ARRIVAL",
+      "source_kind": "INPUT_PLAN",
+      "source_ref": {
+        "original_at": "2025-07-01T08:00:00+08:00",
+        "row": 2,
+        "sheet": "车辆到场计划"
+      },
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328000.0,
+      "cargo_id": "C0002",
+      "id": "E0000016",
+      "kind": "LOAD",
+      "load_seq": 1,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328003.0,
+      "cargo_id": "C0002",
+      "id": "E0000017",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328003.0,
+      "cargo_id": "C0003",
+      "id": "E0000028",
+      "kind": "LOAD",
+      "load_seq": 2,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328006.0,
+      "cargo_id": "C0002",
+      "id": "E0000018",
+      "kind": "LOAD",
+      "load_seq": 3,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328006.0,
+      "cargo_id": "C0003",
+      "id": "E0000029",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328009.0,
+      "cargo_id": "C0002",
+      "id": "E0000019",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328009.0,
+      "cargo_id": "C0002",
+      "id": "E0000020",
+      "kind": "LOAD",
+      "load_seq": 4,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328012.0,
+      "cargo_id": "C0002",
+      "id": "E0000021",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328012.0,
+      "cargo_id": "C0003",
+      "id": "E0000030",
+      "kind": "LOAD",
+      "load_seq": 5,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328015.0,
+      "cargo_id": "C0003",
+      "id": "E0000031",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328015.0,
+      "cargo_id": "C0001",
+      "id": "E0000034",
+      "kind": "LOAD",
+      "load_seq": 6,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328018.0,
+      "cargo_id": "C0002",
+      "id": "E0000022",
+      "kind": "LOAD",
+      "load_seq": 7,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328018.0,
+      "cargo_id": "C0001",
+      "id": "E0000035",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328021.0,
+      "cargo_id": "C0002",
+      "id": "E0000023",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328021.0,
+      "cargo_id": "C0002",
+      "id": "E0000024",
+      "kind": "LOAD",
+      "load_seq": 8,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328024.0,
+      "cargo_id": "C0002",
+      "id": "E0000025",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328024.0,
+      "cargo_id": "C0001",
+      "id": "E0000036",
+      "kind": "LOAD",
+      "load_seq": 9,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328027.0,
+      "cargo_id": "C0001",
+      "id": "E0000037",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328027.0,
+      "cargo_id": "C0001",
+      "id": "E0000038",
+      "kind": "LOAD",
+      "load_seq": 10,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328030.0,
+      "cargo_id": "C0001",
+      "id": "E0000039",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328030.0,
+      "cargo_id": "C0001",
+      "id": "E0000040",
+      "kind": "LOAD",
+      "load_seq": 11,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328033.0,
+      "cargo_id": "C0001",
+      "id": "E0000041",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328033.0,
+      "cargo_id": "C0001",
+      "id": "E0000042",
+      "kind": "LOAD",
+      "load_seq": 12,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328036.0,
+      "cargo_id": "C0001",
+      "id": "E0000043",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328036.0,
+      "cargo_id": "C0001",
+      "id": "E0000044",
+      "kind": "LOAD",
+      "load_seq": 13,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328039.0,
+      "cargo_id": "C0001",
+      "id": "E0000045",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328039.0,
+      "cargo_id": "C0001",
+      "id": "E0000046",
+      "kind": "LOAD",
+      "load_seq": 14,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328042.0,
+      "cargo_id": "C0001",
+      "id": "E0000047",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328042.0,
+      "cargo_id": "C0001",
+      "id": "E0000048",
+      "kind": "LOAD",
+      "load_seq": 15,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328045.0,
+      "cargo_id": "C0001",
+      "id": "E0000049",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328045.0,
+      "cargo_id": "C0001",
+      "id": "E0000050",
+      "kind": "LOAD",
+      "load_seq": 16,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328048.0,
+      "cargo_id": "C0001",
+      "id": "E0000051",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328048.0,
+      "cargo_id": "C0001",
+      "id": "E0000052",
+      "kind": "LOAD",
+      "load_seq": 17,
+      "placement_ref": "COST-SHIP-7",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328051.0,
+      "cargo_id": "C0001",
+      "id": "E0000053",
+      "kind": "LOADED",
+      "source_kind": "PLANNED_LOADING_REPLAY",
+      "vehicle_id": "V0001"
+    },
+    {
+      "at": 1751328061.0,
+      "id": "E0000054",
+      "kind": "DEPARTURE",
+      "source_kind": "BUSINESS_SIMULATION_RULE",
+      "source_ref": {
+        "original_at": "2025-07-01T00:01:01+00:00",
+        "service": "COST_NATIVE",
+        "timing": "显式仿真作业参数"
+      },
+      "vehicle_id": "V0001"
+    }
+  ],
+  "conflicts": [],
+  "business": {
+    "status": "COMPUTED",
+    "strategy": "COST_NATIVE",
+    "placements": []
+  },
+  "filename": "synthetic_ui02_full_flow.xlsx",
+  "source_label": "合成演示数据",
+  "scope": "规划装载回放 · 虚拟仓储仿真",
+  "fixture_source": {
+    "run": "RUN-905a5d49431d",
+    "model_sha256": "8f50e2a659499c59f028956f31fa210b6479ebc98bafde96a35fb7e667e2f8fa",
+    "projection": "Synthetic saved model; geometry/strategy details omitted"
+  }
+}

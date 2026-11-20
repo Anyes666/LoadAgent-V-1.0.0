@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "loadagent-synthetic-warehouse-replay-v1",
+  "title": "LoadAgent frozen synthetic warehouse replay manifest",
+  "type": "object",
+  "required": [
+    "contract_version", "seed", "calendar_start", "calendar_end",
+    "batch_count", "order_count", "split_counts", "batches_sha256",
+    "orders_sha256", "events_sha256", "evidence_label",
+    "enterprise_benefit_claim_allowed", "production_release_allowed",
+    "manifest_sha256"
+  ],
+  "properties": {
+    "contract_version": {"const": "warehouse-synthetic-replay-v1"},
+    "seed": {"type": "integer"},
+    "calendar_start": {"type": "string", "format": "date"},
+    "calendar_end": {"type": "string", "format": "date"},
+    "batch_count": {"const": 35},
+    "order_count": {"type": "integer", "minimum": 35},
+    "split_counts": {
+      "type": "object",
+      "required": ["PILOT", "DEVELOPMENT", "VALIDATION", "HOLDOUT"],
+      "properties": {
+        "PILOT": {"const": 5},
+        "DEVELOPMENT": {"const": 20},
+        "VALIDATION": {"const": 5},
+        "HOLDOUT": {"const": 5}
+      },
+      "additionalProperties": false
+    },
+    "batches_sha256": {"$ref": "#/$defs/sha256"},
+    "orders_sha256": {"$ref": "#/$defs/sha256"},
+    "events_sha256": {"$ref": "#/$defs/sha256"},
+    "evidence_label": {"const": "NON_ENTERPRISE_FIXTURE"},
+    "enterprise_benefit_claim_allowed": {"const": false},
+    "production_release_allowed": {"const": false},
+    "manifest_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}
