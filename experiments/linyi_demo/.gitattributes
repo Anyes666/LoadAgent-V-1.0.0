@@ -1,0 +1,4 @@
+# Rebuilt from the pinned teaching fixture by build.mjs.
+offline/*.html -text -diff linguist-generated=true
+geometry.json -text -diff linguist-generated=true
+anylogic/*.alp -text

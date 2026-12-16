@@ -1,0 +1,4 @@
+# Optional local tools for experimental model generation and evidence checks.
+lxml==6.1.0
+playwright==1.60.0
+pytest==9.1.1

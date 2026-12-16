@@ -1,0 +1,2657 @@
+{
+  "version": "LY-FOUNDATION-1.0",
+  "timezone": "Asia/Shanghai",
+  "epoch": "2026-12-13T08:00:00+08:00",
+  "source": "SYNTHETIC_TRAINING",
+  "seed": 12013,
+  "production": false,
+  "realRelease": false,
+  "optimization": false,
+  "network": [
+    {
+      "id": "L01",
+      "label": "兰州线",
+      "candidate_stops": [
+        {
+          "id": "L01-P01",
+          "label": "兰州"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "哈尔滨线",
+      "candidate_stops": [
+        {
+          "id": "L02-P01",
+          "label": "哈尔滨"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "沈阳线",
+      "candidate_stops": [
+        {
+          "id": "L03-P01",
+          "label": "沈阳"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "label": "长春线",
+      "candidate_stops": [
+        {
+          "id": "L04-P01",
+          "label": "长春"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "label": "河西线",
+      "candidate_stops": [
+        {
+          "id": "L05-P01",
+          "label": "武威"
+        },
+        {
+          "id": "L05-P02",
+          "label": "金昌"
+        },
+        {
+          "id": "L05-P03",
+          "label": "张掖"
+        },
+        {
+          "id": "L05-P04",
+          "label": "酒泉"
+        },
+        {
+          "id": "L05-P05",
+          "label": "嘉峪关"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "label": "东胜线",
+      "candidate_stops": [
+        {
+          "id": "L06-P01",
+          "label": "东胜北出口"
+        },
+        {
+          "id": "L06-P02",
+          "label": "东胜二站"
+        },
+        {
+          "id": "L06-P03",
+          "label": "薛家湾"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "label": "二连线",
+      "candidate_stops": [
+        {
+          "id": "L07-P01",
+          "label": "二连浩特"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "label": "五原前旗线",
+      "candidate_stops": [
+        {
+          "id": "L08-P01",
+          "label": "五原"
+        },
+        {
+          "id": "L08-P02",
+          "label": "乌拉特前旗"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "label": "呼伦贝尔线",
+      "candidate_stops": [
+        {
+          "id": "L09-P01",
+          "label": "呼伦贝尔主站"
+        },
+        {
+          "id": "L09-P02",
+          "label": "扎兰屯"
+        },
+        {
+          "id": "L09-P03",
+          "label": "满洲里"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "label": "锦州葫芦岛线",
+      "candidate_stops": [
+        {
+          "id": "L10-P01",
+          "label": "锦州"
+        },
+        {
+          "id": "L10-P02",
+          "label": "葫芦岛"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "label": "成都重庆线",
+      "candidate_stops": [
+        {
+          "id": "L11-P01",
+          "label": "成都"
+        },
+        {
+          "id": "L11-P02",
+          "label": "重庆"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "label": "福建线",
+      "candidate_stops": [
+        {
+          "id": "L12-P01",
+          "label": "福州"
+        },
+        {
+          "id": "L12-P02",
+          "label": "厦门"
+        },
+        {
+          "id": "L12-P03",
+          "label": "泉州"
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "S001",
+      "scan": 24,
+      "pieces": 9,
+      "net": 103410,
+      "stop": "L01-P01",
+      "trip": "T01",
+      "freightFen": null
+    },
+    {
+      "id": "S002",
+      "scan": 51,
+      "pieces": 7,
+      "net": 102417,
+      "stop": "L01-P01",
+      "trip": "T01",
+      "freightFen": null
+    },
+    {
+      "id": "S003",
+      "scan": 51,
+      "pieces": 16,
+      "net": 138530,
+      "stop": "L01-P01",
+      "trip": "T01",
+      "freightFen": null
+    },
+    {
+      "id": "S004",
+      "scan": 76,
+      "pieces": 7,
+      "net": 129234,
+      "stop": "L01-P01",
+      "trip": "T01",
+      "freightFen": null
+    },
+    {
+      "id": "S005",
+      "scan": 87,
+      "pieces": 8,
+      "net": 59208,
+      "stop": "L01-P01",
+      "trip": "T01",
+      "freightFen": null
+    },
+    {
+      "id": "S006",
+      "scan": 105,
+      "pieces": 7,
+      "net": 109977,
+      "stop": "L02-P01",
+      "trip": "T02",
+      "freightFen": null
+    },
+    {
+      "id": "S007",
+      "scan": 164,
+      "pieces": 9,
+      "net": 160803,
+      "stop": "L02-P01",
+      "trip": "T02",
+      "freightFen": null
+    },
+    {
+      "id": "S008",
+      "scan": 171,
+      "pieces": 9,
+      "net": 127854,
+      "stop": "L02-P01",
+      "trip": "T02",
+      "freightFen": null
+    },
+    {
+      "id": "S009",
+      "scan": 185,
+      "pieces": 12,
+      "net": 203820,
+      "stop": "L02-P01",
+      "trip": "T02",
+      "freightFen": null
+    },
+    {
+      "id": "S010",
+      "scan": 228,
+      "pieces": 13,
+      "net": 120094,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S011",
+      "scan": 260,
+      "pieces": 4,
+      "net": 71632,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S012",
+      "scan": 281,
+      "pieces": 6,
+      "net": 49272,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S013",
+      "scan": 301,
+      "pieces": 5,
+      "net": 49540,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S014",
+      "scan": 290,
+      "pieces": 5,
+      "net": 51265,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S015",
+      "scan": 344,
+      "pieces": 7,
+      "net": 89985,
+      "stop": "L03-P01",
+      "trip": "T03",
+      "freightFen": null
+    },
+    {
+      "id": "S016",
+      "scan": 330,
+      "pieces": 8,
+      "net": 52040,
+      "stop": "L04-P01",
+      "trip": "T04",
+      "freightFen": null
+    },
+    {
+      "id": "S017",
+      "scan": 360,
+      "pieces": 13,
+      "net": 121711,
+      "stop": "L04-P01",
+      "trip": "T04",
+      "freightFen": null
+    },
+    {
+      "id": "S018",
+      "scan": 362,
+      "pieces": 12,
+      "net": 55836,
+      "stop": "L04-P01",
+      "trip": "T04",
+      "freightFen": null
+    },
+    {
+      "id": "S019",
+      "scan": 396,
+      "pieces": 4,
+      "net": 50884,
+      "stop": "L04-P01",
+      "trip": "T04",
+      "freightFen": null
+    },
+    {
+      "id": "S020",
+      "scan": 405,
+      "pieces": 12,
+      "net": 93108,
+      "stop": "L04-P01",
+      "trip": "T04",
+      "freightFen": null
+    },
+    {
+      "id": "S021",
+      "scan": 434,
+      "pieces": 11,
+      "net": 132341,
+      "stop": "L05-P01",
+      "trip": "T05",
+      "freightFen": null
+    },
+    {
+      "id": "S022",
+      "scan": 454,
+      "pieces": 9,
+      "net": 128331,
+      "stop": "L05-P01",
+      "trip": "T05",
+      "freightFen": null
+    },
+    {
+      "id": "S023",
+      "scan": 472,
+      "pieces": 10,
+      "net": 162570,
+      "stop": "L05-P01",
+      "trip": "T05",
+      "freightFen": null
+    },
+    {
+      "id": "S024",
+      "scan": 480,
+      "pieces": 16,
+      "net": 183560,
+      "stop": "L05-P01",
+      "trip": "T05",
+      "freightFen": null
+    },
+    {
+      "id": "S025",
+      "scan": 546,
+      "pieces": 10,
+      "net": 49410,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S026",
+      "scan": 582,
+      "pieces": 11,
+      "net": 190366,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S027",
+      "scan": 592,
+      "pieces": 12,
+      "net": 100464,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S028",
+      "scan": 624,
+      "pieces": 5,
+      "net": 81585,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S029",
+      "scan": 636,
+      "pieces": 7,
+      "net": 84693,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S030",
+      "scan": 649,
+      "pieces": 5,
+      "net": 65075,
+      "stop": "L06-P01",
+      "trip": "T06",
+      "freightFen": null
+    },
+    {
+      "id": "S031",
+      "scan": 646,
+      "pieces": 11,
+      "net": 83743,
+      "stop": "L07-P01",
+      "trip": "T07",
+      "freightFen": null
+    },
+    {
+      "id": "S032",
+      "scan": 654,
+      "pieces": 12,
+      "net": 161628,
+      "stop": "L07-P01",
+      "trip": "T07",
+      "freightFen": null
+    },
+    {
+      "id": "S033",
+      "scan": 681,
+      "pieces": 4,
+      "net": 63364,
+      "stop": "L07-P01",
+      "trip": "T07",
+      "freightFen": null
+    },
+    {
+      "id": "S034",
+      "scan": 716,
+      "pieces": 7,
+      "net": 113736,
+      "stop": "L07-P01",
+      "trip": "T07",
+      "freightFen": null
+    },
+    {
+      "id": "S035",
+      "scan": 713,
+      "pieces": 11,
+      "net": 116127,
+      "stop": "L07-P01",
+      "trip": "T07",
+      "freightFen": null
+    },
+    {
+      "id": "S036",
+      "scan": 758,
+      "pieces": 6,
+      "net": 49194,
+      "stop": "L08-P01",
+      "trip": "T08",
+      "freightFen": null
+    },
+    {
+      "id": "S037",
+      "scan": 758,
+      "pieces": 9,
+      "net": 72459,
+      "stop": "L08-P01",
+      "trip": "T08",
+      "freightFen": null
+    },
+    {
+      "id": "S038",
+      "scan": 795,
+      "pieces": 20,
+      "net": 191910,
+      "stop": "L08-P01",
+      "trip": "T08",
+      "freightFen": null
+    },
+    {
+      "id": "S039",
+      "scan": 828,
+      "pieces": 12,
+      "net": 73356,
+      "stop": "L08-P01",
+      "trip": "T08",
+      "freightFen": null
+    },
+    {
+      "id": "S040",
+      "scan": 828,
+      "pieces": 8,
+      "net": 65648,
+      "stop": "L08-P01",
+      "trip": "T08",
+      "freightFen": null
+    }
+  ],
+  "lots": [
+    {
+      "id": "S001.1",
+      "order": "S001",
+      "trip": 0,
+      "at": 24,
+      "pieces": 9,
+      "net": 103410,
+      "gross": 130410,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 3,
+      "envelope": [
+        1000,
+        1200,
+        990
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        9000
+      ],
+      "rank": 1,
+      "place": [
+        57950,
+        -6100,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S002.1",
+      "order": "S002",
+      "trip": 0,
+      "at": 51,
+      "pieces": 7,
+      "net": 102417,
+      "gross": 129417,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        710
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        10700
+      ],
+      "rank": 2,
+      "place": [
+        59050,
+        -6100,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S003.1",
+      "order": "S003",
+      "trip": 0,
+      "at": 51,
+      "pieces": 5,
+      "net": 59770,
+      "gross": 86770,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        12400
+      ],
+      "rank": 3,
+      "place": [
+        57950,
+        -4850,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S003.2",
+      "order": "S003",
+      "trip": 0,
+      "at": 51,
+      "pieces": 11,
+      "net": 78760,
+      "gross": 105760,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        14100
+      ],
+      "rank": 4,
+      "place": [
+        59050,
+        -4850,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S004.1",
+      "order": "S004",
+      "trip": 0,
+      "at": 76,
+      "pieces": 7,
+      "net": 129234,
+      "gross": 156234,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        710
+      ],
+      "full": false,
+      "review": true,
+      "slot": [
+        55200,
+        15800
+      ],
+      "rank": 5,
+      "place": [
+        57950,
+        -3600,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S005.1",
+      "order": "S005",
+      "trip": 0,
+      "at": 87,
+      "pieces": 8,
+      "net": 59208,
+      "gross": 86208,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        17500
+      ],
+      "rank": 6,
+      "place": [
+        59050,
+        -3600,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S006.1",
+      "order": "S006",
+      "trip": 1,
+      "at": 105,
+      "pieces": 7,
+      "net": 109977,
+      "gross": 136977,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        64200,
+        9000
+      ],
+      "rank": 1,
+      "place": [
+        66950,
+        -8900,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S007.1",
+      "order": "S007",
+      "trip": 1,
+      "at": 164,
+      "pieces": 9,
+      "net": 160803,
+      "gross": 187803,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        10700
+      ],
+      "rank": 2,
+      "place": [
+        68050,
+        -8900,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S008.1",
+      "order": "S008",
+      "trip": 1,
+      "at": 171,
+      "pieces": 9,
+      "net": 127854,
+      "gross": 154854,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        12400
+      ],
+      "rank": 3,
+      "place": [
+        66950,
+        -7650,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S009.1",
+      "order": "S009",
+      "trip": 1,
+      "at": 185,
+      "pieces": 12,
+      "net": 203820,
+      "gross": 230820,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 3,
+      "envelope": [
+        1000,
+        1200,
+        990
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        14100
+      ],
+      "rank": 4,
+      "place": [
+        68050,
+        -7650,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S010.1",
+      "order": "S010",
+      "trip": 2,
+      "at": 228,
+      "pieces": 5,
+      "net": 66750,
+      "gross": 93750,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        710
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        29800
+      ],
+      "rank": 1,
+      "place": [
+        57950,
+        -13050,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S010.2",
+      "order": "S010",
+      "trip": 2,
+      "at": 228,
+      "pieces": 8,
+      "net": 53344,
+      "gross": 80344,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        31500
+      ],
+      "rank": 2,
+      "place": [
+        59050,
+        -13050,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S011.1",
+      "order": "S011",
+      "trip": 2,
+      "at": 260,
+      "pieces": 4,
+      "net": 71632,
+      "gross": 98632,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        33200
+      ],
+      "rank": 3,
+      "place": [
+        57950,
+        -11800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S012.1",
+      "order": "S012",
+      "trip": 2,
+      "at": 281,
+      "pieces": 6,
+      "net": 49272,
+      "gross": 76272,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        520
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        34900
+      ],
+      "rank": 4,
+      "place": [
+        59050,
+        -11800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S013.1",
+      "order": "S013",
+      "trip": 2,
+      "at": 301,
+      "pieces": 5,
+      "net": 49540,
+      "gross": 76540,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        36600
+      ],
+      "rank": 5,
+      "place": [
+        57950,
+        -10550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S014.1",
+      "order": "S014",
+      "trip": 2,
+      "at": 290,
+      "pieces": 5,
+      "net": 51265,
+      "gross": 78265,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        710
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        38300
+      ],
+      "rank": 6,
+      "place": [
+        59050,
+        -10550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S015.1",
+      "order": "S015",
+      "trip": 2,
+      "at": 344,
+      "pieces": 7,
+      "net": 89985,
+      "gross": 116985,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": true,
+      "slot": [
+        55200,
+        40000
+      ],
+      "rank": 7,
+      "place": [
+        57950,
+        -9300,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S016.1",
+      "order": "S016",
+      "trip": 3,
+      "at": 330,
+      "pieces": 8,
+      "net": 52040,
+      "gross": 79040,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        29800
+      ],
+      "rank": 1,
+      "place": [
+        66950,
+        -16800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S017.1",
+      "order": "S017",
+      "trip": 3,
+      "at": 360,
+      "pieces": 5,
+      "net": 53895,
+      "gross": 80895,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        520
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        31500
+      ],
+      "rank": 2,
+      "place": [
+        68050,
+        -16800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S017.2",
+      "order": "S017",
+      "trip": 3,
+      "at": 360,
+      "pieces": 8,
+      "net": 67816,
+      "gross": 94816,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        33200
+      ],
+      "rank": 3,
+      "place": [
+        66950,
+        -15550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S018.1",
+      "order": "S018",
+      "trip": 3,
+      "at": 362,
+      "pieces": 12,
+      "net": 55836,
+      "gross": 82836,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 3,
+      "envelope": [
+        1000,
+        1200,
+        990
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        64200,
+        34900
+      ],
+      "rank": 4,
+      "place": [
+        68050,
+        -15550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S019.1",
+      "order": "S019",
+      "trip": 3,
+      "at": 396,
+      "pieces": 4,
+      "net": 50884,
+      "gross": 77884,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        430
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        36600
+      ],
+      "rank": 5,
+      "place": [
+        66950,
+        -14300,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S020.1",
+      "order": "S020",
+      "trip": 3,
+      "at": 405,
+      "pieces": 12,
+      "net": 93108,
+      "gross": 120108,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        38300
+      ],
+      "rank": 6,
+      "place": [
+        68050,
+        -14300,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S021.1",
+      "order": "S021",
+      "trip": 4,
+      "at": 434,
+      "pieces": 11,
+      "net": 132341,
+      "gross": 159341,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        42000
+      ],
+      "rank": 1,
+      "place": [
+        57950,
+        -6100,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S022.1",
+      "order": "S022",
+      "trip": 4,
+      "at": 454,
+      "pieces": 9,
+      "net": 128331,
+      "gross": 155331,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        43700
+      ],
+      "rank": 2,
+      "place": [
+        59050,
+        -6100,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S023.1",
+      "order": "S023",
+      "trip": 4,
+      "at": 472,
+      "pieces": 10,
+      "net": 162570,
+      "gross": 189570,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        45400
+      ],
+      "rank": 3,
+      "place": [
+        57950,
+        -4850,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S024.1",
+      "order": "S024",
+      "trip": 4,
+      "at": 480,
+      "pieces": 6,
+      "net": 108900,
+      "gross": 135900,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        520
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        47100
+      ],
+      "rank": 4,
+      "place": [
+        59050,
+        -4850,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S024.2",
+      "order": "S024",
+      "trip": 4,
+      "at": 480,
+      "pieces": 10,
+      "net": 74660,
+      "gross": 101660,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 3,
+      "envelope": [
+        1000,
+        1200,
+        990
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        48800
+      ],
+      "rank": 5,
+      "place": [
+        57950,
+        -3600,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S025.1",
+      "order": "S025",
+      "trip": 5,
+      "at": 546,
+      "pieces": 10,
+      "net": 49410,
+      "gross": 76410,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        42000
+      ],
+      "rank": 1,
+      "place": [
+        66950,
+        -8900,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S026.1",
+      "order": "S026",
+      "trip": 5,
+      "at": 582,
+      "pieces": 11,
+      "net": 190366,
+      "gross": 217366,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": true,
+      "review": true,
+      "slot": [
+        64200,
+        43700
+      ],
+      "rank": 2,
+      "place": [
+        68050,
+        -8900,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S027.1",
+      "order": "S027",
+      "trip": 5,
+      "at": 592,
+      "pieces": 12,
+      "net": 100464,
+      "gross": 127464,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        45400
+      ],
+      "rank": 3,
+      "place": [
+        66950,
+        -7650,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S028.1",
+      "order": "S028",
+      "trip": 5,
+      "at": 624,
+      "pieces": 5,
+      "net": 81585,
+      "gross": 108585,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        47100
+      ],
+      "rank": 4,
+      "place": [
+        68050,
+        -7650,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S029.1",
+      "order": "S029",
+      "trip": 5,
+      "at": 636,
+      "pieces": 7,
+      "net": 84693,
+      "gross": 111693,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        48800
+      ],
+      "rank": 5,
+      "place": [
+        66950,
+        -6400,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S030.1",
+      "order": "S030",
+      "trip": 5,
+      "at": 649,
+      "pieces": 5,
+      "net": 65075,
+      "gross": 92075,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        710
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        64200,
+        50500
+      ],
+      "rank": 6,
+      "place": [
+        68050,
+        -6400,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S031.1",
+      "order": "S031",
+      "trip": 6,
+      "at": 646,
+      "pieces": 5,
+      "net": 24895,
+      "gross": 51895,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        520
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        54000
+      ],
+      "rank": 1,
+      "place": [
+        57950,
+        -13050,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S031.2",
+      "order": "S031",
+      "trip": 6,
+      "at": 646,
+      "pieces": 6,
+      "net": 58848,
+      "gross": 85848,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        55700
+      ],
+      "rank": 2,
+      "place": [
+        59050,
+        -13050,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S032.1",
+      "order": "S032",
+      "trip": 6,
+      "at": 654,
+      "pieces": 12,
+      "net": 161628,
+      "gross": 188628,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        57400
+      ],
+      "rank": 3,
+      "place": [
+        57950,
+        -11800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S033.1",
+      "order": "S033",
+      "trip": 6,
+      "at": 681,
+      "pieces": 4,
+      "net": 63364,
+      "gross": 90364,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        520
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        59100
+      ],
+      "rank": 4,
+      "place": [
+        59050,
+        -11800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S034.1",
+      "order": "S034",
+      "trip": 6,
+      "at": 716,
+      "pieces": 7,
+      "net": 113736,
+      "gross": 140736,
+      "article": [
+        400,
+        400,
+        370
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        890
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        55200,
+        60800
+      ],
+      "rank": 5,
+      "place": [
+        57950,
+        -10550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S035.1",
+      "order": "S035",
+      "trip": 6,
+      "at": 713,
+      "pieces": 11,
+      "net": 116127,
+      "gross": 143127,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        55200,
+        62500
+      ],
+      "rank": 6,
+      "place": [
+        59050,
+        -10550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S036.1",
+      "order": "S036",
+      "trip": 7,
+      "at": 758,
+      "pieces": 6,
+      "net": 49194,
+      "gross": 76194,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        54000
+      ],
+      "rank": 1,
+      "place": [
+        66950,
+        -16800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S037.1",
+      "order": "S037",
+      "trip": 7,
+      "at": 758,
+      "pieces": 9,
+      "net": 72459,
+      "gross": 99459,
+      "article": [
+        500,
+        400,
+        280
+      ],
+      "tiers": 3,
+      "envelope": [
+        1000,
+        1200,
+        990
+      ],
+      "full": false,
+      "review": true,
+      "slot": [
+        64200,
+        55700
+      ],
+      "rank": 2,
+      "place": [
+        68050,
+        -16800,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S038.1",
+      "order": "S038",
+      "trip": 7,
+      "at": 795,
+      "pieces": 10,
+      "net": 96390,
+      "gross": 123390,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        600
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        64200,
+        57400
+      ],
+      "rank": 3,
+      "place": [
+        66950,
+        -15550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S038.2",
+      "order": "S038",
+      "trip": 7,
+      "at": 795,
+      "pieces": 10,
+      "net": 95520,
+      "gross": 122520,
+      "article": [
+        300,
+        250,
+        320
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        470
+      ],
+      "full": true,
+      "review": false,
+      "slot": [
+        64200,
+        59100
+      ],
+      "rank": 4,
+      "place": [
+        68050,
+        -15550,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S039.1",
+      "order": "S039",
+      "trip": 7,
+      "at": 828,
+      "pieces": 12,
+      "net": 73356,
+      "gross": 100356,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 2,
+      "envelope": [
+        1000,
+        1200,
+        600
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        60800
+      ],
+      "rank": 5,
+      "place": [
+        66950,
+        -14300,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    },
+    {
+      "id": "S040.1",
+      "order": "S040",
+      "trip": 7,
+      "at": 828,
+      "pieces": 8,
+      "net": 65648,
+      "gross": 92648,
+      "article": [
+        400,
+        300,
+        225
+      ],
+      "tiers": 1,
+      "envelope": [
+        1000,
+        1200,
+        375
+      ],
+      "full": false,
+      "review": false,
+      "slot": [
+        64200,
+        62500
+      ],
+      "rank": 6,
+      "place": [
+        68050,
+        -14300,
+        0
+      ],
+      "handling": "DRY_BOX_SIM",
+      "physicalVerified": false
+    }
+  ],
+  "trips": [
+    {
+      "id": "T01",
+      "lane": "L01",
+      "stop": "L01-P01",
+      "city": "兰州",
+      "bay": 0,
+      "source": "contract",
+      "call": 87,
+      "confirm": 87,
+      "gate": 1087,
+      "vehicle": "V01",
+      "truck": "6.8米",
+      "box": [
+        6800,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 10000000,
+      "cube": 49980000000,
+      "drive": 154800,
+      "appointment": 162000,
+      "deadline": 176400,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "T02",
+      "lane": "L02",
+      "stop": "L02-P01",
+      "city": "哈尔滨",
+      "bay": 1,
+      "source": "contract",
+      "call": 185,
+      "confirm": 185,
+      "gate": 1185,
+      "vehicle": "V02",
+      "truck": "9.6米",
+      "box": [
+        9600,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 18000000,
+      "cube": 70560000000,
+      "drive": 194400,
+      "appointment": 201600,
+      "deadline": 216000,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "T03",
+      "lane": "L03",
+      "stop": "L03-P01",
+      "city": "沈阳",
+      "bay": 0,
+      "source": "contract",
+      "call": 344,
+      "confirm": 344,
+      "gate": 1344,
+      "vehicle": "V03",
+      "truck": "13.75米",
+      "box": [
+        13750,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 33000000,
+      "cube": 101000000000,
+      "drive": 133200,
+      "appointment": 140400,
+      "deadline": 154800,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "T04",
+      "lane": "L04",
+      "stop": "L04-P01",
+      "city": "长春",
+      "bay": 1,
+      "source": "contract",
+      "call": 405,
+      "confirm": 405,
+      "gate": 1405,
+      "vehicle": "V04",
+      "truck": "17.5米",
+      "box": [
+        17500,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 40000000,
+      "cube": 128625000000,
+      "drive": 176400,
+      "appointment": 183600,
+      "deadline": 198000,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "T05",
+      "lane": "L05",
+      "stop": "L05-P01",
+      "city": "武威",
+      "bay": 0,
+      "source": "spot",
+      "call": 480,
+      "confirm": 780,
+      "gate": 2580,
+      "vehicle": "V05",
+      "truck": "6.8米",
+      "box": [
+        6800,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 10000000,
+      "cube": 49980000000,
+      "drive": 205200,
+      "appointment": 212400,
+      "deadline": 226800,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "T06",
+      "lane": "L06",
+      "stop": "L06-P01",
+      "city": "东胜北出口",
+      "bay": 1,
+      "source": "spot",
+      "call": 649,
+      "confirm": 949,
+      "gate": 2749,
+      "vehicle": "V06",
+      "truck": "9.6米",
+      "box": [
+        9600,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 18000000,
+      "cube": 70560000000,
+      "drive": 144000,
+      "appointment": 151200,
+      "deadline": 165600,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "T07",
+      "lane": "L07",
+      "stop": "L07-P01",
+      "city": "二连浩特",
+      "bay": 0,
+      "source": "spot",
+      "call": 716,
+      "confirm": 1016,
+      "gate": 2816,
+      "vehicle": "V07",
+      "truck": "13.75米",
+      "box": [
+        13750,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 33000000,
+      "cube": 101000000000,
+      "drive": 172800,
+      "appointment": 180000,
+      "deadline": 194400,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "id": "T08",
+      "lane": "L08",
+      "stop": "L08-P01",
+      "city": "五原",
+      "bay": 1,
+      "source": "spot",
+      "call": 828,
+      "confirm": 1128,
+      "gate": 2928,
+      "vehicle": "V08",
+      "truck": "17.5米",
+      "box": [
+        17500,
+        2450,
+        3000
+      ],
+      "door": [
+        2400,
+        2900
+      ],
+      "payload": 40000000,
+      "cube": 128625000000,
+      "drive": 165600,
+      "appointment": 172800,
+      "deadline": 187200,
+      "quoteFen": null,
+      "reportedFen": null,
+      "feeEvidence": "UNKNOWN",
+      "units": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    }
+  ],
+  "geom": {
+    "outer": [
+      72000,
+      72000
+    ],
+    "apron": 5500,
+    "main": [
+      47760,
+      25880
+    ],
+    "dock": [
+      58500,
+      67500
+    ],
+    "shuttle": [
+      52000,
+      61000
+    ],
+    "slot": [
+      55200,
+      64200
+    ],
+    "slotY": [
+      9000,
+      29800,
+      42000,
+      54000
+    ],
+    "slotPitch": 1700,
+    "slotLimit": 7,
+    "deck": 220,
+    "cartLift": 330,
+    "conveyor": 460,
+    "forkLift": 300,
+    "pack": [
+      12500,
+      20800
+    ],
+    "feed": [
+      9000,
+      20800
+    ],
+    "wrap": [
+      16200,
+      20800
+    ],
+    "handoff": [
+      20000,
+      22250
+    ],
+    "forkReach": 1550,
+    "homeY": 4150,
+    "receipt": [
+      13500,
+      68500
+    ],
+    "preSort": [
+      5400,
+      14300
+    ],
+    "prePitch": 2250,
+    "yardLimit": 2,
+    "sortLimit": 6,
+    "cartHome": [
+      [
+        22600,
+        28600
+      ],
+      [
+        25000,
+        28600
+      ]
+    ],
+    "pallet": [
+      1000,
+      1200,
+      150
+    ],
+    "headGap": 100,
+    "rowGap": 50,
+    "offset": 550,
+    "gateY": -29500,
+    "queueLimit": 12,
+    "queuePitch": 1750,
+    "desk": [
+      13500,
+      66600
+    ],
+    "filmPost": [
+      16200,
+      23800
+    ],
+    "supplyPost": [
+      11000,
+      23800
+    ],
+    "walkX": 4280,
+    "sparePallets": 32,
+    "feeder": [
+      36000,
+      66900
+    ],
+    "feederPitch": [
+      1550,
+      1600
+    ],
+    "feederLanes": 7,
+    "feederDepth": 5,
+    "quarantine": [
+      25200,
+      63600
+    ],
+    "inboundY": -57000,
+    "waitingY": -52300,
+    "insertClearance": 12,
+    "transferHeight": 220
+  },
+  "provenance": {
+    "demand": "8da310f52e12edea2e1c7becdbe28f5d4e4ba24c9c4ce2e5c3364b87af18daf9",
+    "vehicles": "17c7db2de2b1dcfd5c46143447f59ca5bbbaaba2fd0dfe0f90d76a177832bbf5",
+    "network": "b21a27ce329bcfce3f60f8b543d1763f98838f6c9104690cb67b8a35790c1f3f",
+    "drawing": "80c52af0ab91599cd269fc9d0b164377e3d12b8f3dda249a1e9be7f70214e2b3"
+  },
+  "rules": {
+    "timeout": 172800,
+    "penaltyFen": null,
+    "marginFen": 300000,
+    "split": false,
+    "crossLane": false,
+    "maxPalletG": 750000,
+    "maxPalletMm": 1550,
+    "palletG": 25000,
+    "packG": 2000,
+    "manualOverride": false,
+    "clock": "warehouse_scan_to_gate_exit",
+    "authority": "SIMULATION_ONLY",
+    "scope": "ordinary dry boxed training freight",
+    "excluded": [
+      "FRESH_FRUIT",
+      "GLASS_BOTTLE",
+      "HAZMAT",
+      "UNKNOWN"
+    ],
+    "simulatedCheckOnly": true
+  },
+  "sec": {
+    "inspect": 19,
+    "inspectPiece": 2,
+    "recheck": 212,
+    "emptyLot": 8,
+    "supply": 105,
+    "buildBase": 24,
+    "buildPiece": 9,
+    "film": 100,
+    "gateCheck": 45,
+    "back": 45,
+    "prepare": 90,
+    "secure": 240,
+    "leave": 40,
+    "unload": 90,
+    "receipt": 180,
+    "unloadSetup": 300,
+    "receivingWait": [
+      120,
+      480,
+      60,
+      300,
+      540,
+      780,
+      120,
+      360
+    ]
+  },
+  "speed": {
+    "belt": 1000,
+    "feed": 750,
+    "agvLoaded": 1350,
+    "agvEmpty": 1650,
+    "forkLoaded": 1000,
+    "forkEmpty": 1400,
+    "forkDoor": 600,
+    "shift": 180,
+    "roller": 450,
+    "walk": 1200,
+    "forkInsert": 390
+  },
+  "cases": [
+    {
+      "id": "NORMAL",
+      "label": "正常班次"
+    },
+    {
+      "id": "MAINT",
+      "label": "码托检修",
+      "shutdown": [
+        900,
+        1800
+      ]
+    },
+    {
+      "id": "HOLD",
+      "label": "整票隔离",
+      "hold": "S003"
+    },
+    {
+      "id": "TRUCK",
+      "label": "车辆未到",
+      "absent": "T03"
+    },
+    {
+      "id": "ARRIVE",
+      "label": "晚到车辆",
+      "lateTruck": "T01",
+      "lateBy": 3000
+    },
+    {
+      "id": "SAFETY",
+      "label": "固定复核未通过",
+      "safety": "T04"
+    },
+    {
+      "id": "ROAD",
+      "label": "途中延误",
+      "delayTrip": "T01",
+      "extraTransit": 36000
+    },
+    {
+      "id": "AGE",
+      "label": "期初积压",
+      "carryOrder": "S001",
+      "carrySeconds": 172800
+    },
+    {
+      "id": "BILL",
+      "label": "结算口径练习",
+      "billTrip": "T01",
+      "billFreight": 600200,
+      "billQuote": 300000,
+      "billReported": 263000
+    }
+  ]
+}

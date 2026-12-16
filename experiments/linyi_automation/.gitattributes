@@ -1,0 +1,3 @@
+# LY-CARGO-FIT-1.2 pins both source files byte-for-byte, including their final newlines.
+line_review.py whitespace=-blank-at-eof
+rotary_review.py whitespace=-blank-at-eof

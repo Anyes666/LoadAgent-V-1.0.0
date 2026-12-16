@@ -1,0 +1,62 @@
+{
+  "version": "LY-CARGO-EVIDENCE-1.0",
+  "parent": "RUN_20261214_160935_fit",
+  "parent_sha256": "b1cb1b026a09d57a3220e09a255fbe24d3014ff9f867cedb9abc414c38afd2ba",
+  "mode": "DEVELOPMENT_INTERNAL_CHECKS_ONLY",
+  "scope": "Existing 2025 F01-F07 network subset plus F08 historical links. 2026 parent static model gauges only.",
+  "production": false,
+  "optimization": false,
+  "physical_release": false,
+  "inputs": {
+    "archive_network": 1769,
+    "profile_rows": 1399,
+    "model_nominal": 74,
+    "model_nominal_units": 133,
+    "model_conditioned": 44,
+    "model_gauges": 37
+  },
+  "mask": {
+    "fit_open_dates": [
+      "2025-07-01",
+      "2025-07-20"
+    ],
+    "masked_open_dates": [
+      "2025-07-21",
+      "2025-07-27"
+    ],
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "baseline": "OPENING_ONLY_DIAGNOSTIC",
+    "target": "recorded warehouse_in",
+    "shift": "[08:00,16:00) Asia/Shanghai",
+    "rank_p95": "nearest rank",
+    "visible_before": "2025-07-21T00:00:00+08:00"
+  },
+  "links": {
+    "release_timestamp": "F08 J",
+    "start_timestamp": "F01-F07 AP",
+    "middle_timestamp": "F01-F07 AO",
+    "end_after_s": 172800,
+    "match": "unique batch plus exact stop, raw labels",
+    "operational_penalty_calculation": false
+  },
+  "gauge": {
+    "inputs": [
+      "model_depth_mm",
+      "model_width_mm",
+      "model_height_mm",
+      "equivalent_count"
+    ],
+    "path": [
+      "ISSUE",
+      "ASSEMBLE",
+      "RECYCLE",
+      "FILM"
+    ],
+    "passes_if": "all covered child unit gauges pass all checks",
+    "carryover": "Keep coordinate mismatches and any additional failures. No end-to-end run."
+  }
+}

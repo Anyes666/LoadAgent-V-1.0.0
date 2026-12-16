@@ -1,0 +1,146 @@
+{
+  "version": "LY-WH-1.0",
+  "day": "2026-04-01",
+  "observation": "Asia/Shanghai",
+  "production": false,
+  "realRelease": false,
+  "optimization": false,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "fleet": "9.6米",
+  "parametersVersion": "LY-WH-OPS-1.1",
+  "scenarios": [
+    {
+      "id": "BASE",
+      "name": "标准情景",
+      "precision": true,
+      "forms": true,
+      "clock": 0,
+      "review": 2
+    },
+    {
+      "id": "LEGACY",
+      "name": "旧坐标准入",
+      "precision": false,
+      "forms": false,
+      "clock": 0,
+      "review": 2
+    },
+    {
+      "id": "BOX",
+      "name": "修正后仅普通托",
+      "precision": true,
+      "forms": false,
+      "clock": 0,
+      "review": 2
+    },
+    {
+      "id": "ONE",
+      "name": "单复核席",
+      "precision": true,
+      "forms": true,
+      "clock": 0,
+      "review": 1
+    },
+    {
+      "id": "C202",
+      "name": "入仓估计 202",
+      "precision": true,
+      "forms": true,
+      "clock": 1,
+      "review": 2
+    },
+    {
+      "id": "C303",
+      "name": "入仓估计 303",
+      "precision": true,
+      "forms": true,
+      "clock": 2,
+      "review": 2
+    }
+  ],
+  "params": {
+    "horizonS": 259200,
+    "maxS": 2592000,
+    "deadlineS": 172800,
+    "waveS": 7200,
+    "offers": 6,
+    "stockS": 28800,
+    "stock": {
+      "PALLET": 40,
+      "BAG": 16,
+      "DRUM": 16,
+      "LONG": 16,
+      "PANEL": 16,
+      "COIL": 16,
+      "ODD": 16
+    },
+    "stageCount": 14,
+    "stageEnvelopeMm": [6200, 2000, 2200],
+    "endClearanceMm": 150,
+    "palletLoadS": [82, 76, 72, 68, 62, 58, 52],
+    "holdMm3": 300000000000,
+    "pools": {
+      "RFID": 2,
+      "REVIEW": 2,
+      "STAGE": 14,
+      "BELT": 1,
+      "DWS": 1,
+      "CELL": 1,
+      "MAG": 1,
+      "ARM": 1,
+      "LIFT": 1,
+      "WRAP": 1,
+      "PAD": 1,
+      "AGV": 2,
+      "GANTRY": 2,
+      "TABLE": 2,
+      "TECH": 1,
+      "RIG": 1,
+      "SHUTTLE": 1,
+      "DOCK": 2,
+      "YARD": 1,
+      "PARK": 2,
+      "GATE": 1,
+      "FORK": 2,
+      "INSPECTOR": 1
+    },
+    "scanS": 8,
+    "reviewS": 212,
+    "magazineN": 8,
+    "magazineS": 14,
+    "responseS": 300,
+    "approachS": 1800,
+    "checkS": 45,
+    "backS": 45,
+    "prepareS": 90,
+    "secureS": 240,
+    "exitS": 40
+  },
+  "downstream": {
+    "setupS": 300,
+    "unloadPerUnitS": 90,
+    "receiptS": 180,
+    "roadUse": "AFTER_EXIT_RETROSPECTIVE_ONLY",
+    "promisedArrival": null,
+    "actualWaitS": null
+  },
+  "costs": {
+    "targetFen": 300000,
+    "operatorFenPerHourIllustration": 3600,
+    "assumedShiftS": 28800,
+    "operatorPools": [
+      "REVIEW",
+      "TECH",
+      "INSPECTOR"
+    ],
+    "quoteFen": null,
+    "reportedVehicleFen": null,
+    "actualWageFenPerHour": null,
+    "penaltyFen": null,
+    "scope": "EXPOSURES_AND_SCENARIO_BOUND_ONLY"
+  }
+}

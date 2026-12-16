@@ -1,0 +1,545 @@
+// Main.additionalClassCode · AnyLogic 8.9.10 PLE · millimetres, seconds, grams and fen.
+// Only the task selection order is fixed. No previously computed schedule is read.
+final int NEVER=100000000, CLOSE=28800;
+final String[] priority={"UNLOAD","RECEIPT","STOP_WAIT","ROAD","EXIT","SECURE","LOAD","PREPARE",
+    "BACK","CHECKIN","RETURN","TRANSFER","CART","RELEASE","FILM","ASSEMBLE","SUPPLY",
+    "CELL","FEED","REVIEW","DWS","ADMIT","REGISTER","TRAVEL_IN","BOOK"};
+com.fasterxml.jackson.databind.ObjectMapper jsonLA=new com.fasterxml.jackson.databind.ObjectMapper();
+com.fasterxml.jackson.databind.JsonNode configLA;
+int number(com.fasterxml.jackson.databind.JsonNode n,String k){return n.path(k).asInt();}
+int coord(com.fasterxml.jackson.databind.JsonNode n,String k,int j){return n.get(k).get(j).asInt();}
+String strLA(com.fasterxml.jackson.databind.JsonNode n,String k){return n.path(k).asText("");}
+int secsLA(int mm,int speed){return (Math.abs(mm)+speed-1)/speed;}
+String tripLA(int t){return "T0"+(t+1);}
+class TraceLA {
+    String id;
+    int at,x,y,z;
+    java.util.List<Object[]> all;
+    TraceLA(java.util.List<Object[]> all,String id,int at,int x,int y,int z){
+        this.all=all;this.id=id;this.at=at;this.x=x;this.y=y;this.z=z;
+    }
+    TraceLA leg(int duration,int xx,int yy,int zz,String what,String ref){
+        if(duration<0 || (duration==0 && (x!=xx||y!=yy||z!=zz)))throw new IllegalStateException("route "+id);
+        if(duration>0)all.add(new Object[]{id,at,at+duration,x,y,z,xx,yy,zz,what,ref});
+        at+=duration;x=xx;y=yy;z=zz;
+        return this;
+    }
+    TraceLA rest(int d,String op,String ref){return leg(d,x,y,z,op,ref);}
+    TraceLA along(int xx,int yy,int speed,String what,String ref){
+        if(xx!=x && yy!=y)throw new IllegalArgumentException(id+" diagonal");
+        return leg(secsLA(Math.abs(xx-x)+Math.abs(yy-y),speed),xx,yy,z,what,ref);
+    }
+}
+class AgentLA {
+    int unit,trip,bay,since,end=-1,slot=-1,loaded=0,waitSince,stageAt=-1;
+    String key,step,resource="",block="",detail="";
+    int queue=-1;
+    com.fasterxml.jackson.databind.JsonNode u,tr;
+    AgentLA(int unit,int trip){
+        this.unit=unit;this.trip=trip;tr=configLA.get("trips").get(trip);bay=number(tr,"bay");
+        if(unit>=0){
+            u=configLA.get("lots").get(unit);
+            key=strLA(u,"id");step="REGISTER";since=number(u,"at");
+        } else {
+            key=strLA(tr,"id");step="BOOK";since=number(tr,"call");
+        }
+        waitSince=since;
+    }
+    boolean ready(){return u.get("full").asBoolean();}
+    int px(){return coord(u,"place",0);}
+    int py(){return coord(u,"place",1);}
+    int rx(){return coord(u,"slot",0);}
+    int ry(){return coord(u,"slot",1);}
+    String incoming(){return ready()?key:key+"/tray";}
+}
+class SiteLA {
+    com.fasterxml.jackson.databind.JsonNode scenario,geom,sec,speed;
+    String code;
+    java.util.List<AgentLA> items=new java.util.ArrayList<>(),trucks=new java.util.ArrayList<>(),actors=new java.util.ArrayList<>();
+    java.util.List<Object[]> ops=new java.util.ArrayList<>(),legs=new java.util.ArrayList<>(),waits=new java.util.ArrayList<>(),
+        holds=new java.util.ArrayList<>(),balances=new java.util.ArrayList<>(),events=new java.util.ArrayList<>();
+    java.util.Map<String,AgentLA> resources=new java.util.TreeMap<>();
+    java.util.Map<String,Integer> opens=new java.util.TreeMap<>();
+    java.util.LinkedHashMap<String,Object> ledger=new java.util.LinkedHashMap<>();
+    int now=0,next=0,empty,entryAt=0,ended=0,cycles=0;
+    boolean closed=false,done=false;
+    java.util.List<AgentLA> receiving=new java.util.ArrayList<>();
+    java.util.List<java.util.List<AgentLA>> incomingLanes=new java.util.ArrayList<>();
+    int[] stable;
+    int isolated=0;
+    int settleAt=0,tailFree=0,spare=0;
+    String personAt="filmPost";
+    AgentLA coming=null;
+    int[] sorted,arrivals=new int[8],staged=new int[8],dock=new int[8],depart=new int[8],arriveTo=new int[8],handoff=new int[8];
+    SiteLA(com.fasterxml.jackson.databind.JsonNode scenario) {
+        this.scenario=scenario;code=strLA(scenario,"id");geom=configLA.get("geom");
+        sec=configLA.get("sec");speed=configLA.get("speed");
+        for(int[] row:new int[][]{arrivals,staged,dock,depart,arriveTo,handoff})java.util.Arrays.fill(row,-1);
+        sorted=new int[g("sortLimit")];java.util.Arrays.fill(sorted,-1);empty=s("emptyLot");
+        stable=new int[g("feederLanes")];
+        for(int j=0;j<stable.length;j++)incomingLanes.add(new java.util.ArrayList<>());
+        for(int j=0;j<configLA.get("trips").size();j++)trucks.add(new AgentLA(-1,j));
+        for(int j=0;j<configLA.get("lots").size();j++)items.add(new AgentLA(j,number(configLA.get("lots").get(j),"trip")));
+        actors.addAll(trucks);actors.addAll(items);
+        spare=g("sparePallets");balances.add(new Object[]{0,empty,"OPEN","",spare});
+    }
+    int g(String name){return number(geom,name);}
+    int s(String name){return number(sec,name);}
+    int v(String name){return number(speed,name);}
+    int xy(String k,int j){return coord(geom,k,j);}
+    int home(int bay,int axis){return geom.get("cartHome").get(bay).get(axis).asInt();}
+    boolean test(String k,String id){return id.equals(strLA(scenario,k));}
+    boolean beforeGate(AgentLA a){return !java.util.Set.of("ROAD","STOP_WAIT","UNLOAD","RECEIPT").contains(a.step);}
+    TraceLA route(String key,int at,int x,int y,int z){return new TraceLA(legs,key,at,x,y,z);}
+    int trayX(AgentLA a){return xy("preSort",0)+g("prePitch")*a.slot;}
+    int priorityOf(AgentLA a){return java.util.Arrays.asList(priority).indexOf(a.step);}
+    void need(boolean ok,String note){if(!ok)throw new IllegalStateException(code+" @"+now+" "+note);}
+    void wake(int t){if(t>now && t<next)next=t;}
+    String unavailable(String list){
+        if(list.isEmpty())return "";
+        for(String k:list.split(",")) if(resources.containsKey(k))return k;
+        return "";
+    }
+    void own(AgentLA a,String list){
+        if(list.isEmpty())return;
+        for(String k:list.split(",")){
+            need(!resources.containsKey(k),"occupied "+k);
+            resources.put(k,a);opens.put(k,now);
+        }
+    }
+    void free(AgentLA a,String list){
+        if(list.isEmpty())return;
+        for(String k:list.split(",")){
+            need(resources.get(k)==a,"release "+k);
+            int begin=opens.remove(k);
+            if(now>begin)holds.add(new Object[]{k,a.key,begin,now});
+            resources.remove(k);
+        }
+    }
+    void why(AgentLA a,String reason){
+        if(!reason.equals(a.block)){
+            if(!a.block.isEmpty() && now>a.waitSince)waits.add(new Object[]{a.key,a.step,a.waitSince,now,a.block});
+            a.block=reason;a.waitSince=now;
+        }
+    }
+    void change(AgentLA a,String step){
+        why(a,"");a.step=step;a.since=now;a.end=-1;a.detail="";a.resource="";
+    }
+    void mark(AgentLA a,String name){events.add(new Object[]{now,a.key,name,a.trip});}
+    void record(AgentLA a,int end,String tools,String tag){
+        need(end>=now,"time");
+        why(a,"");own(a,tools);a.resource=tools;a.detail=tag;
+        ops.add(new Object[]{a.key,a.step,now,end,tools,a.slot,a.trip,tag});
+        a.end=end;
+        if(end==now)finish(a);
+    }
+    boolean stopped(AgentLA a,String k){
+        why(a,k);return false;
+    }
+    boolean take(AgentLA a,String tools,int len,String tag){
+        String busy=unavailable(tools);
+        if(!busy.isEmpty())return stopped(a,busy);
+        record(a,now+len,tools,tag);return true;
+    }
+    boolean isAllReady(AgentLA a){
+        for(var idx:a.tr.get("units"))if(items.get(idx.asInt()).stageAt<0)return false;
+        return true;
+    }
+    String cartName(AgentLA a){return "C"+(a.bay+1);}
+    String hoistName(AgentLA a){return "F"+(a.bay+1);}
+    String driver(AgentLA a){return "P"+(a.bay+2);}
+    String yardName(AgentLA a){return "Y"+(a.bay+1);}
+    String door(AgentLA a){return "N"+(a.bay+6);}
+    void finish(AgentLA a){
+        free(a,a.resource);
+        int b=a.trip;
+        switch(a.step){
+            case "REGISTER":
+                if(test("hold",strLA(a.u,"order"))){
+                    need(isolated<2,"quarantine at capacity");
+                    own(a,"QUARANTINE"+isolated);
+                    route(a.incoming(),now,xy("quarantine",0)+(isolated++)*1800,xy("quarantine",1),0)
+                        .rest(CLOSE-now,"QUARANTINE",a.key);
+                    mark(a,"HOLD_WHOLE_TICKET");change(a,"ISOLATED");
+                }else{lineUp(a);change(a,"ADMIT");}
+                break;
+            case "ADMIT":change(a,"DWS");break;
+            case "WALK":
+                String target=a.detail;personAt=post(target);change(a,target);break;
+            case "DWS":change(a,a.u.path("review").asBoolean()?"REVIEW":"FEED");break;
+            case "REVIEW":mark(a,"RECHECKED");change(a,"FEED");break;
+            case "FEED":change(a,"CELL");break;
+            case "CELL":
+                sorted[a.slot]=-1;free(a,"S"+a.slot);
+                change(a,a.ready()?"RELEASE":empty==0?"SUPPLY":"ASSEMBLE");break;
+            case "SUPPLY":
+                empty+=s("emptyLot");spare-=s("emptyLot");balances.add(new Object[]{now,empty,"SUPPLY",a.key,spare});
+                change(a,"ASSEMBLE");break;
+            case "ASSEMBLE":change(a,"FILM");break;
+            case "FILM":change(a,"RELEASE");break;
+            case "RELEASE":change(a,"CART");break;
+            case "CART":change(a,"TRANSFER");break;
+            case "TRANSFER":
+                a.stageAt=now;mark(a,"STAGED");
+                if(isAllReady(a))staged[b]=now;
+                change(a,"RETURN");break;
+            case "RETURN":free(a,cartName(a));change(a,"CYCLE_DONE");break;
+            case "BOOK":change(a,"TRAVEL_IN");break;
+            case "TRAVEL_IN":
+                if(test("absent",a.key)){mark(a,"NO_VEHICLE");change(a,"NO_SHOW");}
+                else{arrivals[b]=now;mark(a,"AT_GATE");change(a,"CHECKIN");}
+                break;
+            case "CHECKIN":change(a,"BACK");break;
+            case "BACK":free(a,yardName(a));change(a,"PREPARE");break;
+            case "PREPARE":change(a,"LOAD");break;
+            case "LOAD":
+                AgentLA u=items.get(a.tr.get("units").get(a.loaded).asInt());
+                free(u,"B"+u.key);
+                mark(u,"ON_TRUCK");a.loaded++;
+                change(a,a.loaded==a.tr.get("units").size()?"SECURE":"LOAD");break;
+            case "SECURE":
+                if(test("safety",a.key)){mark(a,"SAFETY_HOLD");change(a,"LOCKED");}
+                else{mark(a,"SIM_CHECK_ONLY");change(a,"EXIT");}
+                break;
+            case "EXIT":free(a,door(a));depart[b]=now;mark(a,"EXITED");change(a,"ROAD");break;
+            case "ROAD":arriveTo[b]=now;mark(a,"DESTINATION");change(a,"STOP_WAIT");break;
+            case "STOP_WAIT":change(a,"UNLOAD");break;
+            case "UNLOAD":change(a,"RECEIPT");break;
+            case "RECEIPT":handoff[b]=now;mark(a,"HANDED_OVER");change(a,"DONE");break;
+            default:throw new IllegalStateException(a.step);
+        }
+    }
+    int queueX(int rank){return xy("receipt",0)+rank*g("queuePitch");}
+    int laneX(int lane){return xy("feeder",0)+lane*xy("feederPitch",0);}
+    int laneY(int offset){return xy("feeder",1)-offset*xy("feederPitch",1);}
+    void lineUp(AgentLA a){
+        int best=-1,depth=g("feederDepth");
+        for(int i=0;i<stable.length;i++){
+            int size=incomingLanes.get(i).size();
+            if(size<depth&&stable[i]<=now){best=i;depth=size;}
+        }
+        need(best>=0,"scan without a free physical slot");
+        incomingLanes.get(best).add(a);a.queue=best;
+        own(a,"Q"+best+"."+depth);
+        route(a.incoming(),now,laneX(best),laneY(depth),g("conveyor")).rest(1,"SCAN_SLOT",a.key);
+        stable[best]=now+1;
+    }
+    boolean admit(AgentLA a){
+        int k=a.queue;
+        var lane=incomingLanes.get(k);
+        if(lane.get(0)!=a)return stopped(a,"LANE_FIFO");
+        if(now<stable[k]){wake(stable[k]);return stopped(a,"INFEED_SETTLE");}
+        if(receiving.size()>=g("queueLimit"))return stopped(a,"INLET_FULL");
+        if(now<tailFree){wake(tailFree);return stopped(a,"TAIL_GAP");}
+        for(int i=0;i<lane.size();i++){
+            AgentLA u=lane.get(i);
+            free(u,"Q"+k+"."+i);
+            if(i>0){
+                own(u,"Q"+k+"."+(i-1));
+                route(u.incoming(),now,laneX(k),laneY(i),g("conveyor"))
+                    .leg(2,laneX(k),laneY(i-1),g("conveyor"),"STEP_UP",u.key);
+            }
+        }
+        lane.remove(0);stable[k]=now+2;
+        receiving.add(a);int destination=receiving.size();
+        int seconds=(g("queueLimit")-destination)*2;
+        TraceLA path=route(a.incoming(),now,laneX(k),laneY(0),g("conveyor"))
+            .leg(2,laneX(k),xy("receipt",1),g("conveyor"),"INFEED",a.key)
+            .along(queueX(g("queueLimit")),xy("receipt",1),v("belt"),"MERGE",a.key);
+        tailFree=path.at+2;
+        path.leg(seconds,queueX(destination),xy("receipt",1),g("conveyor"),"RECEIVE",a.key);
+        settleAt=Math.max(settleAt,path.at);
+        own(a,"I"+a.key);record(a,path.at,"","");return true;
+    }
+    void advanceBelt(AgentLA head){
+        for(int i=0;i<receiving.size();i++){
+            AgentLA u=receiving.get(i);
+            route(u.incoming(),now,queueX(i+1),xy("receipt",1),g("conveyor"))
+              .leg(2,queueX(i),xy("receipt",1),g("conveyor"),"INDEX",u.key);
+        }
+        receiving.remove(0);free(head,"I"+head.key);
+        tailFree=settleAt=now+2;
+    }
+    String post(String op){return op.equals("REVIEW")?"desk":op.equals("SUPPLY")?"supplyPost":"filmPost";}
+    boolean staffed(AgentLA a){
+        if(resources.containsKey("P1") || (coming!=null&&coming!=a))return stopped(a,"P1");
+        String target=post(a.step);
+        if(!personAt.equals(target)){
+            TraceLA p=route("P1",now,xy(personAt,0),xy(personAt,1),0);
+            if(p.y!=xy(target,1))p.along(g("walkX"),p.y,v("walk"),"WALK",a.key)
+                .along(g("walkX"),xy(target,1),v("walk"),"WALK",a.key);
+            p.along(xy(target,0),xy(target,1),v("walk"),"WALK",a.key);
+            String original=a.step;
+            coming=a;change(a,"WALK");record(a,p.at,"P1",original);return true;
+        }
+        coming=null;
+        if(a.step.equals("REVIEW"))return take(a,"P1,QA",s("recheck"),"RECOVERABLE");
+        if(a.step.equals("SUPPLY")){
+            if(spare<s("emptyLot"))return stopped(a,"NO_EMPTY_PALLETS");
+            int reserve=(g("sparePallets")-spare)/s("emptyLot");
+            int xx=new int[]{10750,14100,15600,17100}[reserve];
+            route("MAG"+reserve,now+s("supply")-12,xx,18500,g("conveyor"))
+                .leg(12,xy("pack",0),18500,g("conveyor"),"MAG_FILL",a.key);
+            return take(a,"P1,SUPPLY_RAIL",s("supply"),"");
+        }
+        record(a,film(a),"P1,FILM","");return true;
+    }
+    int feed(AgentLA a){
+        int x=xy("receipt",0),y=xy("receipt",1),z=g("conveyor");
+        TraceLA p=route(a.incoming(),now,x,y,z);
+        p.along(2200,y,v("belt"),"BELT",a.key).along(2200,12000,v("belt"),"BELT",a.key);
+        p.along(trayX(a),12000,v("belt"),"BELT",a.key).along(trayX(a),xy("preSort",1),v("belt"),"BELT",a.key);
+        return p.at;
+    }
+    int cell(AgentLA a){
+        TraceLA p=route(a.incoming(),now,trayX(a),xy("preSort",1),g("conveyor"));
+        int x=a.ready()?18700:xy("feed",0);
+        return p.along(p.x,16500,v("feed"),"SORT",a.key).along(x,16500,v("feed"),"SORT",a.key)
+            .along(x,xy("feed",1),v("feed"),"SORT",a.key).at;
+    }
+    int[] centerLA(AgentLA a,int index,boolean source){
+        int d=coord(a.u,"article",0),w=coord(a.u,"article",1),h=coord(a.u,"article",2);
+        int cols=1000/w,rows=1200/d;
+        return new int[]{xy(source?"feed":"pack",0)+(index%cols)*w-(cols-1)*w/2,
+            xy("pack",1)+(index/cols%rows)*d-(rows-1)*d/2,g("conveyor")+150+(index/(cols*rows))*h};
+    }
+    int pack(AgentLA a,int duration){
+        TraceLA p=route(a.key,now,xy("pack",0),18500,g("conveyor")+empty*150);
+        p.leg(5,p.x,xy("pack",1),p.z,"MAGAZINE",a.key)
+            .leg(3,p.x,p.y,g("conveyor"),"MAG_HEIGHT",a.key).rest(duration-8,"STACK",a.key);
+        int total=number(a.u,"pieces"),height=coord(a.u,"article",2);
+        TraceLA head=route("GRIP",now,xy("feed",0),xy("feed",1),2650);
+        for(int j=0;j<total;j++){
+            int[] src=centerLA(a,total-1-j,true),dst=centerLA(a,j,false);
+            int pick=now+s("buildBase")+s("buildPiece")*j;
+            String ident=a.key+"#"+j;
+            head.leg(pick-2-head.at,src[0],src[1],2580,"RESET",ident)
+                .leg(2,src[0],src[1],src[2]+height,"ENGAGE",ident);
+            TraceLA box=route(ident,pick,src[0],src[1],src[2]);
+            for(TraceLA part:new TraceLA[]{head,box}){
+                int dz=(part==head?height:0);
+                part.leg(1,src[0],src[1],2150+dz,"LIFT_CASE",ident)
+                    .leg(2,dst[0],dst[1],2150+dz,"CARRY_CASE",ident)
+                    .leg(1,dst[0],dst[1],dst[2]+dz,"SET_CASE",ident);
+            }
+            head.leg(1,head.x,head.y,2580,"OPEN_GRIP",ident);
+        }
+        head.leg(p.at-head.at,xy("feed",0),xy("feed",1),2650,"HOME_GRIP",a.key);
+        return p.at;
+    }
+    int film(AgentLA a){
+        TraceLA p=route(a.key,now,xy("pack",0),xy("pack",1),g("conveyor"));
+        return p.along(xy("wrap",0),xy("wrap",1),v("feed"),"ROLLER",a.key).rest(s("film"),"WRAP",a.key).at;
+    }
+    int releaseLA(AgentLA a){
+        TraceLA p=route(a.key,now,a.ready()?18700:xy("wrap",0),xy("wrap",1),g("conveyor"));
+        return p.along(xy("handoff",0),p.y,v("feed"),"OUTFEED",a.key)
+            .along(p.x,xy("handoff",1),v("feed"),"OUTFEED",a.key)
+            .leg(4,p.x,p.y,g("deck"),"LOWER_PAD",a.key).at;
+    }
+    int cart(AgentLA a){
+        int c=a.bay,hy=xy("main",1),x=xy("handoff",0),y=xy("handoff",1),turn=xy("shuttle",c);
+        String id=cartName(a);
+        TraceLA car=route(id,now,home(c,0),home(c,1),g("deck"));
+        car.along(car.x,hy,v("agvEmpty"),"FETCH",a.key).along(x,hy,v("agvEmpty"),"FETCH",a.key)
+            .along(x,y,v("agvEmpty"),"FETCH",a.key);
+        TraceLA box=route(a.key,car.at,x,y,g("deck"));
+        for(TraceLA p:new TraceLA[]{box,car}) {
+            p.leg(3,x,y,g("cartLift"),"AGV_PICK",id).along(x,hy,v("agvLoaded"),"CARRY",id)
+             .along(xy("main",0)-1600,hy,v("agvLoaded"),"CARRY",id)
+             .along(xy("main",0)+1600,hy,v("agvLoaded"),"WEST_X",id)
+             .along(turn,hy,v("agvLoaded"),"CARRY",id).along(turn,a.ry(),v("agvLoaded"),"CARRY",id)
+             .leg(3,turn,a.ry(),g("deck"),"AGV_DROP",id);
+        }
+        return box.at;
+    }
+    int transfer(AgentLA a){
+        TraceLA box=route(a.key,now,xy("shuttle",a.bay),a.ry(),g("deck"));
+        return box.along(a.rx(),box.y,v("roller"),"BUFFER_IN",a.key).at;
+    }
+    int back(AgentLA a){
+        int c=a.bay,hy=xy("main",1);
+        TraceLA p=route(cartName(a),now,xy("shuttle",c),a.ry(),g("deck"));
+        return p.along(p.x,hy,v("agvEmpty"),"EMPTY",a.key)
+            .along(xy("main",0)+1600,hy,v("agvEmpty"),"EMPTY",a.key)
+            .along(xy("main",0)-1600,hy,v("agvEmpty"),"WEST_X_BACK",a.key)
+            .along(home(c,0),hy,v("agvEmpty"),"EMPTY",a.key)
+            .along(home(c,0),home(c,1),v("agvEmpty"),"PARK",a.key).at;
+    }
+    int hoist(AgentLA t,AgentLA a){
+        int x=xy("dock",t.bay),y=a.ry(),h=g("forkLift");
+        String id=hoistName(t);
+        TraceLA fork=route(id,now,x,g("homeY"),0);
+        int safeY=y+g("forkReach"),gap=g("insertClearance");
+        fork.along(x,safeY,v("forkEmpty"),"FORK_FETCH",a.key).leg(3,x,safeY,g("deck")-gap,"ALIGN",a.key);
+        TraceLA box=route(a.key,fork.at,a.rx(),y,g("deck"));
+        box.along(x,y,v("roller"),"BUFFER_OUT",a.key);
+        fork.rest(box.at-fork.at,"RECEIVE",a.key).along(x,y,v("forkInsert"),"INSERT",a.key)
+            .leg(1,x,y,g("deck"),"CONTACT",a.key);
+        box.rest(fork.at-box.at,"LIFT_TABLE",a.key);
+        for(TraceLA p:new TraceLA[]{box,fork}) {
+            p.leg(3,x,y,h,"FORK_PICK",id).along(x,g("homeY"),v("forkLoaded"),"FORK_CARRY",id)
+                .along(a.px(),p.y,v("shift"),"SIDE_SHIFT",id)
+                .along(a.px(),a.py(),v("forkDoor"),"INSIDE",id)
+                .leg(4,a.px(),a.py(),0,"FORK_SET",id);
+        }
+        return fork.leg(1,fork.x,fork.y,-gap,"DISENGAGE",a.key)
+            .along(fork.x,g("homeY"),v("forkDoor"),"CLEAR_DOOR",a.key)
+            .along(x,g("homeY"),v("shift"),"CENTER",a.key).leg(1,x,g("homeY"),0,"FORK_HOME",a.key).at;
+    }
+    int marshal(AgentLA a,boolean out){
+        int start=out?0:g("waitingY"),finalY=out?g("gateY"):0,dt=s(out?"leave":"back");
+        int x=xy("dock",a.bay);
+        TraceLA truck=route(a.key,now,x,start,0);
+        truck.leg(dt,x,finalY,0,out?"EXIT":"BACK",a.key);
+        if(out)for(var i:a.tr.get("units")){
+            AgentLA u=items.get(i.asInt());
+            route(u.key,now,u.px(),u.py(),0).leg(dt,u.px(),u.py()+finalY,0,"ON_BOARD",a.key);
+        }
+        return truck.at;
+    }
+    boolean tryStart(AgentLA a){
+        String tool="",busy;
+        int idx=a.trip,n=a.unit<0?0:number(a.u,"pieces"),c=a.bay;
+        switch(a.step){
+            case "REGISTER":return take(a,"",0,"");
+            case "ADMIT":return admit(a);
+            case "DWS":
+                if(receiving.get(0)!=a)return stopped(a,"RECEIVING_FIFO");
+                if(now<settleAt){wake(settleAt);return stopped(a,"BELT_INDEX");}
+                if(now<entryAt){wake(entryAt);return stopped(a,"ENTRY_GAP");}
+                if(resources.containsKey("DWS"))return stopped(a,"DWS");
+                int slot=-1;
+                for(int j=0;j<sorted.length;j++)if(sorted[j]<0){slot=j;break;}
+                if(slot<0)return stopped(a,"SORT_FULL");
+                advanceBelt(a);
+                a.slot=slot;sorted[slot]=a.unit;own(a,"DWS,S"+slot);
+                record(a,now+2+s("inspect")+s("inspectPiece")*n,"","");return true;
+            case "REVIEW":case "SUPPLY":case "FILM":return staffed(a);
+            case "FEED":
+                free(a,"DWS");entryAt=now+4;record(a,feed(a),"","");return true;
+            case "CELL":
+                if(resources.containsKey("CELL"))return stopped(a,"CELL");
+                own(a,"CELL");record(a,cell(a),"",a.ready()?"BYPASS":"LOOSE");return true;
+            case "ASSEMBLE":
+                int duration=s("buildBase")+n*s("buildPiece");
+                if(scenario.has("shutdown") && now<coord(scenario,"shutdown",1)
+                  && now+duration>coord(scenario,"shutdown",0)){
+                    wake(coord(scenario,"shutdown",1));return stopped(a,"MAINTENANCE");
+                }
+                need(empty>0,"empty");
+                empty--;balances.add(new Object[]{now,empty,"ISSUE",a.key,spare});
+                record(a,pack(a,duration),"ARM","");return true;
+            case "RELEASE":
+                if(resources.containsKey("PAD"))return stopped(a,"PAD");
+                own(a,"PAD");record(a,releaseLA(a),"","");return true;
+            case "CART":
+                tool=c==0?"TRUNK":"TRUNK,EAST_X";
+                busy=unavailable(cartName(a)+","+tool);
+                if(!busy.isEmpty())return stopped(a,busy);
+                own(a,cartName(a)+",B"+a.key);
+                record(a,cart(a),tool,cartName(a));return true;
+            case "TRANSFER":return takeTransfer(a);
+            case "RETURN":
+                tool=c==0?"TRUNK":"TRUNK,EAST_X";
+                busy=unavailable(tool);
+                if(!busy.isEmpty())return stopped(a,busy);
+                record(a,back(a),tool,cartName(a));return true;
+            case "BOOK":
+                for(var j:a.tr.get("units"))if(items.get(j.asInt()).step.equals("ISOLATED")){
+                    mark(a,"PLAN_HOLD");change(a,"PLAN_HOLD");return true;
+                }
+                return take(a,"",number(a.tr,"confirm")-now,strLA(a.tr,"source"));
+            case "TRAVEL_IN":return take(a,"",number(a.tr,"gate")-now+
+                (test("lateTruck",a.key)?number(scenario,"lateBy"):0),"");
+            case "CHECKIN":
+                if(resources.containsKey(yardName(a)))return stopped(a,yardName(a));
+                route(a.key,now,xy("dock",c),g("inboundY"),0)
+                   .leg(s("gateCheck"),xy("dock",c),g("waitingY"),0,"GATE_CHECK",a.key);
+                own(a,yardName(a));record(a,now+s("gateCheck"),"","");return true;
+            case "BACK":
+                if(!isAllReady(a))return stopped(a,"AWAIT_FULL_BATCH");
+                if(resources.containsKey(door(a)))return stopped(a,door(a));
+                own(a,door(a));dock[idx]=now;
+                record(a,marshal(a,false),"",door(a));return true;
+            case "PREPARE":return take(a,driver(a),s("prepare"),door(a));
+            case "LOAD":
+                AgentLA u=items.get(a.tr.get("units").get(a.loaded).asInt());
+                tool=driver(a)+","+hoistName(a)+(c==0&&u.ry()+g("forkReach")+2600>xy("main",1)-1500?",EAST_X":"");
+                busy=unavailable(tool);
+                if(!busy.isEmpty())return stopped(a,busy);
+                need(resources.get("B"+u.key)==u,"staging custody");
+                record(a,hoist(a,u),tool,u.key);return true;
+            case "SECURE":return take(a,driver(a),s("secure"),door(a));
+            case "EXIT":record(a,marshal(a,true),"",door(a));return true;
+            case "ROAD":
+                return take(a,"",number(a.tr,"drive")+(test("delayTrip",a.key)?number(scenario,"extraTransit"):0),"");
+            case "STOP_WAIT":
+                return take(a,"",Math.max(0,number(a.tr,"appointment")-now)+coord(sec,"receivingWait",idx),"");
+            case "UNLOAD":return take(a,"",s("unloadSetup")+s("unload")*a.loaded,"");
+            case "RECEIPT":return take(a,"",s("receipt"),"");
+            default:throw new IllegalStateException(a.step);
+        }
+    }
+    boolean takeTransfer(AgentLA a){
+        free(a,"PAD,CELL");record(a,transfer(a),"ROLLER"+a.bay,cartName(a));return true;
+    }
+    void step(int time){
+        now=time;next=NEVER;cycles++;
+        need(cycles<6000,"cycle limit");
+        for(AgentLA a:actors)if(a.end==now)finish(a);
+        if(now==CLOSE){
+            for(AgentLA a:actors)if(beforeGate(a)){
+                need(a.end<0,"operation crossing end of shift");
+                why(a,"");
+            }
+            for(String k:resources.keySet())holds.add(new Object[]{k,resources.get(k).key,opens.get(k),now});
+            closed=true;
+        }
+        if(!closed)wake(CLOSE);
+        int guard=0;
+        while(true){
+            need(++guard<400,"simultaneous loop");
+            java.util.ArrayList<AgentLA> list=new java.util.ArrayList<>();
+            for(AgentLA a:actors)if(a.end<0 && a.since<=now && priorityOf(a)>=0 && !(closed&&beforeGate(a)))list.add(a);
+            list.sort((x,y)->{
+                int d=priorityOf(x)-priorityOf(y);
+                if(d!=0)return d;
+                if(x.since!=y.since)return x.since-y.since;
+                return x.key.compareTo(y.key);
+            });
+            boolean progress=false;
+            for(AgentLA a:list)if(tryStart(a)){progress=true;break;}
+            if(!progress)break;
+        }
+        for(AgentLA a:actors){
+            if(!closed||!beforeGate(a)){wake(a.since);wake(a.end);}
+        }
+        if(next==NEVER){need(closed,"premature");done=true;ended=now;finalizeLA();}
+    }
+    void finalizeLA(){
+        java.util.List<Object[]> tickets=new java.util.ArrayList<>(),journeys=new java.util.ArrayList<>();
+        for(var o:configLA.get("orders")){
+            String id=strLA(o,"id");int idx=Integer.parseInt(strLA(o,"trip").substring(1))-1;
+            int scan=number(o,"scan")-(test("carryOrder",id)?number(scenario,"carrySeconds"):0);
+            int d=depart[idx],h=handoff[idx],due=number(trucks.get(idx).tr,"deadline");
+            String state=h>=0?"HANDED":test("hold",id)?"ISOLATED":
+              trucks.get(idx).step.equals("LOCKED")?"SAFETY_HOLD":
+              trucks.get(idx).step.equals("NO_SHOW")?"NO_VEHICLE":"PENDING";
+            boolean late=(d>=0?d:CLOSE)-scan>number(configLA.get("rules"),"timeout");
+            tickets.add(new Object[]{id,idx,scan,d,h,due,late,h<0?null:Math.max(0,h-due),state});
+        }
+        for(AgentLA t:trucks){
+            int i=t.trip;
+            boolean mock=test("billTrip",t.key);
+            Integer diff=mock?Integer.valueOf(number(scenario,"billFreight")-number(scenario,"billQuote")):null;
+            Integer reported=mock?Integer.valueOf(number(scenario,"billReported")):null;
+            journeys.add(new Object[]{t.key,arrivals[i],staged[i],dock[i],depart[i],arriveTo[i],handoff[i],t.loaded,
+                t.step,diff,reported,false});
+        }
+        ledger.put("id",code);ledger.put("ops",ops);ledger.put("legs",legs);ledger.put("holds",holds);
+        ledger.put("waits",waits);ledger.put("events",events);ledger.put("stock",balances);
+        ledger.put("tickets",tickets);ledger.put("trips",journeys);ledger.put("ends",ended);
+        ledger.put("cut",CLOSE);ledger.put("release",false);
+    }
+}

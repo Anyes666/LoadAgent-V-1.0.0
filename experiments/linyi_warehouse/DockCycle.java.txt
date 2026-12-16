@@ -1,0 +1,38 @@
+// Append to precision.source(). Only the stationary truck's LOAD operation is exercised.
+public static void main(String[] args) throws Exception {
+    new DockCycle().cycles(args);
+}
+
+void cycles(String[] args) throws Exception {
+    var teaching = jsonLA.readTree(new java.io.File(args[0]));
+    if (!strLA(teaching, "source").equals("SYNTHETIC_TRAINING") ||
+            teaching.path("optimization").asBoolean(true) ||
+            teaching.path("production").asBoolean(true) ||
+            teaching.path("realRelease").asBoolean(true))
+        throw new IllegalArgumentException("synthetic teaching fixture required");
+    var samples = jsonLA.readTree(new java.io.File(args[1]));
+    try (var out = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of(args[2]),
+            java.nio.charset.StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.CREATE_NEW)) {
+        for (var sample : samples) {
+            var cfg = jsonLA.createObjectNode();
+            for (String name : new String[]{"geom", "sec", "speed"}) cfg.set(name, teaching.get(name));
+            cfg.putArray("trips").add(sample.get("trip"));
+            cfg.putArray("lots").add(sample.get("lot"));
+            configLA = cfg;
+            var site = new SiteLA(teaching.get("cases").get(0));
+            var unit = site.items.get(0);
+            var truck = site.trucks.get(0);
+            site.change(truck, "LOAD");
+            int end = site.hoist(truck, unit);
+            site.record(truck, end, "", unit.key);
+            var row = jsonLA.createObjectNode();
+            row.set("sample", sample);
+            row.put("duration_s", end-site.now);
+            row.set("legs", jsonLA.valueToTree(site.legs));
+            row.set("ops", jsonLA.valueToTree(site.ops));
+            row.set("couplings", jsonLA.valueToTree(site.couplings));
+            out.write(jsonLA.writeValueAsString(row));
+            out.newLine();
+        }
+    }
+}

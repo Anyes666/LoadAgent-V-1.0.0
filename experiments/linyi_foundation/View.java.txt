@@ -1,0 +1,350 @@
+// View of the native event clock. Camera coordinates are AnyLogic points (10 per metre).
+final com.anylogic.engine.presentation.ShapeDrawMode drawModeLA=com.anylogic.engine.presentation.ShapeDrawMode.SHAPE_DRAW_3D;
+com.anylogic.engine.presentation.ShapeRectangle solidLA(double x,double y,double z,double w,double d,double h,int color){
+    return new com.anylogic.engine.presentation.ShapeRectangle(drawModeLA,true,
+        (x-w/2)/100.,(y-d/2)/100.,z/100.,0,null,new java.awt.Color(color),
+        w/100.,d/100.,h/100.,0,com.anylogic.engine.presentation.LineStyle.LINE_STYLE_SOLID);
+}
+class MeshLA {
+    com.anylogic.engine.presentation.ShapeGroup group;
+    boolean on=false;
+    double x0=0,y0=0,z0=0;
+    MeshLA(){
+        group=new com.anylogic.engine.presentation.ShapeGroup(Main.this,drawModeLA,true,0,0,0,0);
+        group.setVisible(false);getPresentationShape().add(group);
+    }
+    MeshLA b(int x,int y,int z,int w,int d,int h,int color){group.add(solidLA(x,y,z,w,d,h,color));return this;}
+    void off(){if(on)group.setVisible(false);on=false;}
+    void set(double x,double y,double z){
+        if(!on){group.setVisible(true);on=true;}
+        if(x!=x0 || y!=y0 || z!=z0){group.setPos(x/100.,y/100.,z/100.);x0=x;y0=y;z0=z;}
+    }
+    void put(double[] p){if(p==null)off();else set(p[0],p[1],p[2]);}
+    double[] pos(){return new double[]{100*group.getX(),100*group.getY(),100*group.getZ()};}
+}
+class VisualLA {
+    SiteLA site;
+    java.util.Map<String,java.util.List<Object[]>> tracks=new java.util.HashMap<>();
+    java.util.Map<String,MeshLA> mesh=new java.util.LinkedHashMap<>();
+    java.util.Map<String,java.util.Map<String,int[]>> timing=new java.util.HashMap<>();
+    int traces=0,acts=0;
+    java.util.List<Object[]> contacts=new java.util.ArrayList<>(),frames=new java.util.ArrayList<>();
+    VisualLA(SiteLA w){site=w;}
+    MeshLA add(String name){MeshLA job=new MeshLA();mesh.put(name,job);return job;}
+    void index(){
+        while(traces<site.legs.size()){
+            Object[] p=site.legs.get(traces++);
+            tracks.computeIfAbsent((String)p[0],k->new java.util.ArrayList<>()).add(p);
+        }
+        while(acts<site.ops.size()){
+            Object[] a=site.ops.get(acts++);
+            timing.computeIfAbsent((String)a[0],k->new java.util.HashMap<>()).put((String)a[1],new int[]{(int)a[2],(int)a[3]});
+        }
+    }
+    int instant(String id,String step,int end){
+        var byName=timing.get(id);
+        if(byName==null || byName.get(step)==null)return NEVER;
+        return byName.get(step)[end];
+    }
+    Object[] leg(String k,double t){
+        var path=tracks.get(k);if(path==null||path.isEmpty())return null;
+        int lo=-1,hi=path.size();
+        while(hi-lo>1){int m=(lo+hi)/2;if((int)path.get(m)[1]<=t)lo=m;else hi=m;}
+        return lo<0?null:path.get(lo);
+    }
+    double[] at(String id,double t,double... base){
+        var p=leg(id,t);
+        if(p==null)return base.length==3?base:null;
+        double f=Math.min(1.0,(t-(int)p[1])/((int)p[2]-(int)p[1]));
+        double[] result=new double[3];
+        for(int k=0;k<3;k++)result[k]=(int)p[3+k]+((int)p[6+k]-(int)p[3+k])*f;
+        return result;
+    }
+    void create() throws Exception{
+        for(var a:jsonLA.readTree(/*BUILDING_INPUT*/)){
+            getPresentationShape().add(solidLA(a.get(0).asInt(),a.get(1).asInt(),a.get(2).asInt(),
+                a.get(3).asInt(),a.get(4).asInt(),a.get(5).asInt(),a.get(6).asInt()));
+        }
+        for(var a:site.items){
+            int color=a.bay==0?0xe6aa5a:0xce8944;
+            add(a.key).b(0,0,115,1000,1200,35,0xcb945b).b(0,0,0,1000,1200,20,0x8e582b)
+                .b(-436,0,20,128,1200,95,0xab784d).b(0,0,20,96,1200,95,0xab784d)
+                .b(436,0,20,128,1200,95,0xab784d);
+            if(!a.ready())add(a.incoming()).b(0,0,0,1040,1240,150,0x7893a2);
+            int d=coord(a.u,"article",0),w=coord(a.u,"article",1),h=coord(a.u,"article",2);
+            for(int j=0;j<number(a.u,"pieces");j++)add(a.key+"#"+j).b(0,0,0,w-4,d-4,h,color)
+                .b(0,0,h-4,36,d-3,5,0xf2d9a8);
+            add("TAG"+a.key).b(0,601,230,236,12,174,0xfcfaf0).b(0,610,268,181,6,54,0x214257);
+        }
+        for(int i=0;i<8;i++)add("PLT"+i).b(0,0,0,1000,1200,137,0xc39152);
+        for(int i=0;i<4;i++){
+            var mag=add("MAG"+i);
+            for(int j=0;j<8;j++)mag.b(0,0,150*j,1000,1200,136,0xaa7849);
+        }
+        for(int b=0;b<2;b++){
+            int side=b+1;
+            add("C"+side+"body").b(0,0,50,750,1240,115,0x008c89)
+                .b(0,590,82,660,90,80,0x74f3cb).b(-327,0,0,110,840,121,0x152e40).b(327,0,0,110,840,121,0x152e40);
+            add("C"+side).b(0,0,-42,760,980,42,0x247a80).b(0,0,-173,490,550,136,0x17384a);
+            var f=add("F"+side+"body");
+            f.b(0,1610,210,1260,1790,560,0xf5a623).b(0,2110,688,1280,810,438,0xc57a13)
+             .b(0,1720,798,570,490,748,0x17384a).b(0,1480,2110,1400,1460,110,0xf8b643)
+             .b(0,1730,2220,524,140,110,0x2e5264).b(0,1410,1030,390,365,488,0x15616d)
+             .b(0,1410,1520,275,275,265,0xe7b683).b(0,1410,1730,348,348,100,0xffbd36);
+            for(int sign:new int[]{-1,1}){
+                f.b(sign*615,1040,12,235,510,535,0x152a39).b(sign*615,2200,12,235,485,485,0x152a39)
+                 .b(sign*500,732,90,147,145,2190,0x324b58).b(sign*553,2070,1010,90,98,1130,0x233e4e);
+            }
+            add("F"+side).b(-230,44,67,125,1132,48,0x536470).b(230,44,67,125,1132,48,0x536470)
+                .b(0,639,66,790,78,728,0x304152);
+            add("R"+side).b(0,-560,-44,1030,72,44,0x608695).b(0,560,-44,1030,72,44,0x608695);
+            add("TABLE"+side).b(0,0,-62,1040,1210,62,0x50818e);
+        }
+        for(var t:site.trucks){
+            int l=coord(t.tr,"box",0),w=coord(t.tr,"box",1);
+            int c=t.bay==0?0x087b83:0x2e6791;
+            var truck=add(t.key);
+            truck.b(0,-l/2,-200,w,l,200,0x7894a6).b(0,-l,-90,w,119,1880,0xccd5de)
+                .b(0,-l-1450,-590,2320,2540,2650,c).b(0,-l-2740,750,2150,80,932,0x254357)
+                .b(0,-l-1450,2040,2300,2440,126,0xf2f6f9).b(0,-l-2760,-220,2260,90,180,0x324254);
+            for(int sign:new int[]{-1,1}){
+                truck.b(sign*(w/2+41),-l/2,0,82,l,432,0xd9e3e8).b(sign*(w/2+41),-l/2,430,90,l,100,c)
+                     .b(sign*1010,-l-1350,-1100,350,940,935,0x243541);
+                for(int k:new int[]{1300,2480})truck.b(sign*1020,-k,-1100,320,965,958,0x233642);
+            }
+        }
+        add("P1").b(0,0,717,471,355,627,0xeab331).b(0,0,1318,305,307,303,0xc89265)
+            .b(0,0,1600,378,370,120,0xfada50).b(-120,0,0,198,271,730,0x2a4a63).b(120,0,0,198,271,730,0x2a4a63);
+        add("GRIP").b(0,0,0,218,190,101,0xe6701d).b(0,0,90,122,104,2470,0x334e64);
+        add("BRIDGE").b(0,0,0,420,2620,160,0xf5ac31);
+        add("FILM").b(0,0,0,280,205,335,0xeaf5fa);
+        add("PAD").b(-448,0,-64,86,1460,64,0x438f90).b(448,0,-64,86,1460,64,0x438f90);
+    }
+    void showLot(AgentLA a,double t){
+        boolean gone=t>=instant(tripLA(a.trip),"EXIT",1);
+        int pieces=number(a.u,"pieces");
+        double[] pallet=gone?null:at(a.key,t);
+        double[] tray=(a.ready()||gone||t>=instant(a.key,"ASSEMBLE",1))?null:at(a.incoming(),t);
+        mesh.get(a.key).put(pallet);
+        if(!a.ready())mesh.get(a.incoming()).put(tray);
+        MeshLA tag=mesh.get("TAG"+a.key);
+        if(pallet!=null&&(a.ready()||t>=instant(a.key,"FILM",1)))tag.put(pallet);else tag.off();
+        if(gone || (pallet==null&&tray==null)){
+            for(int j=0;j<pieces;j++)mesh.get(a.key+"#"+j).off();
+            return;
+        }
+        for(int j=0;j<pieces;j++){
+            String k=a.key+"#"+j;
+            var move=leg(k,t);
+            if(move!=null && t<(int)move[2])mesh.get(k).put(at(k,t));
+            else {
+                boolean loose=!a.ready() && move==null;
+                double[] base=loose?tray:pallet;
+                if(base==null){mesh.get(k).off();continue;}
+                int[] pos=site.centerLA(a,loose?pieces-1-j:j,loose);
+                mesh.get(k).set(base[0]+pos[0]-site.xy(loose?"feed":"pack",0),
+                     base[1]+pos[1]-site.xy("pack",1),base[2]+pos[2]-site.g("conveyor"));
+            }
+        }
+    }
+    void machinery(double t){
+        for(int i=0;i<2;i++){
+            String c="C"+(i+1),f="F"+(i+1);
+            double[] car=at(c,t,site.home(i,0),site.home(i,1),site.g("deck"));
+            mesh.get(c).put(car);mesh.get(c+"body").set(car[0],car[1],0);
+            double[] fork=at(f,t,site.xy("dock",i),site.g("homeY"),0);
+            mesh.get(f).put(fork);mesh.get(f+"body").set(site.xy("dock",i),fork[1],0);
+            mesh.get("R"+(i+1)).off();
+            mesh.get("TABLE"+(i+1)).off();
+        }
+        for(var a:site.items){
+            Object[] p=leg(a.key,t);
+            if(p==null||t>=(int)p[2])continue;
+            if("BUFFER_IN".equals(p[9]))mesh.get("R"+(a.bay+1)).put(at(a.key,t));
+            if("BUFFER_OUT".equals(p[9])||"LIFT_TABLE".equals(p[9]))mesh.get("TABLE"+(a.bay+1)).put(at(a.key,t));
+        }
+        for(var tr:site.trucks){
+            var p=at(tr.key,t);
+            mesh.get(tr.key).put(t>=instant(tr.key,"EXIT",1)?null:p);
+        }
+        mesh.get("P1").put(at("P1",t,16200,23800,0));
+        int count=8,loads=0;
+        for(var a:site.balances)if((int)a[0]<=t){count=(int)a[1];if("SUPPLY".equals(a[2]))loads++;}
+        for(int j=0;j<8;j++){
+            var pallet=mesh.get("PLT"+j);
+            if(j>=count)pallet.off();else pallet.set(12500,18500,460+150*j);
+        }
+        for(int k=0;k<4;k++){
+            var mag=mesh.get("MAG"+k);
+            if(k<loads)mag.off();else mag.put(at("MAG"+k,t,new int[]{10750,14100,15600,17100}[k],18500,460));
+        }
+        var grip=at("GRIP",t,9000,20800,2650);
+        mesh.get("GRIP").put(grip);mesh.get("BRIDGE").set(grip[0],20810,3440);
+        double pad=220,film=460;
+        for(var a:site.items){
+            var move=leg(a.key,t);if(move==null)continue;
+            if("LOWER_PAD".equals(move[9])&&t<(int)move[2])pad=at(a.key,t)[2];
+            if("OUTFEED".equals(move[9])&&t<(int)move[2])pad=site.g("conveyor");
+            if("WRAP".equals(move[9])&&t<(int)move[2])film+=Math.abs(Math.sin(t/11))*765;
+        }
+        mesh.get("FILM").set(16200,21750,film);mesh.get("PAD").set(20000,22250,pad);
+    }
+    void draw(double t){
+        index();machinery(t);
+        for(var a:site.items)showLot(a,t);
+    }
+    // Read the actual AnyLogic groups. Horizontal origin is the load centre.
+    // The fork and the inside of the upper board are both 115 mm above the pallet origin.
+    void checkPair(String cargo,String device,double t,int offset,String phase){
+        MeshLA box=mesh.get(cargo),carrier=mesh.get(device);
+        site.need(box.on&&carrier.on,"missing drawn object "+cargo+" "+device);
+        double[] p=box.pos(),q=carrier.pos();
+        double gap=Math.max(Math.abs(p[0]-q[0]),Math.max(Math.abs(p[1]-q[1]),Math.abs(p[2]+offset-q[2])));
+        site.need(gap<0.001,"detached "+cargo+" "+device+" "+t+" "+gap);
+        contacts.add(new Object[]{t,cargo,device,phase,p,q,offset,gap});
+    }
+    void inspect(AgentLA a,double t){
+        Object[] p=leg(a.key,t);
+        if(p!=null&&t<(int)p[2]){
+            String tool=(String)p[10],name=(String)p[9];
+            if(tool.matches("[CF][12]"))checkPair(a.key,tool,t,0,name);
+            if(name.equals("LIFT_TABLE")||name.equals("BUFFER_OUT"))checkPair(a.key,"TABLE"+(a.bay+1),t,0,name);
+            if(name.equals("BUFFER_IN"))checkPair(a.key,"R"+(a.bay+1),t,0,name);
+            if(name.equals("LOWER_PAD"))checkPair(a.key,"PAD",t,0,name);
+        }
+    }
+    void checkGrip(double t){
+        Object[] grip=leg("GRIP",t);
+        if(grip==null||t>=(int)grip[2])return;
+        String tag=grip[9].toString(),k=grip[10].toString();
+        if(tag.endsWith("_CASE")){
+            int pos=k.indexOf("#");
+            for(var a:site.items)if(a.key.equals(k.substring(0,pos))){
+                checkPair(k,"GRIP",t,coord(a.u,"article",2),tag);return;
+            }
+            site.need(false,"unmapped case "+k);
+        }
+    }
+    void observe(double t){
+        int n=contacts.size();
+        for(var a:site.items)inspect(a,t);
+        checkGrip(t);
+        frames.add(new Object[]{t,site.ops.size(),contacts.size()-n});
+    }
+    void probe(){
+        // Post-run, normal case only. This has no effect on the event calendar.
+        for(var a:site.items){
+            for(var p:tracks.get(a.key)){
+                String ref=p[10].toString(),tag=p[9].toString();
+                if(!ref.matches("[CF][12]")&&!tag.equals("LOWER_PAD")&&!tag.startsWith("BUFFER_")&&!tag.equals("LIFT_TABLE"))continue;
+                for(double f:new double[]{0,0.5,0.9999}){
+                    double t=(int)p[1]+((int)p[2]-(int)p[1])*f;
+                    machinery(t);showLot(a,t);inspect(a,t);
+                }
+            }
+            if(!a.ready())for(int j=0;j<number(a.u,"pieces");j++){
+                for(var p:tracks.get(a.key+"#"+j))for(double f:new double[]{0,0.5,0.9999}){
+                    double t=(int)p[1]+((int)p[2]-(int)p[1])*f;
+                    machinery(t);showLot(a,t);checkGrip(t);
+                }
+            }
+        }
+    }
+    String current(String key,double t){
+        if(key.equals("P1"))for(var op:site.ops){
+            if((int)op[2]<=t&&t<(int)op[3]&&op[4].toString().startsWith("P1,")){
+                if(op[1].equals("REVIEW"))return "复测中";
+                if(op[1].equals("SUPPLY"))return "补托中";
+                if(op[1].equals("FILM"))return "缠膜中";
+            }
+        }
+        Object[] p=leg(key,t);
+        if(key.startsWith("C")&&p!=null&&t>=(int)p[2]&&"AGV_DROP".equals(p[9])){
+            for(var op:site.ops)if(op[1].equals("TRANSFER")&&key.equals(op[7])&&(int)op[2]<=t&&t<(int)op[3])return "交接";
+            return "等回程";
+        }
+        if(p==null||t>=(int)p[2])return "待命";
+        String tag=p[9].toString();
+        switch(tag){
+            case "PARK":case "WEST_X_BACK":case "EMPTY":return "空车返回";
+            case "INSIDE":return "进厢";
+            case "CLEAR_DOOR":return "退出车厢";
+            case "CARRY":case "WEST_X":return "载货中";
+            case "FORK_PICK":return "举升";
+            case "INSERT":return "插取";
+            case "CONTACT":return "承托";
+            case "FORK_FETCH":case "FETCH":return "接货";
+            case "FORK_SET":return "放托";
+            case "FORK_CARRY":return "叉运";
+            case "BACK":return "倒车靠台";
+            case "EXIT":return "离场";
+            case "WALK":return "换岗途中";
+            default:return "作业中";
+        }
+    }
+    void look(double t,boolean last){
+        int at=(int)Math.floor(t),checked=0,sorted=0,out=0,loaded=0,arrived=0,held=0,handed=0;
+        for(Object[] j:site.ops)if((int)j[3]<=at){
+            if(j[1].equals("DWS"))checked++;
+            if(j[1].equals("TRANSFER"))sorted++;
+            if(j[1].equals("LOAD"))loaded++;
+            if(j[1].equals("EXIT"))out++;
+        }
+        for(var a:site.trucks){
+            if(site.arrivals[a.trip]>=0&&site.arrivals[a.trip]<=at)arrived++;
+            if(site.handoff[a.trip]>=0&&(last||site.handoff[a.trip]<=at))handed++;
+            if(a.step.equals("LOCKED"))held++;
+        }
+        boolean transfer=experimentLA.equals("TransferDetail");
+        boolean packing=!transfer&&(experimentLA.equals("PackingDetail") || (t<2000 && !experimentLA.equals("DockDetail")));
+        if(packing){
+            closeLA.setPos(144,256,63);
+            closeLA.setRotationX(Math.toRadians(36));closeLA.setRotationZ(Math.toRadians(-128));
+        }else if(transfer){
+            double[] car=mesh.get("C1").pos();
+            closeLA.setPos(car[0]/100.+49,car[1]/100.+64,62);
+            closeLA.setRotationX(Math.toRadians(35));closeLA.setRotationZ(Math.toRadians(-127));
+        }else{
+            int bay=0;
+            for(var a:site.trucks)if(instant(a.key,"BACK",0)<=at&&instant(a.key,"EXIT",1)>at)bay=a.bay;
+            if(experimentLA.equals("BlockedBay"))bay=1;
+            double[] fork=mesh.get("F"+(bay+1)).pos();
+            closeLA.setPos(site.xy("dock",bay)/100.+91,fork[1]/100.+1,64);
+            closeLA.setRotationX(Math.toRadians(31));closeLA.setRotationZ(Math.toRadians(180));
+        }
+        String moment=String.format(java.util.Locale.ROOT,"%02d:%02d:%02d",8+at/3600,(at/60)%60,at%60);
+        statusLA.setText((last?"运行完成  ·  定格 ":"仿真运行中  ·  ")+moment+"     /     "+experimentLA);
+        detailLA.setText(transfer?"横向通道  /  跟随搬运车 C1":packing?"西北配托区  /  逐箱作业":"北侧月台  /  叉装与进厢");
+        lineLA0.setText("量检完成    "+checked+" / 46 托批");
+        lineLA1.setText("已入暂存    "+sorted+" 托     待装完    "+(sorted-loaded)+" 托");
+        lineLA2.setText("叉装及退叉完成    "+loaded+" / 46 托");
+        lineLA3.setText("到场    "+arrived+" 车      离场    "+out+" 车");
+        lineLA4.setText("搬运 C1   "+current("C1",t)+"    C2   "+current("C2",t));
+        lineLA5.setText("叉车 F1   "+current("F1",t)+"    F2   "+current("F2",t));
+        lineLA6.setText("P1    "+current("P1",t)+"      装车口    N6  /  N7");
+        int onHold=0,scan=0;
+        for(var a:site.items){
+            if(instant(a.key,"REGISTER",0)<=at)scan++;
+            if(instant(a.key,"REGISTER",0)<=at&&instant(a.key,"ADMIT",0)>at&&!a.step.equals("ISOLATED"))onHold++;
+        }
+        lineLA7.setText("扫描    "+scan+" 托批     线外待检    "+onHold);
+        lineLA8.setText(last?"最终结果见下方与本地记录":"批次号  ·  "+site.code);
+        summaryLA.setText(last?"完成 "+sitesLA.size()+" 个情景     /    "+site.code+" 交接 "+handed+" 趟，固定复核留置 "+held+" 趟    /    全部记录已落盘":
+            "北侧发车  ·  东侧分线暂存  ·  南侧量检  ·  西北组托  ·  西南货架为未启用区域");
+    }
+}
+VisualLA visualLA;
+void setupDrawingLA() throws Exception {
+    visualLA=new VisualLA(sitesLA.get(0));visualLA.create();
+}
+void showLA(double t,boolean last) throws Exception{
+    if(last){
+        int reference=experimentLA.equals("PackingDetail")?206:experimentLA.equals("TransferDetail")?743:
+            experimentLA.equals("BlockedBay")?visualLA.instant("T04","SECURE",1)+1:2150;
+        if(reference==2150)for(Object[] p:visualLA.site.legs)if("F1".equals(p[0])&&"INSIDE".equals(p[9])){
+            reference=((int)p[1]+(int)p[2])/2;break;
+        }
+        t=reference;
+    }
+    visualLA.draw(t);visualLA.look(t,last);
+}

@@ -1,0 +1,45 @@
+{
+  "version": "LY-V2.1-01",
+  "effective": "2026-12-13",
+  "freeze": [
+    "candidate_network",
+    "source_order_integrity",
+    "extension_policy",
+    "validation_scope"
+  ],
+  "network": [
+    12,
+    25
+  ],
+  "business": {
+    "target_trip_margin_fen": 300000,
+    "late_after_seconds": 172800,
+    "comparison": ">",
+    "clock_start": "warehouse_scan",
+    "penalty_formula": null,
+    "accounting_formula": null
+  },
+  "research": {
+    "split": "whole_order_only",
+    "cross_line_mix": false,
+    "clock_end": "actual_origin_departure",
+    "rotation": "fixed_orientation",
+    "unloading_rehandling": false
+  },
+  "validation": {
+    "demand": "enterprise_extended",
+    "reassign": false,
+    "duplicate": false,
+    "allow_overwriting_observations": false,
+    "allow_merging_years": false,
+    "raw_row_lineage": true,
+    "final_requires_disclosure_of_holdout": true
+  },
+  "production_enabled": false,
+  "benchmark_ready": false,
+  "files": {
+    "docs/contracts/LoadAgent_临沂V2_科研场景定版建议_20261213.json": "b21a27ce329bcfce3f60f8b543d1763f98838f6c9104690cb67b8a35790c1f3f",
+    "docs/research/LoadAgent_临沂V2.1_RSX科研场景基线_20261213.md": "c1b694ca6621814f4da848c86c8d7df50e7c6a2c657f73d3ee0d23321fa33272",
+    "docs/contracts/LoadAgent_临沂V2.1_RSX假设与参数台账_20261213.csv": "43bb8d06d7fedbc9ac617ddccab11adf69167a20740be7be936113dd466c71f7"
+  }
+}

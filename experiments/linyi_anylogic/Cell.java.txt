@@ -1,0 +1,277 @@
+// This code lives on Main. Simulation clock and event timing belong to AnyLogic.
+// No import of a baseline schedule or its results.
+class InputLot {
+    String id;
+    int trip, at, pieces;
+    boolean ready,issue;
+    InputLot(String id,int trip,int at,int pieces,boolean ready,boolean issue) {
+        this.id=id;this.trip=trip;this.at=at;this.pieces=pieces;
+        this.ready=ready;this.issue=issue;
+    }
+}
+class Manifest {
+    String id;
+    int call,arrival,road,service,due;
+    String[] order;
+    Manifest(String id,int call,int arrival,int road,int service,int due,String packed) {
+        this.id=id;this.call=call;this.arrival=arrival;this.road=road;this.service=service;this.due=due;
+        this.order=packed.split(",");
+    }
+}
+java.util.List<Manifest> manifests=new java.util.ArrayList<>();
+java.util.List<InputLot> boxes=new java.util.ArrayList<>();
+/*INPUTS*/
+
+final String[] namesLA={"secure","load","dock","yard","move","wrap","refill","build","review","scan"};
+final int INF_LA=1000000;
+class Work {
+    int trip,stage,ready,end=-1,drop=-1;
+    boolean human=false,backup=false;
+    String id;
+    InputLot box;
+    Work(int trip,String id,int stage,int ready,InputLot box) {
+        this.trip=trip;this.id=id;this.stage=stage;this.ready=ready;this.box=box;
+    }
+}
+class Cell {
+    java.util.List<Work> jobs=new java.util.ArrayList<>();
+    java.util.List<int[]> junction=new java.util.ArrayList<>();
+    int[] dockAt=new int[8], departure=new int[8], unloaded=new int[8], staged=new int[8], loaded=new int[8];
+    int[] busy=new int[10];
+    int onDuty, mask, people=0, inlet=0, mid=0, output=0, yard=0, docks=0, empty=8, lifts=0, bench=0;
+    int next=0, now=0, labor=0, workersUsed=0, delay=0, completed=0, late=0, elapsed=0, parked=0;
+    int transfers=0, movements=0, dispatched=0, diversions=0;
+    boolean outage, fallback, supplyPending=false,done=false;
+    String tag;
+    Cell(String tag,int n,int mask,boolean outage,boolean fallback) {
+        this.tag=tag;this.onDuty=n;this.mask=mask;this.outage=outage;this.fallback=fallback;
+        for(InputLot u:boxes) jobs.add(new Work(u.trip,u.id,9,u.at,u));
+        for(int i=0;i<8;i++){
+            Manifest m=manifests.get(i);
+            jobs.add(new Work(i,m.id,3,m.arrival,null));
+        }
+    }
+    boolean auto(int bit){return (mask&bit)!=0;}
+    void need(boolean ok) {
+        if(!ok) throw new IllegalStateException("resource balance "+tag+" at "+now);
+    }
+    int priorityDue(Work w){
+        Manifest tr=manifests.get(w.trip);
+        return tr.call<=now ? tr.due : INF_LA;
+    }
+    int compareWork(Work x,Work y){
+        if(x.stage!=y.stage)return x.stage-y.stage;
+        int d=priorityDue(x)-priorityDue(y);
+        if(d!=0)return d;
+        return x.ready==y.ready ? x.id.compareTo(y.id) : x.ready-y.ready;
+    }
+    void schedule(int when){if(when>now && when<next)next=when;}
+    boolean freeCross(int a){
+        int after=a;
+        for(int[] s:junction) if(s[0]<a+14 && a<s[1])after=Math.max(after,s[1]);
+        if(after>a)schedule(now+after-a);
+        return after==a;
+    }
+    void finish(Work w) {
+        int i=w.trip;
+        if(w.human)people--;
+        busy[w.stage]--;
+        switch(w.stage){
+            case 9:w.stage=w.box.issue?8:(w.box.ready?4:7);break;
+            case 8:w.stage=w.box.ready?4:7;break;
+            case 7:if(w.backup)bench--;w.stage=5;break;
+            case 6:empty=8;supplyPending=false;lifts--;w.stage=7;break;
+            case 5:w.stage=4;break;
+            case 4:w.stage=10;break;
+            case 2:w.stage=1;break;
+            case 1:
+                lifts--;loaded[i]++;transfers++;
+                if(loaded[i]==manifests.get(i).order.length)w.stage=0;
+                break;
+            case 0:
+                departure[i]=now;elapsed=now;docks--;dispatched++;w.stage=10;break;
+        }
+        w.ready=now;w.end=-1;
+    }
+    boolean start(Work w){
+        int s=w.stage,i=w.trip,dur=0,a=0,b=0;
+        boolean person=true,assist=false;
+        Manifest t=manifests.get(i);
+        String unit="";
+        if(s==3){
+            if(yard>=2)return false;
+            yard++;w.stage=2;w.ready=now;return true;
+        }
+        switch(s){
+            case 9:
+                person=!auto(1);
+                if(inlet>=8||busy[9]>=(person?2:1))return false;
+                dur=person ? 65+6*w.box.pieces : 19+2*w.box.pieces;break;
+            case 8:
+                if(busy[8]>0)return false;
+                dur=212;break;
+            case 7:
+                if(empty==0){
+                    if(supplyPending)return false;
+                    supplyPending=true;w.stage=6;w.ready=now;return true;
+                }
+                person=!auto(2);
+                dur=person ? 48+20*w.box.pieces : 24+9*w.box.pieces;
+                if(!person && outage && now<1800 && now+dur>900) {
+                    if(!fallback||now<900||bench>0)return false;
+                    person=true;assist=true;dur=48+20*w.box.pieces;
+                }
+                if(mid>=2 || (!assist && busy[7]-bench>=(auto(2)?1:2)))return false;
+                break;
+            case 6:
+                if(lifts>=2)return false;
+                dur=105;break;
+            case 5:
+                person=!auto(4);
+                if(output>=4||busy[5]>=(person?2:1))return false;
+                dur=person ? 100 : 65;break;
+            case 4:
+                person=!auto(8);
+                int outward=person?80:60,backward=person?58:46;
+                dur=outward+backward;
+                a=now+(outward-14)/2;b=now+outward+(backward-14)/2;
+                if(!freeCross(a)||!freeCross(b)||busy[4]>=2)return false;
+                break;
+            case 2:
+                if(staged[i]!=t.order.length||docks>=2)return false;
+                dur=90;break;
+            case 1:
+                if(lifts>=2)return false;
+                unit=t.order[loaded[i]];dur=62;break;
+            case 0:dur=240;break;
+            default:throw new IllegalStateException("unexpected task");
+        }
+        if(person && people>=onDuty)return false;
+        w.human=person;w.backup=assist;
+        if(person){people++;labor+=dur;workersUsed++;}
+        if(assist){bench++;diversions++;}
+        busy[s]++;w.end=now+dur;
+        if(s==9)inlet++;
+        if(s==7){inlet--;mid++;empty--;}
+        if(s==6||s==1)lifts++;
+        if(s==5){mid--;output++;}
+        if(s==4){
+            if(w.box.ready)inlet--;else output--;
+            junction.add(new int[]{a,a+14});junction.add(new int[]{b,b+14});
+            w.drop=now+(person?80:60);movements++;
+        }
+        if(s==2){yard--;docks++;dockAt[i]=now;parked+=now-t.arrival;}
+        need(people<=onDuty && people>=0 && empty>=0 && inlet>=0 && mid>=0 && output>=0 && lifts<=2);
+        taskLedger.append(tag+","+w.id+","+namesLA[s]+","+now+","+w.end+","+w.drop+","+unit+","+(person?1:0)+","+(assist?1:0)+","+t.id+"\n");
+        return true;
+    }
+    void step(int at) {
+        now=at; next=INF_LA;
+        if(outage){schedule(900);schedule(1800);}
+        for(Work w:jobs) {
+            if(w.drop==now)staged[w.trip]++;
+            if(w.end==now)finish(w);
+        }
+        boolean retry;
+        do{
+            java.util.List<Work> choices=new java.util.ArrayList<>();
+            for(Work w:jobs) if(w.stage<10 && w.end<0 && w.ready<=now)choices.add(w);
+            choices.sort((a,b)->compareWork(a,b));
+            retry=false;
+            for(Work w:choices) if(start(w)){retry=true;break;}
+        }while(retry);
+        for(Work w:jobs) {
+            schedule(w.ready);schedule(w.end);schedule(w.drop);
+        }
+        for(int i=0;i<8;i++){
+            Manifest t=manifests.get(i);
+            if(departure[i]==0||unloaded[i]!=0)continue;
+            int target=departure[i]+t.road+t.service;
+            if(target>now){schedule(target);continue;}
+            need(target==now);
+            unloaded[i]=now;
+            for(InputLot u:boxes) if(u.trip==i && u.id.endsWith(".1")){
+                completed++;if(now>t.due)late++;
+            }
+            tripLedger.append(tag+","+t.id+","+t.arrival+","+dockAt[i]+","+departure[i]+","+now+","+t.due+"\n");
+        }
+        if(next==INF_LA) {
+            need(movements==46 && transfers==46 && completed==40 && dispatched==8);
+            need(people+yard+lifts+docks+inlet+mid+output==0);
+            totalsLedger.append(tag+","+onDuty+","+mask+","+labor+","+workersUsed+","+parked+","+elapsed+","+completed+","+late+","+diversions+","+now+"\n");
+            done=true;
+        }
+    }
+}
+
+java.util.ArrayList<Cell> cellsLA=new java.util.ArrayList<>();
+StringBuilder taskLedger=new StringBuilder("case,work,step,start,finish,drop,unit,human,backup,trip\n");
+StringBuilder tripLedger=new StringBuilder("case,truck,arrival,dock,depart,handoff,due\n");
+StringBuilder totalsLedger=new StringBuilder("case,staff,mask,labor_s,manual_jobs,truck_wait_s,end,handoffs,late_tickets,diverted,last_handoff\n");
+StringBuilder clockLedger=new StringBuilder("event,time,active_cells\n");
+java.nio.file.Path folderLA;
+int stepsLA=0;
+void putLA(String name,String data){
+    try {
+        java.nio.file.Files.write(folderLA.resolve(name),data.getBytes(java.nio.charset.StandardCharsets.UTF_8),java.nio.file.StandardOpenOption.CREATE_NEW);
+    } catch(Exception ex){throw new RuntimeException(ex);}
+}
+void setupTrial(){
+    try{
+        folderLA=java.nio.file.Files.createTempDirectory(new java.io.File(".").toPath(),"native_");
+    }catch(Exception ex){throw new RuntimeException(ex);}
+    putLA("engine.txt",getEngine().getClass().getName()+"\n"+System.getProperty("java.version")+"\n"+getClass().getName()+"\n");
+    createInputs();
+    cellsLA.add(new Cell("M4",4,0,false,false));
+    cellsLA.add(new Cell("M2",2,0,false,false));
+    cellsLA.add(new Cell("A2",2,15,false,false));
+    cellsLA.add(new Cell("A1",1,15,false,false));
+    cellsLA.add(new Cell("F2",2,15,true,false));
+    cellsLA.add(new Cell("R2",2,15,true,true));
+    cellsLA.add(new Cell("C3",3,11,false,false));
+    cellsLA.add(new Cell("C4",4,10,false,false));
+    for(int n=1;n<=4;n++)for(int m=0;m<16;m++){
+        if((n==3 && m==11)||(n==4 && m==10)||(n==4 && m==0)||(n==2 && m==0)
+          ||(n==1 && m==15)||(n==2 && m==15))continue;
+        cellsLA.add(new Cell("P"+n+"_"+m,n,m,false,false));
+    }
+    cellAdvance.restart(0);
+}
+String fmtLA(double a){return String.format(java.util.Locale.ROOT,"%.2f",a);}
+void refreshLA(int tick,int active){
+    com.anylogic.engine.presentation.ShapeText[] panel={/*WIDGETS*/};
+    for(int i=0;i<8;i++){
+        Cell cell=cellsLA.get(i);
+        panel[4*i].setText(""+cell.transfers+" / 46");
+        panel[4*i+1].setText(fmtLA(cell.labor/3600.0));
+        panel[4*i+2].setText(fmtLA(cell.parked/60.0));
+        panel[4*i+3].setText(cell.completed+" / "+cell.late);
+    }
+    clockLabel.setText((active==0 ? "交接完成" : "运行中")+"     ·     模型时钟 "+tick+" 秒     ·     原生事件 "+stepsLA+" 次");
+    statusLabel.setText(active==0 ? "完成 64 种工序与人员组合、2 组计划停机试验。完整记录已写入模型目录下的新文件夹。" : "尚有 "+active+" 个情景在运行。各情景资源独立，人员工时在任务启动时记入。");
+}
+void advanceTrial(){
+    try{
+        int tick=(int)Math.round(time());
+        int next=INF_LA,active=0;
+        stepsLA++;
+        for(Cell c:cellsLA){
+            if(c.next==tick && !c.done)c.step(tick);
+            if(!c.done){active++;next=Math.min(next,c.next);}
+        }
+        clockLedger.append(stepsLA+","+tick+","+active+"\n");
+        if(stepsLA%40==0||active==0||stepsLA==1)refreshLA(tick,active);
+        if(active>0){
+            if(next<=tick || next>=INF_LA)throw new IllegalStateException("clock");
+            cellAdvance.restart(next-tick);
+        }else{
+            putLA("schedule.csv",taskLedger.toString());
+            putLA("trips.csv",tripLedger.toString());
+            putLA("summary.csv",totalsLedger.toString());
+            putLA("clock.csv",clockLedger.toString());
+            putLA("complete.txt","cells="+cellsLA.size()+"\nsteps="+stepsLA+"\nlast="+tick+"\n");
+        }
+    }catch(RuntimeException ex){
+        putLA("failed.txt",ex.toString());throw ex;
+    }
+}

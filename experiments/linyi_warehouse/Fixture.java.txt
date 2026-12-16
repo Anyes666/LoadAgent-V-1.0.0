@@ -1,0 +1,21 @@
+// Small constructed tests only. The full-day batch uses the native AnyLogic shell.
+public static void main(String[] args) throws Exception {new Fixture().exercise(args);}
+void exercise(String[] args) throws Exception {
+    var mapper=new com.fasterxml.jackson.databind.ObjectMapper();
+    var payload=mapper.readTree(new java.io.File(args[0]));
+    if(!"SYNTHETIC_TEST".equals(payload.path("origin").asText()) || payload.get("tickets").size()>40)
+        throw new IllegalArgumentException("bounded fixtures only");
+    var data=new java.util.LinkedHashMap<String,Object>();
+    for(var s:payload.get("scenarios")){
+        Hub h=new Hub(payload,s);
+        var ticks=new java.util.ArrayList<Integer>();
+        while(h.next()>=0) {
+            int time=h.next();
+            ticks.add(time);
+            h.step(time);
+            if(h.statusLines().length!=6 || ticks.size()>10000)throw new IllegalStateException("fixture guard");
+        }
+        data.put(s.get("id").asText(),java.util.Map.of("clock",ticks,"result",h.result()));
+    }
+    mapper.writeValue(new java.io.File(args[1]),data);
+}

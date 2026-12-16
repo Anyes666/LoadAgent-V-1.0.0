@@ -1,0 +1,561 @@
+// View of the native event clock. Camera coordinates are AnyLogic points (10 per metre).
+final com.anylogic.engine.presentation.ShapeDrawMode drawModeLA=com.anylogic.engine.presentation.ShapeDrawMode.SHAPE_DRAW_3D;
+com.anylogic.engine.presentation.ShapeRectangle solidLA(double x,double y,double z,double w,double d,double h,int color){
+    return new com.anylogic.engine.presentation.ShapeRectangle(drawModeLA,true,
+        (x-w/2)/100.,(y-d/2)/100.,z/100.,0,null,new java.awt.Color(color),
+        w/100.,d/100.,h/100.,0,com.anylogic.engine.presentation.LineStyle.LINE_STYLE_SOLID);
+}
+class MeshLA {
+    com.anylogic.engine.presentation.ShapeGroup group;
+    boolean on=false;
+    double x0=0,y0=0,z0=0;
+    MeshLA(){
+        group=new com.anylogic.engine.presentation.ShapeGroup(Main.this,drawModeLA,true,0,0,0,0);
+        group.setVisible(false);getPresentationShape().add(group);
+    }
+    MeshLA b(int x,int y,int z,int w,int d,int h,int color){group.add(solidLA(x,y,z,w,d,h,color));return this;}
+    void off(){if(on)group.setVisible(false);on=false;}
+    void set(double x,double y,double z){
+        if(!on){group.setVisible(true);on=true;}
+        if(x!=x0 || y!=y0 || z!=z0){group.setPos(x/100.,y/100.,z/100.);x0=x;y0=y;z0=z;}
+    }
+    void stretch(double x,double y,double z,double h){
+        if(h<0.01){off();return;}
+        set(x,y,z);group.setScaleZ(h/100.);
+    }
+    void rotate(double rad){group.setRotationZ(rad);}
+    void put(double[] p){if(p==null)off();else set(p[0],p[1],p[2]);}
+    double[] pos(){return new double[]{100*group.getX(),100*group.getY(),100*group.getZ()};}
+}
+class VisualLA {
+    SiteLA site;
+    java.util.Map<String,java.util.List<Object[]>> tracks=new java.util.HashMap<>();
+    java.util.Map<String,MeshLA> mesh=new java.util.LinkedHashMap<>();
+    java.util.Map<String,java.util.Map<String,int[]>> timing=new java.util.HashMap<>();
+    int traces=0,acts=0;
+    java.util.List<Object[]> contacts=new java.util.ArrayList<>(),frames=new java.util.ArrayList<>();
+    VisualLA(SiteLA w){site=w;}
+    MeshLA add(String name){MeshLA job=new MeshLA();mesh.put(name,job);return job;}
+    void index(){
+        while(traces<site.legs.size()){
+            Object[] p=site.legs.get(traces++);
+            tracks.computeIfAbsent((String)p[0],k->new java.util.ArrayList<>()).add(p);
+        }
+        while(acts<site.ops.size()){
+            Object[] a=site.ops.get(acts++);
+            timing.computeIfAbsent((String)a[0],k->new java.util.HashMap<>()).put((String)a[1],new int[]{(int)a[2],(int)a[3]});
+        }
+    }
+    int instant(String id,String step,int end){
+        var byName=timing.get(id);
+        if(byName==null || byName.get(step)==null)return NEVER;
+        return byName.get(step)[end];
+    }
+    Object[] leg(String k,double t){
+        var path=tracks.get(k);if(path==null||path.isEmpty())return null;
+        int lo=-1,hi=path.size();
+        while(hi-lo>1){int m=(lo+hi)/2;if((int)path.get(m)[1]<=t)lo=m;else hi=m;}
+        return lo<0?null:path.get(lo);
+    }
+    double[] at(String id,double t,double... base){
+        var p=leg(id,t);
+        if(p==null)return base.length==3?base:null;
+        double f=phaseLA((t-(int)p[1])/((int)p[2]-(int)p[1]));
+        double[] result=new double[3];
+        for(int k=0;k<3;k++)result[k]=(int)p[3+k]+((int)p[6+k]-(int)p[3+k])*f;
+        return result;
+    }
+    com.fasterxml.jackson.databind.JsonNode components;
+    java.util.List<String> pops=new java.util.ArrayList<>();
+    java.util.Map<String,AgentLA> lookup=new java.util.HashMap<>();
+    java.util.Map<String,double[]> popHome=new java.util.HashMap<>();
+    MeshLA make(String key,String symbol){
+        var m=add(key);
+        for(var a:components.get(symbol))m.b(a.get(0).asInt(),a.get(1).asInt(),a.get(2).asInt(),
+                a.get(3).asInt(),a.get(4).asInt(),a.get(5).asInt(),a.get(6).asInt());
+        return m;
+    }
+    MeshLA m(String k){return mesh.get(k);}
+    void create() throws Exception{
+        var full=jsonLA.readTree(/*BUILDING_INPUT*/);
+        for(var a:full.get("plant"))getPresentationShape().add(solidLA(a.get(0).asInt(),a.get(1).asInt(),a.get(2).asInt(),
+            a.get(3).asInt(),a.get(4).asInt(),a.get(5).asInt(),a.get(6).asInt()));
+        components=full.get("templates");
+        for(var table:full.get("plan").get("tables")){
+            String k=table.get(0).asText();
+            pops.add(k);make(k,"pop").set(table.get(1).asInt(),table.get(2).asInt(),table.get(3).asInt());
+            for(int j=0;j<4;j++)add(k+"ram"+j).b(0,0,0,60,32,100,0x7c939f);
+            tracks.put(k,new java.util.ArrayList<>());
+            popHome.put(k,new double[]{table.get(1).asInt(),table.get(2).asInt(),table.get(3).asInt()});
+        }
+        for(var a:site.items){
+            String id=a.key;
+            lookup.put(id,a);
+            make(id,"pallet");
+            if(!a.ready())make(a.incoming(),"tray");
+            make("tag"+id,"idTag");
+            int width=coord(a.u,"article",1),length=coord(a.u,"article",0),h=coord(a.u,"article",2);
+            int[] tones={0xca8b4b,0xe2a760,0xd29651,0xe7b874};
+            for(int j=0;j<number(a.u,"pieces");j++){
+                int tape=width%4==0?52:50,face=(width-tape)/2,side=(width+tape)/4;
+                int tint=tones[(a.unit+j)%4];
+                // Three flush strips preserve the exact nominal carton envelope on every face.
+                add(id+"#"+j).b(-side,0,0,face,length,h,tint)
+                  .b(0,0,0,tape,length,h,0xeac088).b(side,0,0,face,length,h,tint);
+            }
+        }
+        for(int i=0;i<2;i++){
+            String c="C"+(i+1),f="F"+(i+1),g="G"+(i+1),d="N"+(i+6);
+            make(c,"deck");make(c+"base","cart");
+            for(int j=0;j<2;j++)add(c+"ram"+j).b(0,0,0,60,60,100,0x91acae);
+            make(f,"carriage");make(f+"base","fork");make(f+"guide","liftGuide");
+            make(g,"head");make(g+"L","left");make(g+"R","right");make(g+"beam","beam"+i);make(g+"motor","trolley");
+            for(int j=0;j<4;j++)add(g+"wire"+j).b(0,0,0,18,18,100,0x203644);
+            make(d+".LOCK","truckLock");make(d+".LIP","level");make(d+".DOOR","shutter");
+            add(d+".CURTAIN").b(0,0,0,3520,78,100,0x859ba4);
+            add(d+".PLUNGER").b(0,0,0,162,143,100,0x4a626e);
+            add(d+".TAIL").b(0,50,-88,3000,100,88,0x748d97);
+            add(d+".SCAN").b(0,0,0,2210,27,19,0x41ffd0);
+        }
+        for(var a:site.trucks){
+            int len=coord(a.tr,"box",0),height=coord(a.tr,"box",2);
+            var body=make(a.key,"truck_"+a.key);
+            // Open cutaway from the east. Keep the opposite side and the physical door frame.
+            body.b(-1257,-len/2,208,56,len-88,height-265,0xb6c8c9)
+                .b(0,-len+26,1560,2546,48,height-1560,0xdce8e9)
+                .b(-1225,-len/2,1200,9,len-92,135,0x90a1ab)
+                .b(0,-127,height-100,2550,96,100,0x809fae)
+                .b(0,-41,height-12,2360,72,12,0x405561);
+            for(int x:new int[]{-1257,1257})body.b(x,-109,247,88,132,height-250,0xaabbc2)
+                .b(x,-len/2,height-105,82,len,100,0x4d6571);
+            for(int y=-len+370;y<-217;y+=620)body.b(-1234,y,494,16,49,height-540,0x9fb3ba);
+            make(a.key+".ROLL","trailerRoll");
+            add(a.key+".SLATS").b(0,-41,0,2348,61,100,0xa4b9c4);
+        }
+        make("TRAY_LIFT","liftTray");
+        for(int j=0;j<40;j++)make("E"+j,"pallet");
+        make("XL","splL");make("XR","splR");
+        add("XC").b(0,0,0,1910,214,117,0xf0a91f);
+        for(int j=0;j<2;j++)add("XS"+j).b(0,0,0,54,136,100,0x576973);
+        make("PAD","pad");make("GRIP","vacuum");
+        make("ARM","pickBridge");make("SLIDE","pickSlide");add("MAST").b(0,0,0,112,128,100,0x516873);
+        make("FILM","filmRoll");make("SPIN","rotArm");make("NIP","filmNip");
+        add("WEB").group.add(new com.anylogic.engine.presentation.ShapeRectangle(drawModeLA,true,
+            -.5,-.018,-1.17,0,null,new java.awt.Color(186,238,245,148),
+            1.,.036,2.34,0,com.anylogic.engine.presentation.LineStyle.LINE_STYLE_SOLID));
+        make("LABEL","press");make("GUIDE","pressGuide");add("PISTON").b(0,50,-15,48,100,30,0x93a8b5);
+        make("DWS","scanner");add("DWS2").b(0,0,0,1360,20,18,0x28ebc0);
+        for(int j=0;j<4;j++)add("LIFT"+j).b(0,0,0,74,93,100,0x74949e);
+        // Draw all assets at their starting positions before the first refresh.
+        draw(0);
+    }
+    // A tag is a thin overlay. It feeds on the applicator and only transfers at the end of pressure dwell.
+    void markCarton(AgentLA a,double t,double[] pallet){
+        MeshLA tag=m("tag"+a.key);
+        int end=instant(a.key,"FILM",1);
+        if(pallet==null || (!a.ready()&&t<end-8)){tag.off();return;}
+        var box=site.centerLA(a,0,false);
+        double tx=pallet[0]+box[0]-site.xy("pack",0);
+        double ty=pallet[1]+box[1]-site.xy("pack",1)-coord(a.u,"article",0)/2;
+        double tz=pallet[2]+150+coord(a.u,"article",2)/2;
+        double width=1;
+        if(!a.ready() && t<end-3){
+            var q=at("LABEL",t);
+            site.need(q!=null,"untracked print head");
+            tx=q[0];ty=Math.min(ty,q[1]+1);tz=q[2];
+            width=Math.max(.001,phaseLA(t-end+8));
+        }
+        tag.set(tx,ty,tz);
+        tag.group.setScaleX(width);
+        tag.group.setScaleY(.10);
+    }
+    // Sheet kinematics in the rotating dispenser frame. The nip closes before the web separates.
+    // The remaining free segment retracts along a tangent. This is a visualization of the film tail.
+    void web(double t,double angle,double height){
+        var p=leg("FILM",t);
+        MeshLA sheet=m("WEB"),nip=m("NIP");
+        double sn=Math.sin(angle),cs=Math.cos(angle);
+        boolean active=p!=null&&t<(int)p[2];
+        String phase=active?p[9].toString():"";
+        double tCut="CUT_FILM".equals(phase)?t-(int)p[1]:-1;
+        double close=tCut<0?0:phaseLA(tCut/.7)-phaseLA((tCut-1.25)/.75);
+        double jaw=790+24*close;
+        nip.set(16200+228*cs-jaw*sn,20800+228*sn+jaw*cs,height);nip.rotate(angle);
+        if(!active||"RING_STOP".equals(phase)){sheet.off();return;}
+        var a=lookup.get(p[10].toString());
+        int d=coord(a.u,"article",0),w=coord(a.u,"article",1),cols=1000/w,rows=1200/d;
+        double sx=244*cs-814*sn,sy=244*sn+814*cs,tx=0,ty=0,best=-Double.MAX_VALUE;
+        // Near the pallet cover board, the web also has to clear its four corners.
+        // Taper that additional footprint after its lower edge passes the board top.
+        double overhang=1.-phaseLA((height-site.g("conveyor")-267.)/80.);
+        int capacity=cols*rows,n=number(a.u,"pieces"),tailCount=1+(n-1)%capacity;
+        int tierHeight=coord(a.u,"article",2),lastBase=site.g("conveyor")+150+(n-1)/capacity*tierHeight;
+        double neck=phaseLA((height-lastBase-117.)/Math.max(1.,tierHeight-234.));
+        for(int j=-1;j<Math.min(cols*rows,number(a.u,"pieces"));j++){
+            if(j<0&&overhang<1e-7)continue;
+            int bx=(j%cols)*w-(cols-1)*w/2,by=(j/cols)*d-(rows-1)*d/2;
+            for(int i:new int[]{-1,1})for(int h:new int[]{-1,1}){
+                double x=j<0?i*503*overhang-(cols-1)*w/2*(1-overhang):bx+i*(w/2.+3),y=j<0?h*603*overhang-(rows-1)*d/2*(1-overhang):by+h*(d/2.+3);
+                if(j>=tailCount&&n>capacity){
+                    x=x*(1-neck)-(cols-1)*w/2*neck;
+                    y=y*(1-neck)-(rows-1)*d/2*neck;
+                }
+                double dx=x-sx,dy=y-sy,turn=Math.atan2(sy*dx-sx*dy,-sx*dx-sy*dy);
+                if(turn>best){best=turn;tx=x;ty=y;}
+            }
+        }
+        double lead="FILM_UP".equals(phase)?phaseLA((t-(int)p[1])/.65):1;
+        double tail=tCut<0?0:phaseLA((tCut-1)/1.);
+        double dx=tx-sx,dy=ty-sy,length=(lead-tail)*Math.hypot(dx,dy);
+        if(length<.01){sheet.off();return;}
+        sheet.set(16200+sx+(lead+tail)*dx/2,20800+sy+(lead+tail)*dy/2,height);
+        sheet.rotate(Math.atan2(dy,dx));sheet.group.setScaleX(length/100.);
+    }
+    java.util.List<Object[]> finishing=new java.util.ArrayList<>();
+    void wrappingProbe(double t){
+        Object[] p=leg("FILM",t);
+        if(p==null||t>=(int)p[2])return;
+        String id=p[10].toString();
+        markCarton(lookup.get(id),t,at(id,t));
+        var sheet=m("WEB");var tag=m("tag"+id);
+        finishing.add(new Object[]{t,id,p[9],m("NIP").pos(),m("NIP").group.getRotationZ(),
+            sheet.on?sheet.pos():null,sheet.on?sheet.group.getRotationZ():0.,
+            sheet.on?100.*sheet.group.getScaleX():0.,tag.on?tag.pos():null,tag.on?tag.group.getScaleX():0.});
+    }
+    void showLot(AgentLA a,double t){
+        boolean gone=t>=instant(tripLA(a.trip),"EXIT",1);
+        int pieces=number(a.u,"pieces");
+        double[] pallet=gone?null:at(a.key,t);
+        int out=instant(a.key,"RECYCLE",1);
+        double[] tray=(a.ready()||gone||(out<NEVER&&t>=out-7))?null:at(a.incoming(),t);
+        m(a.key).put(pallet);
+        if(!a.ready())m(a.incoming()).put(tray);
+        markCarton(a,t,pallet);
+        for(int j=0;j<pieces;j++){
+            String k=a.key+"#"+j;
+            var move=leg(k,t);
+            if(move!=null && t<(int)move[2])m(k).put(at(k,t));
+            else{
+                boolean loose=!a.ready() && move==null;
+                double[] base=loose?tray:pallet;
+                if(base==null){m(k).off();continue;}
+                int[] pos=site.centerLA(a,loose?pieces-1-j:j,loose);
+                m(k).set(base[0]+pos[0]-site.xy(loose?"feed":"pack",0),
+                     base[1]+pos[1]-site.xy("pack",1),base[2]+pos[2]-site.g("conveyor"));
+            }
+        }
+    }
+    void motion(double t){
+        for(int i=0;i<2;i++){
+            String c="C"+(i+1),f="F"+(i+1),g="G"+(i+1),d="N"+(i+6);
+            int x=site.xy("dock",i);
+            var car=at(c,t,site.home(i,0),site.home(i,1),site.g("cartLow"));
+            m(c).put(car);m(c+"base").set(car[0],car[1],0);
+            for(int j=0;j<2;j++)m(c+"ram"+j).stretch(car[0]+300*j-150,car[1],140,car[2]-170);
+            var fork=at(f,t,x,site.g("homeY"),0);
+            m(f).put(fork);m(f+"base").set(x,fork[1],0);m(f+"guide").set(x,fork[1],fork[2]);
+            int axis=site.xy("slot",i),ceiling=site.g("headBeam");
+            var hook=at(g,t,axis,site.g("portalY"),site.g("cranePark"));
+            double gap=at(g+".J",t,site.g("jawOut"),0,0)[0];
+            m(g).put(hook);m(g+"beam").set(axis,hook[1],site.g("longBeam"));
+            m(g+"motor").set(hook[0],hook[1],ceiling);
+            m(g+"L").set(hook[0]-gap,hook[1],hook[2]);m(g+"R").set(hook[0]+gap,hook[1],hook[2]);
+            for(int j=0;j<4;j++)m(g+"wire"+j).stretch(hook[0]+(j%2==0?-340:340),hook[1]+(j<2?-112:112),
+                hook[2]+2010,ceiling-hook[2]-2010);
+            var door=at(d+".DOOR",t,x,0,0);
+            m(d+".DOOR").put(door);m(d+".CURTAIN").stretch(x,0,door[2]+162,3268-door[2]);
+            var dog=at(d+".LOCK",t,x,-650,-1050);
+            m(d+".LOCK").put(dog);m(d+".PLUNGER").stretch(x,-650,-1088,dog[2]+1058);
+            var lip=at(d+".LIP",t,x,0,0);
+            m(d+".LIP").put(lip);
+            MeshLA tail=m(d+".TAIL");
+            if(lip[1]<-.001){tail.set(x,496+lip[1],0);tail.group.setScaleY(-lip[1]/100.);}
+            else tail.off();
+            var laser=leg(d+".SCAN",t);
+            if(laser!=null&&t<(int)laser[2])m(d+".SCAN").put(at(d+".SCAN",t));else m(d+".SCAN").off();
+        }
+        for(var tr:site.trucks){
+            var p=at(tr.key,t);
+            var bar=m(tr.key+".ROLL");var slats=m(tr.key+".SLATS");
+            if(p==null||t>=instant(tr.key,"EXIT",1)){
+                m(tr.key).off();bar.off();slats.off();
+            }else{
+                m(tr.key).put(p);
+                double h=at(tr.key+".ROLL",t,0,0,0)[2];
+                bar.set(p[0],p[1],h);
+                slats.stretch(p[0],p[1],h+88,coord(tr.tr,"door",1)-h);
+            }
+        }
+    }
+    void line(double t){
+        for(String name:pops){
+            var hub=at(name,t,popHome.get(name));
+            m(name).put(hub);
+            for(int j=0;j<4;j++)m(name+"ram"+j).stretch(hub[0]+(j%2==0?-415:415),
+                hub[1]+(j<2?-545:545),314,hub[2]-454);
+        }
+        var pad=at("PAD",t,20000,22250,site.g("chain"));
+        m("PAD").put(pad);
+        for(int j=0;j<4;j++)m("LIFT"+j).stretch(20000+(j%2==0?-415:415),22250+(j<2?-560:560),128,pad[2]-268);
+        m("TRAY_LIFT").put(at("TRAY_LIFT",t,5500,20800,460));
+        int issued=0;
+        for(var s:site.balances)if((int)s[0]<=t&&"ISSUE".equals(s[2]))issued++;
+        for(int j=0;j<40;j++){
+            String k="E"+j;
+            if(j<issued){m(k).off();continue;}
+            double[] p=at(k,t);
+            if(p==null){
+                p=at("MAG"+(j/8),t,12500+1500*(j/8),18500,460);
+                p[2]+=150*(j%8);
+            }
+            m(k).put(p);
+        }
+        var split=at("SPLIT",t,840,18500,596);
+        m("XL").set(12500-split[0],18500,split[2]);m("XR").set(12500+split[0],18500,split[2]);
+        m("XC").set(12500,18500,2200);
+        for(int j=0;j<2;j++)m("XS"+j).stretch(12500+(j==0?-split[0]:split[0]),18500,split[2]+318,2200-split[2]-318);
+        var grip=at("GRIP",t,site.xy("feed",0),20800,2640);
+        m("GRIP").put(grip);m("ARM").set(grip[0],20800,3505);
+        m("SLIDE").set(grip[0],grip[1],3824);m("MAST").stretch(grip[0],grip[1],grip[2]+221,3825-grip[2]-221);
+        var ring=at("FILM",t,0,0,site.g("conveyor")+236);
+        double angle=ring[0]*Math.PI/500.;
+        m("SPIN").set(16200,20800,2750);m("SPIN").rotate(angle);
+        m("FILM").set(16200,20800,ring[2]);m("FILM").rotate(angle);
+        web(t,angle,ring[2]);
+        var label=at("LABEL",t,16200,19620,740);
+        m("LABEL").put(label);m("GUIDE").set(label[0],19367,label[2]);
+        m("PISTON").set(label[0],19460,label[2]);
+        m("PISTON").group.setScaleY((label[1]-19460-142)/100.);
+        m("DWS").off();m("DWS2").off();
+        for(var a:site.items){
+            int from=instant(a.key,"DWS",0)+3,end=instant(a.key,"DWS",1);
+            if(from<=t&&t<end){
+                double y=67900+1200*phaseLA((t-from)/(end-from));
+                m("DWS").set(13500,y,2600);m("DWS2").set(13500,y,462+coord(a.u,"envelope",2));
+            }
+        }
+    }
+    void draw(double t){
+        index();motion(t);line(t);
+        for(var a:site.items)showLot(a,t);
+    }
+    boolean engagement(Object[] p){
+        String name=(String)p[9],key=(String)p[0];
+        if(!key.startsWith("S0"))return false;
+        String ref=(String)p[10];
+        return name.endsWith("_CASE")||name.equals("ON_BOARD")||name.equals("PAD_LOWER")
+          ||name.equals("RETURN_LIFT_UP")||name.startsWith("CHAIN_")
+          ||(ref.length()==2&&"CFG".indexOf(ref.charAt(0))>=0);
+    }
+    void contact(Object[] p,double time,boolean redraw){
+        String id=p[0].toString(),phase=p[9].toString(),tool=p[10].toString();
+        String root=id.split("[/#]")[0];
+        var lot=lookup.get(root);
+        if(phase.endsWith("_CASE"))tool="GRIP";
+        if(redraw){
+            if(tool.length()==2||phase.equals("ON_BOARD"))motion(time);else line(time);
+            showLot(lot,time);
+        }
+        MeshLA cargo=m(id),machine=m(tool);
+        site.need(cargo!=null && cargo.on && machine!=null && machine.on,"hidden "+id+" "+tool+" "+time);
+        double[] a=cargo.pos(),b=machine.pos(),d={0,0,0};
+        if(phase.equals("ON_BOARD")){
+            d[0]=lot.px()-site.xy("dock",lot.bay);d[1]=lot.py();
+        }
+        if(tool.equals("GRIP"))d[2]=-coord(lot.u,"article",2);
+        double gap=0;
+        for(int j=0;j<3;j++)gap=Math.max(gap,Math.abs(a[j]-b[j]-d[j]));
+        double left=0,right=0;
+        if(tool.startsWith("G")&&!tool.equals("GRIP")){
+            var l=m(tool+"L").pos();var r=m(tool+"R").pos();
+            left=a[0]-l[0];right=r[0]-a[0];
+            gap=Math.max(gap,Math.max(Math.abs(left-site.g("jawIn")),Math.abs(right-site.g("jawIn"))));
+            for(int j=1;j<3;j++)gap=Math.max(gap,Math.max(Math.abs(a[j]-l[j]),Math.abs(a[j]-r[j])));
+        }
+        site.need(gap<.001,"detached "+id+" "+tool+" "+time+" "+gap);
+        contacts.add(new Object[]{time,id,tool,phase,a,b,d,gap,left,right});
+    }
+    java.util.List<Object[]> actuators=new java.util.ArrayList<>(),magazines=new java.util.ArrayList<>();
+    void traceActuators(double t){
+        wrappingProbe(t);
+        var split=leg("SPLIT",t);
+        if(split!=null&&t<(int)split[2]){
+            java.util.List<Object[]> stack=new java.util.ArrayList<>();
+            for(int j=0;j<40;j++){
+                MeshLA item=m("E"+j);
+                if(item.on)stack.add(new Object[]{j,item.pos()});
+            }
+            magazines.add(new Object[]{t,split[9],m("XL").pos(),m("XR").pos(),stack});
+        }
+        // Positions of actual display groups. The rotation is also read back for the wrapper arm.
+        for(String k:new String[]{"FILM","LABEL","GRIP","SPLIT","PAD","TRAY_LIFT","G1","G2",
+            "F1","F2","C1","C2","N6.DOOR","N7.DOOR","N6.LIP","N7.LIP","N6.LOCK","N7.LOCK"}){
+            Object[] route=leg(k,t);
+            if(route==null||t>=(int)route[2])continue;
+            String object=k.equals("SPLIT")?"XR":k;
+            var part=m(object);
+            site.need(part!=null&&part.on,"missing visible part "+k);
+            double gap=k.equals("G1")||k.equals("G2")?m(k+"R").pos()[0]-m(k+"L").pos()[0]:0;
+            actuators.add(new Object[]{t,k,route[9],part.pos(),part.group.getRotationZ(),gap});
+        }
+    }
+    void observe(double t){
+        traceActuators(t);
+        int before=contacts.size();
+        for(var a:site.items){
+            for(String key:a.ready()?new String[]{a.key}:new String[]{a.key,a.incoming()}){
+                var p=leg(key,t);
+                if(p!=null&&t<(int)p[2]&&engagement(p))contact(p,t,false);
+            }
+        }
+        var grip=leg("GRIP",t);
+        if(grip!=null&&t<(int)grip[2]&&grip[9].toString().endsWith("_CASE"))
+            contact(leg((String)grip[10],t),t,false);
+        frames.add(new Object[]{t,site.ops.size(),contacts.size()-before});
+    }
+    java.util.List<Object[]> supportReadings=new java.util.ArrayList<>();
+    void traceSupports(String k,double t) {
+        boolean table=pops.contains(k)||k.equals("PAD");
+        boolean roll=k.endsWith(".ROLL"),cart=k.equals("C1")||k.equals("C2");
+        if(table)line(t); else motion(t);
+        java.util.List<Object[]> bearing=new java.util.ArrayList<>();
+        for(int j=0;j<(table?4:cart?2:1);j++){
+            String link=roll?k.substring(0,3)+".SLATS":cart?k+"ram"+j:table?(k.equals("PAD")?"LIFT"+j:k+"ram"+j):
+              k.split("[.]")[0]+(k.endsWith("LOCK")?".PLUNGER":k.endsWith("LIP")?".TAIL":".CURTAIN");
+            MeshLA m1=m(link);
+            bearing.add(new Object[]{link,m1.on?m1.pos():null,m1.on?(k.endsWith("LIP")?
+                m1.group.getScaleY():m1.group.getScaleZ())*100.:0.});
+        }
+        supportReadings.add(new Object[]{t,k,m(k).pos(),bearing});
+    }
+    void probe(){
+        // Read live native mesh positions in the completed normal run. This does not advance the clock.
+        java.util.TreeSet<Double> samples=new java.util.TreeSet<>();
+        for(Object[] p:site.legs){
+            if(engagement(p)){
+                for(double u:new double[]{0,.25,.5,.75,.9999})contact(p,(int)p[1]+((int)p[2]-(int)p[1])*u,true);
+            }
+            String k=p[0].toString();
+            if(pops.contains(k)||k.equals("PAD")||k.endsWith(".ROLL")||k.matches("C[12]|N[67][.](LOCK|DOOR|LIP)"))
+                for(double u:new double[]{0,.5,1})traceSupports(k,(int)p[1]+((int)p[2]-(int)p[1])*u);
+            if(k.equals("FILM")&&p[9].equals("CUT_FILM"))
+                for(int j=0;j<32;j++)samples.add((int)p[1]+j*.25);
+            if(k.equals("FILM")&&p[9].equals("FILM_UP"))
+                for(double j:new double[]{0.,.25,.5,.75,1.})samples.add((int)p[1]+j);
+            if(k.equals("FILM")||k.equals("LABEL")||k.equals("SPLIT")||k.equals("PAD")||k.equals("TRAY_LIFT")||
+                k.matches("[CFG][12]|N[67]\\.(LOCK|DOOR|LIP)"))samples.add(((int)p[1]+(int)p[2])*.5);
+        }
+        for(double t:samples){motion(t);line(t);traceActuators(t);}
+    }
+    String current(String key,double t){
+        var p=leg(key,t);if(p==null||t>=(int)p[2])return "待命";
+        switch((String)p[9]){
+            case "G_SEEK":return "纵移寻位";
+            case "G_TRAVERSE":return "横移对位";
+            case "G_ALIGN":return "对中";
+            case "G_DOWN":return "吊具下降";
+            case "G_CLOSE":return "侧叉合拢";
+            case "G_TOUCH":return "接触面板";
+            case "G_PROVE":case "FORK_PROVE":return "承托确认";
+            case "G_HOIST":case "FORK_PICK":return "起升";
+            case "G_CROSS":return "带载横移";
+            case "G_SET":case "FORK_SET":return "落托";
+            case "G_SEATED":case "DEPOSIT_CHECK":return "就位检查";
+            case "G_UNWEIGHT":case "DISENGAGE":return "卸力";
+            case "G_OPEN":return "退侧叉";
+            case "G_RAISE":return "收吊具";
+            case "G_PARK":return "回中";
+            case "FETCH":case "FORK_FETCH":return "空驶就位";
+            case "AGV_PICK":return "顶升";
+            case "CART_TOUCH":case "CONTACT":return "接触";
+            case "CARRY":case "WEST_X":case "FORK_CARRY":return "载货行驶";
+            case "SIDE_SHIFT":return "滑座侧移";
+            case "EMPTY":case "PARK":case "WEST_X_BACK":case "CENTER":case "FORK_HOME":return "回位";
+            case "INSERT":return "进叉";
+            case "INSIDE":return "进厢";
+            case "CLEAR_DOOR":return "退叉出厢";
+            case "CART_BRAKE":case "FORK_PARK":return "停车";
+            case "DECK_HOME":return "降台";
+            case "ENGAGE":return "吸附";
+            case "LIFT_CASE":return "提箱";
+            case "CARRY_CASE":return "移箱";
+            case "SET_CASE":return "码放";
+            case "OPEN_GRIP":return "松开";
+            default:return "动作中";
+        }
+    }
+    void camera(double cx,double cy,double cz,double r,double yaw,double tilt){
+        double a=Math.toRadians(yaw),b=Math.toRadians(tilt);
+        closeLA.setPos(cx/100.-r*Math.cos(a)*Math.cos(b),cy/100.-r*Math.sin(a)*Math.cos(b),cz/100.+r*Math.sin(b));
+        closeLA.setRotationX(b);closeLA.setRotationZ(a);
+    }
+    void look(double t,boolean last){
+        int at=(int)Math.floor(t),checked=0,staged=0,out=0,loaded=0,held=0,handed=0,arrived=0;
+        for(Object[] a:site.ops)if((int)a[3]<=at){
+            if(a[1].equals("DWS"))checked++;
+            if(a[1].equals("TRANSFER"))staged++;
+            if(a[1].equals("LOAD"))loaded++;
+            if(a[1].equals("EXIT"))out++;
+        }
+        for(var a:site.trucks){
+            if(site.arrivals[a.trip]>=0&&site.arrivals[a.trip]<=at)arrived++;
+            if(a.step.equals("LOCKED"))held++;
+            if(site.handoff[a.trip]>=0&&(last||site.handoff[a.trip]<=at))handed++;
+        }
+        String title="侧叉龙门   /   接驳小车 C2";
+        switch(experimentLA){
+            case "PackingDetail":camera(11200,20750,1330,89,-117,28);title="吸盘码托   /   空底盘回流";break;
+            case "SupplyDetail":camera(12600,19300,1040,68,31,27);title="拆垛供盘   /   底托送出";break;
+            case "FilmDetail":
+                if(t<549)camera(16200,20750,1300,79,-64,28);
+                else if(t<553)camera(16275,21590,765,28,33,18);
+                else camera(15970,19924,870,33,-132,22);
+                title=t<551?"旋臂缠膜   /   上行回落":t<553?"夹膜收尾   /   夹持后断膜":"打印贴标   /   压贴再回撤";break;
+            case "TransferDetail":camera(20000,22500,746,60,-130,19);title="双轨降台   /   小车顶升";break;
+            case "PickFaceDetail":camera(57250,9820,1690,110,-67,26);title="龙门放货   /   进叉取货";break;
+            case "BlockedBay":camera(67500,-3900,1180,224,-145,35);title="固定复核未通过   /   留置";break;
+            case "DockDetail":
+                var p=m("F1").pos();
+                camera(58500,p[1]+683,1270,102,176,27);title="无人叉车   /   滑座侧移进厢";break;
+            case "Simulation":
+                if(t<570){camera(13000,20800,970,143,-120,27);title="自动包装线";}
+                else if(t<720){camera(53700,9000,1700,100,-70,26);title="龙门暂存   /   一号线";}
+                else if(t>=2328){
+                    int i=0;
+                    for(var k:site.trucks)if(instant(k.key,"BACK",0)<=at&&instant(k.key,"EXIT",1)>at)i=k.bay;
+                    var f=m("F"+(i+1)).pos();
+                    camera(site.xy("dock",i),f[1],800,118,174,26);title="无人装车   /   "+(i+1)+" 号线";
+                }else camera(62500,9000,1520,112,-116,23);
+                break;
+            default:camera(62500,9000,2190,103,-107,22);
+        }
+        String moment=String.format(java.util.Locale.ROOT,"%02d:%02d:%02d",8+at/3600,(at/60)%60,at%60);
+        statusLA.setText((last?"已完成  ·  动作定格 ":"作业中  ·  ")+moment+"      /      "+experimentLA);
+        detailLA.setText(title);
+        lineLA0.setText("龙门 G1    "+current("G1",t)+"      G2    "+current("G2",t));
+        lineLA1.setText("小车 C1    "+current("C1",t)+"      C2    "+current("C2",t));
+        lineLA2.setText("叉车 F1    "+current("F1",t)+"      F2    "+current("F2",t));
+        int left=40;
+        for(Object[] z:site.balances)if((int)z[0]<=t)left=(int)z[1]+(int)z[4];
+        lineLA3.setText("吸盘    "+current("GRIP",t)+"       余托    "+left);
+        lineLA4.setText("送检完成    "+checked+" / 46      已暂存    "+staged);
+        lineLA5.setText("装车并退叉    "+loaded+" / 46 托");
+        lineLA6.setText("到场    "+arrived+" / 8      离场    "+out+" / 8");
+        lineLA7.setText("远程复核岗位    P1     ·     两个装车口");
+        lineLA8.setText(last?"本帧按作业时刻回看":"批次   "+site.code);
+        summaryLA.setText(last?"运行完成    /    "+sitesLA.size()+" 个情景     ·    "+site.code+" 完成交接 "+handed+" 趟    ·    固定复核留置 "+held+" 趟    ·    事件与机构记录已写出":
+              "承托接力    /    双链升降台    →    潜伏顶升车    →    侧叉龙门    →    固定托位    →    落托位    →    无人叉车    →    车厢");
+    }
+}
+VisualLA visualLA;
+void setupDrawingLA() throws Exception{
+    visualLA=new VisualLA(sitesLA.get(0));visualLA.create();
+}
+void showLA(double t,boolean last){
+    if(last)t=switch(experimentLA){
+        case "SupplyDetail"->308;case "PackingDetail"->328.6;case "FilmDetail"->519;
+        case "TransferDetail"->591;case "PickFaceDetail"->2394;
+        case "BlockedBay"->10014;case "DockDetail"->2420;default->2286.5;
+    };
+    visualLA.draw(t);visualLA.look(t,last);
+}

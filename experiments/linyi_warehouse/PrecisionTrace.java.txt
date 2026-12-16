@@ -1,0 +1,23 @@
+// Free-space carton, vacuum head and applicator paths only. Conveyor drives
+// still use the integer TraceLA grid, including their position-derived IDs.
+class PrecisionTraceLA {
+    final String id;
+    int at;
+    double x,y,z;
+    PrecisionTraceLA(String id,int at,double x,double y,double z){
+        this.id=id;this.at=at;this.x=x;this.y=y;this.z=z;
+    }
+    Number mm(double value){
+        if(value==(int)value)return Integer.valueOf((int)value);
+        if(!Double.isFinite(value)||value*2!=Math.rint(value*2))
+            throw new IllegalStateException("off half-mm grid "+id);
+        return Double.valueOf(value);
+    }
+    PrecisionTraceLA leg(int duration,double xx,double yy,double zz,String what,String ref){
+        if(duration<0 || (duration==0 && (x!=xx||y!=yy||z!=zz)))throw new IllegalStateException("route "+id);
+        if(duration>0)legs.add(new Object[]{id,at,at+duration,mm(x),mm(y),mm(z),mm(xx),mm(yy),mm(zz),what,ref});
+        at+=duration;x=xx;y=yy;z=zz;
+        return this;
+    }
+    PrecisionTraceLA rest(int duration,String what,String ref){return leg(duration,x,y,z,what,ref);}
+}

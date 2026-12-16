@@ -1,0 +1,14 @@
+{
+  "version": "LY-CARGO-TRIP-SCOPE-1.0",
+  "mode": "HISTORICAL_COVERAGE_ONLY",
+  "source_batch": "RUN_20261214_162745_evidence",
+  "source_sha256": "feee34c76fcbef91399c9974a1dcac0f3c55c51e2374423026d9836fdfe70040",
+  "universe": "2025-07 same 1769 waybills, same exact key and endpoint matches, 51 F08 batches",
+  "valuation": "F08 O minus N and F08 P compared on complete triples only",
+  "threshold_yuan": 3000,
+  "actual_trip_linkage": false,
+  "missing_as_zero": false,
+  "penalty_amount": null,
+  "physical_release": false,
+  "optimization": false
+}

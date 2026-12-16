@@ -1,0 +1,52 @@
+body:has(.port[open]){overflow:hidden}
+.port{width:min(1150px,96vw);max-width:98vw;max-height:97dvh;border:0;border-radius:15px;padding:0;box-shadow:0 20px 70px #0a2f4380;background:#fff;color:var(--ink)}
+.port::backdrop{background:#0c2539a3}
+.port-title,.port-title>div,.port-stages,.port-proof,.port-clock,.port-action,.port-cams{display:flex;align-items:center;gap:9px}
+.port-title{padding:12px 20px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.port-title .close{margin-left:8px}
+.port-title .port-choose{margin-left:auto}
+.port-title .square{width:38px;height:38px}
+.port .port-canvas{height:clamp(260px,calc(96dvh - 352px),630px);position:relative;overflow:hidden;background:#e4ecee}
+.contact-steps{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 10px;flex-wrap:wrap;background:#f1f7f8;color:#7393a5;border-bottom:1px solid #e2ebee}
+.contact-steps button{background:none;border:1px solid transparent;min-height:30px;color:#43627a;font-size:13px;font-weight:600;padding:4px 10px}
+.contact-steps button[aria-current]{background:#d6efeb;color:#005953;border-color:#b0dcd2}
+@media(max-width:620px){
+ .contact-steps{gap:1px;padding:4px 3px}
+ .contact-steps button{font-size:11px;padding:3px}
+ .contact-steps svg{width:9px}
+}
+@media(max-width:370px){.contact-steps svg{display:none}.port-clock{display:none}}
+.port canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+.port canvas:active{cursor:grabbing}
+.port-action,.port-cams,.port-clock{position:absolute;border-radius:9px;padding:9px 12px;background:#fffffff0;font-size:14px;gap:8px;box-shadow:0 2px 5px #1528400c}
+.port-cams{padding:4px;gap:2px;right:16px;top:16px}
+.port-cams button{min-height:31px;border:0;border-radius:6px;padding:5px 12px;font-size:13px;background:none}
+.port-cams button[aria-pressed=true],.port-stages button[aria-current=step]{background:var(--main);color:white}
+.port-action{top:16px;left:16px;pointer-events:none}
+.port-action span{font-size:13px;color:var(--main);border-left:1px solid #c2d7dc;padding-left:10px}
+.port-clock{left:16px;bottom:14px;pointer-events:none;background:#0f324aed;color:white;font-weight:650}
+.port-clock span{font-size:13px;color:#c6efef;font-weight:500}
+.port-proof,.port-stages{flex-wrap:wrap;padding:12px 20px 0;gap:9px}
+.port-stages button{color:#49657c;font-size:14px;font-weight:400}
+.port-stages span,.port-proof span{margin-left:auto;font-size:13px;color:var(--muted)}
+.port-proof{color:var(--main);border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.port-note{color:var(--muted);font-size:13px;line-height:1.75;padding:7px 20px 15px;margin:0}
+.port .playbar{padding:10px 20px}
+.port-static{position:absolute;top:42%;left:15%;width:70%;text-align:center;font-size:14px}
+.port-open{min-height:37px;font-size:14px;border-color:#abd5d3;color:var(--main);background:#f5fbfb}
+@media (max-width:760px){
+ .port-title,.port-proof,.port-stages{padding:9px 12px;gap:6px}
+ .port-title .port-choose{order:3;width:100%;margin:0;gap:6px}
+ .port-title select{flex:1;font-size:13px}
+ .port-stages button{font-size:12px;padding:5px 7px;gap:5px;flex:1;white-space:nowrap;min-height:34px}
+ .port-proof span,.port-stages span{margin-left:0;font-size:12px}
+ .port .port-canvas{height:clamp(260px,calc(97dvh - 454px),530px)}
+ .port .playbar{padding:0 10px 8px}
+ .port-action,.port-clock{top:8px;bottom:auto;left:8px;font-size:12px;padding:7px}
+ .port-clock{top:auto;bottom:8px;font-size:11px}
+ .port-clock span,.port-action span{font-size:11px}
+ .port-cams{top:auto;bottom:8px;right:8px;gap:0;padding:2px}
+ .port-cams button{min-height:25px;padding:4px 5px;font-size:12px}
+ .port-note{padding:0 12px 10px;font-size:12px}
+}
+@media(max-width:440px){.port-clock span{display:none}.port-title h2{font-size:17px}.port-stages button{font-size:11.5px;padding:4px}.port-title .square{width:33px;height:33px;min-height:33px}.port-stages{gap:3px}.port-title .close{margin:0}}

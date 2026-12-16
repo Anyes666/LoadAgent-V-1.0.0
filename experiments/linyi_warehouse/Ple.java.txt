@@ -1,0 +1,141 @@
+// Main > Additional class code. Only warehouseAdvance changes the Hub states.
+final com.fasterxml.jackson.databind.ObjectMapper pleJson = new com.fasterxml.jackson.databind.ObjectMapper();
+final java.util.LinkedHashMap<String,Hub> pleHubs = new java.util.LinkedHashMap<>();
+final java.util.LinkedHashMap<String,java.util.List<Integer>> pleClock = new java.util.LinkedHashMap<>();
+java.nio.file.Path pleDir;
+String pleMode, pleInputHash;
+int pleDue = -1, pleTicks = 0, pleLastDraw = -1;
+
+String pleHex(byte[] data) {
+    StringBuilder s = new StringBuilder();
+    for (byte x : data) s.append(String.format(java.util.Locale.ROOT, "%02x", x & 255));
+    return s.toString();
+}
+
+String pleSave(String name, Object data) throws Exception {
+    java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
+    try (java.io.OutputStream stream = new java.security.DigestOutputStream(
+            java.nio.file.Files.newOutputStream(pleDir.resolve(name), java.nio.file.StandardOpenOption.CREATE_NEW), sha)) {
+        pleJson.writeValue(stream, data);
+    }
+    return pleHex(sha.digest());
+}
+
+RuntimeException pleFailure(Exception ex) {
+    if (pleDir != null) {
+        java.io.StringWriter reason = new java.io.StringWriter();
+        ex.printStackTrace(new java.io.PrintWriter(reason));
+        try {
+            java.nio.file.Files.writeString(pleDir.resolve("failure.txt"), reason.toString(),
+                java.nio.file.StandardOpenOption.CREATE_NEW);
+        } catch (Exception io) { ex.addSuppressed(io); }
+    }
+    return new IllegalStateException(ex);
+}
+
+void pleStart() {
+    try {
+        pleMode = getExperiment().getClass().getSimpleName();
+        pleDir = java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("."), "Warehouse_"+pleMode+"_");
+        if (time() != 0) throw new IllegalStateException("Start time must be zero");
+        if ("Audit".equals(pleMode)) getEngine().setRealTimeMode(false);
+        String encoded = /*PLE_INPUT*/;
+        byte[] raw;
+        try (var input = new java.util.zip.GZIPInputStream(
+                new java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode(encoded)))) {
+            raw = input.readAllBytes();
+        }
+        pleInputHash = pleHex(java.security.MessageDigest.getInstance("SHA-256").digest(raw));
+        var payload = pleJson.readTree(raw);
+        for (var scenario : payload.get("scenarios")) {
+            String id = scenario.get("id").asText();
+            pleHubs.put(id, new Hub(payload, scenario));
+            pleClock.put(id, new java.util.ArrayList<>());
+        }
+        pleSchedule(-1);
+    } catch (Exception ex) { throw pleFailure(ex); }
+}
+
+void pleAdvance() {
+    try {
+        int now = pleDue;
+        if (now < 0 || time() != now) throw new IllegalStateException("Clock mismatch at "+time()+", due "+now);
+        boolean stepped = false;
+        for (var entry : pleHubs.entrySet()) {
+            Hub hub = entry.getValue();
+            if (hub.next() == now) {
+                hub.step(now);
+                pleClock.get(entry.getKey()).add(now);
+                stepped = true;
+            }
+        }
+        if (!stepped) throw new IllegalStateException("Empty scheduled event at "+now);
+        pleTicks++;
+        pleSchedule(now);
+    } catch (Exception ex) { throw pleFailure(ex); }
+}
+
+void pleSchedule(int after) throws Exception {
+    pleDue = -1;
+    for (var entry : pleHubs.entrySet()) {
+        int t = entry.getValue().next();
+        if (t == -1) continue;
+        if (t <= after) throw new IllegalStateException(entry.getKey()+" invalid next "+t+" after "+after);
+        if (pleDue < 0 || t < pleDue) pleDue = t;
+    }
+    int now = Math.max(0, after);
+    if (pleDue < 0) {
+        pleComplete(now);
+    } else {
+        // Keep later clearance events even if the observation period ends at 72 h.
+        if (pleDue >= 259200) getEngine().setStopTime(pleDue + 1.0);
+        warehouseAdvance.restart(pleDue - now);
+        if (pleLastDraw < 0 || ("Simulation".equals(pleMode) && (after == 0 || now-pleLastDraw >= 30)))
+            pleDraw(now, false);
+    }
+}
+
+void pleComplete(int now) throws Exception {
+    var result = new java.util.LinkedHashMap<String,Object>();
+    for (var entry : pleHubs.entrySet()) result.put(entry.getKey(), entry.getValue().result());
+    var meta = new java.util.LinkedHashMap<String,Object>();
+    meta.put("engine", getEngine().getClass().getName());
+    meta.put("experiment", pleMode);
+    meta.put("model_class", getClass().getName());
+    meta.put("java_version", System.getProperty("java.version"));
+    meta.put("origin", "2026-04-01T00:00:00+08:00");
+    meta.put("unit", "second");
+    meta.put("ticks", pleTicks);
+    meta.put("last_s", now);
+    meta.put("time", time());
+    meta.put("scenarios", result.keySet());
+    meta.put("input_sha256", pleInputHash);
+    meta.put("result_sha256", pleSave("result.json", result));
+    meta.put("clock_sha256", pleSave("clock.json", pleClock));
+    String hash = pleSave("engine.json", meta);
+    pleDraw(now, true);
+    getEngine().setStopTime(now + 0.01);
+    // Rename after closing so a concurrent reader cannot see a partial marker.
+    var pending = pleDir.resolve("complete.tmp");
+    java.nio.file.Files.writeString(pending, hash, java.nio.file.StandardOpenOption.CREATE_NEW);
+    java.nio.file.Files.move(pending, pleDir.resolve("complete.txt"));
+}
+
+void pleDraw(int now, boolean done) {
+    pleLastDraw = now;
+    String when = java.time.LocalDateTime.of(2026,4,1,0,0).plusSeconds(now)
+        .format(java.time.format.DateTimeFormatter.ofPattern("MM-dd HH:mm:ss"));
+    pleStatus.setText((done ? "仿真结束" : now >= 259200 ? "清场中" : "运行中")+
+        "     /     "+pleMode+"     ·     当前时刻  "+when+"     ·     事件时刻数  "+pleTicks);
+    int row = 0;
+    for (var hub : pleHubs.values()) {
+        String[] lines = hub.statusLines();
+        if (lines.length != 6) throw new IllegalStateException("Expected six status lines");
+        for (String line : lines) {
+            switch (row++) {
+                /*PLE_TEXT*/
+                default: throw new IllegalStateException("Unknown panel");
+            }
+        }
+    }
+}

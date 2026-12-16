@@ -1,0 +1,68 @@
+{
+  "version": "LY-DEV-01",
+  "year_sets": [
+    2025,
+    2026
+  ],
+  "source_dir": "LoadAgent_临沂V21_原票扩展_DEV_20261213_203117",
+  "clock_seed": 101,
+  "reference_hashes": {
+    "manifest": "9fa1169bdf6e9927a9f949e3ee0ba82f5fe927ca9c85174689b273356dd14925",
+    "clock": "2007f9cd22a2450f7c278a63f7fecb84ff5262daa791dbff93d8f10109146b98",
+    "templates": "f426932ec6692d9f3ff4a51fc35ebb03b2d6556e3ae3b96970e7e422ca10e9c2",
+    "fleet": "74bb09b32aa38bca00aa6530d153908d230e1c24368a57eb1a4eae52ca0be03c"
+  },
+  "cargo": {
+    "model": "item-envelope-01",
+    "profiles": {
+      "base": "RECTANGULAR_PACKAGED_GOODS",
+      "long": "ELONGATED_EQUIVALENT",
+      "flat": "FLAT_PANEL_EQUIVALENT"
+    },
+    "max_volume_rounding_pct": 1
+  },
+  "fleet": {
+    "door_mm": [
+      2400,
+      2900
+    ],
+    "contract_types": [
+      "6.8米",
+      "9.6米",
+      "13.75米",
+      "17.5米"
+    ],
+    "spot_types": [
+      "6.8米",
+      "9.6米",
+      "13.75米",
+      "17.5米"
+    ],
+    "response_s": 300,
+    "lead_s": 1800,
+    "valid_s": 86400,
+    "quote_fen": null,
+    "release": "one_way"
+  },
+  "warehouse": {
+    "docks": 4,
+    "crews": 3,
+    "forklifts": 3,
+    "lift_g": 2000000,
+    "staging_units": 92,
+    "yard": 4,
+    "prepare_s": 30,
+    "per_unit_s": 30,
+    "seal_s": 600,
+    "shift_s": [
+      0,
+      86400
+    ]
+  },
+  "pilot": {
+    "mode": "S",
+    "basis": "first_ready_per_present_stop",
+    "timing": "shadow_only",
+    "one_order_per_request": true
+  }
+}

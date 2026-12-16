@@ -1,0 +1,57 @@
+// Append to precision.source(). Every gauge starts with a fresh teaching site.
+public static void main(String[] args) throws Exception {
+    new ChainProbe().probeChains(args);
+}
+
+void probeChains(String[] args) throws Exception {
+    var teaching = jsonLA.readTree(new java.io.File(args[0]));
+    if (!strLA(teaching, "source").equals("SYNTHETIC_TRAINING") ||
+            teaching.path("optimization").asBoolean(true) ||
+            teaching.path("production").asBoolean(true) ||
+            teaching.path("realRelease").asBoolean(true))
+        throw new IllegalArgumentException("synthetic teaching fixture required");
+    var samples = jsonLA.readTree(new java.io.File(args[1]));
+    try (var out = new java.io.BufferedWriter(new java.io.OutputStreamWriter(
+            new java.util.zip.GZIPOutputStream(new java.io.FileOutputStream(args[2])),
+            java.nio.charset.StandardCharsets.UTF_8))) {
+        for (var sample : samples) {
+            var cfg = jsonLA.createObjectNode();
+            for (String name : new String[]{"geom", "sec", "speed", "rules"})
+                cfg.set(name, teaching.get(name));
+            cfg.putArray("trips").add(sample.get("trip"));
+            cfg.putArray("lots").add(sample.get("lot"));
+            cfg.putArray("orders").add(sample.get("order"));
+            configLA = cfg;
+            var site = new SiteLA(teaching.get("cases").get(0));
+            var unit = site.items.get(0);
+            var truck = site.trucks.get(0);
+            var row = jsonLA.createObjectNode();
+            row.set("sample", sample);
+            try {
+                while (!site.done) site.step(site.next);
+                site.need(unit.step.equals("CYCLE_DONE") && truck.step.equals("DONE")
+                        && truck.loaded == 1 && site.depart[0] >= 0, "incomplete single-unit departure");
+                row.setAll((com.fasterxml.jackson.databind.node.ObjectNode) jsonLA.valueToTree(site.ledger));
+            } catch (RuntimeException failure) {
+                // Preserve partial tracks (including attempted, uncompleted motions) without
+                // calling finalizeLA on an incomplete site or fabricating an end-of-shift.
+                row.put("id", site.code);
+                row.put("reason", failure.getClass().getSimpleName() + ": " + failure.getMessage());
+                row.set("legs", jsonLA.valueToTree(site.legs));
+                row.set("drives", jsonLA.valueToTree(site.drives));
+                row.set("ops", jsonLA.valueToTree(site.ops));
+                row.set("couplings", jsonLA.valueToTree(site.couplings));
+                row.set("stock", jsonLA.valueToTree(site.balances));
+                row.set("holds", jsonLA.valueToTree(site.holds));
+                row.set("waits", jsonLA.valueToTree(site.waits));
+                row.set("events", jsonLA.valueToTree(site.events));
+            }
+            row.put("unit_state", unit.step);
+            row.put("truck_state", truck.step);
+            row.put("clock_s", site.now);
+            out.write(jsonLA.writeValueAsString(row));
+            out.newLine();
+            out.flush();
+        }
+    }
+}

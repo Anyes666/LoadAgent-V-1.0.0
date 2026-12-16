@@ -1,0 +1,98 @@
+// Event cellAdvance is the only source of simulated time for business tasks.
+// Screen refreshes may read state. They never change policy, orders or reservations.
+java.util.List<SiteLA> sitesLA=new java.util.ArrayList<>();
+java.util.List<int[]> ticksLA=new java.util.ArrayList<>();
+java.nio.file.Path outputLA;
+boolean auditLA=false,finishedLA=false;
+boolean playingLA=false,endedViewLA=false;
+int showFromLA=0,showToLA=CLOSE;
+double viewRateLA=120,frameLA=3;
+String experimentLA="";
+int atLA=0;
+void writeLA(String name,String text){
+    try{
+        java.nio.file.Files.writeString(outputLA.resolve(name),text,java.nio.charset.StandardCharsets.UTF_8,
+                    java.nio.file.StandardOpenOption.CREATE_NEW);
+    }catch(Exception ex){throw new IllegalStateException(ex);}
+}
+void setupTrial(){
+    try{
+        experimentLA=getExperiment().getClass().getSimpleName();
+        outputLA=java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("."),"LY_"+experimentLA+"_");
+        writeLA("engine.txt",getEngine().getClass().getName()+"\n"+experimentLA+"\n"+getClass().getName()+"\n"+System.getProperty("java.version")+"\n");
+        String payload=/*SCENE_INPUT*/;
+        configLA=jsonLA.readTree(payload);
+        if(!"SYNTHETIC_TRAINING".equals(strLA(configLA,"source"))||configLA.path("production").asBoolean()
+            || configLA.path("optimization").asBoolean())throw new IllegalArgumentException("training inputs only");
+        auditLA=experimentLA.equals("Audit");
+        for(var example:configLA.get("cases")){
+            if(auditLA || strLA(example,"id").equals(experimentLA.equals("BlockedBay")?"SAFETY":"NORMAL"))sitesLA.add(new SiteLA(example));
+        }
+        writeLA("parameters.json",payload);
+        setupDrawingLA();
+        cellAdvance.restart(0);
+        switch(experimentLA){
+            case "HandoffDetail":showFromLA=2256;showToLA=2306;viewRateLA=1;frameLA=.065;break;
+            case "PickFaceDetail":showFromLA=2326;showToLA=2402;viewRateLA=1.5;frameLA=.09;break;
+            case "SupplyDetail":showFromLA=293;showToLA=322;viewRateLA=1;frameLA=.06;break;
+            case "DockDetail":showFromLA=2382;showToLA=2461;viewRateLA=2;frameLA=.1;break;
+            case "PackingDetail":showFromLA=318;showToLA=493;viewRateLA=4;frameLA=.16;break;
+            case "FilmDetail":showFromLA=491;showToLA=562;viewRateLA=1;frameLA=.065;break;
+            case "TransferDetail":showFromLA=558;showToLA=612;viewRateLA=1;frameLA=.06;break;
+            case "BlockedBay":showFromLA=9680;showToLA=10110;viewRateLA=14;frameLA=.50;break;
+        }
+        if(auditLA||showFromLA>0)getEngine().setRealTimeMode(false);
+        if(!auditLA)pictureClock.restart(showFromLA+0.05);
+    }catch(Exception ex){if(outputLA!=null)writeLA("failure.txt",ex.toString());throw new IllegalStateException(ex);}
+}
+void advanceTrial(){
+    try{
+        int t=(int)Math.rint(time()),soon=NEVER,active=0;
+        atLA=t;
+        for(SiteLA w:sitesLA){
+            if(!w.done&&w.next==t)w.step(t);
+            if(!w.done){soon=Math.min(soon,w.next);active++;}
+        }
+        ticksLA.add(new int[]{t,active});
+        if(active>0){
+            if(soon<=t||soon>=NEVER)throw new IllegalStateException("invalid next clock "+t);
+            cellAdvance.restart(soon-t);
+            if(!auditLA && soon>=CLOSE){
+                // Capture the terminal gate transition itself, even between two picture-clock ticks.
+                if(!endedViewLA && showFromLA==0){showLA(t,false);visualLA.observe(t);}
+                endedViewLA=true;getEngine().setRealTimeMode(false);
+            }
+        }else{
+            finishedLA=true;
+            for(SiteLA w:sitesLA)writeLA(w.code+".json",jsonLA.writeValueAsString(w.ledger));
+            writeLA("clock.json",jsonLA.writeValueAsString(ticksLA));
+            visualLA.index();
+            if(auditLA)visualLA.probe();
+            writeLA("contact.json",jsonLA.writeValueAsString(visualLA.contacts));
+            writeLA("actuators.json",jsonLA.writeValueAsString(visualLA.actuators));
+            writeLA("finishing.json",jsonLA.writeValueAsString(visualLA.finishing));
+            writeLA("magazines.json",jsonLA.writeValueAsString(visualLA.magazines));
+            writeLA("supports.json",jsonLA.writeValueAsString(visualLA.supportReadings));
+            writeLA("frames.json",jsonLA.writeValueAsString(visualLA.frames));
+            showLA(t,true);
+            getEngine().setStopTime(t+0.01);
+            writeLA("complete.txt","cases="+sitesLA.size()+"\nclock="+ticksLA.size()+"\nlast="+t+"\n");
+        }
+    }catch(Exception ex){
+        java.io.StringWriter err=new java.io.StringWriter();ex.printStackTrace(new java.io.PrintWriter(err));
+        writeLA("failure.txt",err.toString());throw new IllegalStateException(ex);
+    }
+}
+void refreshLA(){
+    if(finishedLA||endedViewLA)return;
+    try {
+        if(time()>=showToLA){endedViewLA=true;getEngine().setRealTimeMode(false);return;}
+        if(!playingLA){
+            getEngine().setRealTimeScale(viewRateLA);getEngine().setRealTimeMode(true);
+            playingLA=true;
+        }
+        showLA(time(),false);
+        visualLA.observe(time());
+        pictureClock.restart(frameLA);
+    }catch(Exception ex){writeLA("view_failure.txt",ex.toString());throw new IllegalStateException(ex);}
+}

@@ -1,0 +1,9 @@
+# Captured environment used to build and verify the offline teaching model.
+lxml==6.1.0
+pytest==9.1.1
+playwright==1.60.0
+# Only needed for local PLE window screenshots or the optional browser video.
+Pillow==11.3.0
+psutil==7.2.2
+pywin32==312; platform_system == "Windows"
+imageio-ffmpeg==0.6.0

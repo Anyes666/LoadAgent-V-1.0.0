@@ -1,0 +1,165 @@
+{
+  "version": "LY-MECH-DEV-03",
+  "policy": "fixed_trips_downstream_first",
+  "production_enabled": false,
+  "seed": 12013,
+  "scenarios": [
+    {
+      "id": "M4",
+      "label": "常规作业 · 4 人",
+      "workers": 4,
+      "auto": false
+    },
+    {
+      "id": "M2",
+      "label": "只减人 · 2 人",
+      "workers": 2,
+      "auto": false
+    },
+    {
+      "id": "A2",
+      "label": "机械化 · 2 人",
+      "workers": 2,
+      "auto": true
+    },
+    {
+      "id": "A1",
+      "label": "机械化 · 1 人",
+      "workers": 1,
+      "auto": true
+    },
+    {
+      "id": "F2",
+      "label": "码托停机 · 2 人",
+      "workers": 2,
+      "auto": true,
+      "outage": [
+        900,
+        1800
+      ]
+    },
+    {
+      "id": "R2",
+      "label": "停机转辅台 · 2 人",
+      "workers": 2,
+      "auto": true,
+      "outage": [900, 1800],
+      "separate_bench": true
+    }
+  ],
+  "unit": {
+    "base_mm": [
+      1200,
+      1000,
+      150
+    ],
+    "gross_g": 750000,
+    "pallet_g": 25000,
+    "wrap_g": 2000,
+    "max_height_mm": 1550,
+    "carton_max_g": 50000
+  },
+  "site": {
+    "input_batches": 8,
+    "pack_output": 2,
+    "finished": 4,
+    "slots_per_trip": 12,
+    "docks": 2,
+    "yard": 2,
+    "forklifts": 2,
+    "transporters": 2,
+    "inspection_desks": 2,
+    "manual_pack": 2,
+    "manual_wrap": 2,
+    "auto_pack": 1,
+    "auto_wrap": 1,
+    "auto_induction": 1,
+    "crossings": 1
+  },
+  "seconds": {
+    "empty_supply_lot": 8,
+    "empty_supply_s": 105,
+    "dock_setup": 90,
+    "fork_load": 62,
+    "check_and_secure": 240,
+    "exception": 180,
+    "rescan": 32,
+    "induct": [
+      65,
+      6,
+      19,
+      2
+    ],
+    "palletize": [
+      48,
+      20,
+      24,
+      9
+    ],
+    "wrap": [
+      100,
+      0,
+      65,
+      0
+    ],
+    "transfer": [
+      80,
+      60
+    ],
+    "empty_return": [
+      58,
+      46
+    ],
+    "crossing": 14,
+    "contract_approach": 1000,
+    "spot_confirm": 300,
+    "spot_approach": 1800,
+    "road": [
+      16200,
+      18000,
+      21600,
+      23400,
+      22500,
+      19800,
+      20700,
+      18900
+    ],
+    "handoff_base": 300,
+    "handoff_per_pallet": 55,
+    "service_allowance": 3600
+  },
+  "trip_vehicles": [
+    "6.8米",
+    "9.6米",
+    "13.75米",
+    "17.5米",
+    "6.8米",
+    "9.6米",
+    "13.75米",
+    "17.5米"
+  ],
+  "trial_counts": [
+    5,
+    4,
+    6,
+    5,
+    4,
+    6,
+    5,
+    5
+  ],
+  "source": {
+    "parent_run": "RUN_20261213_211321_models",
+    "parent_sha256": "4f183ee2cb1302c4bc7689ce4875286a9d53fc7d692394f67c9a1ad0a4362c93",
+    "scope_sha256": "b76db266a5d965453548bbbd0cf07cb05087fbc1ed717d864e3b586dfedf72e8",
+    "dwg_sha256": "80c52af0ab91599cd269fc9d0b164377e3d12b8f3dda249a1e9be7f70214e2b3"
+  },
+  "money": {
+    "default_loaded_labor_yuan_h": 36,
+    "illustrative_extra_equipment_yuan_shift": 240,
+    "assumed_shift_hours": 8,
+    "real_margin": null,
+    "real_tariff": null,
+    "penalty_formula": null
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "version": "FORM-CARRIER-1",
+  "scope": "仅用于模拟。所有尺寸、载荷、皮重、设备及固定方案均为工程假设，不能据此操作或放行。",
+  "method": "按票把申报件视作相同形态的独立包装件，重量视作不含新增载具的重量。比值按长宽高排列，等比缩放至覆盖最大分摊体积。圆柱按实心外圆计算，卷芯空隙未知。外接箱不交错，单层固定方向，按行放置。底板、挡件和紧固件计入皮重，边框占用四周净距，顶盖计入总高。",
+  "vehicle": "整票同车，固定朝向，从车厢深处起横向居中放置，单排单层。净距为假设，未检验转弯、叉取空间、车辆轴荷、结构强度、重心或动态稳定性。",
+  "timing": "各专台单元处理秒数为准备及固定时间加逐件操作时间。转运与进车锁固各按一具计，均为合成服务时长，不含排队。",
+  "slot_limit": 7,
+  "end_clearance_mm": 50,
+  "between_units_mm": 50,
+  "carriers": {
+    "BAG": {
+      "carrier": "BAG_CAGE",
+      "seconds": {"setup": 90, "per_piece": 24, "transfer": 75, "load": 95},
+      "shape": "BOX",
+      "ratios": {"base": [650,450,300], "squat": [650,500,210], "slender": [800,380,320]},
+      "deck_mm": [1400,1200,180],
+      "edge_mm": 50, "gap_mm": 30, "cap_mm": 60, "max_height_mm": 1500,
+      "max_pieces": 8, "max_piece_g": 80000, "max_gross_g": 900000, "tare_g": 65000,
+      "process": {
+        "packaging": "假设封口完整、形态可约束的袋包，鼓胀计入外接箱",
+        "handling": "袋包专台托指从下方兜取，柔性侧夹定位，整笼由叉槽承托",
+        "restraint": "防滑衬底、四侧围笼和顶网限制滑移与侧翻，笼底锁固",
+        "unknown": "空满、漏料、压缩变形、夹持许可及袋体强度"
+      }
+    },
+    "DRUM": {
+      "carrier": "DRUM_TRAY",
+      "seconds": {"setup": 120, "per_piece": 35, "transfer": 90, "load": 110},
+      "shape": "UPRIGHT_CYLINDER",
+      "ratios": {"base": [550,550,850], "squat": [650,650,600], "slender": [450,450,1050]},
+      "deck_mm": [1400,1400,180],
+      "edge_mm": 50, "gap_mm": 50, "cap_mm": 80, "max_height_mm": 2000,
+      "max_pieces": 4, "max_piece_g": 500000, "max_gross_g": 1800000, "tare_g": 90000,
+      "process": {
+        "packaging": "假设带盖密封圆桶直立，外径包括桶箍",
+        "handling": "桶专台以底托承重、弧形抱夹定位，叉槽转运带围栏托盘",
+        "restraint": "逐桶底圈限滑，上箍与交叉束带防倾，底盘锁固",
+        "unknown": "内装物、密封、空满、液面晃动和桶壁受力许可"
+      }
+    },
+    "LONG": {
+      "carrier": "LONG_BED",
+      "seconds": {"setup": 210, "per_piece": 55, "transfer": 180, "load": 215},
+      "shape": "BOX",
+      "ratios": {"base": [3200,180,180], "squat": [2400,240,200], "slender": [4800,150,150]},
+      "deck_mm": [6200,1250,240],
+      "edge_mm": 100, "gap_mm": 50, "cap_mm": 100, "max_height_mm": 1600,
+      "max_pieces": 6, "max_piece_g": 1500000, "max_gross_g": 3000000, "tare_g": 320000,
+      "process": {
+        "packaging": "假设每件为已捆扎的长条束，以包含端护的长方体计",
+        "handling": "独立长台，横梁多点同步兜吊，沿长向连续衬托，整台由长材移载机承托",
+        "restraint": "两端挡块限制纵滑，侧柱和逐束压带防滚，底架锁固",
+        "unknown": "实际最长边、允许挠度、支承位置和转弯净空"
+      }
+    },
+    "PANEL": {
+      "carrier": "PANEL_BED",
+      "seconds": {"setup": 180, "per_piece": 60, "transfer": 140, "load": 175},
+      "shape": "BOX",
+      "ratios": {"base": [2400,1200,120], "squat": [2000,1400,200], "slender": [3000,1100,90]},
+      "deck_mm": [3600,2000,220],
+      "edge_mm": 80, "gap_mm": 50, "cap_mm": 80, "max_height_mm": 1500,
+      "max_pieces": 1, "max_piece_g": 2500000, "max_gross_g": 3000000, "tare_g": 280000,
+      "process": {
+        "packaging": "假设单件为护角包覆的板包，允许水平平放",
+        "handling": "板材专台以多点托梁底举，衬垫满面支承，整台由重载移载机承托",
+        "restraint": "边挡防窜，软护角和横向束带防翘起、侧翻，底架锁固",
+        "unknown": "板幅、脆性、挠度、平放许可和可受压区域"
+      }
+    },
+    "COIL": {
+      "carrier": "COIL_CRADLE",
+      "seconds": {"setup": 180, "per_piece": 45, "transfer": 125, "load": 150},
+      "shape": "TRANSVERSE_CYLINDER",
+      "ratios": {"base": [750,300,750], "squat": [650,500,650], "slender": [900,200,900]},
+      "deck_mm": [1800,1400,260],
+      "edge_mm": 90, "gap_mm": 50, "cap_mm": 80, "max_height_mm": 2100,
+      "max_pieces": 1, "max_piece_g": 1500000, "max_gross_g": 2000000, "tare_g": 180000,
+      "process": {
+        "packaging": "假设外周已包扎的单卷横卧，轴线沿车宽，整圆外接箱占位",
+        "handling": "卷材专台双兜带底托移入鞍座，叉槽承托整架转运",
+        "restraint": "前后楔块防滚，两侧轴向挡板防窜，跨顶压带与底架锁固防倾",
+        "unknown": "卷芯空隙、轴向、真实直径、兜吊许可及防滚能力"
+      }
+    },
+    "ODD": {
+      "carrier": "ODD_FRAME",
+      "seconds": {"setup": 240, "per_piece": 70, "transfer": 135, "load": 180},
+      "shape": "BOX",
+      "ratios": {"base": [1100,800,1000], "squat": [1300,1000,650], "slender": [850,700,1500]},
+      "deck_mm": [1800,1500,220],
+      "edge_mm": 80, "gap_mm": 50, "cap_mm": 100, "max_height_mm": 2200,
+      "max_pieces": 1, "max_piece_g": 1200000, "max_gross_g": 1800000, "tare_g": 160000,
+      "process": {
+        "packaging": "假设单件已加防护垫和外框，突出部均计入等效外接箱",
+        "handling": "异形专台以可调底托承重，软垫侧夹定位，叉槽转运整架",
+        "restraint": "仿形垫块与轮挡限制滚移，四向拉带防倾，底架锁固",
+        "unknown": "真实轮廓、重心、承重点、系固点及夹持许可"
+      }
+    }
+  }
+}

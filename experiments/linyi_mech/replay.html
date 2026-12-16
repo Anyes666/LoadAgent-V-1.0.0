@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>临沂 · 仓配少人化试验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#142e41;font:14px/1.55 'Microsoft YaHei',system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1470px;padding:20px 28px 32px;margin:auto}header,nav,.head,.row,.rail,.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.head,.row{justify-content:space-between}header{padding-bottom:13px;border-bottom:1px solid #cfdae1}header b{letter-spacing:1px;color:#08685f}.caption,small{color:#597284;font-size:13px}.flag{color:#83572b;background:#fff4dd;border:1px solid #f5e3be;border-radius:6px;padding:3px 9px;font-size:12px}h1{font-size:28px;margin:13px 0 1px}h2{font-size:17px;margin:0}p{margin:6px 0;color:#4b6576}nav{margin:14px 0 12px}button,select,input{border:1px solid #cedce4;background:white;padding:7px 10px;border-radius:7px;color:#16364a;font:inherit}button,select{cursor:pointer}button:hover{border-color:#06766b}button.on,#go{background:#006d63;color:white;border-color:#006d63}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e09939}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:13px}.cards section{padding:12px 16px}.cards strong{display:block;font:600 26px/1.35 'Segoe UI','Microsoft YaHei';color:#10344c}section{background:#fff;border:1px solid #d6e1e7;border-radius:12px;padding:16px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:14px;align-items:start}aside{display:grid;gap:12px}article{background:#0f2b3b;color:#ecfafb;border-radius:13px;padding:12px 16px 16px}article small{color:#b4d1dc}.clock{font:bold 21px 'Consolas',monospace;color:#5ce2c4}svg{display:block;width:100%;max-height:586px;margin:4px auto}svg text{font:13px 'Microsoft YaHei',sans-serif;fill:#b8d3df}svg .lbl{fill:#edf9ff;font-size:15px;font-weight:600}svg .sub{font-size:12px}svg .active{fill:#7cffe3}svg .count{font-family:Consolas,monospace;fill:white;font-size:17px}svg .warm{fill:#ffcf80}#time{min-width:60px;flex:1;margin:0;padding:0;accent-color:#5bd4b9;width:100%}.rail{margin-bottom:8px}.rail select,.rail button{padding:4px 9px;font-size:13px}.rail strong{font:14px Consolas}.rail button:not(#go),.rail select{color:#e9fbff;background:#20465a;border-color:#326074}#go{background:#168575}#deck{margin:8px 0 4px}.task{display:flex;align-items:center;gap:7px;margin:5px 0;font-size:13px;min-height:26px}.task b{background:#e6eff4;color:#395468;text-align:center;font-size:12px;min-width:66px;padding:4px;border-radius:5px}.task b.work{background:#d8f4ed;color:#076e61}.task span{flex:1}.task em{font-size:12px;color:#648091;font-style:normal}.bar{height:5px;background:#eef3f6;border-radius:9px;margin:5px 0 9px;overflow:hidden}.bar i{height:100%;background:#028577;display:block}.trace{margin:4px 0;padding:5px 8px;border-left:3px solid #dfebef;display:flex;justify-content:space-between;gap:3px;font-size:13px}.trace.next{color:#6d8292}.trace.active{background:#dcf6ee;color:#00695e;border-color:#008576}.trace.done{border-color:#82b6ae}.trace time{font-family:Consolas;font-size:12px}#track{margin-top:6px}#trip{padding:4px}#traceInfo{font-size:13px}#focus{color:#cff7eb;min-height:22px}#focus strong{color:#ffce83}.below{margin-top:14px}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{padding:8px;text-align:right;border-bottom:1px solid #e3ecf0}td:first-child,th:first-child{text-align:left}th{color:#567181;font-weight:500;background:#f3f7fa}tr.sel{background:#dff4ec}td.warn{color:#9b470e;font-weight:bold}.cost{background:#e6f3f2;color:#084f49;border-radius:8px;padding:12px;margin-top:12px}.cost input{width:88px;padding:4px 8px}.cost p{color:#125650}.cost label{font-size:13px}.footnote{font-size:13px}
+@media(max-width:1040px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.cards strong{font-size:22px}main{padding:13px}.cards{gap:7px}.cards section{padding:10px}}
+@media(max-width:680px){.cards{grid-template-columns:repeat(2,1fr)}.cards section:last-child{grid-column:1/3}aside{grid-template-columns:1fr}h1{font-size:22px}article{padding:10px}.diagram{overflow:auto}svg{min-width:620px}section{padding:11px}.caption,small{font-size:12px}nav{gap:6px}button{font-size:12px}main{padding:9px}}
+.grid>*,aside>*{min-width:0}#scores tr[data-mode]{cursor:pointer}#scores tr[data-mode]:hover{background:#edf9f7}
+.selector{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0}.selector label{background:#edf3f6;border-radius:6px;padding:7px 9px;cursor:pointer}.selector input{vertical-align:middle;accent-color:#007566}
+#mixdata{padding:10px 12px;border:1px solid #d3e5e6;background:#f1faf7;border-radius:8px;color:#084f49;line-height:1.85}#mixdata.late{color:#844019;background:#fff5e8;border-color:#efddc3}
+#combinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(139px,1fr));gap:6px;margin:12px 0}#combinations button{text-align:left;line-height:1.8;font-size:13px}#combinations button[aria-pressed=true]{outline:2px solid #284c65;outline-offset:0}#combinations .good{background:#e5f6ef;color:#005847}#combinations .miss{color:#955023}
+#combinations{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+#combinations button{font-size:12px;padding:9px 7px}
+@media(max-width:375px){#combinations{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><b>LoadAgent　 /　临沂 V2.1</b><span class="flag">独立研究 · 模拟作业，禁止实车放行</span></header>
+<div class="head"><h1>仓配少人化试验台</h1><span class="caption">同批对照　/　40 票　·　46 托　·　8 趟　·　2 个装车口</span></div>
+<p>固定来货、托盘规格、车源和承诺，改变岗位与设备。上方回放为构造的高峰班次，下方另列企业原票子集测试。</p>
+<nav id="scenarios"></nav>
+<div id="cards" class="cards"></div>
+<div class="grid">
+<article>
+<div class="head"><h2>场内作业　<span class="clock" id="now"></span></h2><small id="progress"></small></div>
+<div class="diagram"><svg id="floor" viewBox="0 0 810 535" role="img" aria-label="南侧收货，西侧扫码与配托，经共享交叉口进入东侧分线暂存，北侧装车">
+<defs>
+<pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0,20 V0 H20" fill="none" stroke="#2b5265" stroke-width=".7"/></pattern>
+<pattern id="roll" width="9" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#668da0" rx="2"/></pattern>
+<g id="box"><rect x="-11" y="-9" width="22" height="16" rx="2" fill="#ecb569" stroke="#673e1f"/><path d="M0,-9V5 M-12,8H12" stroke="#ffe2aa" stroke-width="3"/></g>
+<g id="fork"><rect x="-14" y="-10" width="20" height="20" rx="4" fill="#f5ae3e"/><rect x="-9" y="-7" width="11" height="14" rx="2" fill="#294352"/><path d="M8 -12V12M8 -6H22M8 6H22" stroke="#f6d494" stroke-width="3"/></g>
+</defs>
+<rect x="3" y="3" width="804" height="529" rx="12" fill="url(#mesh)" stroke="#44687b"/>
+<path d="M10 277 H798 M494 20 V518" fill="none" stroke="#365563" stroke-width="32"/>
+<path d="M10 277 H798 M494 20 V518" fill="none" stroke="#8ea8b0" stroke-width="1.5" stroke-dasharray="8 7"/>
+<g fill="#17394b" stroke="#436478">
+<rect x="16" y="15" width="444" height="90" rx="9"/>
+<rect x="16" y="119" width="444" height="128" rx="9"/>
+<rect x="16" y="307" width="263" height="165" rx="9"/>
+<rect x="294" y="307" width="166" height="165" rx="9"/>
+<rect x="528" y="15" width="263" height="96" rx="9"/>
+<rect x="528" y="121" width="263" height="126" rx="9"/>
+<rect x="528" y="307" width="263" height="165" rx="9"/>
+</g>
+<text x="31" y="39" class="lbl">北　↑　　整托复核 / 分流</text><text id="branch" x="31" y="64"></text>
+<text x="31" y="85" class="sub">合格整托绕开供托、码托、缠膜</text>
+<path d="M250 62 H429 V183" fill="none" stroke="#6c9bb0" stroke-width="12" stroke-dasharray="5 3"/>
+<text x="31" y="145" class="lbl" id="packTitle"></text>
+<text x="32" y="330" class="lbl" id="scanTitle"></text><text x="309" y="330" class="lbl">异常复核</text>
+<text x="541" y="143" class="lbl">发运暂存 · 北</text><text x="541" y="330" class="lbl">发运暂存 · 南</text>
+<text x="540" y="37" class="lbl">共享装车口</text>
+<path d="M43 427H249 M46 205H388" stroke="url(#roll)" stroke-width="20"/>
+<path d="M104 480 V451M109 301 V255M274 386 H296" stroke="#53d3b8" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="35" y="502" class="lbl">南侧收货</text><text id="arrivals" x="126" y="502"/>
+<text x="540" y="502" id="trucks" />
+<text x="25" y="272" class="sub">东西主通道</text><text x="356" y="270" class="sub">载货 / 空返</text>
+<g id="motion"></g>
+</svg></div>
+<div class="rail"><strong>08:00</strong><input id="time" type="range" min="0" step="1" aria-label="仿真时刻"><strong id="last"></strong></div>
+<div class="rail"><button id="go">播放</button><button id="back">上一步</button><button id="next">下一步</button><button id="skip">首次装车</button><button id="home">回到开班</button><select id="speed" aria-label="播放倍速"><option>10</option><option selected>30</option><option>90</option></select><small>倍速</small></div>
+<div id="focus"></div>
+<small>北上南下 · 工艺示意，不等比例。转运车按日志分段移动，通道内不表示实际转弯轨迹。</small>
+<div style="border-top:1px solid #3a5d70;margin-top:14px;padding-top:10px">
+<div class="head"><h2>收货区还压着多少货</h2><span id="pending"></span></div>
+<div id="qi" style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0"></div>
+<small id="age"></small><br><small>每格一托批，橙色为在等的箱件，青色为已成托来货。这里没有设定外排容量，需现场核实可用面积。</small></div>
+</article>
+<aside>
+<section><div class="head"><h2>此刻谁在工作</h2><small id="busy"></small></div><div id="deck"></div>
+<div class="head"><small>入口已占批位</small><small id="inCount"></small></div><div class="bar"><i id="inBar"></i></div>
+<div class="head"><small>成托出口预留</small><small id="outCount"></small></div><div class="bar"><i id="outBar"></i></div>
+</section>
+<section><div class="head"><h2>追一票货</h2><select id="trip" aria-label="选择模拟单元"></select></div>
+<p id="traceInfo"></p><div id="track"></div><button id="jump">跳到本托转运</button>
+<p class="footnote" id="promise"></p>
+<div class="head"><b id="cargoTitle"></b><small>左侧尾门 · 右侧厢头</small></div>
+<svg viewBox="0 0 388 140" id="cargo" style="min-width:0;max-height:145px" role="img" aria-label="所选托盘所在车厢的平面位置"></svg>
+<small>编号为装入次序，绿色已装，描边为所选托。仅核对几何，固定与轴荷待核。</small></section>
+</aside></div>
+<section class="below"><div class="head"><h2>整班对照</h2><small>点击表中一行切换上方回放。时长按分钟计，工时按人时计。</small></div>
+<div class="table" id="scores"></div>
+<p class="footnote">待检峰值按量检入口外的托批数计，含尚未组托的箱件。表内每票时长取平均。模拟从首次入库登记计时，设备复扫不重置时钟。</p>
+<div class="cost"><div class="flex"><b>从 4 岗改为机械化 2 岗，能否覆盖设备投入？</b><label>全负担人工 元/人时 <input type="number" min="0" id="wage"></label><label>设备增量 元/班 <input type="number" min="0" id="extra"></label></div>
+<p id="saving"></p><small>按可实际减少两个完整 8 小时岗位估算。若人员只转岗，节省的是工时，现金收益待核。未计压车费、运价及违约，不能视为企业利润。</small></div></section>
+<section class="below"><div class="head"><h2>逐趟看车等货、货等车</h2><span id="joinTitle" class="caption"></span></div>
+<p>按整趟最后一托入齐算齐货。车先到计车等货，货先齐计货等车，两者都到后再计等进场、等台或等人。每段分别计分钟。</p>
+<div id="joins" class="table"></div><p id="joinSums" class="footnote"></p>
+<small>末端交接计入模拟路时和卸货。构造目标给到车后的仓内作业留 60 分钟，路时和卸货用时两边相同。未模拟交通波动。</small></section>
+<section class="below"><h2>配几个人，哪些工序换设备</h2>
+<p>用同一批高峰来货试算 64 种组合。勾选表示设备承担该工序，未选时按常规人工作业。点击下方任意组合查看结果，独立于上方六组回放。</p>
+<div class="selector"><label>并发岗位 <select id="pool"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label><input type="checkbox" checked value="1">自动量检</label><label><input type="checkbox" checked value="2">机械臂码托</label>
+<label><input type="checkbox" checked value="4">自动缠膜贴标</label><label><input type="checkbox" checked value="8">无人搬运</label></div>
+<div id="mixdata" aria-live="polite"></div><div id="combinations"></div>
+<p id="fewest"></p><small>绿色只表示这批货在构造期限内完成交接。机械化环节数没有折算为采购成本，保持叉装与固定复核由人参与。</small>
+</section>
+<section class="below"><h2>两岗高峰 · 哪个环节最值得先测</h2>
+<p>同一批构造来货，每行只改动机械化两岗中的一项。切回常规工序时同时恢复该工序的工位、节拍和人工占用。各行差额不能相加。</p>
+<div class="table" id="variants"></div>
+<small>减速试验把量检、码托、缠膜和往返搬运的各项时间系数乘以 1.2 后逐项向上取整。迟交按构造期限判定。</small></section>
+<section class="below"><h2>企业原票扩展 · 另一个开发窗口</h2>
+<p id="coverage"></p><div class="table" id="actual"></div>
+<p class="footnote">只展示汇总。入库为估计，包装、设备、节拍、运输用时和交接目标均为研究假设。只取能在一托单层放下的通用外形子集。未授权实车发运。</p></section>
+</main><script>const model=__MODEL__;</script><script>__CODE__</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "fingerprint": "d1e0ed9c0ac97f913b73453c177e6328a71eca8946452dfea90d38429e37e22f",
+  "model": "a60c7faa415f90397af9e59b6270edf55b3008535b98c91b98ec4152ab56732f",
+  "audit": "RUN_20261215_082156_audit",
+  "geometry": "RECESSED_PRINT_CAP_V1",
+  "digests": {
+    "NORMAL": "d049e3d0981918cb3e84eae983b5187812cc9cffc39d300f60da283e9e33dc0e",
+    "MAINT": "5aea525d48797ef542f6f3b3a532bccc424d3e80e2f1330fa954abf8e4b766ed",
+    "HOLD": "5440610ef0fd07018f18ff9c7f6bf59708f45dbc08bc573bd6513a2fc1f046ea",
+    "TRUCK": "014686eab80206877391f118dba0fc50d844722bad4ed8b4ff7083e6e1252d11",
+    "ARRIVE": "b4e95c729abef31479e15e683273d3547a647e6a4ae565156f5587b1be1051ba",
+    "SAFETY": "87f42c8dff25822a425eebbd5ef8da0132bcf501ef0665aa96b526159fde6d91",
+    "ROAD": "1b557e1e73808d31bff3d9e54be9ee241b3ae66492a803441db03c2a512d2eea",
+    "AGE": "cfc65c27623ac7f81508477e8af3f21c1cbabc334b2534366a3672fd29dca2ea",
+    "BILL": "59ef73e3269ee908fde8359dd176debefdf9a973270cbac7761c062e8eddd345"
+  },
+  "samples": 11045
+}

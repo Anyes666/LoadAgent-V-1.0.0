@@ -1,0 +1,47 @@
+// This small model uses AnyLogic's Material Handling Library directly.
+Agent carrierLA,pieceLA;
+boolean receivedLA=false,requestedLA=false;
+java.nio.file.Path outLA;
+java.util.ArrayList<Object[]> marksLA=new java.util.ArrayList<>(),samplesLA=new java.util.ArrayList<>();
+com.fasterxml.jackson.databind.ObjectMapper handlerLA=new com.fasterxml.jackson.databind.ObjectMapper();
+void saveLA(String name,String data) throws Exception{
+    java.nio.file.Files.writeString(outLA.resolve(name),data,java.nio.charset.StandardCharsets.UTF_8,java.nio.file.StandardOpenOption.CREATE_NEW);
+}
+void initLA(){
+    try{
+        outLA=java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("."),"LY_RouteCheck_");
+        saveLA("parameters.json",/*PATH_INPUT*/);
+        saveLA("engine.txt",getEngine().getClass().getName()+"\nRouteCheck\n"+carrierFleet.getClass().getSuperclass().getName()+"\n"+travel.getClass().getSuperclass().getName()+"\n");
+        cellAdvance.restart(.1);
+    }catch(Exception ex){throw new IllegalStateException(ex);}
+}
+void noteLA(String description){
+    marksLA.add(new Object[]{time(),description,carrierLA==null?null:carrierLA.getX(),carrierLA==null?null:carrierLA.getY(),
+        pieceLA==null?null:pieceLA.getX(),pieceLA==null?null:pieceLA.getY()});
+}
+void observeLA(){
+    try{
+        if(!requestedLA&&time()>=1){requestedLA=true;onePallet.inject(1);}
+        if(requestedLA&&!receivedLA&&carrierLA!=null){
+            var v=carrierLA;
+            samplesLA.add(new Object[]{time(),v.getX(),v.getY(),pieceLA==null?null:pieceLA.getX(),pieceLA==null?null:pieceLA.getY()});
+            readout.setText(String.format(java.util.Locale.ROOT,"取放与转运中     %.2f s",time()));
+            readout2.setText(String.format(java.util.Locale.ROOT,"平面位置     东 %.2f m     南 %.2f m",16+v.getX()/20.,5+v.getY()/20.));
+        }
+        if(time()>150&&!receivedLA)throw new IllegalStateException("not received "+marksLA.size());
+        if(!receivedLA){cellAdvance.restart(.05);return;}
+        saveLA("moves.json",handlerLA.writeValueAsString(marksLA));saveLA("trace.json",handlerLA.writeValueAsString(samplesLA));
+        double pick=0,drop=0,seize=0,done=0;
+        for(var row:marksLA){
+            String tag=row[1].toString();double moment=(double)row[0];
+            if(tag.equals("LOADING"))seize=moment;
+            if(tag.equals("PICKED"))pick=moment;
+            if(tag.equals("DROPPING"))drop=moment;
+            if(tag.equals("RECEIVED"))done=moment;
+        }
+        readout.setText(String.format(java.util.Locale.ROOT,"接驳完成     载货 %.2f s     含取放 %.2f s",drop-pick,done-seize));
+        readout2.setText("单段结果已落盘。轨迹回读存在采样误差，不能证明实物承托。");
+        saveLA("complete.txt","cases=1\n");
+        getEngine().setRealTimeMode(false);
+    }catch(Exception err){try{saveLA("failure.txt",err.toString());}catch(Exception ignore){}throw new IllegalStateException(err);}
+}

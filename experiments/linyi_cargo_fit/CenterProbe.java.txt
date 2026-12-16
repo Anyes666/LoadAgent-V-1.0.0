@@ -1,0 +1,38 @@
+// Test entry point appended verbatim after the production teaching kernel in a separate class.
+public static void main(String[] args) throws Exception {
+    new CenterProbe().probeCenters(args);
+}
+
+void probeCenters(String[] args) throws Exception {
+    var teaching = jsonLA.readTree(new java.io.File(args[0]));
+    if (!strLA(teaching, "source").equals("SYNTHETIC_TRAINING") ||
+        teaching.path("production").asBoolean() || teaching.path("realRelease").asBoolean())
+        throw new IllegalArgumentException("requires synthetic teaching fixture");
+    var outcomes = jsonLA.createArrayNode();
+    for (var sample : jsonLA.readTree(new java.io.File(args[1]))) {
+        configLA = teaching.deepCopy();
+        var site = new SiteLA(configLA.get("cases").get(0));
+        var unit = site.items.stream().filter(a -> !a.ready()).findFirst().orElseThrow();
+        var lot = (com.fasterxml.jackson.databind.node.ObjectNode) unit.u;
+        var dims = sample.get("article_mm");
+        lot.set("article", dims);
+        lot.put("pieces", 1).put("tiers", 1).put("net", 9000).put("gross", 36000);
+        lot.putArray("envelope").add(1000).add(1200).add(150 + dims.get(2).asInt());
+        // Initialize at the material-handling boundary. Let the original dispatch and finish
+        // methods generate every operation, coupling, timestamp, trajectory and transition.
+        site.change(unit, "ISSUE");
+        for (String stage : new String[]{"ISSUE", "ASSEMBLE", "RECYCLE", "FILM"}) {
+            site.need(unit.step.equals(stage) && site.tryStart(unit), "isolated stage " + stage);
+            site.now = unit.end;
+            site.finish(unit);
+        }
+        site.need(unit.step.equals("RELEASE"), "isolated stage sequence incomplete");
+        var row = outcomes.addObject();
+        row.set("case", sample.get("case"));
+        row.set("lot", lot);
+        row.set("ops", jsonLA.valueToTree(site.ops));
+        row.set("legs", jsonLA.valueToTree(site.legs));
+        row.set("couplings", jsonLA.valueToTree(site.couplings));
+    }
+    jsonLA.writeValue(new java.io.File(args[2]), outcomes);
+}
