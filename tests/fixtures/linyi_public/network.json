@@ -1,0 +1,25 @@
+{
+  "source": "SYNTHETIC_TEST_ONLY",
+  "rules_from_discussion": {
+    "target_trip_margin_fen": 300000, "late_after_seconds": 172800, "comparison": ">",
+    "clock_start": "warehouse_scan", "penalty_formula": null, "accounting_formula": null
+  },
+  "proposed_research_defaults": {
+    "split": "whole_order_only", "cross_line_mix": false, "clock_end": "actual_origin_departure",
+    "rotation": "fixed_orientation", "unloading_rehandling": false
+  },
+  "lines": [
+    {"id": "L01", "candidate_stops": [{"id": "L01-P01"}, {"id": "L01-P02"}]},
+    {"id": "L02", "candidate_stops": [{"id": "L02-P01"}, {"id": "L02-P02"}]},
+    {"id": "L03", "candidate_stops": [{"id": "L03-P01"}, {"id": "L03-P02"}]},
+    {"id": "L04", "candidate_stops": [{"id": "L04-P01"}, {"id": "L04-P02"}]},
+    {"id": "L05", "candidate_stops": [{"id": "L05-P01"}, {"id": "L05-P02"}, {"id": "L05-P03"}, {"id": "L05-P04"}, {"id": "L05-P05"}]},
+    {"id": "L06", "candidate_stops": [{"id": "L06-P01"}, {"id": "L06-P02"}]},
+    {"id": "L07", "candidate_stops": [{"id": "L07-P01"}, {"id": "L07-P02"}]},
+    {"id": "L08", "candidate_stops": [{"id": "L08-P01"}, {"id": "L08-P02"}]},
+    {"id": "L09", "candidate_stops": [{"id": "L09-P01"}, {"id": "L09-P02"}]},
+    {"id": "L10", "candidate_stops": [{"id": "L10-P01"}, {"id": "L10-P02"}]},
+    {"id": "L11", "candidate_stops": [{"id": "L11-P01"}]},
+    {"id": "L12", "candidate_stops": [{"id": "L12-P01"}]}
+  ]
+}

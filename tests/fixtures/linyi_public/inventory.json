@@ -1,0 +1,5 @@
+[
+  {"source": "F08", "valid": 1, "sha256": "mock"},
+  {"source": "F09", "valid": 1, "sha256": "mock"},
+  {"source": "F10", "valid": 1, "sha256": "mock"}
+]
