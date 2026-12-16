@@ -1,4 +1,35 @@
-# LoadAgent 独立展示工作台（showcase-workbench）
+# LoadAgent · 临沂零担仓配仿真与自主组车研究
+
+**2026-12-16　｜　研究分支　｜　仓配仿真可演示，经营基准待验证**
+
+一批发往同一网点的货，今天该自己叫一辆车，还是继续向专线买舱位？这个分支把两件事连起来看。先追踪每一托从扫描到离场的作业和等待，再核算把同一批货交给不同承运方时，公司到底能多留下多少钱。
+
+[仿真环境与研究进度](docs/research/linyi-simulation/README.md) · [12 条线的经营核查](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/README.md) · [运行与验证](docs/research/linyi-simulation/validation.md) · [下一阶段](docs/research/linyi-simulation/next.md)
+
+### 从一托货开始
+
+下载 [设备交接三维联调.html](experiments/linyi_demo/offline/设备交接三维联调.html) 并用桌面浏览器打开。GitHub 文件页可选 **Download raw file**，也可在克隆后直接双击。无需启动服务。选「正常班次 → 14 龙门接货」，拖动时间轴看侧叉接管托盘、移到托架、卸力退叉，再切到「17 靠台联锁」检查车辆锁止和桥板动作。
+
+[![临沂教学班次中，G2 侧叉龙门接管 S006.1，右侧显示当前托底标高和承托方](docs/research/linyi-simulation/gantry.png)](experiments/linyi_demo/README.md)
+
+| 想看什么 | 从这里开始 | 可以核对什么 |
+| --- | --- | --- |
+| 设备与异常 | [三维教学说明](experiments/linyi_demo/README.md) · [AnyLogic 工程](experiments/linyi_demo/anylogic/LinyiAutomatedHub.alp) | 40 票构造货、46 托、8 辆车、9 种情景。浏览器重算与历史原生台账对照 |
+| 整仓与连续到货 | [整仓事件](experiments/linyi_warehouse/contract.md) · [传统调度基准](experiments/linyi_continuous/contract.md) | 1,399 票企业开发日，扩展至 7、14、30 天。逐票明细单独保管 |
+| 经营判断 | [可运行的两票小例](experiments/linyi_public_case/README.md) · [整票与时效推导](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/01_货源门槛与整票证明.md) | 为什么单车毛利 3,500 元，公司仍可能比继续买舱位少赚 300 元 |
+| 后续实验 | [采购与底货](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/02_委托与自营分账.md) · [验收条件](docs/research/linyi-simulation/next.md) | 哪些运力、退款、改配权和交付条件会改变判断 |
+
+### 当前结论
+
+- **只靠本仓严格准入货物，12 条线均未达到自主组车条件。** 在固定朝向、单层、现有车费的模型中，放开货量后最有利的单车毛利上界为 2,479.52 元，离 3,000 元目标还差 520.48 元。
+- **购买舱位可以形成待检验的对照。** 30 天模拟覆盖 41,334 票，条件结余 130,249.25 元。其中 697 票依赖配额外调剂。货源、报价、改配权和交付还需分开验证，结余不能当作企业实绩。
+- **接下来先检验运力能否兑现。** 冻结同一批订单与收入，比较买舱位、已有底货时加装和独立包车。安全、覆盖、扫描后 48 小时内离场、逐车毛利和公司增量须同时成立。正式联合优化尚未启动。
+
+> 本分支基于 `main` 的 `27514a7`。企业原表、可识别映射、业务数据库和逐票交付包留在受控环境。下方是原有比赛工作台说明，其中的 20 小时开装规则独立于本研究的 48 小时离场时限。此次保留原入口、默认策略和端口。
+
+---
+
+## LoadAgent 独立展示工作台（showcase-workbench）
 
 > 状态为 SIMULATION，用于演示和研究验证。项目规则见 [AGENTS.md](AGENTS.md)，详细开发流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

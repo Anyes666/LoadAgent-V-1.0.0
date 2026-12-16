@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 576" width="1120" height="576" role="img" aria-labelledby="name sub">
+<title id="name">货量放大和货类放宽分别能解决什么</title><desc id="sub">左侧放开供应数量，固定严格货谱。右侧放宽货类，恢复有限的扫描时窗与整票条件。</desc>
+<style>text{font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1120.00" height="576.00" rx="0" fill="#fff"/>
+<rect x="28.00" y="29.00" width="6.00" height="26.00" rx="0" fill="#00766f"/>
+<text x="50.00" y="51.00" font-size="24" fill="#15394b" text-anchor="start" font-weight="700">货量放大和货类放宽分别能解决什么</text>
+<text x="1085.00" y="51.00" font-size="15" fill="#00766f" text-anchor="end" font-weight="600">LY-SCALE  /  02</text>
+<text x="50.00" y="85.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">左侧放开供应数量，固定严格货谱。右侧放宽货类，恢复有限的扫描时窗与整票条件。</text>
+<line x1="30.00" y1="105.00" x2="1090.00" y2="105.00" stroke="#d9e3e6" stroke-width="1"/>
+<line x1="569.00" y1="130.00" x2="569.00" y2="490.00" stroke="#d9e3e6" stroke-width="1"/>
+<text x="46.00" y="148.00" font-size="18" fill="#15394b" text-anchor="start" font-weight="650">严格货谱中的最佳单车毛利上界</text>
+<text x="598.00" y="148.00" font-size="18" fill="#15394b" text-anchor="start" font-weight="650">长春线的重叠候选窗口</text>
+<text x="46.00" y="213.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">横向投影</text>
+<rect x="165.00" y="197.00" width="260.00" height="18.00" rx="3" fill="#e9eff1"/>
+<rect x="165.00" y="197.00" width="255.45" height="18.00" rx="3" fill="#386386"/>
+<text x="535.00" y="213.00" font-size="17" fill="#15394b" text-anchor="end" font-weight="600">2,947.52</text>
+<text x="46.00" y="304.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">双轴投影</text>
+<rect x="165.00" y="288.00" width="260.00" height="18.00" rx="3" fill="#e9eff1"/>
+<rect x="165.00" y="288.00" width="234.39" height="18.00" rx="3" fill="#00766f"/>
+<text x="535.00" y="304.00" font-size="17" fill="#15394b" text-anchor="end" font-weight="600">2,704.52</text>
+<text x="46.00" y="395.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">再计整票</text>
+<rect x="165.00" y="379.00" width="260.00" height="18.00" rx="3" fill="#e9eff1"/>
+<rect x="165.00" y="379.00" width="214.89" height="18.00" rx="3" fill="#00766f"/>
+<text x="535.00" y="395.00" font-size="17" fill="#15394b" text-anchor="end" font-weight="600">2,479.52</text>
+<line x1="425.00" y1="182.00" x2="425.00" y2="420.00" stroke="#a14518" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="425.00" y="447.00" font-size="15" fill="#a14518" text-anchor="middle" font-weight="400">目标 3,000 元</text>
+<text x="46.00" y="484.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">仍差 520.48 元。降价至此也未证明可行。</text>
+<rect x="598.00" y="179.00" width="74.00" height="44.00" rx="6" fill="#e7f3f1"/>
+<text x="635.00" y="209.00" font-size="23" fill="#00766f" text-anchor="middle" font-weight="700">171</text>
+<text x="695.00" y="199.00" font-size="17" fill="#15394b" text-anchor="start" font-weight="600">原始车型与扫描秒组合</text>
+<text x="695.00" y="223.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">13 米 16 个，17.5 米 155 个</text>
+<rect x="598.00" y="260.00" width="74.00" height="44.00" rx="6" fill="#e7f3f1"/>
+<text x="635.00" y="290.00" font-size="23" fill="#00766f" text-anchor="middle" font-weight="700">167</text>
+<text x="695.00" y="280.00" font-size="17" fill="#15394b" text-anchor="start" font-weight="600">时效与原班费用再核</text>
+<text x="695.00" y="304.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">重算最低作业和可退费用</text>
+<rect x="598.00" y="341.00" width="74.00" height="44.00" rx="6" fill="#e7f3f1"/>
+<text x="635.00" y="371.00" font-size="23" fill="#00766f" text-anchor="middle" font-weight="700">46</text>
+<text x="695.00" y="361.00" font-size="17" fill="#15394b" text-anchor="start" font-weight="600">重方与双轴投影合并</text>
+<text x="695.00" y="385.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">仅余 17.5 米的部分起点</text>
+<rect x="598.00" y="422.00" width="74.00" height="44.00" rx="6" fill="#e7f3f1"/>
+<text x="635.00" y="452.00" font-size="23" fill="#00766f" text-anchor="middle" font-weight="700">0</text>
+<text x="695.00" y="442.00" font-size="17" fill="#15394b" text-anchor="start" font-weight="600">整票计数后</text>
+<text x="695.00" y="466.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">净额至多 11,190 元，差 40.48 元</text>
+<line x1="30.00" y1="520.00" x2="1090.00" y2="520.00" stroke="#d9e3e6" stroke-width="1"/>
+<text x="44.00" y="554.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">表 07–09　·　固定方向单层，货齐后叫车。上界低于目标可以排除，反向不能作为装车或实际运输的证明。</text>
+</svg>

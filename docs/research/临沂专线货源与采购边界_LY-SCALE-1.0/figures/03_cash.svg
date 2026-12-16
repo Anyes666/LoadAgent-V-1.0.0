@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710" role="img" aria-labelledby="name sub">
+<title id="name">委托运力的线路贡献和全仓余额</title><desc id="sub">各线先扣购位、最低结算补差、交接和等待，工资在全仓统一扣除。各行金额单位为万元。</desc>
+<style>text{font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1120.00" height="710.00" rx="0" fill="#fff"/>
+<rect x="28.00" y="29.00" width="6.00" height="26.00" rx="0" fill="#00766f"/>
+<text x="50.00" y="51.00" font-size="24" fill="#15394b" text-anchor="start" font-weight="700">委托运力的线路贡献和全仓余额</text>
+<text x="1085.00" y="51.00" font-size="15" fill="#00766f" text-anchor="end" font-weight="600">LY-SCALE  /  03</text>
+<text x="50.00" y="85.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">各线先扣购位、最低结算补差、交接和等待，工资在全仓统一扣除。各行金额单位为万元。</text>
+<line x1="30.00" y1="105.00" x2="1090.00" y2="105.00" stroke="#d9e3e6" stroke-width="1"/>
+<text x="46.00" y="137.00" font-size="17" fill="#15394b" text-anchor="start" font-weight="650">30 天线路贡献</text>
+<text x="258.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">-10</text>
+<line x1="258.00" y1="156.00" x2="258.00" y2="608.00" stroke="#e5ecef" stroke-width="1"/>
+<text x="338.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">0</text>
+<line x1="338.00" y1="156.00" x2="338.00" y2="608.00" stroke="#b1c5cc" stroke-width="1"/>
+<text x="418.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">10</text>
+<line x1="418.00" y1="156.00" x2="418.00" y2="608.00" stroke="#e5ecef" stroke-width="1"/>
+<text x="498.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">20</text>
+<line x1="498.00" y1="156.00" x2="498.00" y2="608.00" stroke="#e5ecef" stroke-width="1"/>
+<text x="578.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">30</text>
+<line x1="578.00" y1="156.00" x2="578.00" y2="608.00" stroke="#e5ecef" stroke-width="1"/>
+<text x="658.00" y="140.00" font-size="14" fill="#4b6572" text-anchor="middle" font-weight="400">40</text>
+<line x1="658.00" y1="156.00" x2="658.00" y2="608.00" stroke="#e5ecef" stroke-width="1"/>
+<text x="46.00" y="177.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">兰州线</text>
+<rect x="338.00" y="163.00" width="54.16" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="177.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+6.77</text>
+<text x="46.00" y="215.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">哈尔滨线</text>
+<rect x="338.00" y="201.00" width="103.28" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="215.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+12.91</text>
+<text x="46.00" y="253.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">沈阳线</text>
+<rect x="330.78" y="239.00" width="7.22" height="15.00" rx="2" fill="#a14518"/>
+<text x="760.00" y="253.00" font-size="16" fill="#a14518" text-anchor="end" font-weight="600">-0.90</text>
+<text x="46.00" y="291.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">长春线</text>
+<rect x="338.00" y="277.00" width="69.79" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="291.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+8.72</text>
+<text x="46.00" y="329.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">河西线</text>
+<rect x="338.00" y="315.00" width="347.11" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="329.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+43.39</text>
+<text x="46.00" y="367.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">东胜线</text>
+<rect x="245.89" y="353.00" width="92.11" height="15.00" rx="2" fill="#a14518"/>
+<text x="760.00" y="367.00" font-size="16" fill="#a14518" text-anchor="end" font-weight="600">-11.51</text>
+<text x="46.00" y="405.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">二连线</text>
+<rect x="338.00" y="391.00" width="70.56" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="405.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+8.82</text>
+<text x="46.00" y="443.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">五原前旗线</text>
+<rect x="338.00" y="429.00" width="61.49" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="443.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+7.69</text>
+<text x="46.00" y="481.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">呼伦贝尔线</text>
+<rect x="338.00" y="467.00" width="86.75" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="481.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+10.84</text>
+<text x="46.00" y="519.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">锦州葫芦岛线</text>
+<rect x="255.23" y="505.00" width="82.77" height="15.00" rx="2" fill="#a14518"/>
+<text x="760.00" y="519.00" font-size="16" fill="#a14518" text-anchor="end" font-weight="600">-10.35</text>
+<text x="46.00" y="557.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">成都重庆线</text>
+<rect x="338.00" y="543.00" width="61.68" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="557.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+7.71</text>
+<text x="46.00" y="595.00" font-size="16" fill="#15394b" text-anchor="start" font-weight="400">福建线</text>
+<rect x="338.00" y="581.00" width="32.83" height="15.00" rx="2" fill="#00766f"/>
+<text x="760.00" y="595.00" font-size="16" fill="#00766f" text-anchor="end" font-weight="600">+4.10</text>
+<rect x="799.00" y="128.00" width="286.00" height="476.00" rx="11" fill="#f2f7f8"/>
+<text x="825.00" y="171.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">工资前合计</text>
+<text x="825.00" y="212.00" font-size="27" fill="#15394b" text-anchor="start" font-weight="700">+88.1929</text>
+<text x="825.00" y="272.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">统一工资</text>
+<text x="825.00" y="313.00" font-size="27" fill="#15394b" text-anchor="start" font-weight="700">-75.1680</text>
+<text x="825.00" y="373.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">全仓余额</text>
+<text x="825.00" y="414.00" font-size="27" fill="#00766f" text-anchor="start" font-weight="700">+13.0249</text>
+<line x1="825.00" y1="441.00" x2="1055.00" y2="441.00" stroke="#beccd1" stroke-width="1"/>
+<text x="825.00" y="478.00" font-size="16" fill="#4b6572" text-anchor="start" font-weight="400">购位报价至多</text>
+<text x="825.00" y="516.00" font-size="21" fill="#15394b" text-anchor="start" font-weight="650">234.21 元 / 计费吨</text>
+<text x="825.00" y="555.00" font-size="16" fill="#a14518" text-anchor="start" font-weight="400">再涨 1 分，结余转负</text>
+<text x="46.00" y="636.00" font-size="16" fill="#a14518" text-anchor="start" font-weight="400">沈阳、东胜、锦州葫芦岛三条线的工资前贡献已为负。仍保留所有订单，未假设能拒单或转移成本。</text>
+<line x1="30.00" y1="654.00" x2="1090.00" y2="654.00" stroke="#d9e3e6" stroke-width="1"/>
+<text x="44.00" y="688.00" font-size="15" fill="#4b6572" text-anchor="start" font-weight="400">表 10–13　·　班表与其他费用冻结，收入按净运费代理。固定配额缺 201 班，全量委托依赖同类运力调剂。</text>
+</svg>
