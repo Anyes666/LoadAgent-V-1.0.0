@@ -1,0 +1,120 @@
+{
+  "scope": "LY-SCALE-1.0 DEV / conditional / aggregates only",
+  "source": {
+    "acceptance": "RUN_20261216_104417_acceptance",
+    "manifestSHA256": "498933999f92b0b478bc782bd920912937d36b8b59f3c49fa969d11e7be297f3",
+    "receiptSHA256": "5a65f75b63f1b8c1967b14c7e9677c93e251ae6adee35334412431332d951bab",
+    "ledger": "RUN_20261216_094630_ledger",
+    "tables": "RUN_20261216_102239_tables",
+    "tableNumbers": [
+      1,
+      11,
+      25
+    ]
+  },
+  "detached": {
+    "technical": "PASS",
+    "business": "NO_GO",
+    "release": false,
+    "optimization": false,
+    "heldout": false,
+    "templates": 1399,
+    "flow": 41334,
+    "strict": 3697,
+    "strictMarginCapFen": 247952,
+    "priorWindows": 171,
+    "remaining": 0,
+    "accountingFen": 13024925,
+    "fixedShort": 201,
+    "conditional": 697,
+    "tables": 26,
+    "csvRows": 10487,
+    "charts": 4
+  },
+  "accounts": {
+    "revenueFen": 849505700,
+    "slotFen": 598568549,
+    "topupFen": 29398685,
+    "transferFen": 82668000,
+    "waitingFen": 50677541,
+    "salaryFen": 75168000,
+    "fixedWindowShort": 49,
+    "fixedDayShort": 152,
+    "actualProfitFen": null,
+    "verifiedSupply": null
+  },
+  "lanes": [
+    {
+      "id": "L01",
+      "strictDailyFirst": 297,
+      "marginCapFen": -380191,
+      "beforePayrollFen": 6769650
+    },
+    {
+      "id": "L02",
+      "strictDailyFirst": 193,
+      "marginCapFen": -229048,
+      "beforePayrollFen": 12910202
+    },
+    {
+      "id": "L03",
+      "strictDailyFirst": 146,
+      "marginCapFen": -516442,
+      "beforePayrollFen": -902741
+    },
+    {
+      "id": "L04",
+      "strictDailyFirst": 135,
+      "marginCapFen": -505483,
+      "beforePayrollFen": 8724154
+    },
+    {
+      "id": "L05",
+      "strictDailyFirst": 313,
+      "marginCapFen": -261953,
+      "beforePayrollFen": 43388579
+    },
+    {
+      "id": "L06",
+      "strictDailyFirst": 869,
+      "marginCapFen": -486295,
+      "beforePayrollFen": -11513719
+    },
+    {
+      "id": "L07",
+      "strictDailyFirst": 671,
+      "marginCapFen": -357880,
+      "beforePayrollFen": 8819809
+    },
+    {
+      "id": "L08",
+      "strictDailyFirst": 149,
+      "marginCapFen": -528430,
+      "beforePayrollFen": 7685929
+    },
+    {
+      "id": "L09",
+      "strictDailyFirst": 132,
+      "marginCapFen": -380191,
+      "beforePayrollFen": 10844148
+    },
+    {
+      "id": "L10",
+      "strictDailyFirst": 507,
+      "marginCapFen": -509958,
+      "beforePayrollFen": -10346039
+    },
+    {
+      "id": "L11",
+      "strictDailyFirst": 270,
+      "marginCapFen": 247952,
+      "beforePayrollFen": 7709664
+    },
+    {
+      "id": "L12",
+      "strictDailyFirst": 15,
+      "marginCapFen": -424048,
+      "beforePayrollFen": 4103289
+    }
+  ]
+}

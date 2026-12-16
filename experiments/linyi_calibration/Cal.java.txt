@@ -1,0 +1,292 @@
+// LY-CAL. One live queueing network per arm. Main.warehouseAdvance owns all clocks.
+class Hub {
+    /*BAY*/
+    final com.fasterxml.jackson.databind.JsonNode data, cfg, policy, truck, stream, templates;
+    final java.util.TreeMap<Integer,java.util.ArrayDeque<Runnable>> due=new java.util.TreeMap<>();
+    final java.util.TreeMap<String,java.util.ArrayDeque<Integer>> queues=new java.util.TreeMap<>();
+    final java.util.HashMap<String,java.util.TreeSet<Integer>> ready=new java.util.HashMap<>();
+    final java.util.HashMap<String,long[]> used=new java.util.HashMap<>(), limits=new java.util.HashMap<>();
+    final java.util.HashMap<Integer,long[]> booked=new java.util.HashMap<>();
+    final java.util.Map<String,Integer> consumed=new java.util.HashMap<>();
+    final java.util.HashMap<String,Role> pool=new java.util.HashMap<>();
+    final java.util.ArrayDeque<Trip> inspect=new java.util.ArrayDeque<>(), dock=new java.util.ArrayDeque<>();
+    final java.util.ArrayList<java.util.Map<String,Object>> trips=new java.util.ArrayList<>();
+    final int[][] records;
+    final Plan[] plans;
+    final int[] at, free;
+    final int window, station, decision, horizon;
+    final Role[] stand, gateRoles, parkRoles, dockRoles;
+    final boolean full;
+    int timeS=0, seen=0, pulse=0, nextBook=Integer.MAX_VALUE, scans=0, done=0, good=0, delivered=0, self=0;
+    void must(boolean b,String text){if (!b) throw new IllegalStateException(text+" at "+timeS);}
+    int param(String key){return cfg.get(key).intValue();}
+    class Role {
+        int cap,busy;
+        Role(int n){cap=n;}
+    }
+    boolean available(Role[] bundle){
+        for (Role r:bundle) if (r.busy>=r.cap) return false;
+        return true;
+    }
+    void engage(Role[] bundle,int n){
+        for (Role r:bundle) {
+            r.busy+=n;
+            must(r.busy>=0 && r.busy<=r.cap,"pool");
+        }
+    }
+    Role[] roles(com.fasterxml.jackson.databind.JsonNode raw){
+        Role[] slots=new Role[raw.size()];
+        for (int i=0;i<slots.length;i++) slots[i]=pool.get(raw.get(i).asText());
+        return slots;
+    }
+    long[] vector(com.fasterxml.jackson.databind.JsonNode raw,boolean aisles){
+        long[] v={raw.get(0).longValue(),raw.get(1).longValue(),raw.get(2).longValue()};
+        if (aisles) v[0]=(v[0]*6L+4)/5;
+        return v;
+    }
+    class Job {
+        String name;
+        int len;
+        Role[] team;
+        java.util.ArrayDeque<Integer> waiters;
+        Job(com.fasterxml.jackson.databind.JsonNode j, String zone,boolean bulk){
+            name=j.get("op").asText(); len=j.get("seconds").intValue(); team=roles(j.get("roles"));
+            // Fixed downstream-first priority, then FIFO by physical queue.
+            int ix=java.util.List.of("HANDOFF","PUTAWAY","BIND","BUILD","REPACK","REJOIN","EXAM",
+                                      "PUT","DWS","REVIEW","SCAN","UNLOAD").indexOf(name);
+            must(ix>=0 && len>0,"job");
+            String q=(char)(65+ix)+"/"+zone+"/"+(bulk?"1":"0");
+            waiters=queues.computeIfAbsent(q,x->new java.util.ArrayDeque<>());
+        }
+    }
+    class Plan {
+        Job[] jobs;
+        String zone,stockKey;
+        int stockN;
+        boolean bulk;
+        long[] raw,floor,book;
+        Plan(com.fasterxml.jackson.databind.JsonNode p){
+            zone=p.get("zone").asText(); bulk=p.get("bulk").asBoolean();
+            raw=vector(p.get("raw"),true); floor=vector(p.get("floor"),true); book=vector(p.get("book"),false);
+            if (bulk){
+                stockKey=p.get("stock").fieldNames().next();
+                stockN=p.get("stock").get(stockKey).intValue();
+                must(p.get("stock").size()==1 && full,"stock class");
+            }
+            jobs=new Job[p.get("jobs").size()];
+            for(int i=0;i<jobs.length;i++)jobs[i]=new Job(p.get("jobs").get(i),zone,bulk);
+        }
+    }
+    Hub(com.fasterxml.jackson.databind.JsonNode input,com.fasterxml.jackson.databind.JsonNode scenario){
+        data=input; policy=scenario; cfg=data.get("rules"); truck=data.get("truck"); stream=data.get("stream");
+        full=scenario.get("full").asBoolean(); templates=data.get("templates");
+        window=param("window"); station=param("station"); decision=param("decision");
+        horizon=data.get("horizon").intValue();
+        policy.get("pools").fields().forEachRemaining(e->pool.put(e.getKey(),new Role(e.getValue().asInt())));
+        policy.get("limits").fields().forEachRemaining(e->{
+            used.put(e.getKey(),new long[3]); limits.put(e.getKey(),vector(e.getValue(),false));
+        });
+        stand=new Role[]{pool.get("STAGE")}; gateRoles=new Role[]{pool.get("GATE")};
+        parkRoles=new Role[]{pool.get("PARK")}; dockRoles=roles(cfg.get("dockRoles"));
+        plans=new Plan[templates.size()];
+        for(int j=0;j<plans.length;j++)plans[j]=new Plan(policy.get("plans").get(j));
+        free=new int[truck.get("quantity").asInt()];
+        records=new int[stream.size()][]; at=new int[stream.size()];
+        for(int i=0;i<records.length;i++){
+            records[i]=new int[5+plan(i).jobs.length];
+            java.util.Arrays.fill(records[i],-1);
+        }
+        must(station%window==0 && decision%window==0 && horizon%window==0,"pulse alignment");
+    }
+    int template(int i){return stream.get(i).get(1).intValue();}
+    Plan plan(int i){return plans[template(i)];}
+    com.fasterxml.jackson.databind.JsonNode bill(int i){return templates.get(template(i));}
+    int next(){
+        if(done==records.length && timeS>=horizon)return -1;
+        int t=Math.min(pulse,nextBook);
+        if(seen<records.length)t=Math.min(t,stream.get(seen).get(0).asInt());
+        if(!due.isEmpty())t=Math.min(t,due.firstKey());
+        must(t<=param("stop"),"failed to clear");
+        return t;
+    }
+    void after(int duration, Runnable fn){
+        must(duration>0,"causality");
+        due.computeIfAbsent(timeS+duration,k->new java.util.ArrayDeque<>()).add(fn);
+    }
+    boolean fits(long[] load,long[] delta,long[] cap){
+        for(int j=0;j<3;j++)if(load[j]+delta[j]>cap[j])return false;
+        return true;
+    }
+    boolean room(String zone,long[] v){return fits(used.get(zone),v,limits.get(zone));}
+    void occupy(String zone,long[] v,int sign){
+        long[] b=used.get(zone);
+        for(int j=0;j<3;j++){
+            b[j]+=v[j]*sign;
+            must(b[j]>=0 && b[j]<=limits.get(zone)[j],"capacity");
+        }
+    }
+    void finish(int i,boolean own){
+        int[] e=records[i];
+        must(e[2]==-1 && e[6]>=0,"duplicate/early exit");
+        e[2]=timeS; done++;
+        if(own){self++; occupy("FLOOR",plan(i).floor,-1);}
+        if(timeS<=e[6]+plan(i).jobs[1].len+param("deadline"))good++;
+    }
+    void enqueue(int i){plan(i).jobs[at[i]].waiters.add(i);}
+    void complete(int i,Job job){
+        Plan p=plan(i);
+        int[] a=records[i];
+        engage(job.team,-1);
+        if("SCAN".equals(job.name))scans++;
+        if("HANDOFF".equals(job.name)){
+            if(p.bulk)occupy("FLOOR",p.floor,-1); else occupy(p.zone,p.raw,-1);
+            delivered++;
+            after(a[4]+param("delay")-timeS,()->finish(i,false));
+            return;
+        }
+        at[i]++;
+        if(at[i]==p.jobs.length-1){
+            a[0]=timeS;
+            if(p.bulk){
+                engage(stand,-1);
+                ready.computeIfAbsent(bill(i).get("stop").asText(),k->new java.util.TreeSet<>()).add(i);
+                return;
+            }
+        }
+        enqueue(i);
+    }
+    boolean start(int i){
+        Plan p=plan(i);
+        Job job=p.jobs[at[i]];
+        if(!available(job.team))return false;
+        int[] a=records[i];
+        switch(job.name){
+            case "UNLOAD":{
+                String initial="ISO".equals(p.zone)?"ISO":"IN";
+                if(!room(initial,p.raw))return false;
+                occupy(initial,p.raw,1);break;
+            }
+            case "PUT":{
+                if("WAIT".equals(p.zone)){
+                    if(!room("WAIT",p.raw))return false;
+                    occupy("IN",p.raw,-1);occupy("WAIT",p.raw,1);
+                }
+                break;
+            }
+            case "REJOIN":{
+                int count=consumed.getOrDefault(p.stockKey,0)+p.stockN;
+                if(count>policy.get("stock").get(p.stockKey).asInt() || !available(stand)
+                   || !room("FLOOR",p.floor))return false;
+                consumed.put(p.stockKey,count);
+                occupy(p.zone,p.raw,-1);occupy("FLOOR",p.floor,1);engage(stand,1);
+                break;
+            }
+            case "HANDOFF":{
+                int slot=((timeS+job.len)/window+1)*window;
+                long[] reserved=booked.computeIfAbsent(slot,x->new long[3]);
+                if(!fits(reserved,p.book,limits.get("HAND"))){
+                    nextBook=Math.min(nextBook,slot-job.len);
+                    return false;
+                }
+                for(int k=0;k<3;k++)reserved[k]+=p.book[k];
+                a[4]=slot;a[1]=timeS;
+                break;
+            }
+        }
+        must(a[5+at[i]]==-1,"duplicate operation");
+        a[5+at[i]]=timeS;
+        engage(job.team,1);after(job.len,()->complete(i,job));
+        return true;
+    }
+
+    class Trip {
+        final int index,token;
+        final Bay bay;
+        final java.util.ArrayList<Integer> ids;
+        final java.util.Map<String,Object> record=new java.util.LinkedHashMap<>();
+        Trip(java.util.ArrayList<Integer> allocated,int t,Bay planBay){
+            ids=allocated;token=t;bay=planBay;
+            index=trips.size(); trips.add(record); free[t]=Integer.MAX_VALUE;
+            for(int i:ids){
+                must(records[i][1]==-1 && records[i][0]<=timeS && plan(i).bulk,"irregular booking");
+                records[i][1]=timeS; records[i][3]=index;
+            }
+            record.put("ids",ids);record.put("token",token);record.put("call",timeS);
+            record.put("load",bay.loadS);record.put("mass",bay.massG);record.put("cube",bay.volumeMm3);
+            record.put("area",bay.areaMm2);record.put("cycles",bay.cycles);
+            after(truck.get("response_s").asInt(),()->{
+                record.put("arrival",timeS);engage(parkRoles,1);inspect.add(this);
+            });
+        }
+        void beginGate(){
+            record.put("gate",timeS);engage(gateRoles,1);
+            after(param("gate"),()->{engage(gateRoles,-1);dock.add(this);});
+        }
+        void beginLoad(){
+            record.put("dock",timeS);engage(parkRoles,-1);engage(dockRoles,1);
+            after(param("dock")+bay.loadS,()->{
+                record.put("exit",timeS);engage(dockRoles,-1);
+                free[token]=timeS+truck.get("turn_s").intValue();
+                for(int i:ids)finish(i,true);
+            });
+        }
+    }
+    void decide(){
+        var points=new java.util.ArrayList<java.util.TreeSet<Integer>>();
+        for(var q:ready.values())if(!q.isEmpty())points.add(q);
+        points.sort((a,b)->Integer.compare(a.first(),b.first()));
+        for(var q:points){
+            int t=0;
+            while(t<free.length && free[t]>timeS)t++;
+            if(t<free.length){
+                var batch=new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
+                for(int i:q)batch.add(bill(i));
+                Bay bay=new Bay(batch,truck);
+                long net=0;
+                var ids=new java.util.ArrayList<Integer>();
+                for(int j=0;j<bay.count;j++)net+=batch.get(j).get("netFreightFen").asLong();
+                if(bay.count>0 && net>=truck.get("cost_fen").asLong()+param("target")){
+                    for(int j=0;j<bay.count;j++)ids.add(q.pollFirst());
+                    new Trip(ids,t,bay);
+                }
+            }
+            var it=q.iterator();
+            while(it.hasNext()){
+                int i=it.next();
+                if(timeS-records[i][0]>=param("age")){it.remove();enqueue(i);}
+            }
+        }
+    }
+    void step(int t){
+        timeS=t;nextBook=Integer.MAX_VALUE;
+        if(t==pulse){
+            pulse+=window;
+            if(t%station==0)consumed.clear();
+        }
+        var events=due.remove(t);
+        if(events!=null)while(!events.isEmpty())events.remove().run();
+        while(seen<records.length && stream.get(seen).get(0).asInt()==t)enqueue(seen++);
+        if(full && t>0 && t%decision==0)decide();
+        while(!dock.isEmpty() && available(dockRoles))dock.remove().beginLoad();
+        while(!inspect.isEmpty() && available(gateRoles))inspect.remove().beginGate();
+        for(var q:queues.values())while(!q.isEmpty() && start(q.element()))q.remove();
+    }
+    Object result(){
+        must(seen==records.length && done==seen && done==self+delivered,"terminal");
+        for(Role r:pool.values())must(r.busy==0,"held resource");
+        for(long[] v:used.values())for(long j:v)must(j==0,"inventory");
+        int last=0;
+        for(int[] a:records)last=Math.max(last,a[2]);
+        return java.util.Map.of("last",last,"onTime",good,"own",self,"external",delivered,"events",records,"trips",trips);
+    }
+    String[] statusLines(){
+        return new String[]{
+            "进仓到货   "+seen+" / "+records.length+"    扫描完成   "+scans,
+            "收货区   "+used.get("IN")[2]+"     待复核   "+used.get("WAIT")[2]+"     隔离   "+used.get("ISO")[2],
+            "整车备货区   "+used.get("FLOOR")[2]+" 票     叫车   "+trips.size()+" 辆",
+            "自营离场   "+self+" 票     委托移交   "+delivered+" 票",
+            "委托已模拟发车   "+(done-self)+" 票     等班   "+(delivered-done+self)+" 票",
+            "扫描后 48 小时内发车   "+good+" 票     超期   "+(done-good)+" 票"
+        };
+    }
+}

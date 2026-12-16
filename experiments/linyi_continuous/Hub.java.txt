@@ -1,0 +1,276 @@
+// One Hub per arm. All times are elapsed integer seconds in the AnyLogic clock.
+class Hub {
+    /*BAY*/
+    final com.fasterxml.jackson.databind.JsonNode data, templates, stream, fleet;
+    final String arm;
+    final int[][] tickets;
+    final java.util.TreeMap<Integer,java.util.ArrayDeque<Runnable>> due = new java.util.TreeMap<>();
+    final java.util.HashMap<String,long[]> used = new java.util.HashMap<>();
+    final java.util.HashMap<String,Integer> active = new java.util.HashMap<>(), stock = new java.util.HashMap<>();
+    final java.util.ArrayDeque<Integer> inbound = new java.util.ArrayDeque<>(), review = new java.util.ArrayDeque<>(),
+        isolation = new java.util.ArrayDeque<>(), outbound = new java.util.ArrayDeque<>(),
+        admit = new java.util.ArrayDeque<>(), make = new java.util.ArrayDeque<>();
+    final java.util.ArrayList<java.util.Map<String,Object>> trips = new java.util.ArrayList<>();
+    final java.util.ArrayDeque<Trip> gate = new java.util.ArrayDeque<>(), dock = new java.util.ArrayDeque<>();
+    final java.util.HashMap<String,java.util.TreeSet<Integer>> ready = new java.util.HashMap<>();
+    final java.util.ArrayList<Integer> types = new java.util.ArrayList<>();
+    final int[] free;
+    final String[] stageRole={"STAGE"}, parkRole={"PARK"}, gateRole={"GATE"};
+    int seen=0, nowS=0, pulse=0, sent=0, handed=0, pallets=0, scans=0, punctual=0, queueN=0;
+
+    Hub(com.fasterxml.jackson.databind.JsonNode input, com.fasterxml.jackson.databind.JsonNode policy) {
+        data=input; arm=policy.get("id").asText();
+        templates=input.get("templates"); stream=input.get("stream"); fleet=input.get("fleet");
+        tickets=new int[stream.size()][9];
+        for (int[] a : tickets) {java.util.Arrays.fill(a,-1); a[5]=0;}
+        for (int j=0; j<fleet.size(); j++)
+            for (int k=0;k<fleet.get(j).get("quantity").asInt();k++) types.add(j);
+        free=new int[types.size()];
+        for(String s:new String[]{"IN","WAIT","ISO","FLOOR","HAND"}) used.put(s,new long[3]);
+    }
+
+    com.fasterxml.jackson.databind.JsonNode item(int i) {
+        return templates.get(stream.get(i).get(1).asInt());
+    }
+    int next() {
+        if (sent+handed==tickets.length) return -1;
+        int t=pulse;
+        if (seen<tickets.length) t=Math.min(t,stream.get(seen).get(0).asInt());
+        if (!due.isEmpty()) t=Math.min(t,due.firstKey());
+        if (t>63072000) throw new IllegalStateException("730-day stop at "+arm);
+        return t;
+    }
+    void after(int dt, Runnable action) {
+        if(dt<=0) throw new IllegalArgumentException("Causality");
+        due.computeIfAbsent(nowS+dt,k->new java.util.ArrayDeque<>()).add(action);
+    }
+
+    // A block starts only when every required resource is idle. No future work is booked.
+    boolean idle(String[] roles) {
+        for(String role:roles)
+            if(active.getOrDefault(role,0)>=data.get("pools").get(role).asInt()) return false;
+        return true;
+    }
+    void hold(String[] names,int delta) {
+        for(String s:names) {
+            int n=active.getOrDefault(s,0)+delta;
+            if(n<0||n>data.get("pools").get(s).asInt()) throw new IllegalStateException("Pool "+s);
+            active.put(s,n);
+        }
+    }
+    boolean space(int i,String zone,int delta) {
+        var need=item(i).get(zone.equals("FLOOR")?"floor":"raw");
+        var lim=data.get("limits").get(zone);
+        long[] u=used.get(zone);
+        for (int j=0;j<3;j++){
+            long value=u[j]+(delta<0?-1:1)*need.get(j).asLong();
+            if (value<0) throw new IllegalStateException("Negative zone");
+            if (value*(j==0&&!zone.equals("HAND")?6:5)>5*lim.get(j).asLong()) return false;
+        }
+        for (int j=0;j<3;j++) u[j]+=delta*need.get(j).asLong();
+        return true;
+    }
+    boolean material(int i,boolean consume) {
+        var need=item(i).get("stock").fields();
+        while(need.hasNext()){
+            var e=need.next();
+            int total=stock.getOrDefault(e.getKey(),0)+e.getValue().asInt();
+            if(total>data.get("stock").get(e.getKey()).asInt()) return false;
+            if(consume) stock.put(e.getKey(),total);
+        }
+        return true;
+    }
+    void work(java.util.ArrayDeque<Integer> q,int stage){
+        while(!q.isEmpty()){
+            int i=q.peekFirst();
+            var bill=item(i);
+            int[] rec=tickets[i];
+            String zone=bill.get("zone").asText();
+            boolean send=bill.get("send").asBoolean();
+            var spec=bill.get("blocks").get(stage);
+            String[] roles=new String[spec.get(1).size()];
+            for(int j=0;j<roles.length;j++) roles[j]=spec.get(1).get(j).asText();
+            if(!idle(roles)) return;
+            int duration=spec.get(0).intValue();
+            if(stage==0){
+                if(!space(i,"IN",1)) return;
+                rec[0]=nowS;
+                after(bill.get("scanOffset").asInt(),()->{rec[1]=nowS; scans++;});
+            }else if(stage==1){
+                if(!space(i,zone,1)) return;
+                rec[2]=nowS;
+            }else if(stage==2){
+                if(send){
+                    if(!idle(stageRole)||!material(i,false)||!space(i,"FLOOR",1)) return;
+                    hold(stageRole,1);
+                    material(i,true);
+                }else if(!space(i,"HAND",1)) return;
+                rec[3]=nowS;
+            }else{
+                int n=bill.get("stock").path("PALLET").asInt(0);
+                for(int p=0;p<n;p++){
+                    if(pallets>0&&pallets%8==0) rec[5]+=14;
+                    pallets++;
+                }
+                duration+=rec[5];
+                rec[4]=nowS;
+            }
+            q.removeFirst();
+            hold(roles,1);
+            after(duration,()->{
+                hold(roles,-1);
+                if(stage==0){
+                    if(zone.equals("IN")) admit.addLast(i);
+                    else (zone.equals("ISO")?isolation:review).addLast(i);
+                }else if(stage==1){
+                    space(i,"IN",-1);
+                    (send?admit:outbound).addLast(i);
+                }else if(stage==2){
+                    space(i,zone,-1);
+                    if(send) make.addLast(i);
+                    else {rec[8]=nowS; handed++;}
+                }else{
+                    hold(stageRole,-1); rec[6]=nowS; queueN++;
+                    ready.computeIfAbsent(bill.get("stop").asText(),k->new java.util.TreeSet<>()).add(i);
+                }
+            });
+        }
+    }
+
+    class Trip {
+        int token;
+        int[] ids;
+        String[] roles;
+        java.util.Map<String,Object> record=new java.util.LinkedHashMap<>();
+        Trip(int t,int[] list,Bay plan,String why) {
+            token=t; ids=list;
+            int arrive=nowS+fleet.get(types.get(t)).get("response_s").asInt();
+            var set=new java.util.LinkedHashSet<String>(java.util.List.of("DOCK","YARD","INSPECTOR","FORK"));
+            for(int i:ids){
+                tickets[i][7]=trips.size();
+                String k=item(i).get("kind").asText();
+                set.add(k.equals("NEW")?"DOLLY":(k.equals("AUTO")?"AGV":"SHUTTLE"));
+            }
+            roles=set.toArray(new String[0]);
+            record.put("token",t); record.put("call",nowS); record.put("arrive",arrive);
+            record.put("ids",ids); record.put("why",why); record.put("load",plan.loadS);
+            record.put("cycles",plan.cycles); record.put("area",plan.areaMm2);
+            record.put("mass",plan.massG); record.put("cube",plan.volumeMm3);
+            trips.add(record);
+            free[t]=Integer.MAX_VALUE;
+            after(arrive-nowS,()->gate.addLast(this));
+        }
+        void leave(){
+            hold(roles,-1);
+            free[token]=nowS+fleet.get(types.get(token)).get("turn_s").asInt();
+            record.put("end",nowS);
+            for(int i:ids){
+                tickets[i][8]=nowS;
+                if(nowS-tickets[i][1]<=172800) punctual++;
+                space(i,"FLOOR",-1);
+                sent++;
+            }
+        }
+    }
+    void doors(){
+        while(!dock.isEmpty()&&idle(dock.peekFirst().roles)){
+            Trip v=dock.removeFirst();
+            hold(parkRole,-1); hold(v.roles,1); v.record.put("dock",nowS);
+            after(45+90+(int)v.record.get("load")+240+40,()->v.leave());
+        }
+        if(!gate.isEmpty()&&idle(parkRole)&&idle(gateRole)){
+            Trip v=gate.removeFirst();
+            hold(parkRole,1); hold(gateRole,1); v.record.put("gate",nowS);
+            after(45,()->{hold(gateRole,-1);dock.addLast(v);});
+        }
+    }
+
+    long floorOf(com.fasterxml.jackson.databind.JsonNode f) {
+        return f.get("mm").get(0).asLong()*f.get("mm").get(1).asLong();
+    }
+    void decide(java.util.TreeSet<Integer> q) {
+        long area=0,mass=0,cube=0;
+        var fit=item(q.first()).get("fit");
+        for(int i:q){
+            var b=item(i);
+            area+=b.get("area").asLong(); mass+=b.get("mass").asLong(); cube+=b.get("cube").asLong();
+        }
+        int winner=-1;
+        long order=Long.MAX_VALUE;
+        for(int k=0;k<free.length;k++){
+            int type=types.get(k);
+            if(free[k]>nowS||fit.get(type).asInt()==0) continue;
+            var f=fleet.get(type);
+            long floor=floorOf(f);
+            boolean enough=area<=floor&&mass<=f.get("payload_g").asLong()&&cube<=f.get("limit_mm3").asLong();
+            long rank=enough?floor:Long.MAX_VALUE-floor;
+            if(rank<order){winner=k;order=rank;}
+        }
+        if(winner<0) return;
+        var f=fleet.get(types.get(winner));
+        var pack=new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
+        for(int i:q) pack.add(item(i));
+        Bay plan=new Bay(pack,f);
+        if(plan.count<1) throw new IllegalStateException("Single-bill screen");
+        int[] ids=new int[plan.count];
+        long net=0;
+        int deadline=Integer.MAX_VALUE,j=0;
+        for(int i:q){
+            ids[j++]=i;
+            net+=item(i).get("netFreightFen").asLong();
+            deadline=Math.min(deadline,tickets[i][1]+172800);
+            if(j==ids.length) break;
+        }
+        String why=null;
+        if(arm.equals("B0")) why="FIFO";
+        if(arm.equals("B1")) why="TIMED";
+        if(arm.equals("B2")&&(5*plan.massG>=4*f.get("payload_g").asLong()
+            ||5*plan.volumeMm3>=4*f.get("limit_mm3").asLong()||5*plan.areaMm2>=4*floorOf(f))) why="FULL";
+        if(arm.equals("B3")){
+            if(f.get("source").asText().equals("SLOT")){
+                if(net>f.get("slot_cost_fen").asLong()) why="BUY";
+            }else if(net-f.get("cost_fen").asLong()>=300000L) why="TARGET";
+        }
+        if(why==null&&deadline<=nowS+21600) why="URGENT";
+        if(why==null) return;
+        for(int i:ids) q.remove(i);
+        queueN-=ids.length;
+        new Trip(winner,ids,plan,why);
+    }
+    void step(int t){
+        nowS=t;
+        if(t%28800==0) stock.clear();
+        if(t%14400==0) java.util.Arrays.fill(used.get("HAND"),0L);
+        var actions=due.remove(t);
+        if(actions!=null) while(!actions.isEmpty()) actions.removeFirst().run();
+        while(seen<tickets.length && stream.get(seen).get(0).asInt()==t) inbound.addLast(seen++);
+        doors();
+        work(make,3); work(outbound,2); work(admit,2);
+        work(isolation,1); work(review,1); work(inbound,0);
+        if(t==pulse){
+            pulse+=3600;
+            if(queueN>0 && (!arm.equals("B1")||t%43200==0)){
+                var lines=new java.util.ArrayList<java.util.TreeSet<Integer>>();
+                for(var q:ready.values()) if(!q.isEmpty()) lines.add(q);
+                lines.sort((a,b)->Integer.compare(a.first(),b.first()));
+                for(var q:lines) decide(q);
+            }
+        }
+    }
+    Object result(){
+        if(sent+handed!=tickets.length||!due.isEmpty()||active.values().stream().anyMatch(v->v!=0))
+            throw new IllegalStateException("Not cleared");
+        var out=new java.util.LinkedHashMap<String,Object>();
+        out.put("tickets",tickets); out.put("trips",trips);
+        out.put("sent",sent); out.put("handed",handed); out.put("punctual",punctual);
+        out.put("last",nowS); out.put("pallets",pallets); return out;
+    }
+    String[] statusLines(){
+        return new String[]{"到场  "+seen+"  /  "+tickets.length+"  票        扫描  "+scans,
+            "场外等待  "+inbound.size()+"        齐货待配  "+queueN,
+            "已接货未离场  "+(seen-inbound.size()-sent-handed)+"        专项与隔离移交  "+handed,
+            "已叫车  "+trips.size()+"  趟        等待入场  "+gate.size(),
+            "发运  "+sent+"  票        扫描后 48 小时内  "+punctual,
+            "发运超时  "+(sent-punctual)+"  票        只计整票离场"};
+    }
+}

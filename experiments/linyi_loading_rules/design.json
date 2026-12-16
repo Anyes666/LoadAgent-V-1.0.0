@@ -1,0 +1,166 @@
+{
+  "version": "LY-LOAD-1.0",
+  "origin": "RUN_20261216_021527_supplement",
+  "sample": {
+    "n": 1399,
+    "strict": 197,
+    "broad": 640,
+    "flow": 41334,
+    "prepared": 3697,
+    "lots": 640,
+    "seed": 20261215,
+    "days": 30
+  },
+  "contractLengths": [
+    4200,
+    6800,
+    9600,
+    13000,
+    17500
+  ],
+  "clock": {
+    "scan_s": 172800,
+    "lead_s": 1800,
+    "gate_s": 45,
+    "dock_s": 415,
+    "group_next_day_s": 14400,
+    "turn_s": null,
+    "restraint_s": null,
+    "stack_s": null
+  },
+  "targetFen": 300000,
+  "finance": {
+    "hourCargoFen": 200,
+    "hourVehicleFen": 6000,
+    "gateFen": 75,
+    "minCarrierFen": 12090,
+    "staffFenPerSec": 1,
+    "transferFen": 2000,
+    "fixedPayroll": true,
+    "carrierRefund": [
+      0,
+      100
+    ],
+    "anchorFillPercent": [
+      100,
+      95,
+      90
+    ]
+  },
+  "geometry": {
+    "end_mm": 150,
+    "gap_mm": 50,
+    "entryLift_mm": 85,
+    "bandX": [
+      0.2,
+      0.8
+    ],
+    "bandY_mm": 200,
+    "maxRatio": 3,
+    "stackEvidence": null,
+    "rotationEvidence": null
+  },
+  "scenarios": [
+    {
+      "code": "S",
+      "compare": null,
+      "parallel": false,
+      "turn": false,
+      "layers": 1,
+      "topG": 0,
+      "box": "OLD"
+    },
+    {
+      "code": "P",
+      "compare": "S",
+      "parallel": true,
+      "turn": false,
+      "layers": 1,
+      "topG": 0,
+      "box": "OLD"
+    },
+    {
+      "code": "R",
+      "compare": "P",
+      "parallel": true,
+      "turn": true,
+      "layers": 1,
+      "topG": 0,
+      "box": "OLD"
+    },
+    {
+      "code": "D60",
+      "compare": "P",
+      "parallel": true,
+      "turn": false,
+      "layers": 2,
+      "topG": 60000,
+      "box": "OLD"
+    },
+    {
+      "code": "D120",
+      "compare": "D60",
+      "parallel": true,
+      "turn": false,
+      "layers": 2,
+      "topG": 120000,
+      "box": "OLD"
+    },
+    {
+      "code": "T120",
+      "compare": "D120",
+      "parallel": true,
+      "turn": false,
+      "layers": 3,
+      "topG": 120000,
+      "box": "OLD"
+    },
+    {
+      "code": "RT",
+      "compare": "T120",
+      "parallel": true,
+      "turn": true,
+      "layers": 3,
+      "topG": 120000,
+      "box": "OLD"
+    },
+    {
+      "code": "C36",
+      "compare": "P",
+      "parallel": true,
+      "turn": false,
+      "layers": 1,
+      "topG": 0,
+      "box": "C36"
+    },
+    {
+      "code": "C65",
+      "compare": "C36",
+      "parallel": true,
+      "turn": false,
+      "layers": 1,
+      "topG": 0,
+      "box": "C65"
+    }
+  ],
+  "areaTests": [
+    "P",
+    "D60",
+    "D120",
+    "T120",
+    "C36",
+    "C65"
+  ],
+  "anchorRef": "H09",
+  "simulator": false,
+  "solver": false,
+  "pilot": "artificial and sealed baseline",
+  "frictionScenarios": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "capacityAndQuoteVerified": false,
+  "stressSource": "IMO/ILO/UNECE CTU Code 2014, Chapter 5 and Annex 7, section 4.3.1",
+  "maxSecondsPerCommand": 600
+}

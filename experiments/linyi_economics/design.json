@@ -1,0 +1,153 @@
+{
+  "baseline": "RUN_20261216_011318_repro",
+  "hash": "4480374da9a5be2fd902865ef7a5fab85580c603ebf2e5dcd04895e666d6a7b1",
+  "feeSource": "RUN_20261215_163112_evidence",
+  "feeParent": "810b9d6c1f308210ca58780289b436e1f596c6cd453d2088277ee6dde1b72203",
+  "feeHash": "6f1ecc34f63aefb2118dad22acdea6668e714cd7d9f420df5c54532deeb0c5e2",
+  "dictionary": "32ccbf8c61af238aeef87106cfdc0a7a4c8993a2b986fadd6003db192a8d82ed",
+  "cutoff": "2026-04-01",
+  "scope": "DEV",
+  "seed": 20261215,
+  "templates": 1399,
+  "orders30": 41334,
+  "deadline": 172800,
+  "target": 300000,
+  "rate": [
+    753730100000,
+    32905377
+  ],
+  "lengths": [
+    4200,
+    6800,
+    9600,
+    13000,
+    17500
+  ],
+  "arms": [
+    "EXT",
+    "LOCAL"
+  ],
+  "baseRoles": [
+    "UNLOAD",
+    "SCAN",
+    "REVIEW"
+  ],
+  "extraRoles": [
+    "REJOIN",
+    "REPACK",
+    "BUILD",
+    "BIND",
+    "PUTAWAY"
+  ],
+  "paidFenS": 1,
+  "gate": 45,
+  "dock": 415,
+  "response": 1800,
+  "callOffset": 100800,
+  "waiting": [
+    12000,
+    6000,
+    0
+  ],
+  "fixed": 90,
+  "shiftsS": 28800,
+  "positions": 29,
+  "overlap": "min positive onward deduction and purchase price only, no adjustment",
+  "tests": [
+    "NEW_DAY",
+    "REPLAY30"
+  ],
+  "groups": [
+    "STOP",
+    "SENDER"
+  ],
+  "admit": [
+    "STRICT",
+    "PHYSICAL",
+    "IDENTITY",
+    "STANDARD"
+  ],
+  "mass_yuan_t": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    500,
+    600,
+    800,
+    1000
+  ],
+  "cube_yuan_m3": [
+    20,
+    40,
+    50,
+    60,
+    70,
+    75,
+    80,
+    90,
+    100,
+    125,
+    150,
+    200,
+    300,
+    400
+  ],
+  "mixed": [
+    [
+      100,
+      50
+    ],
+    [
+      150,
+      50
+    ],
+    [
+      200,
+      50
+    ],
+    [
+      250,
+      50
+    ],
+    [
+      100,
+      75
+    ],
+    [
+      150,
+      75
+    ],
+    [
+      200,
+      75
+    ],
+    [
+      100,
+      100
+    ],
+    [
+      200,
+      25
+    ],
+    [
+      250,
+      25
+    ]
+  ],
+  "currentShots": [
+    "ONE",
+    "TRIPLE120",
+    "FREE",
+    "BARE"
+  ],
+  "timeBudgetSec": 600,
+  "anylogicReplay": false,
+  "optimization": false,
+  "ticketFenHour": 200,
+  "vehicleFenHour": 6000
+}

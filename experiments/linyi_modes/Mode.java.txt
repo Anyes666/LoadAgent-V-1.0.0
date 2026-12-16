@@ -1,0 +1,132 @@
+// LY-MODE-1.0. One event calendar per service contract. No look-ahead selection.
+class Hub {
+    final int end, delay, dock, n;
+    final boolean observed, self;
+    final long[][] rows, cap;
+    final int[][] offers, events;
+    final int[] blocked, state;
+    final java.util.ArrayDeque<Integer>[] waiting;
+    final java.util.TreeMap<Integer,java.util.ArrayList<Integer>> ongoing=new java.util.TreeMap<>();
+    final Integer[] arrivals, expiry;
+    int a=0, x=0, t=0, d=0, clock=-1;
+    int admitted=0, skipped=0, assigned=0, used=0, inWork=0, done=0, gone=0;
+    boolean closed=false;
+
+    Hub(com.fasterxml.jackson.databind.JsonNode root, com.fasterxml.jackson.databind.JsonNode s) {
+        String mode=s.get("calendar").asText();
+        observed=mode.equals("observed"); self=mode.equals("none");
+        rows=pleJson.convertValue(root.get("layers").get(s.get("arm").asText()), long[][].class);
+        cap=pleJson.convertValue(root.get("caps"),long[][].class);
+        offers=pleJson.convertValue(root.get("calendars").get(mode),int[][].class);
+        end=root.get("end").asInt(); delay=root.get("delay").asInt(); dock=root.get("dock").asInt();
+        n=rows.length;
+        events=new int[n][5]; state=new int[n]; blocked=new int[offers.length];
+        java.util.Arrays.fill(blocked,-1);
+        waiting=new java.util.ArrayDeque[cap.length];
+        for(int j=0;j<cap.length;j++) waiting[j]=new java.util.ArrayDeque<>();
+        arrivals=new Integer[n]; expiry=new Integer[n];
+        for(int i=0;i<n;i++){
+            java.util.Arrays.fill(events[i],-1); arrivals[i]=i; expiry[i]=i;
+        }
+        java.util.Arrays.sort(arrivals,(i,j)->Long.compare(rows[i][0],rows[j][0]));
+        java.util.Arrays.sort(expiry,(i,j)->Long.compare(rows[i][1],rows[j][1]));
+    }
+    int next(){
+        if(closed) return -1;
+        int k=end;
+        if(a<n) k=Math.min(k,(int)rows[arrivals[a]][0]);
+        if(x<n) k=Math.min(k,1+(int)rows[expiry[x]][1]);
+        if(t<offers.length) k=Math.min(k,offers[t][0]);
+        if(d<offers.length) k=Math.min(k,offers[d][0]+delay);
+        if(!ongoing.isEmpty()) k=Math.min(k,ongoing.firstKey());
+        return k;
+    }
+    long need(int i,int k){
+        long[] r=rows[i];
+        if(k==2) return 1;
+        if(observed) return r[k==0?7:k==1?8:k==3?10:9];
+        return k==4?0:r[k==3?5:k+3];
+    }
+    boolean fits(int i,long[] left){
+        for(int k=0;k<5;k++) if(need(i,k)>left[k]) return false;
+        return true;
+    }
+    void release(int i){
+        long[] r=rows[i];
+        int g=(int)r[observed?6:2];
+        int reason=r[0]>r[1]?7:self?2:g==-2?3:g==-1?4:fits(i,cap[g])?0:5;
+        if(reason!=0){events[i][0]=reason; skipped++; return;}
+        waiting[g].add(i);
+        state[i]=1; admitted++;
+    }
+    void opening(int b){
+        int g=offers[b][1], dep=clock+delay;
+        long[] left=cap[g].clone();
+        int begin=clock+dock;
+        boolean loaded=false;
+        var q=waiting[g];
+        while(!q.isEmpty()){
+            int i=q.peek();
+            if(rows[i][1]<dep){q.remove(); continue;}
+            if(state[i]!=1) throw new IllegalStateException("Bad queue state");
+            if(!fits(i,left)){blocked[b]=i;break;}
+            q.remove();
+            for(int k=0;k<5;k++) left[k]-=need(i,k);
+            int stop=begin+(int)need(i,3);
+            if(stop>dep || stop<=begin) throw new IllegalStateException("Invalid load interval");
+            events[i]=new int[]{0,b,begin,stop,dep};
+            state[i]=2;
+            scheduleJob(begin,3*i); scheduleJob(stop,3*i+1); scheduleJob(dep,3*i+2);
+            assigned++;
+            begin=stop;
+            loaded=true;
+        }
+        if(loaded) used++;
+    }
+    void scheduleJob(int when,int task){
+        ongoing.computeIfAbsent(when,k->new java.util.ArrayList<>()).add(task);
+    }
+    void progress(int task){
+        int i=task/3,act=task%3;
+        if(state[i]!=2+act || events[i][act+2]!=clock) throw new IllegalStateException("Sequence error");
+        state[i]++;
+        if(act==0){inWork++;return;}
+        if(act==1){inWork--;done++;return;}
+        events[i][0]=1; gone++;
+    }
+    void step(int now){
+        if(now!=next()) throw new IllegalStateException("Off clock");
+        clock=now;
+        while(a<n && rows[arrivals[a]][0]==now) release(arrivals[a++]);
+        while(x<n && rows[expiry[x]][1]+1==now){
+            int i=expiry[x++];
+            if(state[i]==1){events[i][0]=6; skipped++; state[i]=-1;}
+        }
+        while(t<offers.length && offers[t][0]==now) opening(t++);
+        if(ongoing.containsKey(now)) for(int task:ongoing.remove(now)) progress(task);
+        while(d<offers.length && offers[d][0]+delay==now) d++;
+        if(now==end){
+            if(a!=n || x!=n || t!=offers.length || d!=t || !ongoing.isEmpty() ||
+               gone!=assigned || done!=gone || inWork!=0 || gone+skipped!=n)
+                throw new IllegalStateException("Unclosed status");
+            closed=true;
+        }
+    }
+    Object result(){
+        if(!closed) throw new IllegalStateException("Contract not closed");
+        var out=new java.util.LinkedHashMap<String,Object>();
+        out.put("events",events); out.put("blocks",blocked); out.put("used",used);
+        out.put("served",gone); out.put("unserved",skipped); out.put("last",clock);
+        return out;
+    }
+    String[] statusLines(){
+        return new String[]{
+            "仓内移交完成     "+a+" / "+n+" 票      准入队列     "+admitted+" 票",
+            "已截单     "+t+" 班      有本批货     "+used+" 班",
+            "已订位     "+assigned+" 票      装车中     "+inWork+" 票",
+            "累计装完     "+done+" 票      按时离场     "+gone+" 票",
+            "到期或未进入运力池     "+skipped+" 票",
+            self?"未触发自组整车，逐车毛利无分母":observed?"同点固定坐标需配合复核记录":"合同情景，仅核销重方、票数和时隙"
+        };
+    }
+}

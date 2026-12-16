@@ -1,0 +1,95 @@
+{
+  "version": "LY-MODE-1.0",
+  "source": "RUN_20261215_184351_grounds",
+  "scope": "DEV_REPLAY_ONLY",
+  "windows": [
+    1,
+    7,
+    14,
+    30
+  ],
+  "repeat": [
+    1
+  ],
+  "seed": 20261215,
+  "control": "2026-04-01T00:00:00+08:00",
+  "clock": "originRelease <= cutoff, departure = cutoff+7200; scan + 172800 inclusive; close at latest deadline+1",
+  "legs": "direct to stop only; ISO subdivided by risk; EXPERT conditional; separate heavy pool",
+  "scenarios": [
+    [
+      "M1",
+      "独占整车 · 仅重放自组资格",
+      "ID",
+      "none"
+    ],
+    [
+      "R",
+      "同点参照 · 两班固定舱位",
+      "EXT",
+      "observed"
+    ],
+    [
+      "D",
+      "单班委托 · 每池一班",
+      "EXT",
+      "day"
+    ],
+    [
+      "A",
+      "双班委托 · 首日定额",
+      "EXT",
+      "paired"
+    ],
+    [
+      "M2",
+      "双班委托 · 每池增一班",
+      "EXT",
+      "reserve"
+    ],
+    [
+      "M3",
+      "先自组再委托 · 同等舱位",
+      "ID",
+      "reserve"
+    ]
+  ],
+  "crew": "One parallel loading team per departing vehicle outside the warehouse, also labor at unload.",
+  "departureDailyS": [
+    21600,
+    64800
+  ],
+  "tenderBeforeS": 7200,
+  "checkDockS": 415,
+  "gateS": 45,
+  "scanDeadlineS": 172800,
+  "targetFen": 300000,
+  "price": "single.purchase.billable.q50",
+  "sellerTimeFenPerPersonS": 1,
+  "vehicleWaitFenPerHour": 6000,
+  "storageFenPerHour": 200,
+  "regular": "17.5m research template minus 14-task medians in both dimensions. Margins unknown.",
+  "oversize": "13m research template minus lower-load exact template. Margins unknown.",
+  "admission": "No splitting. FIFO at handoff then position. Permanently incompatible individual outside queue. No bypass for remaining-resource causes.",
+  "shape": "R only. All untriggered individually fitting non-FORM standard templates with modeled units. Symmetric centres. X channel, ghost preload bounding width 2200 mm height 2600 mm.",
+  "rateCases": [
+    "single.q25",
+    "single.q50",
+    "single.q75",
+    "all.q50",
+    "legacy.q50",
+    "single.carrier.q50"
+  ],
+  "pleTimeoutS": 600,
+  "optimization": false,
+  "acceptance": [
+    "full coverage",
+    "scan<=48h",
+    "carrier space and service on every departure",
+    "no safety by proxy",
+    "buyer positive",
+    "supplier incremental no loss",
+    "each operated truck both margins >=3000",
+    "settlement + qualifications known"
+  ],
+  "holdout": false
+}

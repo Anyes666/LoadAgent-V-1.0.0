@@ -1,0 +1,140 @@
+{
+  "version": "LY-SCALE-1.0",
+  "base": "RUN_20261216_092807_repro",
+  "sha": "1b89c40ba40040ad14d8a2378d48b660d103661540bd9df1a31c344e05d7dded",
+  "data": [
+    "profiles",
+    "model",
+    "labels",
+    "fees",
+    "rate",
+    "CONT_vehicles",
+    "matches",
+    "own/N0",
+    "own/N2",
+    "history/EXT",
+    "history/buses",
+    "priorPolicy",
+    "layerPolicy"
+  ],
+  "prior": [
+    "receipts/anchors",
+    "receipts/delay",
+    "receipts/purchase",
+    "receipts/bounds",
+    "detail/windows"
+  ],
+  "sources": {
+    "day": "2026-04-01",
+    "count": 1399,
+    "seed": 20261215,
+    "flow": 41334,
+    "days": 30,
+    "locations": [
+      12,
+      25,
+      24
+    ],
+    "scope": "DEV"
+  },
+  "time": {
+    "scanToExit": 172800,
+    "grain": 86400,
+    "launchOffset": 14400,
+    "response": 1800,
+    "gate": 45,
+    "dock": 415,
+    "delay": 7200
+  },
+  "targetFen": 300000,
+  "chargeVolume": 3200000000,
+  "rate": [
+    753730100000,
+    32905377
+  ],
+  "truckMm": [
+    4200,
+    6800,
+    9600,
+    13000,
+    17500
+  ],
+  "feesFen": [
+    566680,
+    619299,
+    675964,
+    730000,
+    823048
+  ],
+  "reservePerModel": 2,
+  "headwayDays": [
+    1,
+    2,
+    7
+  ],
+  "pools": [
+    "MATCH1",
+    "S1",
+    "S",
+    "B1",
+    "B"
+  ],
+  "traffic": [
+    "S1",
+    "S",
+    "B1",
+    "B"
+  ],
+  "primary": "S1",
+  "widthChecks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "paddingMm": 50,
+  "pricePct": [
+    70,
+    85,
+    100,
+    115,
+    130
+  ],
+  "backup": {
+    "refundPct": [
+      0,
+      50,
+      70,
+      100
+    ],
+    "extraEachEndS": [
+      0,
+      90,
+      300
+    ],
+    "noticeLagS": [
+      0,
+      14400,
+      86400,
+      129600
+    ],
+    "successPct": [
+      0,
+      50,
+      80,
+      90,
+      95,
+      100
+    ]
+  },
+  "policy": "P unturned single layer. No solver. No rights attested.",
+  "evidence": {
+    "production": false,
+    "holdout": false,
+    "release": false,
+    "anylogic": false,
+    "optimization": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": "LY-OPS-1.0",
+  "business": "LY-RECEIVE-1.0 / LY-CYCLE-1.0 / MARGIN-DUAL",
+  "day": "2026-04-01",
+  "seeds": [101],
+  "optimization": false,
+  "production": false,
+  "realRelease": false,
+  "cohort": {
+    "input": ["RUN_20261215_083752_prepare","dbe88b1dd88794d0cc5108abd290eb921b7f38bd3d2399320f7a91d6aec6a8fa"],
+    "engine": ["RUN_20261215_083803_whole","f25bae79d992e4e25e82385dd7011f4ab1fa1e0b62544fa0913f852e7734cb52"],
+    "verify": ["RUN_20261215_085747_verify","12836af0a9008474440de555dd7c028238405d4869b450f072dda218790305da"]
+  },
+  "fleet": {
+    "base": "9.6米",
+    "pattern": ["6.8米","9.6米","6.8米","13.75米","6.8米","17.5米"],
+    "maxUnits": 7,
+    "endMm": 150,
+    "gapMm": 50,
+    "loadDeltaSPerM": 4,
+    "tier": {"zMm":1350,"maxBottomMm":1100,"maxPalletG":750000,"beamG":60000,"beamMm":[1200,1000,100],"mountS":120,"extraS":16},
+    "partition": {"classes":["PALLET","BAG"],"gapMm":150,"tareG":35000,"mm":[50,1400,1600],"mountS":75},
+    "liftMm": {"PALLET":105,"other":85}
+  },
+  "flow": {
+    "ratio": [6,5],
+    "limits": {"IN":[300,150,240],"WAIT":[240,100,140],"ISO":[60,40,40]},
+    "slotsHour": 4,
+    "handoff": [240,120,160],
+    "pools": {"RECV":2,"PORTER":3,"MOVER":3,"EXPERT":2,"ISOTECH":1,"ISOMOVER":1,"RETURNBAY":2},
+    "batch": {"pieces":20,"kg":1000,"m3":2},
+    "times": {"UNLOAD":[45,45,0,0],"PUT":[30,30,0,0],"EXAM":[90,30,6,0],"REPACK":[120,0,30,30],"FEEDIN":[30,30,0,0],"REJOIN":[30,30,0,0],"HANDOFF":[60,40,0,0]},
+    "people": ["REVIEW","TECH","INSPECTOR","PORTER","EXPERT","ISOTECH"],
+    "releaseRequired": false
+  },
+  "money": {"targetFen":300000,"laborIllustrationFenH":3600,"quote":null,"reportedMargin":null,"penalty":null,"actualWage":null},
+  "arms": [
+    ["BASE","旧版复现",null,"old"],
+    ["GUARD","受限收货","BASE","old"],
+    ["TIGHT","减半留置","GUARD","old"],
+    ["TRIM","缩小底架","GUARD","trim"],
+    ["SCALE","面积计重","TRIM","scaled"],
+    ["RETURN","条件回线","SCALE","return"],
+    ["FLEET","混合车型","RETURN","return"],
+    ["MIX","同点混装","RETURN","return"],
+    ["TIER","独立层架","RETURN","return"],
+    ["FOUR","四小时集货","RETURN","return"],
+    ["JOIN","运输组合","RETURN","return"],
+    ["STRICT","宽泛名复核","RETURN","return"]
+  ]
+}

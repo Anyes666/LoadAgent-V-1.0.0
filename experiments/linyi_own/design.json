@@ -1,0 +1,140 @@
+{
+  "version": "LY-OWN-1.0",
+  "origin": "RUN_20261215_225509_origin",
+  "originSha": "140b6d84e533fddaa3eab67c28e8971cd35a6d7de0407044bbbb8c5a899bea5a",
+  "days": [
+    1,
+    7,
+    14,
+    30
+  ],
+  "rows": [
+    1399,
+    8680,
+    17700,
+    41334
+  ],
+  "seed": 20261215,
+  "clock": "Asia/Shanghai",
+  "firstDay": "2026-04-01",
+  "ownTruck": "CONTRACT_17500",
+  "alternativeTruck": "HIRED_17500",
+  "article": "F11",
+  "ticketCopy": "FIRST_PER_PROFILE_PER_ARRIVAL_DAY",
+  "payroll": 29,
+  "tenderSecond": 14400,
+  "reviewLag": 86400,
+  "wholeTarget": 300000,
+  "freightWait": 200,
+  "vehicleWait": 6000,
+  "servicePerTicket": 60,
+  "servicePerPiece": 40,
+  "gateS": 45,
+  "dockS": 415,
+  "pool": "NETWORK_CLASS_SIZE",
+  "grossRule": "NET_ONLY_COST_AND_REGISTERED_BRIDGE",
+  "timeoutPleSec": 600,
+  "sections": {
+    "basic": [
+      2200,
+      2600
+    ],
+    "room": [
+      2300,
+      2800
+    ]
+  },
+  "baseScanLag": 100800,
+  "priceShocksBps": [
+    0,
+    100,
+    500,
+    1000
+  ],
+  "deductionShocksBps": [
+    100,
+    500,
+    1000
+  ],
+  "stressHours": [
+    1,
+    2,
+    4,
+    8,
+    28
+  ],
+  "scenarios": [
+    {
+      "id": "EXT",
+      "name": "全委托复核",
+      "frequency": "none",
+      "route": "none",
+      "section": "basic",
+      "attach": false
+    },
+    {
+      "id": "LOCAL",
+      "name": "仅本仓整车",
+      "frequency": "every",
+      "route": "local",
+      "section": "basic",
+      "attach": true
+    },
+    {
+      "id": "BASE",
+      "name": "仅接整批",
+      "frequency": "once",
+      "route": "none",
+      "section": "basic",
+      "attach": false
+    },
+    {
+      "id": "OPEN",
+      "name": "同点先备后审",
+      "frequency": "once",
+      "route": "open",
+      "section": "room",
+      "attach": true
+    },
+    {
+      "id": "BOOK",
+      "name": "原截面预留一票",
+      "frequency": "once",
+      "route": "book",
+      "section": "basic",
+      "attach": true
+    },
+    {
+      "id": "ROOM",
+      "name": "宽截面预留一票",
+      "frequency": "once",
+      "route": "book",
+      "section": "room",
+      "attach": true
+    },
+    {
+      "id": "BACK",
+      "name": "备妥但未兑现舱位",
+      "frequency": "once",
+      "route": "book",
+      "section": "room",
+      "attach": false
+    },
+    {
+      "id": "WBASE",
+      "name": "每周仅接整批",
+      "frequency": "week",
+      "route": "none",
+      "section": "room",
+      "attach": false
+    },
+    {
+      "id": "WROOM",
+      "name": "每周预留一票",
+      "frequency": "week",
+      "route": "book",
+      "section": "room",
+      "attach": true
+    }
+  ]
+}

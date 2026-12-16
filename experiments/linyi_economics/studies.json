@@ -1,0 +1,38 @@
+{
+  "bridge": [
+    "RUN_20261216_012103_bridge",
+    "80f42e97fe240278e9227b3dccecf91bd49742541f0bcb74f8277c4d4e5d6e8f"
+  ],
+  "point": [
+    "RUN_20261216_013213_point",
+    "e122a0559fee1912a7c91ea5058a804f5ff47e70a0de879118f4e403be25cc1a"
+  ],
+  "evidence": [
+    "RUN_20261216_011931_evidence",
+    "c6cac225202cf3ed0d93b3cc1794be187edb08d122e9b39c47dc8f73c46275c9"
+  ],
+  "detail": [
+    "RUN_20261216_012706_detail",
+    "a742cc8b26b9ef4f8a78a845d9b8c7370c3ea6404da3bfb5c83de136f3b7a4ff"
+  ],
+  "robust": [
+    "RUN_20261216_013012_robust",
+    "e0864542ed112eddcf8224257ccc55bb164f61053406f9cd30a7828801d77675"
+  ],
+  "upper": [
+    "RUN_20261216_012416_upper",
+    "389e704dad9225f7b5ef64b11ca58c3a5c0e1931aa8b3237cfe488abc36d37bf"
+  ],
+  "register": [
+    "RUN_20261216_011629_register",
+    "21f6fa04fd569a757d1d86797af0c63fbf83e7d87199142d24fa2a2ef0182efd"
+  ],
+  "lots": [
+    "RUN_20261216_012254_lots",
+    "b0bc7a74f6bafff632cf80a0a2ca0783333cced90838c9cef581fba3ed89bb86"
+  ],
+  "repro": [
+    "RUN_20261216_011318_repro",
+    "4480374da9a5be2fd902865ef7a5fab85580c603ebf2e5dcd04895e666d6a7b1"
+  ]
+}

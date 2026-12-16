@@ -1,0 +1,58 @@
+{
+  "version": "LY-CONT-1.0",
+  "business": "C1_CHECK / WHOLE_ORDER_SINGLE_STOP / SCAN48_GATE / NO_RELEASE / DUAL_INCOME",
+  "history": {
+    "RUN_20261215_122001_inputs": "059a16fa52bbeccae6b9db0d5b589707688bc74dd71c6145dee89d70c4e14678",
+    "RUN_20261215_130632_review": "34e3e59e7659720fb96a3131807767e90fd4805078ac4fc57eda8e71fe1432e4",
+    "RUN_20261215_130611_verify": "9e11b50df4e65fa303680086c3f9ab95a2daabd66475cdcb254d122ebd769610",
+    "RUN_20261215_134410_acceptance": "5bc2c15ad6db1106dcfe8243a315cce19087cf6b2ac4ba627d16b9621d1fe468"
+  },
+  "days": [
+    7,
+    14,
+    30
+  ],
+  "seeds": [
+    20261215
+  ],
+  "repeats": 1,
+  "reserved": "synthetic seed 9031729 locked; independent enterprise test unavailable",
+  "scenarios": [
+    {
+      "id": "B0",
+      "name": "先到先发"
+    },
+    {
+      "id": "B1",
+      "name": "定时发车"
+    },
+    {
+      "id": "B2",
+      "name": "满载优先"
+    },
+    {
+      "id": "B3",
+      "name": "经营优先"
+    }
+  ],
+  "fleet": "5 lengths × CONTRACT/HIRED/SLOT, 25 procurement tokens",
+  "peak": "same stream prefixes, final clearing included, all terminal tickets kept",
+  "decision_s": [
+    3600,
+    43200,
+    3600,
+    3600
+  ],
+  "deadline_s": 172800,
+  "urgent_s": 21600,
+  "fill": [
+    4,
+    5
+  ],
+  "target_fen": 300000,
+  "stock_s": 28800,
+  "handover_s": 14400,
+  "hard_stop_days": 730,
+  "formal_optimization": false,
+  "ple_timeout_s": 420
+}

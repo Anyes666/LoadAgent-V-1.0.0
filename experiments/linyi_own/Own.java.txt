@@ -1,0 +1,175 @@
+    // LY-OWN. The preloaded block stays on this one vehicle, outside the warehouse.
+    final java.util.ArrayList<java.util.Map<String,Object>> reviews = new java.util.ArrayList<>();
+    final java.util.HashSet<String> claimed = new java.util.HashSet<>();
+    final java.util.HashSet<Integer> active = new java.util.HashSet<>();
+    final java.util.BitSet assigned = new java.util.BitSet();
+    Plan[] prep;
+    int latestTruck=0, inflight=0, mixed=0;
+    String route, section;
+    void contract(){
+        route=policy.get("route").asText(); section=policy.get("section").asText();
+        for(var d:policy.get("activeDays"))active.add(d.asInt());
+        for(var i:policy.get("selected"))assigned.set(i.asInt());
+        must(assigned.cardinality()==policy.get("selected").size(),"duplicate declaration");
+        must(policy.get("offers").size()<=1,"contract specification requires separate lanes");
+        prep=new Plan[templates.size()];
+        if(full && !"none".equals(route)){
+            data.get("bulk").fields().forEachRemaining(e->prep[Integer.parseInt(e.getKey())]=new Plan(e.getValue()));
+        }
+    }
+    int dayOf(int i){return stream.get(i).get(0).asInt()/86400;}
+    int meeting(int i){return (dayOf(i)+1)*86400+param("offset");}
+    void intake(int i){
+        // Re-decide at the declaration itself, without looking at the next customer.
+        boolean accept=false;
+        if(active.contains(dayOf(i)) && template(i)<templates.size() && bill(i).get("eligible").asBoolean()){
+            String point=bill(i).get("stop").asText();
+            if("local".equals(route))accept=true;
+            else for(var base:policy.get("offers")){
+                if(!point.equals(base.get("stop").asText()))continue;
+                if("open".equals(route))accept=true;
+                if("book".equals(route) && bill(i).get("fit").get(section).asBoolean())
+                    accept=claimed.add(dayOf(i)+"/"+point);
+            }
+        }
+        must(accept==assigned.get(i) && accept==plan(i).bulk,"declaration mismatch");
+        enqueue(i);
+    }
+    void routeReady(int i){
+        if(timeS>meeting(i)){enqueue(i);return;}
+        ready.computeIfAbsent(bill(i).get("stop").asText(),k->new java.util.TreeSet<>()).add(i);
+    }
+    long waitFee(int secs,int rate){
+        must(secs>=0,"negative dwell");
+        return (secs*(long)rate+3599L)/3600L;
+    }
+    class Ticket {
+        final com.fasterxml.jackson.databind.JsonNode base;
+        final java.util.ArrayList<Integer> ids=new java.util.ArrayList<>();
+        int load=0, nextX;
+        long grams, cube;
+        long grossA, grossB, ownB, extra;
+        String block="";
+        Ticket(com.fasterxml.jackson.databind.JsonNode a){
+            base=a; nextX=a.get("x").asInt();
+            grams=a.get("weight").asLong();cube=a.get("cube").asLong();
+        }
+        boolean add(int i){
+            var b=bill(i);
+            must(b.get("stop").asText().equals(base.get("stop").asText()),"destination");
+            if(!b.get("fit").get(section).asBoolean() ||
+              nextX-b.get("dx").asInt()<150 || grams+b.get("g").asLong()>truck.get("payload_g").asLong() ||
+              cube+b.get("v").asLong()>truck.get("limit_mm3").asLong()){
+                block="FIRST_UNFIT";return false;
+            }
+            nextX-=b.get("dx").asInt();grams+=b.get("g").asLong();cube+=b.get("v").asLong();
+            load+=b.get("load").asInt();ids.add(i);
+            return true;
+        }
+        boolean qualify(){
+            int dockTime=param("dock")+load, elapsed=truck.get("response_s").asInt()+param("gate")+dockTime;
+            if(elapsed+100800>param("deadline")){block="BASE_LATE";return false;}
+            grossA=base.get("net").asLong()-truck.get("cost_fen").asLong();
+            extra=base.get("tickets").asLong()*waitFee(elapsed,200)+waitFee(param("gate"),6000)
+                  +4L*dockTime+waitFee(dockTime,6000);
+            for(int i:ids){
+                var b=bill(i);int[] e=records[i];
+                if(timeS+elapsed>e[6]+8+param("deadline")){block="F11_LATE";return false;}
+                grossA+=b.get("net").asLong();
+                extra+=b.get("pack").asLong()+b.get("paid").asLong()
+                      +waitFee(e[5]-stream.get(i).get(0).asInt(),200)+waitFee(timeS-e[0],200)+waitFee(elapsed,200);
+            }
+            grossB=grossA-base.get("residual").asLong();
+            ownB=grossB-extra;
+            if(Math.min(grossA,Math.min(grossB,ownB))<param("target")){block="EXTRA_COST";return false;}
+            return true;
+        }
+    }
+    class Trip {
+        final int token,index;
+        final Ticket manifest;
+        final java.util.Map<String,Object> record=new java.util.LinkedHashMap<>();
+        Trip(Ticket batch,int t){
+            manifest=batch;token=t;
+            index=trips.size();trips.add(record);free[t]=Integer.MAX_VALUE;inflight++;
+            must(inflight==1,"one signed base per review");
+            for(int i:manifest.ids){
+                must(records[i][1]==-1 && records[i][0]<=timeS && plan(i).bulk,"irregular booking");
+                records[i][1]=timeS;records[i][3]=index;
+            }
+            if(!manifest.ids.isEmpty())mixed++;
+            record.put("ids",manifest.ids);record.put("token",token);record.put("call",timeS);
+            record.put("load",manifest.load);record.put("mass",manifest.grams);record.put("cube",manifest.cube);
+            record.put("ref",batch.base.get("ref").asText());record.put("stop",batch.base.get("stop").asText());
+            record.put("A",batch.grossA);record.put("B",batch.grossB);record.put("ownB",batch.ownB);
+            record.put("extra",batch.extra);
+            after(truck.get("response_s").asInt(),()->{
+                record.put("arrival",timeS);engage(parkRoles,1);inspect.add(this);
+            });
+        }
+        void beginGate(){
+            record.put("gate",timeS);engage(gateRoles,1);
+            after(param("gate"),()->{engage(gateRoles,-1);dock.add(this);});
+        }
+        void beginLoad(){
+            record.put("dock",timeS);engage(parkRoles,-1);engage(dockRoles,1);
+            after(param("dock")+manifest.load,()->{
+                record.put("exit",timeS);engage(dockRoles,-1);inflight--;latestTruck=timeS;
+                int road=manifest.base.get("road").asInt();
+                int service=param("dock")+manifest.load+manifest.base.get("baseS").asInt();
+                free[token]=timeS+Math.max(truck.get("turn_s").asInt(),road*2+service);
+                record.put("free",free[token]);
+                for(int i:manifest.ids)finish(i,true);
+            });
+        }
+    }
+    void decide(){
+        int day=(timeS-param("offset"))/86400-1;
+        if(!active.contains(day))return;
+        var groups=new java.util.TreeMap<String,java.util.ArrayList<Integer>>();
+        for(var entry:ready.entrySet()){
+            var it=entry.getValue().iterator();
+            while(it.hasNext()){
+                int i=it.next();
+                if(meeting(i)==timeS){
+                    it.remove();
+                    groups.computeIfAbsent(entry.getKey(),x->new java.util.ArrayList<>()).add(i);
+                }
+            }
+        }
+        if("local".equals(route)){
+            for(var entry:groups.entrySet()){
+                long total=0;
+                for(int i:entry.getValue())total+=Math.max(0L,bill(i).get("net").asLong());
+                must(total<truck.get("cost_fen").asLong()+param("target"),"unregistered feasible threshold");
+                reviews.add(java.util.Map.of("call",timeS,"stop",entry.getKey(),"n",entry.getValue().size(),
+                      "upper",total,"reason","BELOW_FREIGHT_FLOOR"));
+            }
+        }
+        for(var a:policy.get("offers")){
+            String point=a.get("stop").asText();
+            var list=groups.getOrDefault(point,new java.util.ArrayList<>());
+            int t=0;
+            while(t<free.length && free[t]>timeS)t++;
+            Ticket pure=new Ticket(a), chosen=pure;
+            String cause="NO_READY";
+            if(t==free.length)cause="NO_TRUCK";
+            else if(!pure.qualify())cause=pure.block;
+            else{
+                if(!policy.get("attach").asBoolean())cause="BASE_ONLY";
+                else if(!list.isEmpty()){
+                    Ticket added=new Ticket(a);
+                    for(int i:list)if(!added.add(i))break;
+                    if(!added.ids.isEmpty() && added.qualify()){
+                        chosen=added;cause="ATTACHED";
+                    } else cause=added.block;
+                }
+                new Trip(chosen,t);
+            }
+            reviews.add(java.util.Map.of("call",timeS,"stop",point,"n",list.size(),
+                "ref",a.get("ref").asText(),"reason",cause,"taken",chosen.ids.size()));
+        }
+        var back=new java.util.TreeSet<Integer>();
+        for(var q:groups.values())for(int i:q)if(records[i][3]<0)back.add(i);
+        for(int i:back)enqueue(i);
+    }

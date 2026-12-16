@@ -1,0 +1,458 @@
+// LY-OPS-1.0. Native PLE clock in seconds. No external releases or prices in these methods.
+// Attach the unmodified LY-WH-1.0 control and the shared resource and workcell methods at build time.
+/*PRIOR_CONTROL*/
+
+class Hub {
+    final PriorHub ref;
+    final Flow hub;
+    Hub(com.fasterxml.jackson.databind.JsonNode p, com.fasterxml.jackson.databind.JsonNode s){
+        boolean old="BASE".equals(s.path("id").asText());
+        ref=old?new PriorHub(p,s):null;
+        hub=old?null:new Flow(p,s);
+    }
+    int next(){return ref!=null?ref.next():hub.next();}
+    void step(int t){if(ref!=null)ref.step(t);else hub.step(t);}
+    Object result(){return ref!=null?ref.result():hub.result();}
+    String[] statusLines(){return ref!=null?ref.statusLines():hub.statusLines();}
+}
+
+class Flow {
+    final com.fasterxml.jackson.databind.JsonNode cfg,sc,flow,vehicles,fleet;
+    final java.util.TreeMap<Integer,java.util.ArrayDeque<Runnable>> events=new java.util.TreeMap<>();
+    final java.util.ArrayList<Keeper> owners=new java.util.ArrayList<>();
+    final java.util.ArrayList<Bill> bills=new java.util.ArrayList<>(), waiting=new java.util.ArrayList<>();
+    final java.util.ArrayDeque<Bill> transfers=new java.util.ArrayDeque<>();
+    final java.util.ArrayList<Trip> trips=new java.util.ArrayList<>();
+    final java.util.ArrayList<Job> jobs=new java.util.ArrayList<>();
+    final java.util.LinkedHashMap<String,Integer> limits=new java.util.LinkedHashMap<>(),
+        supply=new java.util.LinkedHashMap<>(),inventory=new java.util.LinkedHashMap<>();
+    final java.util.HashMap<String,Keeper> occupied=new java.util.HashMap<>();
+    final java.util.List<Object[]> ops=new java.util.ArrayList<>(),locks=new java.util.ArrayList<>(),
+        stock=new java.util.ArrayList<>(),cuts=new java.util.ArrayList<>();
+    final Area inbound, ordinary, isolation;
+    final int wave, closeStep, transferPeriod;
+    final boolean mix,tier,hetero;
+    int at=0,registered=0,arrived=0,assessedCount=0,handedCount=0,recovered=0,admitted=0,issued=0,
+        sent=0,gone=0,slotCursor=0;
+    boolean complete=false;
+
+    /*SHARED_TIME*/
+
+    Flow(com.fasterxml.jackson.databind.JsonNode p, com.fasterxml.jackson.databind.JsonNode scenario){
+        cfg=p.get("params"); sc=scenario; vehicles=p.get("vehicles");
+        flow=p.get("design").get("flow"); fleet=p.get("design").get("fleet");
+        require(!p.path("production").asBoolean(true) && !p.path("optimization").asBoolean(true)
+            && !p.path("realRelease").asBoolean(true) && !p.has("fees") && !p.has("roads"),"research only");
+        cfg.get("pools").fields().forEachRemaining(v->limits.put(v.getKey(),v.getValue().asInt()));
+        limits.put("REVIEW",sc.get("review").asInt());
+        flow.get("pools").fields().forEachRemaining(v->limits.put(v.getKey(),v.getValue().asInt()));
+        cfg.get("stock").fields().forEachRemaining(v->{supply.put(v.getKey(),v.getValue().asInt());inventory.put(v.getKey(),0);});
+        for(int value:limits.values())require(value>0,"empty resource pool");
+        wave=n("waveS"); closeStep=sc.get("closeS").asInt();
+        transferPeriod=flow.get("slotsHour").asInt()*3600;
+        mix=sc.get("mix").asBoolean(); tier=sc.get("tier").asBoolean(); hetero=sc.get("hetero").asBoolean();
+        require(wave>0 && closeStep>=wave && closeStep%wave==0 && n("offers")==fleet.get("pattern").size()
+            && n("offers")>0 && transferPeriod>0 && n("stockS")>0 && limits.get("CELL")==1
+            && limits.get("STAGE")==n("stageCount"),"calendar or capacity");
+        int factor=sc.get("factor").asInt();
+        require(factor==1 || factor==2,"hold factor");
+        inbound=new Area("IN",1); ordinary=new Area("WAIT",factor); isolation=new Area("ISO",factor);
+        var volume=p.get("variants").get(sc.get("branch").asText());
+        var original=p.get("tickets");
+        require(volume.size()==original.size() && volume.size()>0,"incomplete sample");
+        java.util.HashSet<String> ids=new java.util.HashSet<>();
+        for(var item:volume){
+            var prior=original.get(bills.size());
+            for(String f:words("id lane stop flags route hint scans pieces declaredMm3 weightG"))
+                require(prior.get(f).equals(item.get(f)),"source changed "+f);
+            Bill b=new Bill(item,prior);
+            require(ids.add(b.key) && b.scan>=0 && b.scan<86400,"duplicate or non-day");
+            bills.add(b);add(b.scan,b::arrive);
+        }
+        add(0,this::restock);
+        add(transferPeriod,this::confirmTransfers);
+        for(int cut=86400;cut<=n("horizonS");cut+=86400)add(cut,()->{});
+    }
+
+    /*SHARED_KEEPER*/
+
+    // The old and target areas are both reserved until physical receipt at the target.
+    class Area {
+        final String id;
+        final long maxV,maxG;
+        final int maxN;
+        long usedV=0,usedG=0;
+        final java.util.HashSet<Bill> active=new java.util.HashSet<>();
+        final java.util.ArrayDeque<Bill> queue=new java.util.ArrayDeque<>();
+        Area(String key,int factor){
+            id=key;
+            var cap=flow.get("limits").get(id);
+            maxV=cap.get(0).asLong()*1000000000L/factor;
+            maxG=cap.get(1).asLong()*1000000L/factor;
+            maxN=cap.get(2).asInt()/factor;
+            require(maxV>0 && maxG>0 && maxN>0,"invalid area");
+        }
+        void request(Bill b){
+            require(b.cube<=maxV && b.grams<=maxG,"order exceeds area "+id);
+            queue.addLast(b);
+        }
+        void fill(){
+            while(!queue.isEmpty()){
+                var b=queue.peekFirst();
+                if(usedV+b.cube>maxV || usedG+b.grams>maxG || active.size()>=maxN)return;
+                queue.removeFirst();
+                require(active.add(b),"duplicate intake");
+                usedV+=b.cube;usedG+=b.grams;
+                if(this==inbound)b.unload();else b.place();
+            }
+        }
+        void release(Bill b){
+            require(active.remove(b),"capacity owner");
+            usedV-=b.cube;usedG-=b.grams;
+            require(usedV>=0 && usedG>=0,"negative stock");
+        }
+        boolean empty(){return active.isEmpty() && queue.isEmpty() && usedG==0 && usedV==0;}
+    }
+
+    class Bill extends Keeper {
+        final String stop,lane,kind,reason;
+        final int pieces,batches,scan;
+        final long grams,cube;
+        final boolean reentry,hard;
+        final java.util.ArrayList<Unit> units=new java.util.ArrayList<>();
+        Area zone=null;
+        String carrier=null;
+        int inAt=-1,inOut=-1,scanStart=-1,screen=-1,decision=-1,zoneAt=-1,zoneOut=-1,hold=-1,
+            assessed=-1,confirm=-1,handed=-1,queueAt=-1,reserved=-1,ready=-1,exit=-1,stored=0;
+        Trip trip=null;
+
+        int ceilq(long k,long v){return Math.toIntExact((k+v-1)/v);}
+        Bill(com.fasterxml.jackson.databind.JsonNode r, com.fasterxml.jackson.databind.JsonNode old){
+            super(r.get("id").asText());
+            stop=r.get("stop").asText(); lane=r.get("lane").asText(); kind=r.get("kind").asText();
+            reason=r.get("reason").asText(null);
+            scan=r.get("scans").get(0).asInt(); grams=r.get("weightG").asLong();
+            pieces=r.get("pieces").asInt(); long volume=r.get("declaredMm3").asLong();
+            require(grams>0 && volume>0 && pieces>0 && cfg.get("stopLanes").path(stop).asText().equals(lane),"source");
+            var ratio=flow.get("ratio"); long denominator=ratio.get(1).asLong();
+            cube=(Math.multiplyExact(volume,ratio.get(0).asLong())+denominator-1)/denominator;
+            var lot=flow.get("batch");
+            batches=Math.max(ceilq(pieces,lot.get("pieces").asLong()),Math.max(
+                ceilq(grams,lot.get("kg").asLong()*1000),ceilq(volume,lot.get("m3").asLong()*1000000000L)));
+            require(cube>0 && r.get("intakeN").asInt()==batches,"batch size");
+            hard=r.get("hard").asBoolean();reentry=r.get("reentry").asBoolean();
+            boolean clear=!hard && r.get("flags").size()==0 && !(sc.get("strict").asBoolean() && r.get("generic").asBoolean());
+            require(r.get("flags").size()==0 || hard,"missing isolation");
+            if(kind.equals("HOLD")){
+                require(reason!=null && !reason.isEmpty() && !reentry && r.get("units").size()==0,"invalid hold");
+            }else{
+                require(clear && reason==null && (kind.equals("AUTO") || kind.equals("FORM")),"ineligible order");
+                if(reentry) require(old.get("kind").asText().equals("HOLD") &&
+                    "FORM_LIMIT".equals(old.get("reason").asText()) && kind.equals("FORM")
+                    && sc.path("branch").asText().matches("return|strict"),"inadmissible return");
+                else require(kind.equals(old.get("kind").asText()),"unapproved class change");
+                int pcs=0;long kg=0,vol=0;
+                for(var x:r.get("units")){
+                    Unit u=new Unit(this,x);
+                    if(carrier==null)carrier=u.carrier;
+                    require(u.carrier.equals(carrier) && u.key.equals(key+"."+(units.size()+1))
+                        && (carrier.equals("PALLET")?kind.equals("AUTO"):kind.equals("FORM")),"unit family");
+                    pcs+=x.get("pieces").asInt();kg+=x.get("netG").asLong();vol+=x.get("declaredMm3").asLong();
+                    units.add(u);
+                }
+                require(grams==kg && pcs==pieces && vol==volume && !units.isEmpty() && units.size()<=n("stageCount")
+                    && units.size()<=supply.get(carrier),"incomplete ticket");
+            }
+        }
+        int duration(String code){
+            var v=flow.get("times").get(code);
+            return Math.toIntExact(v.get(0).asLong()+batches*v.get(1).asLong()+pieces*v.get(2).asLong()
+                +units.size()*v.get(3).asLong());
+        }
+        void started(String name){if("SCAN".equals(name))scanStart=at;}
+        void arrive(){registered++;inbound.request(this);}
+        void unload(){
+            inAt=at;arrived++;
+            once("UNLOAD",duration("UNLOAD"),"RECV PORTER MOVER",()->
+                once("SCAN",n("scanS"),"RFID",()->{
+                    screen=at;
+                    if(kind.equals("AUTO"))decide();
+                    else once("REVIEW",n("reviewS"),"REVIEW",this::decide);
+                }));
+        }
+        void decide(){
+            decision=at;
+            if(kind.equals("HOLD") || reentry){
+                zone=hard?isolation:ordinary;zone.request(this);
+            }else enqueue();
+        }
+        String movers(){return hard?"ISOTECH ISOMOVER":"PORTER MOVER";}
+        void place(){
+            zoneAt=at;
+            once("PUT",duration("PUT"),movers(),()->{
+                hold=at;inOut=at;inbound.release(this);
+                once("EXAM",duration("EXAM"),hard?"ISOTECH":"EXPERT",()->{
+                    assessed=at;assessedCount++;
+                    if(!reentry)transfers.addLast(this);
+                    else once("REPACK",duration("REPACK"),"EXPERT PORTER",this::enqueue);
+                });
+            });
+        }
+        void hand(){
+            confirm=at;
+            once("HANDOFF",duration("HANDOFF"),"RETURNBAY "+movers(),()->{
+                handed=zoneOut=at;handedCount++;zone.release(this);
+            });
+        }
+        void enqueue(){queueAt=at;waiting.add(this);}
+        void feed(){
+            String move=reentry?"REJOIN":"FEEDIN";
+            once(move,duration(move),"PORTER MOVER",()->{
+                if(reentry){zoneOut=at;zone.release(this);recovered++;}
+                else{inOut=at;inbound.release(this);}
+                for(Unit u:units)u.begin();
+            });
+        }
+        void put(){
+            if(++stored==units.size()){
+                ready=at;trip.tryDock();
+            }
+        }
+        Object row(){
+            return obj("id",key,"kind",kind,"reason",reason,"scan",scan,"screen",stamp(screen),"decision",stamp(decision),
+                "reserved",stamp(reserved),"ready",stamp(ready),"trip",trip==null?null:trip.key,
+                "exit",stamp(exit),"hold",stamp(hold),"holdArea",zone==null?null:zone.id,"scanStart",stamp(scanStart),
+                "inAt",stamp(inAt),"inOut",stamp(inOut),"zone",zone==null?null:zone.id,
+                "zoneAt",stamp(zoneAt),"zoneOut",stamp(zoneOut),"assessed",stamp(assessed),
+                "confirm",stamp(confirm),"handed",stamp(handed),"reentry",reentry,"queueAt",stamp(queueAt));
+        }
+    }
+
+    /*SHARED_WORKCELL*/
+
+    void step(int time){
+        require(!complete && time==next(),"external clock");
+        at=time;
+        while(!events.isEmpty() && events.firstKey()==at){
+            var actions=events.pollFirstEntry().getValue();
+            while(!actions.isEmpty())actions.removeFirst().run();
+        }
+        inbound.fill();ordinary.fill();isolation.fill();
+        admit();
+        for(var it=jobs.iterator();it.hasNext();)if(it.next().start())it.remove();
+        if(at>0 && at%86400==0 && at<=n("horizonS")){
+            int over=0;
+            for(var b:bills)if(b.scan<=at && (b.exit<0?at:b.exit)-b.scan>n("deadlineS"))over++;
+            cuts.add(new Object[]{at,sent,registered-sent,over,handedCount,registered-arrived});
+        }
+        if(events.isEmpty()){
+            require(inbound.empty() && ordinary.empty() && isolation.empty() && transfers.isEmpty(),"unresolved custody");
+            require(occupied.isEmpty() && waiting.isEmpty() && jobs.isEmpty(),"unresolved resource");
+            require(registered==bills.size() && arrived==registered && assessedCount==handedCount+recovered
+                && handedCount+sent==registered && admitted==sent && gone==trips.size(),"unfinished work");
+            for(var k:owners)require(!k.busy && k.leased.isEmpty(),"unreleased "+k.key);
+            complete=true;
+        }
+    }
+    void confirmTransfers(){
+        var cap=flow.get("handoff");
+        long grams=cap.get(1).asLong()*1000000L, cube=cap.get(0).asLong()*1000000000L;
+        int left=cap.get(2).asInt();
+        while(!transfers.isEmpty() && left>0){
+            Bill b=transfers.getFirst();
+            require(b.assessed>=0 && !b.reentry && b.zone!=null,"transfer eligibility");
+            require(b.cube<=cap.get(0).asLong()*1000000000L && b.grams<=cap.get(1).asLong()*1000000L,"outsize transfer");
+            if(b.assessed>=at || b.cube>cube || b.grams>grams)break;
+            grams-=b.grams;cube-=b.cube;left--;transfers.removeFirst();b.hand();
+        }
+        if(admitted+handedCount<bills.size())add(at+transferPeriod,this::confirmTransfers);
+    }
+    void restock(){
+        for(String carrier:supply.keySet()){
+            int cap=supply.get(carrier), supplied=cap-inventory.get(carrier);
+            require(supplied>=0,"stock overflow");
+            if(supplied>0){
+                inventory.put(carrier,cap);
+                stock.add(new Object[]{at,carrier,supplied,cap,"SUPPLY"});
+            }
+        }
+        if(admitted+handedCount<bills.size())add(at+n("stockS"),this::restock);
+    }
+    String family(String c){
+        return mix && ("PALLET".equals(c)||"BAG".equals(c))?"PALLET_BAG":c;
+    }
+    void admit(){
+        for(var it=waiting.iterator();it.hasNext();){
+            Bill b=it.next();
+            int count=b.units.size(),balance=inventory.get(b.carrier)-count;
+            if(balance<0 || free("STAGE")<count)continue;
+            inventory.put(b.carrier,balance);
+            stock.add(new Object[]{at,b.carrier,-count,balance,b.key});
+            for(var u:b.units)u.acquire("STAGE");
+            b.reserved=at;admitted++;it.remove();
+            int closing=(at/closeStep+1)*closeStep;
+            Trip group=null;
+            for(int j=trips.size()-1;j>=0;j--){
+                Trip last=trips.get(j);
+                if(last.close!=closing)break;
+                if(last.stop.equals(b.stop) && family(last.carrier).equals(family(b.carrier))){
+                    if(last.plan(b,last.vehicle).ok)group=last;
+                    break;
+                }
+            }
+            if(group==null){
+                group=new Trip("T"+String.format(java.util.Locale.ROOT,"%04d",trips.size()+1),b,closing);
+                trips.add(group);
+            }
+            group.attach(b);
+            b.feed();
+        }
+    }
+
+    // One lane, deepest first. No defragmentation, rotation, backfilling or price lookahead.
+    class Placement {
+        final java.util.ArrayList<Object[]> positions=new java.util.ArrayList<>();
+        final java.util.ArrayList<Integer> dividers=new java.util.ArrayList<>(),decks=new java.util.ArrayList<>();
+        long weight=0,volume=0;
+        int length=0;
+        boolean ok=false;
+        Placement(java.util.List<Unit> work,String name){
+            var v=vehicles.get(name);
+            var dims=v.get("mm");var door=v.get("door_mm");
+            int L=dims.get(0).asInt(), W=dims.get(1).asInt(), H=dims.get(2).asInt();
+            int head=Math.min(H,door.get(1).asInt()), clear=Math.min(W,door.get(0).asInt());
+            int end=fleet.get("endMm").asInt(), gap=fleet.get("gapMm").asInt();
+            int x=L-end, seq=0;
+            var beam=fleet.get("tier");var part=fleet.get("partition");
+            var slab=beam.get("beamMm");var plate=part.get("mm");
+            int bh=beam.get("zMm").asInt(), maxPair=beam.get("maxPalletG").asInt();
+            if(work.isEmpty() || work.size()>fleet.get("maxUnits").asInt())return;
+            Unit prev=null;boolean onTop=false;
+            for(Unit u:work){
+                seq++;
+                int lift=fleet.get("liftMm").get(u.pallet()?"PALLET":"other").asInt();
+                if(u.width>clear || u.height+lift>head)return;
+                int z=0;
+                if(tier && !onTop && prev!=null && prev.bill==u.bill && prev.pallet() && u.pallet()
+                    && u.length==slab.get(0).asInt() && prev.length==u.length
+                    && u.width==slab.get(1).asInt() && prev.width==u.width
+                    && Math.max(prev.gross,u.gross)<=maxPair && prev.height<=beam.get("maxBottomMm").asInt()
+                    && bh+u.height+lift<=head){
+                    decks.add(seq);z=bh;
+                    weight+=beam.get("beamG").asLong();
+                    volume+=(long)u.length*u.width*slab.get(2).asLong();
+                }else{
+                    if(prev!=null){
+                        if(!family(prev.carrier).equals(family(u.carrier)))return;
+                        if(prev.carrier.equals(u.carrier))x-=gap;
+                        else{
+                            if(plate.get(1).asInt()>clear || plate.get(2).asInt()+fleet.get("liftMm").get("other").asInt()>head)return;
+                            x-=part.get("gapMm").asInt();dividers.add(seq);
+                            weight+=part.get("tareG").asLong();
+                            volume+=plate.get(0).asLong()*plate.get(1).asLong()*plate.get(2).asLong();
+                        }
+                    }
+                    x-=u.length;length+=u.length;
+                }
+                if(x<end)return;
+                positions.add(new Object[]{u.key,x,(W-u.width)/2.0,z});
+                weight+=u.gross;volume+=u.volume;prev=u;onTop=z>0;
+            }
+            ok=weight<=v.get("payload_g").asLong() && volume<=Math.min((long)L*W*H,v.get("limit_mm3").asLong());
+        }
+    }
+
+    class Trip extends Keeper {
+        final String carrier,stop,vehicle;
+        final java.util.ArrayList<Bill> group=new java.util.ArrayList<>();
+        final java.util.ArrayList<Unit> loads=new java.util.ArrayList<>();
+        final int close,slot;
+        Placement plan;
+        int call=-1,arrive=-1,check=-1,ready=-1,back=-1,exit=-1,index=0;
+        String bay=null;
+        boolean queued=false;
+        Trip(String id,Bill b,int closing){
+            super(id);carrier=b.carrier;stop=b.stop;close=closing;
+            int offers=n("offers");
+            slotCursor=Math.max(slotCursor,(close/wave-1)*offers);
+            String chosen=null;
+            for(int i=0;i<offers;i++){
+                String name=hetero?fleet.get("pattern").get(slotCursor%offers).asText():fleet.get("base").asText();
+                if(plan(b,name).ok){chosen=name;break;}
+                slotCursor++;
+            }
+            require(chosen!=null,"no calendar offer fits whole ticket");
+            slot=slotCursor++;vehicle=chosen;
+            add((slot/offers+1)*wave,this::book);
+        }
+        Placement plan(Bill b,String name){
+            var work=new java.util.ArrayList<Unit>(loads);work.addAll(b.units);
+            return new Placement(work,name);
+        }
+        void attach(Bill b){
+            plan=plan(b,vehicle);
+            require(plan.ok && b.trip==null && at<close && b.stop.equals(stop),"infeasible load");
+            b.trip=this;group.add(b);loads.addAll(b.units);
+        }
+        /*SHARED_BOOK*/
+        void position(){
+            Runnable start=()->{
+                Unit u=loads.get(index);
+                job("POSITION",u.sec("POSITION"),"FORK","DOCK FORK","",()->present(u));
+            };
+            if(plan.decks.contains(index+1))install("BEAM","tier",start);
+            else if(plan.dividers.contains(index+1))install("PARTITION","partition",start);
+            else start.run();
+        }
+        void install(String code,String spec,Runnable start){
+            job(code,fleet.get(spec).get("mountS").asInt(),"FORK INSPECTOR","DOCK FORK INSPECTOR","FORK INSPECTOR",start);
+        }
+        int loadS(Unit u){
+            int slope=fleet.get("loadDeltaSPerM").asInt();
+            if(!u.pallet()){
+                int len=vehicles.get(vehicle).get("mm").get(0).asInt();
+                return u.sec("FORM_LOAD")+Math.floorDiv((len-9600)*slope+500,1000);
+            }
+            int center=(Integer)plan.positions.get(index)[1]+u.length/2;
+            var ref=cfg.get("palletLoadS");
+            int s;
+            if(center<1350)s=ref.get(6).asInt()+Math.floorDiv((center-1350)*slope+500,1000);
+            else if(center>=8850)s=ref.get(0).asInt()+Math.floorDiv((center-8850)*slope+500,1000);
+            else{
+                int band=(center-1350)/1250, first=ref.get(6-band).asInt(), next=ref.get(5-band).asInt();
+                s=first+((center-1350-1250*band)*(next-first)+625)/1250;
+            }
+            return s+(plan.decks.contains(index+1)?fleet.get("tier").get("extraS").asInt():0);
+        }
+        void present(Unit u){
+            String op=u.pallet()?"PRESENT":"FORM_PRESENT", hand=u.pallet()?"GANTRY":"SHUTTLE";
+            job(op,u.sec(op),hand,"DOCK FORK "+hand,hand,()->{
+                u.drop("STAGE");
+                job(u.pallet()?"LOAD":"FORM_LOAD",loadS(u),"","DOCK FORK","FORK",()->{
+                    index++;
+                    if(index==loads.size())secure();else position();
+                });
+            });
+        }
+        /*SHARED_SECURE*/
+        Object row(){
+            java.util.ArrayList<String> orderIds=new java.util.ArrayList<>(),unitIds=new java.util.ArrayList<>();
+            for(var b:group)orderIds.add(b.key);
+            for(var u:loads)unitIds.add(u.key);
+            return obj("id",key,"stop",stop,"carrier",carrier,"orders",orderIds,"units",unitIds,
+                "close",close,"call",call,"arrive",arrive,"check",check,"ready",ready,"back",back,
+                "exit",exit,"bay",bay,"placements",plan.positions,"grossG",plan.weight,"outerMm3",plan.volume,
+                "lengthMm",plan.length,"vehicle",vehicle,"slot",slot,"decks",plan.decks,"dividers",plan.dividers);
+        }
+    }
+    String[] statusLines(){
+        return new String[]{
+            "到场需求    "+registered+" / "+bills.size()+" 票     ·     场外待卸    "+(registered-arrived),
+            "收货区    "+inbound.active.size()+" 票     ·     待准入    "+waiting.size()+" 票",
+            "待核区    "+ordinary.active.size()+" 票     ·     隔离区    "+isolation.active.size()+" 票",
+            "已移交    "+handedCount+" 票     ·     条件回流    "+recovered+" 票",
+            "暂存位    "+(n("stageCount")-free("STAGE"))+" / "+n("stageCount")+"     ·     离场    "+gone+" / "+trips.size()+" 车",
+            "模拟出仓    "+sent+" 票     ·     未正常出仓    "+(registered-sent)+" 票"};
+    }
+    /*SHARED_RESULT*/
+}

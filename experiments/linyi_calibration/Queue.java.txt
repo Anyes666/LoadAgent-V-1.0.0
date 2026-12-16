@@ -1,0 +1,33 @@
+// Different physical queues compete for a shared station by age at that operation.
+// Within a queue only the head may run. A failed reservation leaves the order intact.
+final java.util.ArrayList<java.util.ArrayList<java.util.ArrayDeque<Integer>>> jobQueues=
+    new java.util.ArrayList<>();
+int[] joined;
+void initQueues(){
+    joined=new int[records.length];
+    for(int i=0;i<12;i++)jobQueues.add(new java.util.ArrayList<>());
+    queues.forEach((k,v)->jobQueues.get(k.charAt(0)-65).add(v));
+    for(var group:jobQueues)must(group.size()<=30,"queue bitmap");
+}
+void fairEnqueue(int i){
+    joined[i]=timeS;
+    plan(i).jobs[at[i]].waiters.add(i);
+}
+void admit(){
+    for(var group:jobQueues){
+        int skipped=0;
+        while(true){
+            int chosen=-1,first=-1;
+            for(int j=0;j<group.size();j++){
+                if((skipped & (1<<j))!=0 || group.get(j).isEmpty())continue;
+                int i=group.get(j).element();
+                if(chosen<0 || joined[i]<joined[first] || joined[i]==joined[first] && i<first){
+                    chosen=j;first=i;
+                }
+            }
+            if(chosen<0)break;
+            if(start(first)){group.get(chosen).remove();skipped=0;}
+            else skipped|=1<<chosen;
+        }
+    }
+}

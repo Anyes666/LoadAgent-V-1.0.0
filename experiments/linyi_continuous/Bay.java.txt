@@ -1,0 +1,168 @@
+// C1 fixed order. The list index identifies a bill, even for reused templates.
+class Bay {
+    static final int END = 150, GAP = 50;
+    int count, loadS, cycles;
+    long massG, volumeMm3, areaMm2;
+    final java.util.ArrayList<Slot> slots = new java.util.ArrayList<>();
+
+    void check(boolean ok, String field) {
+        if (!ok) throw new IllegalArgumentException("Invalid C1 " + field);
+    }
+
+    long integer(com.fasterxml.jackson.databind.JsonNode value, String field) {
+        check(value.isIntegralNumber() && value.canConvertToLong(), field);
+        return value.longValue();
+    }
+
+    long positive(com.fasterxml.jackson.databind.JsonNode node, String field) {
+        long value = integer(node.path(field), field);
+        check(value > 0, field);
+        return value;
+    }
+
+    com.fasterxml.jackson.databind.JsonNode dimensions(com.fasterxml.jackson.databind.JsonNode node,
+                                                       String field, int n) {
+        var values = node.path(field);
+        check(values.isArray() && values.size() == n, field);
+        for (var v : values) check(integer(v, field) > 0 && v.canConvertToInt(), field);
+        return values;
+    }
+
+    class Slot {
+        final com.fasterxml.jackson.databind.JsonNode unit;
+        final String kind;
+        final long dx, dy, dz, lift, grams, area, volume;
+        long rawX, rawY, x, y;
+        int cycles, loadS;
+
+        Slot(com.fasterxml.jackson.databind.JsonNode u, String kind) {
+            this.unit = u;
+            this.kind = kind;
+            var mm = dimensions(u, "mm", 3);
+            dx = mm.get(0).longValue();
+            dy = mm.get(1).longValue();
+            dz = mm.get(2).longValue();
+            lift = positive(u, "liftMm");
+            grams = positive(u, "grossG");
+            if (u.has("netG")) {
+                check(grams == Math.addExact(integer(u.path("netG"), "netG"),
+                                             integer(u.path("tareG"), "tareG")), "grossG");
+            }
+            area = dx * dy;
+            volume = Math.multiplyExact(area, dz);
+        }
+
+        void time() {
+            var times = unit.path("times");
+            boolean form = "FORM".equals(kind) || (kind == null && times.has("FORM_LOAD"));
+            long position = positive(times, "POSITION");
+            long present = positive(times, form ? "FORM_PRESENT" : "PRESENT");
+            long base = positive(times, form ? "FORM_LOAD" : "LOAD");
+            cycles = 1;
+            check(unit.has("carrier"), "carrier");
+            if ("LOOSE".equals(unit.get("carrier").asText())) {
+                cycles = Math.toIntExact(positive(unit, "pieces"));
+                var article = dimensions(unit, "articleMm", 3);
+                var grid = dimensions(unit, "grid", 3);
+                check(cycles <= 3 && grid.get(0).intValue() == 1 && grid.get(1).intValue() == 1
+                      && grid.get(2).intValue() == cycles && dx == article.get(0).longValue() + 40
+                      && dy == article.get(1).longValue() + 40 && dz == article.get(2).longValue() * cycles + 40
+                      && positive(times, "POSITION") == 8 && positive(times, "PRESENT") == 26
+                      && positive(times, "LOAD") == 40 + 24 * cycles, "loose package geometry");
+                base = 64;
+            }
+            long travel = 3 * ((2 * x + dx + 1999) / 2000);
+            long seconds = Math.addExact(Math.addExact(position, present), Math.addExact(base, travel));
+            loadS = Math.toIntExact(Math.multiplyExact(seconds, cycles));
+        }
+    }
+
+    Bay(java.util.List<com.fasterxml.jackson.databind.JsonNode> bills,
+        com.fasterxml.jackson.databind.JsonNode truck) {
+        var mm = dimensions(truck, "mm", 3);
+        var door = dimensions(truck, "door_mm", 2);
+        long length = mm.get(0).longValue(), width = mm.get(1).longValue();
+        long top = Math.min(mm.get(2).longValue(), door.get(1).longValue());
+        long inset = width - door.get(0).longValue();
+        check(inset >= 0 && inset % 2 == 0, "door_mm");
+        long left = inset / 2 + GAP, right = width - left;
+        long payload = positive(truck, "payload_g"), limit = positive(truck, "limit_mm3");
+        long gross = 0, volume = 0, x = length - END, y = left, depth = 0;
+        var ends = new java.util.ArrayList<Integer>();
+        billsLoop:
+        for (var bill : bills) {
+            String kind = bill.path("kind").asText(null);
+            if (bill.path("hard").asBoolean() || "HOLD".equals(kind)) break;
+            var units = bill.path("units");
+            check(units.isArray(), "units");
+            if (units.isEmpty()) break;
+            int start = slots.size();
+            long cursor = 1;
+            var seen = new java.util.HashSet<String>();
+            for (var u : units) {
+                var key = u.path("id");
+                check(key.isTextual() && !key.asText().isBlank() && seen.add(key.asText()), "unit.id");
+                check(positive(u, "first") == cursor, "first");
+                cursor = Math.addExact(cursor, positive(u, "pieces"));
+                check(positive(u, "last") == cursor - 1, "last");
+                slots.add(new Slot(u, kind));
+            }
+            if (bill.has("pieces")) check(positive(bill, "pieces") == cursor - 1, "bill.pieces");
+            for (int i = start; i < slots.size(); i++) {
+                Slot s = slots.get(i);
+                if (s.grams > payload - gross || s.volume > limit - volume
+                    || s.dy > right - left || s.lift > top - s.dz) break billsLoop;
+                gross += s.grams;
+                volume += s.volume;
+                // Within a row y separates units. New rows end at least GAP before all
+                // earlier rows, so straight entry and reverse exit keep the same clearance.
+                if (s.dx > depth || y + s.dy > right) {
+                    x -= s.dx + (i == 0 ? 0 : GAP);
+                    if (x < END) break billsLoop;
+                    depth = s.dx;
+                    y = left;
+                }
+                s.rawX = x;
+                s.rawY = y;
+                y += s.dy + GAP;
+            }
+            ends.add(slots.size());
+        }
+        // A later bill can restore balance. Only full bill boundaries are eligible.
+        for (count = ends.size(); count > 0; count--) {
+            int end = ends.get(count - 1);
+            if (centered(end, length, width, left)) break;
+        }
+        slots.subList(count == 0 ? 0 : ends.get(count - 1), slots.size()).clear();
+        for (Slot s : slots) {
+            s.time();
+            massG += s.grams;
+            volumeMm3 += s.volume;
+            areaMm2 += s.area;
+            loadS = Math.addExact(loadS, s.loadS);
+            cycles = Math.addExact(cycles, s.cycles);
+        }
+    }
+
+    boolean centered(int end, long length, long width, long left) {
+        // The far face of the first row is length - END. Each row starts at left.
+        long shiftX = Math.floorDiv(END - slots.get(end - 1).rawX, 2L);
+        long row = -1, shiftY = 0, mass = 0, mx = 0, my = 0;
+        for (int i = end - 1; i >= 0; i--) {
+            Slot s = slots.get(i);
+            if (s.rawX != row) {
+                row = s.rawX;
+                shiftY = Math.floorDiv(width - left - s.rawY - s.dy, 2L);
+            }
+            s.x = s.rawX + shiftX;
+            s.y = s.rawY + shiftY;
+            mass += s.grams;
+            mx = Math.addExact(mx, Math.multiplyExact(s.grams, 2 * s.x + s.dx));
+            my = Math.addExact(my, Math.multiplyExact(s.grams, 2 * s.y + s.dy));
+        }
+        long extent = Math.multiplyExact(2 * length, mass);
+        long scaled = Math.multiplyExact(5L, mx);
+        return extent <= scaled && scaled <= Math.multiplyExact(4L, extent)
+            && Math.abs(my - Math.multiplyExact(width, mass)) <= Math.multiplyExact(400L, mass);
+    }
+}

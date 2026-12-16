@@ -1,0 +1,340 @@
+// LY-SVC-1.0. Discrete events, seconds from local midnight. Only PLE advances the clock.
+// Legacy Flow remains isolated. No accounting input or optimization invokes a physical operation.
+/*LEGACY*/
+
+class Hub {
+    final Flow baseline;
+    final Terminal terminal;
+    Hub(com.fasterxml.jackson.databind.JsonNode p,com.fasterxml.jackson.databind.JsonNode sc){
+        boolean old="legacy".equals(sc.path("branch").asText());
+        baseline=old ? new Flow(p.get("legacy"),p.get("legacy").get("scenarios").get(0)) : null;
+        terminal=old ? null : new Terminal(p,sc);
+    }
+    int next(){return baseline!=null?baseline.next():terminal.next();}
+    void step(int t){if(baseline!=null)baseline.step(t);else terminal.step(t);}
+    Object result(){return baseline!=null?baseline.result():terminal.result();}
+    String[] statusLines(){return baseline!=null?baseline.statusLines():terminal.statusLines();}
+}
+
+class Terminal {
+    final com.fasterxml.jackson.databind.JsonNode cfg,sc,flow,wh,truck,cal;
+    final java.util.TreeMap<Integer,java.util.ArrayDeque<Runnable>> events=new java.util.TreeMap<>();
+    final java.util.ArrayList<Keeper> owners=new java.util.ArrayList<>();
+    final java.util.ArrayList<Bill> bills=new java.util.ArrayList<>(), waiting=new java.util.ArrayList<>();
+    final java.util.ArrayDeque<Bill> transfers=new java.util.ArrayDeque<>();
+    final java.util.ArrayList<Trip> trips=new java.util.ArrayList<>();
+    final java.util.ArrayList<Job> jobs=new java.util.ArrayList<>();
+    final java.util.LinkedHashMap<String,Integer> limits=new java.util.LinkedHashMap<>(),
+        supply=new java.util.LinkedHashMap<>(),inventory=new java.util.LinkedHashMap<>();
+    final java.util.HashMap<String,Keeper> occupied=new java.util.HashMap<>();
+    final java.util.List<Object[]> ops=new java.util.ArrayList<>(),locks=new java.util.ArrayList<>(),
+        stock=new java.util.ArrayList<>(),cuts=new java.util.ArrayList<>();
+    final java.util.HashSet<Integer> closings=new java.util.HashSet<>();
+    final Area inbound, ordinary, isolation;
+    final int closeStep,transferPeriod,wave,offers,maxFloorN;
+    final long maxFloorA,maxFloorG;
+    final boolean mix;
+    int at=0,registered=0,arrived=0,assessedCount=0,handedCount=0,recovered=0,admitted=0,issued=0,
+        sent=0,gone=0,slotCursor=0,floorN=0;
+    long floorA=0,floorG=0;
+    boolean complete=false;
+    /*TIME*/
+
+    Terminal(com.fasterxml.jackson.databind.JsonNode p,com.fasterxml.jackson.databind.JsonNode scenario){
+        sc=scenario;cfg=p.get("params");flow=p.get("flow");wh=p.get("warehouse");
+        cal=wh.get("calendar");truck=p.get("vehicle");
+        require(!p.path("production").asBoolean(true) && !p.path("optimization").asBoolean(true)
+            && !p.path("realRelease").asBoolean(true) && !p.has("fees") && !p.has("roads") && !p.has("pricing"),"research only");
+        for(var roles:new com.fasterxml.jackson.databind.JsonNode[]{cfg.get("pools"),flow.get("pools"),wh.get("extraPools")})
+            roles.fields().forEachRemaining(v->require(v.getValue().asInt()>0 &&
+                limits.putIfAbsent(v.getKey(),v.getValue().asInt())==null,"resource capacity"));
+        for(var material:new com.fasterxml.jackson.databind.JsonNode[]{cfg.get("stock"),wh.get("supplier")})
+            material.fields().forEachRemaining(v->{
+                require(v.getValue().asInt()>0 && inventory.putIfAbsent(v.getKey(),0)==null,"carrier inventory");
+                supply.put(v.getKey(),v.getValue().asInt());
+            });
+        transferPeriod=flow.get("slotsHour").asInt()*3600;
+        wave=cal.get("stepS").asInt();offers=cal.get("offers").asInt();
+        closeStep=sc.get("closeS").asInt();mix=sc.get("mix").asBoolean();
+        require(offers>0 && wave>0 && closeStep>=wave && closeStep%wave==0 && n("stockS")>0
+            && transferPeriod>0 && limits.get("STAGE")==n("stageCount") && limits.get("CELL")==1,"calendar");
+        for(String k:words("checkS backS secureS exitS approachS"))require(cal.get(k).asInt()==n(k),"timing");
+        require(cal.get("bookS").asInt()==n("responseS") && cal.get("openS").asInt()==n("prepareS")
+            && wh.get("deadlineS").asInt()==n("deadlineS"),"handover");
+        int factor=sc.get("factor").asInt();
+        require(factor==1 || factor==2,"floor factor");
+        var cap=wh.get("floorLimits");maxFloorA=cap.get(0).asLong()*1000000L/factor;
+        maxFloorG=cap.get(1).asLong()*1000000L/factor;maxFloorN=cap.get(2).asInt()/factor;
+        require(maxFloorA>0 && maxFloorG>0 && maxFloorN>0,"floor");
+        inbound=new Area("IN",1);ordinary=new Area("WAIT",1);isolation=new Area("ISO",1);
+        java.util.HashSet<String> ids=new java.util.HashSet<>();
+        for(var r:p.get("variants").get(sc.get("branch").asText())){
+            var b=new Bill(r);
+            require(ids.add(b.key) && b.scan>=0 && b.scan<86400,"duplicate or non-day");
+            bills.add(b);add(b.scan,b::arrive);
+        }
+        require(!bills.isEmpty(),"empty dataset");
+        add(0,this::restock);
+        add(transferPeriod,this::confirmTransfers);
+        for(int cut=86400;cut<=n("horizonS");cut+=86400)add(cut,()->{});
+    }
+    /*KEEPER*/
+
+    /*ZONES*/
+
+    class Bill extends Keeper {
+        final String stop,side,kind,reason,lane;
+        final int pieces,batches,scan;
+        final long grams,cube;
+        final boolean reentry,hard;
+        final java.util.ArrayList<Unit> units=new java.util.ArrayList<>();
+        Area zone=null;
+        String carrier=null;
+        int inAt=-1,inOut=-1,scanStart=-1,screen=-1,decision=-1,zoneAt=-1,zoneOut=-1,hold=-1,
+            assessed=-1,confirm=-1,handed=-1,queueAt=-1,reserved=-1,ready=-1,exit=-1,stored=0,
+            presented=0,floorOut=-1,required=0;
+        long area=0,weight=0;
+        Trip trip=null;
+        int ceilq(long k,long v){return Math.toIntExact((k+v-1)/v);}
+        Bill(com.fasterxml.jackson.databind.JsonNode r){
+            /*IDENTITY*/
+            hard=r.get("hard").asBoolean();reentry=r.get("reentry").asBoolean();side=r.get("side").asText();
+            require(side.equals("A")||side.equals("B"),"invalid group");
+            require(!r.has("fees") && !r.has("freightFen") && (r.get("flags").size()==0 || hard),"declaration");
+            if(kind.equals("HOLD")){
+                require(reason!=null && !reason.isEmpty() && !reentry && r.get("units").size()==0,"invalid hold");
+                return;
+            }
+            require(!hard && reason==null && r.get("flags").size()==0 && kind.matches("FORM|AUTO|NEW")
+                && (!kind.equals("NEW") || reentry) && (!kind.equals("AUTO") || !reentry)
+                && (!r.get("generic").asBoolean() || (kind.equals("NEW") && sc.get("branch").asText().equals("generic"))),
+                "ineligible order");
+            int count=0; long kg=0,vol=0;
+            for(var x:r.get("units")){
+                Unit u=new Unit(this,x);
+                if(carrier==null)carrier=u.carrier;
+                require(u.carrier.equals(carrier) && u.key.equals(key+"."+(units.size()+1)) &&
+                    (kind.equals("AUTO")?carrier.equals("PALLET"):kind.equals("NEW")?
+                        carrier.matches("SKID|LOOSE|TOTE"):carrier.matches("DRUM|BAG|LONG|PANEL|COIL|ODD")),"unit family");
+                require(x.get("first").asInt()==count+1 && x.get("pieces").asInt()>0,"piece order");
+                count+=x.get("pieces").asInt();
+                require(x.get("last").asInt()==count && x.get("netG").asLong()>0 && x.get("tareG").asLong()>=0,
+                    "unit quantity");
+                kg+=x.get("netG").asLong();vol+=x.get("declaredMm3").asLong();
+                area+=(long)u.length*u.width;weight+=u.gross;
+                units.add(u);
+            }
+            require(count==pieces && kg==grams && vol==volume && !units.isEmpty(),"incomplete ticket");
+            required=carrier.equals("TOTE")?pieces:units.size();
+            var factor=wh.get("floorFactor");
+            long den=factor.get(1).asLong();
+            area=(area*factor.get(0).asLong()+den-1)/den;
+            require(area<=maxFloorA && weight<=maxFloorG && required<=supply.get(carrier),"no room or stock");
+            require(new Layout(units).ok,"single ticket layout");
+        }
+        /*INTAKE*/
+        void put(){
+            require(stored<units.size() && has("STAGE"),"incomplete handover");
+            if(++stored==units.size()){
+                ready=at;drop("STAGE");
+                int close=(at/closeStep+1)*closeStep;
+                if(closings.add(close))add(close,()->closeOrders());
+            }
+        }
+        void collect(){
+            require(ready>=0 && floorOut<0 && presented<units.size(),"pickup");
+            if(++presented==units.size()){
+                floorOut=at;floorN--;floorA-=area;floorG-=weight;
+                require(floorN>=0 && floorA>=0 && floorG>=0,"negative stock");
+            }
+        }
+        Object row(){
+            return obj("id",key,"kind",kind,"reason",reason,"scan",scan,"screen",stamp(screen),"decision",stamp(decision),
+                "reserved",stamp(reserved),"ready",stamp(ready),"trip",trip==null?null:trip.key,
+                "exit",stamp(exit),"hold",stamp(hold),"holdArea",zone==null?null:zone.id,"scanStart",stamp(scanStart),
+                "inAt",stamp(inAt),"inOut",stamp(inOut),"zone",zone==null?null:zone.id,
+                "zoneAt",stamp(zoneAt),"zoneOut",stamp(zoneOut),"assessed",stamp(assessed),
+                "confirm",stamp(confirm),"handed",stamp(handed),"reentry",reentry,"queueAt",stamp(queueAt),
+                "floorOut",stamp(floorOut),"side",side);
+        }
+    }
+
+    void closeOrders(){
+        require(closings.remove(at),"unexpected closing");
+        var due=new java.util.ArrayList<Bill>();
+        for(Bill b:bills)if(b.trip==null && b.ready>=0 && b.ready<at)due.add(b);
+        due.sort((a,b)->a.ready==b.ready?a.key.compareTo(b.key):Integer.compare(a.ready,b.ready));
+        java.util.LinkedHashMap<String,Trip> tails=new java.util.LinkedHashMap<>();
+        var added=new java.util.ArrayList<Trip>();
+        for(Bill b:due){
+            require((b.ready/closeStep+1)*closeStep==at,"missed close");
+            String key=b.stop+"|"+(mix?"*":b.side);
+            Trip v=tails.get(key);
+            if(v==null || !v.attach(b)){
+                v=new Trip("V"+String.format(java.util.Locale.ROOT,"%04d",trips.size()+1),b.stop);
+                require(v.attach(b),"failed whole ticket");
+                trips.add(v);tails.put(key,v);added.add(v);
+            }
+        }
+        for(Trip v:added)v.reserve();
+    }
+
+    class Trip extends Keeper {
+        final String stop;
+        final java.util.ArrayList<Bill> group=new java.util.ArrayList<>();
+        final java.util.ArrayList<Unit> loads=new java.util.ArrayList<>();
+        final int close;
+        Layout plan=null;
+        int slot=-1,call=-1,arrive=-1,check=-1,ready=-1,back=-1,exit=-1,index=0;
+        boolean queued=false,a=false,b=false;
+        String bay=null;
+        Trip(String id,String destination){super(id);stop=destination;close=at;}
+        boolean attach(Bill bill){
+            require(bill.ready>=0 && bill.ready<close && bill.trip==null && bill.stop.equals(stop)
+                && (mix || group.isEmpty() || bill.side.equals(group.get(0).side)),"order group");
+            var trial=new java.util.ArrayList<Unit>(loads);trial.addAll(bill.units);
+            var result=new Layout(trial);
+            if(!result.ok)return false;
+            plan=result;
+            a|=bill.side.equals("A");b|=bill.side.equals("B");
+            group.add(bill);loads.addAll(bill.units);bill.trip=this;
+            return true;
+        }
+        void reserve(){
+            slot=Math.max(slotCursor,(close/wave-1)*offers);
+            slotCursor=slot+1;
+            add((slot/offers+1)*wave,this::book);
+        }
+        /*BOOK*/
+        void prepare(){
+            job("PREPARE",n("prepareS"),"","DOCK","",()->{
+                if(a && b)job("ACCEPT",120,"CARRIER INSPECTOR","DOCK CARRIER INSPECTOR","CARRIER INSPECTOR",this::position);
+                else position();
+            });
+        }
+        void position(){
+            Unit u=loads.get(index);
+            job("POSITION",u.sec("POSITION"),"FORK","DOCK FORK","",()->present(u));
+        }
+        void present(Unit u){
+            boolean form=u.bill.kind.equals("FORM");
+            String hand=form?"SHUTTLE":(u.pallet()?"GANTRY":"DOLLY");
+            int t=u.sec(form?"FORM_PRESENT":"PRESENT");
+            job("PRESENT",t,hand,"DOCK FORK "+hand,hand,()->{
+                u.bill.collect();
+                // Duty time includes pickup, in-vehicle round trip and release. Fixed travel allowance per started metre.
+                int mm=(Integer)plan.positions.get(index)[1]+(u.length+1)/2;
+                int seconds=u.sec(form?"FORM_LOAD":"LOAD")+3*((mm+999)/1000);
+                job("LOAD",seconds,"","DOCK FORK","FORK",()->{
+                    index++;
+                    if(index==loads.size())secure();else position();
+                });
+            });
+        }
+        /*SECURE*/
+        Object row(){
+            var orderIds=new java.util.ArrayList<String>();var unitIds=new java.util.ArrayList<String>();
+            for(var item:group)orderIds.add(item.key);
+            for(var u:loads)unitIds.add(u.key);
+            return obj("id",key,"stop",stop,"orders",orderIds,"units",unitIds,"slot",slot,
+                "close",close,"call",call,"arrive",arrive,"check",check,"ready",ready,"back",back,
+                "exit",exit,"bay",bay,"placements",plan.positions,"grossG",plan.gross,"outerMm3",plan.volume,
+                "depthMm",plan.depth,"mixed",a && b);
+        }
+    }
+
+    void step(int time){
+        require(!complete && time==next(),"external clock");
+        at=time;
+        while(!events.isEmpty() && events.firstKey()==at){
+            var actions=events.pollFirstEntry().getValue();
+            while(!actions.isEmpty())actions.removeFirst().run();
+        }
+        inbound.fill();ordinary.fill();isolation.fill();admit();
+        for(var it=jobs.iterator();it.hasNext();)if(it.next().start())it.remove();
+        if(at>0 && at%86400==0 && at<=n("horizonS")){
+            int over=0,scanned=0,lateShipped=0,atRisk=0;
+            for(var b:bills)if(b.scan<=at){
+                if((b.exit<0?at:b.exit)-b.scan>n("deadlineS"))over++;
+                if(b.scanStart>=0){
+                    scanned++;
+                    if(b.exit>=0 && b.exit-b.scanStart>n("deadlineS"))lateShipped++;
+                    if(b.exit<0 && b.handed<0 && at-b.scanStart>n("deadlineS"))atRisk++;
+                }
+            }
+            cuts.add(new Object[]{at,sent,registered-sent,over,handedCount,registered-arrived,scanned,lateShipped,atRisk,floorN});
+        }
+        if(events.isEmpty()){
+            require(inbound.empty() && ordinary.empty() && isolation.empty() && transfers.isEmpty(),"unresolved custody");
+            require(occupied.isEmpty() && waiting.isEmpty() && jobs.isEmpty() && closings.isEmpty(),"unresolved resource");
+            require(registered==bills.size() && arrived==registered && assessedCount==handedCount+recovered
+                && handedCount+sent==registered && admitted==sent && gone==trips.size(),"unfinished work");
+            require(floorN==0 && floorG==0 && floorA==0,"outstanding floor");
+            for(var k:owners)require(!k.busy && k.leased.isEmpty(),"unreleased "+k.key);
+            complete=true;
+        }
+    }
+    String[] statusLines(){
+        return new String[]{
+            "到场需求    "+registered+" / "+bills.size()+" 票     ·     场外待卸    "+(registered-arrived),
+            "待核区    "+ordinary.active.size()+" 票     ·     隔离区    "+isolation.active.size()+" 票",
+            "责任移交    "+handedCount+" 票     ·     复核回流    "+recovered+" 票",
+            "线边工位    "+(limits.get("STAGE")-free("STAGE"))+" / "+limits.get("STAGE")+"     ·     备货场    "+floorN+" / "+maxFloorN+" 票",
+            "备货面积    "+(floorA/1000000L)+" / "+(maxFloorA/1000000L)+" 平方米     ·     月台    "+(limits.get("DOCK")-free("DOCK"))+" / "+limits.get("DOCK"),
+            "离场    "+gone+" / "+trips.size()+" 车     ·     正常出仓    "+sent+" 票     ·     在仓及待入    "+(registered-sent-handedCount)+" 票"};
+    }
+    /*RESULT*/
+
+    /*WORKCELL*/
+
+    /*REPLENISH*/
+
+    void admit(){
+        for(var it=waiting.iterator();it.hasNext();){
+            Bill b=it.next();int balance=inventory.get(b.carrier)-b.required;
+            if(balance<0 || free("STAGE")==0 || floorN+1>maxFloorN || floorA+b.area>maxFloorA || floorG+b.weight>maxFloorG)
+                continue;
+            require(b.reserved<0 && !b.hard && b.queueAt<=at,"duplicate or unsafe reservation");
+            floorA+=b.area;floorG+=b.weight;floorN++;
+            inventory.put(b.carrier,balance);stock.add(new Object[]{at,b.carrier,-b.required,balance,b.key});
+            b.acquire("STAGE");b.reserved=at;admitted++;it.remove();b.feed();
+        }
+    }
+
+    int dim(int k){return truck.get("mm").get(k).asInt();}
+    class Layout {
+        final java.util.ArrayList<Object[]> positions=new java.util.ArrayList<>();
+        long gross=0,volume=0;
+        int depth=0;
+        boolean ok=false;
+        Layout(java.util.List<Unit> cargo){
+            if(cargo.isEmpty())return;
+            int L=dim(0),W=dim(1),door=truck.get("door_mm").get(0).asInt();
+            int top=Math.min(dim(2),truck.get("door_mm").get(1).asInt());
+            require(door>0 && door<=W && (W-door)%2==0,"invalid door");
+            int left=(W-door)/2+50,right=W-left,x=L-150,y=left,dx=0,far=0;
+            java.util.LinkedHashMap<Integer,Integer> rightByRow=new java.util.LinkedHashMap<>();
+            for(Unit u:cargo){
+                if(u.height+u.lift>top || u.width>right-left)return;
+                gross+=u.gross;volume+=u.volume;
+                if(gross>truck.get("payload_g").asLong() || volume>truck.get("limit_mm3").asLong())return;
+                if(u.length>dx || y+u.width>right){
+                    x-=u.length+(positions.isEmpty()?0:50);
+                    if(x<150)return;
+                    dx=u.length;y=left;
+                }
+                positions.add(new Object[]{u.key,x,y,0});
+                far=Math.max(far,x+u.length);
+                rightByRow.put(x,y+u.width);
+                y+=u.width+50;
+            }
+            depth=L-150-x;
+            int shift=Math.floorDiv(L-far-x,2);
+            for(Object[] p:positions){
+                int a=(Integer)p[1];
+                p[1]=a+shift;p[2]=(Integer)p[2]+Math.floorDiv(W-left-rightByRow.get(a),2);
+            }
+            ok=true;
+        }
+    }
+}

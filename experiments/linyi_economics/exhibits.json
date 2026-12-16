@@ -1,0 +1,10 @@
+{
+  "site": "RUN_20261216_014201_site",
+  "browser": "RUN_20261216_014316_browser",
+  "figures": "RUN_20261216_014505_figures",
+  "pins": {
+    "RUN_20261216_014201_site": "4972df9fa8c029405fa7f1acd0d86feafff618e3e317cbacfe82adb35c54004c",
+    "RUN_20261216_014316_browser": "dd584d7ce55673d508381cc3308dd52129240f9223728942a95c5d62c773875c",
+    "RUN_20261216_014505_figures": "d6cad5d0c37b55f113b8dd8da60ab8a62c044f18f82b3ea3f39e32e6dc8608d2"
+  }
+}

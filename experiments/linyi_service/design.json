@@ -1,0 +1,46 @@
+{
+  "version": "LY-SVC-1.0",
+  "day": "2026-04-01",
+  "seed": 101,
+  "business": "SVC-CARGO-1 / SVC-CROSSDOCK-1 / SVC-DUAL-1",
+  "production": false, "optimization": false, "realRelease": false,
+  "parents": {
+    "inputs": ["RUN_20261215_104057_inputs", "87690ccc76bf66859b01fdc95e31a2265548f4e0416d2872bfc914ff1e587286"],
+    "audit": ["RUN_20261215_111929_audit", "37be5b60df2aeece32862be8e3cf9e61990b765d82ca8a7af3a1ff54e5dc291d"],
+    "handover": ["RUN_20261215_112433_handover","1e83f7360183586ce3ad86a4f458aaa07955acf6e7aebc7cf33732be53585be0"],
+    "recount": ["RUN_20261215_114907_recount", "ddb417f44bb0f45f1ac85f94a0d7f88c46330437bdfaf3737d01662f9618fa27"]
+  },
+  "scenarios": [
+     ["RETURN","原模型复现",null,"legacy",24,false,1,"A"],
+     ["BRIDGE","新仓参照","RETURN","core",24,true,1,"A"],
+     ["TRACE","窄口径复核","BRIDGE","trace",24,true,1,"A"],
+     ["CHECK","条件复量","TRACE","check",24,true,1,"A"],
+     ["GENERIC","宽泛名补证","CHECK","generic",24,true,1,"A"],
+     ["SEPARATE","分源包车","CHECK","check",24,false,1,"B"],
+     ["TWELVE","半日关单","CHECK","check",12,true,1,"B"],
+     ["STRETCH","长形敏感性","CHECK","stretch",24,true,1,"B"],
+     ["BUFFER","备货场减半","CHECK","check",24,true,2,"B"]
+  ],
+  "carrier": {
+     "parcelSideMm":5, "densityKgM3":[30,2500],
+     "tote":{"outside":[600,400,360],"inside":[550,350,310],"tareG":4000,"netG":25000,"layers":4,"groupPieces":8},
+     "loose":{"maxPieceG":25000,"maxEdgeMm":650,"maxColumnG":75000,"layers":3,"groupPieces":8,
+              "baseMm":20,"capMm":20,"lateralMm":20,"tareG":1100},
+     "pallet":{"outside":[1200,1000],"baseMm":150,"capMm":30,"edgeMm":25,"gapMm":10,"maxHeightMm":2100,
+               "tareG":27000,"maxPieceG":450000,"maxNetG":900000,"layers":4,"topLoadG":120000},
+     "toteLiftMm":85,"looseLiftMm":85,"palletLiftMm":105
+  },
+  "warehouse":{
+    "floorLimits":[960,350,640],
+    "floorFactor":[6,5],
+    "vehicle":"17.5米",
+    "calendar":{"stepS":7200,"offers":6,"backS":45,"openS":90,"checkS":45,"bookS":300,"approachS":1800,"secureS":240,"exitS":40},
+    "extraPools":{"BENCH":2,"GAUGE":2,"HAND":2,"PACKBOT":2,"LID":1,"CARTON":1,"DOLLY":2,"HOIST":1,"CARRIER":1},
+    "supplier":{"SKID":40,"TOTE":160,"LOOSE":160},
+    "people":["REVIEW","TECH","INSPECTOR","PORTER","EXPERT","ISOTECH","HAND","CARRIER"],
+    "deadlineS":172800
+  },
+  "pricing":{"goalFen":300000,"fullRunRateFenH":3600,"actualProfit":null,"actualQuote":null,
+      "actualPenalty":null,"expensesKnown":false,"fixedCommonRateFenM3":null},
+  "budget":{"rawRuns":2,"timeoutS":360,"allNativeS":900,"repeats":1}
+}

@@ -1,0 +1,99 @@
+{
+  "version": "LY-CAL-1.0",
+  "business": "SHARED_LTL / NO_SPLIT / SELF_SINGLE_STOP / SCAN48_EXIT / TARGET_DUAL / SIM_ONLY",
+  "history": {
+    "RUN_20261215_155152_inputs": "67116af5ef65c7af44069d3602291cf5ced18c6e4d118df2b80cb6ffc243e9e4",
+    "RUN_20261215_155605_review": "1bdaf026196d25bf11416298afc344062d3950f5715efaecab326384eac988b9",
+    "RUN_20261215_160506_findings": "a540d219ca629bf8120d372188516f274b0885ca9c69845649d78e3ffe3d8447",
+    "RUN_20261215_161320_acceptance": "6a7ff88be73a63843d2b314e1a484913615a08cc0e402b5c61eaec68ff6627db"
+  },
+  "days": [
+    7,
+    14,
+    30
+  ],
+  "seeds": [
+    20261215
+  ],
+  "repeats": 1,
+  "reserved": "NO ACCESS / independent enterprise test unavailable",
+  "formal_optimization": false,
+  "scenarios": [
+    {
+      "id": "BASE",
+      "name": "原配置 · 外购",
+      "sized": false,
+      "full": false
+    },
+    {
+      "id": "BUY",
+      "name": "工序定容 · 外购",
+      "sized": true,
+      "full": false
+    },
+    {
+      "id": "MIX",
+      "name": "工序定容 · 整车与外购",
+      "sized": true,
+      "full": true
+    }
+  ],
+  "fleet": "Original 17.5m contract slots only for internal tender. Purchased service in aggregate, not an implicit fleet.",
+  "cutoff_s": 172800,
+  "target_fen": 300000,
+  "service_s": 14400,
+  "stock_s": 28800,
+  "utilization_pct": 80,
+  "slot_hold_s": 7200,
+  "decision_s": 43200,
+  "age_s": 86400,
+  "hard_stop_days": 730,
+  "ple_timeout_s": 600,
+  "sales": "netFreightFen at service endpoint / freightFen secondary upper proxy",
+  "billing": "max(declared kg, 312.5 kg/m3) including simulated packing for prepared orders",
+  "prices": {
+    "main_set": "single",
+    "second_set": "all",
+    "mechanisms": [
+      "tonne",
+      "m3",
+      "billable"
+    ],
+    "positions": [
+      "purchase",
+      "carrier_requirement"
+    ],
+    "levels": [
+      "q25",
+      "q50",
+      "q75",
+      "weighted_mean"
+    ]
+  },
+  "capacity": "7-day workload / (7*86400*0.8), round up per role, preserve old capacity. No new types. Separate 4h handover reservations.",
+  "cargo": {
+    "unit_height_mm": 2650,
+    "stack_top_g": 120000,
+    "heavy_net_g": 2100000,
+    "regular_net_g": 900000,
+    "heavy_tare_g": 60000,
+    "regular_tare_g": 27000,
+    "base_mm": [
+      1200,
+      1000,
+      180
+    ],
+    "bundle_net_g": 180000,
+    "bundle_tare_g": 3000,
+    "loose_tare_g": 1100
+  },
+  "bulk": {
+    "min_kg": 1000,
+    "min_density": [
+      625,
+      2
+    ],
+    "maximum_prep_fen_per_frame": 3500
+  },
+  "handoff": "48h is tied to departure, not a warehouse handover. No purchase credit before service completion."
+}

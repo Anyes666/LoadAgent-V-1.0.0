@@ -1,0 +1,12 @@
+{
+  "tags": {
+    "bridge": "RUN_20261215_231230_bridge",
+    "terms": "RUN_20261215_231422_terms",
+    "qualify": "RUN_20261215_231555_qualify"
+  },
+  "receipts": {
+    "RUN_20261215_231230_bridge": "8a207b2522e93e157f511f7cbe0c7c3861d9ac9c526065b3efc21425c0fe7a9d",
+    "RUN_20261215_231422_terms": "535c6f4353050d6527eb33939502eb24e89909e2b073f7569d35a5ad8a007d03",
+    "RUN_20261215_231555_qualify": "cfbf649b521e443713254db0c4adc493ae658630ada4faaccd80b4a3fae201a7"
+  }
+}

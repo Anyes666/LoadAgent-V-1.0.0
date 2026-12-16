@@ -1,0 +1,100 @@
+// Retrospective certificate on the exact LY-CAL appointment schedule.
+// A service is recorded as REQUIRED, never as proof of a real carrier.
+class Hub {
+    final long[][] rows,caps;
+    final int n,end,dock,delay,span;
+    final int[][] events;
+    final int[] state;
+    final java.util.ArrayList<int[]> offers=new java.util.ArrayList<>();
+    final java.util.ArrayList<Integer> blocks=new java.util.ArrayList<>();
+    final java.util.TreeMap<Integer,java.util.ArrayList<Integer>> times=new java.util.TreeMap<>();
+    final java.util.TreeMap<Integer,java.util.ArrayList<Integer>> orders=new java.util.TreeMap<>();
+    int clock=-1,ready=0,loaded=0,sent=0,working=0,booked=0,maxWave=0;
+    int[] waveTotals;
+    Hub(com.fasterxml.jackson.databind.JsonNode root, com.fasterxml.jackson.databind.JsonNode s){
+        rows=pleJson.convertValue(root.get("layers").get(s.get("arm").asText()),long[][].class);
+        caps=pleJson.convertValue(root.get("caps"),long[][].class);
+        n=rows.length; end=root.get("end").asInt();
+        dock=root.get("dock").asInt(); delay=root.get("delay").asInt(); span=root.get("span").asInt();
+        events=new int[n][5]; state=new int[n];
+        waveTotals=new int[1+end/span];
+        for(int i=0;i<n;i++) add((int)rows[i][0],4*i);
+        for(int c=span;c+delay<=end;c+=span) add(c,-1);
+        add(end,-2);
+    }
+    void add(int s,int action){
+        times.computeIfAbsent(s,k->new java.util.ArrayList<>()).add(action);
+    }
+    int next(){return times.isEmpty()?-1:times.firstKey();}
+    void seal(){
+        int before=offers.size();
+        for(var e:orders.entrySet()){
+            int g=e.getKey(), id=-1, cursor=0;
+            long[] left=null;
+            for(int i:e.getValue()){
+                long[] z=rows[i];
+                if(z[6]!=clock || z[7]!=clock+delay || z[7]>z[1] || state[i]!=1)
+                    throw new IllegalStateException("Appointment not preserved");
+                long[] need=new long[]{z[3],z[4],1,z[5],0};
+                boolean fresh=left==null;
+                for(int k=0;k<5;k++){
+                    if(need[k]>caps[g][k]) throw new IllegalStateException("Impossible ticket");
+                    if(!fresh && left[k]<need[k]) fresh=true;
+                }
+                if(fresh){
+                    if(id>=0) blocks.set(id,i);
+                    id=offers.size(); offers.add(new int[]{clock,g}); blocks.add(-1);
+                    left=caps[g].clone(); cursor=clock+dock;
+                }
+                for(int k=0;k<5;k++) left[k]-=need[k];
+                int finish=cursor+(int)z[5];
+                if(finish>clock+delay) throw new IllegalStateException("Missed gate");
+                events[i]=new int[]{0,id,cursor,finish,clock+delay};
+                add(cursor,4*i+1); add(finish,4*i+2); add(clock+delay,4*i+3);
+                cursor=finish; booked++;
+            }
+        }
+        orders.clear();
+        waveTotals[clock/span]=offers.size()-before;
+        maxWave=Math.max(maxWave,offers.size()-before);
+    }
+    void step(int now){
+        if(next()!=now) throw new IllegalStateException("Clock failure");
+        clock=now;
+        var tasks=times.remove(now);
+        // Seal first. At the same second newly released freight belongs in the NEXT appointment.
+        if(tasks.contains(-1)) seal();
+        for(int task:tasks) if(task>=0){
+            int i=task/4,action=task%4;
+            if(state[i]!=action) throw new IllegalStateException("Custody");
+            state[i]++;
+            switch(action){
+            case 0:
+                if(rows[i][6]!=(1+now/span)*span) throw new IllegalStateException("Wrong slot");
+                orders.computeIfAbsent((int)rows[i][2],k->new java.util.ArrayList<>()).add(i);
+                ready++;break;
+            case 1: working++;break;
+            case 2: working--;loaded++;break;
+            case 3: events[i][0]=1;sent++;break;
+            }
+        }
+    }
+    Object result(){
+        if(!times.isEmpty() || !orders.isEmpty() || clock!=end || ready!=n || booked!=n || loaded!=n || sent!=n || working!=0)
+            throw new IllegalStateException("Incomplete certificate");
+        var z=new java.util.LinkedHashMap<String,Object>();
+        z.put("offers",offers); z.put("blocks",blocks); z.put("events",events);
+        z.put("used",offers.size()); z.put("served",sent); z.put("unserved",0); z.put("last",end);
+        return z;
+    }
+    String[] statusLines(){
+        return new String[]{
+            "移交完成    "+ready+" / "+n+" 票     预约完成    "+booked+" 票",
+            "应调用余舱    "+offers.size()+" 班      单窗峰值    "+maxWave+" 班",
+            "装车中    "+working+" 票     累计装完    "+loaded+" 票",
+            "按原预约离场    "+sent+" 票",
+            "原时刻冻结    ·    同秒新移交货物进入下一轮",
+            "核对合同需求    ·    实际资格、供给和结算待核"
+        };
+    }
+}

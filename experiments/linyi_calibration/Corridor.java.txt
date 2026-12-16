@@ -1,0 +1,69 @@
+// D1. One no-repeat tender for the prior arrival date. No cross-day mixing or revenue ranking.
+int reviewDay(int i){
+    int day=stream.get(i).get(0).asInt()/86400;
+    return 86400*(day+1)+param("offset");
+}
+void routeReady(int i){
+    if(timeS>reviewDay(i)){
+        enqueue(i);
+        return;
+    }
+    must("FACTORY_AND_RESTRAINT_PASS".equals(bill(i).get("clearance").asText()),"conditional check");
+    String key=bill(i).get(policy.get("corridor").asBoolean()?"lane":"stop").asText();
+    ready.computeIfAbsent(key,k->new java.util.TreeSet<>()).add(i);
+}
+// The remaining units stay at their ORIGINAL coordinates. Recentring in transit is not allowed.
+boolean legs(java.util.ArrayList<Integer> ids,Bay bay){
+    if(ids.size()!=bay.count)return false;
+    int n=0;
+    long mass=0,mx=0,my=0;
+    long length=truck.get("mm").get(0).asLong(),width=truck.get("mm").get(1).asLong();
+    for(int k=0;k<ids.size();k++){
+        var cur=bill(ids.get(k));
+        for(var ignored:cur.get("units")){
+            Bay.Slot s=bay.slots.get(n++);
+            mass+=s.grams;mx+=s.grams*(2*s.x+s.dx);my+=s.grams*(2*s.y+s.dy);
+        }
+        if(k+1==ids.size() || !cur.get("stop").asText().equals(bill(ids.get(k+1)).get("stop").asText())){
+            long extent=2L*length*mass;
+            if(5L*mx<extent || 5L*mx>4L*extent || Math.abs(my-width*mass)>400L*mass)return false;
+        }
+    }
+    return true;
+}
+void decide(){
+    var batches=new java.util.ArrayList<java.util.ArrayList<Integer>>();
+    for(var q:ready.values()){
+        var ids=new java.util.ArrayList<Integer>();
+        var it=q.iterator();
+        while(it.hasNext()){
+            int i=it.next();
+            if(reviewDay(i)==timeS){it.remove();ids.add(i);}
+        }
+        if(!ids.isEmpty())batches.add(ids);
+    }
+    batches.sort((a,b)->Integer.compare(a.get(0),b.get(0)));
+    for(var ids:batches){
+        int token=0;
+        while(token<free.length && free[token]>timeS)token++;
+        if(token<free.length){
+            ids.sort((i,j)->{
+                int cmp=bill(j).get("stop").asText().compareTo(bill(i).get("stop").asText());
+                return cmp==0?Integer.compare(i,j):cmp;
+            });
+            var batch=new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
+            long net=0;
+            for(int i:ids){
+                batch.add(bill(i));
+                net+=bill(i).get("netFreightFen").asLong();
+            }
+            Bay bay=new Bay(batch,truck);
+            if(legs(ids,bay) && net>=truck.get("cost_fen").asLong()+param("target")){
+                new Trip(ids,token,bay);
+                continue;
+            }
+        }
+        ids.sort(Integer::compare);
+        for(int i:ids)enqueue(i);
+    }
+}
