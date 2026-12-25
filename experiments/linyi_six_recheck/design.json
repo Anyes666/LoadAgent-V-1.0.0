@@ -1,0 +1,87 @@
+{
+  "version": "OVGU-SIX-LC11-1.0",
+  "mode": "STAGE2_SIX_FIXED_CHECKER_REPLAY",
+  "geometry": "LY-LOAD-CHECK-1.1",
+  "source": "artifacts/linyi_loading_check/RUN_20261217_013514_recheck/manifest.json",
+  "source_sha256": "2712a48c56dd458ef945f1f9ebebb684194851d22bdcfca8cbfd6fc5c5c31550",
+  "repeat": "artifacts/linyi_loading_check/RUN_20261217_013740_legacy/manifest.json",
+  "repeat_sha256": "1a55111fd7b6a8fb3de7f2f269ef3dc523d3cdc58be03e2797b67b21a69c3550",
+  "acceptance": "acceptance/临沂验装漏判修复_20261217_013749/验收清单.json",
+  "acceptance_sha256": "894a401bbc946ce7e2ecfd39ac41e5ce3cd5c9233b64d620d6a7a4b9ef133031",
+  "original": "artifacts/linyi_floor_check/RUN_20261217_002209_floor/manifest.json",
+  "original_sha256": "ba98cb1936cc1c0a52815bc82055ea1c8d52fb1d6d9ead5cb48ddfc5f67a35c3",
+  "original_acceptance": "acceptance/临沂占地试摆与发车复核_20261217_001756/验收清单.json",
+  "original_acceptance_sha256": "603ec84621f4bcde68bef33374385fb835398c80225ca004229d3d2f97324cc4",
+  "display": [
+    "V0",
+    "F0",
+    "G0",
+    "V1",
+    "F1",
+    "G1"
+  ],
+  "profiles": [
+    "A",
+    "B"
+  ],
+  "archive_filter": "_n060_m400_bt10.txt",
+  "n_files": 40,
+  "rules": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "selection": "ready head mandatory, all prefixes or one internal skip, longer then earlier IDs",
+  "wait": "one slot per queue head if a known pending order can join the confirmed current list",
+  "pack": "All use the same pinned checker, original outputs unchanged, 1.1 rescue only for unresolved. Same two-layer eligibility and payload.",
+  "release": "all: require audited positions, remove tail on failed final check; never treat unknown as a proof",
+  "shortlist": {
+    "V": "time mass volume",
+    "F": "time mass volume plus minimum floor",
+    "G": "time mass volume plus checker 1.1"
+  },
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  },
+  "solver": {
+    "package": "ortools",
+    "version": "9.8.3296",
+    "workers": 1,
+    "mode": "satisfaction only"
+  },
+  "order": "sorted file, A then B, rotate display by (file index + profile index) modulo six",
+  "execution": "one process, no shared candidate state across traces, no tuning, deterministic seed per manifest; counters include logging",
+  "validation": {
+    "combinations": 80,
+    "traces": 480,
+    "slots": 12960,
+    "tickets": 28800,
+    "boxes": 192000,
+    "arms": 6,
+    "hard": 37,
+    "initial_open": 43,
+    "prior_feasible": 40,
+    "prior_infeasible": 40,
+    "replicate": "472B_G1 with all recorded candidates, ignore elapsed ns only"
+  },
+  "analysis": "all 15 pairs, V/F/G four-way and six-way intersections, time profiles, equal-weight file results, keep successes and failures, same-list diagnostics only"
+}

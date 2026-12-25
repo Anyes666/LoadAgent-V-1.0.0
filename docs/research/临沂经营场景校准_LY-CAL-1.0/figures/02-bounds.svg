@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="634" viewBox="0 0 1160 634" role="img" aria-label="跨日集货的整车毛利上界">
+<title>跨日集货的整车毛利上界</title><desc>30 天主账固定扫描时刻，同线 48 小时闭区间，五种合同车型各扣对应车费。单位为元／车。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="634.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">跨日集货的整车毛利上界</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-CAL   /   02</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">30 天主账固定扫描时刻，同线 48 小时闭区间，五种合同车型各扣对应车费。单位为元／车。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="149.00" fill="#4C6376" font-size="18" font-weight="700" text-anchor="start">模板副本计法</text>
+<text x="498.00" y="149.00" fill="#4C6376" font-size="18" font-weight="700" text-anchor="middle">单层面积</text>
+<text x="748.00" y="149.00" fill="#4C6376" font-size="18" font-weight="700" text-anchor="middle">两倍面积</text>
+<text x="998.00" y="149.00" fill="#4C6376" font-size="18" font-weight="700" text-anchor="middle">不限地板面积</text>
+<text x="36.00" y="190.00" fill="#142A3D" font-size="19" font-weight="700" text-anchor="start">A   原底面试装通过的 677 个模板</text>
+<text x="36.00" y="240.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">每模板仅一次</text>
+<rect x="376.00" y="206.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="498.00" y="242.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">−1,875.01</text>
+<rect x="626.00" y="206.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="748.00" y="242.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">−640.95</text>
+<rect x="876.00" y="206.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="998.00" y="242.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">2,842.09</text>
+<text x="36.00" y="302.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">每模板每天一次</text>
+<rect x="376.00" y="268.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="498.00" y="304.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">2,272.52</text>
+<rect x="626.00" y="268.00" width="244.00" height="54.00" fill="#FDF0DF"/>
+<text x="748.00" y="304.00" fill="#945207" font-size="21" font-weight="700" text-anchor="middle">3,989.42</text>
+<rect x="876.00" y="268.00" width="244.00" height="54.00" fill="#FDF0DF"/>
+<text x="998.00" y="304.00" fill="#945207" font-size="21" font-weight="700" text-anchor="middle">8,467.68</text>
+<text x="36.00" y="364.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">保留所有重采样副本</text>
+<rect x="376.00" y="330.00" width="244.00" height="54.00" fill="#FDF0DF"/>
+<text x="498.00" y="366.00" fill="#945207" font-size="21" font-weight="700" text-anchor="middle">4,767.52</text>
+<rect x="626.00" y="330.00" width="244.00" height="54.00" fill="#FDF0DF"/>
+<text x="748.00" y="366.00" fill="#945207" font-size="21" font-weight="700" text-anchor="middle">5,804.60</text>
+<rect x="876.00" y="330.00" width="244.00" height="54.00" fill="#FDF0DF"/>
+<text x="998.00" y="366.00" fill="#945207" font-size="21" font-weight="700" text-anchor="middle">10,647.43</text>
+<text x="36.00" y="441.00" fill="#142A3D" font-size="19" font-weight="700" text-anchor="start">B   允许补充申报的 20 个方底候选</text>
+<text x="36.00" y="491.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">保留所有重采样副本</text>
+<rect x="376.00" y="457.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="498.00" y="493.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">2,831.56</text>
+<rect x="626.00" y="457.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="748.00" y="493.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">2,831.56</text>
+<rect x="876.00" y="457.00" width="244.00" height="54.00" fill="#ECF3FC"/>
+<text x="998.00" y="493.00" fill="#173554" font-size="21" font-weight="700" text-anchor="middle">2,831.56</text>
+<rect x="36.00" y="539.00" width="24.00" height="21.00" fill="#ECF3FC"/>
+<text x="70.00" y="556.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">上界低于 3,000 元，可排除达标</text>
+<rect x="519.00" y="539.00" width="24.00" height="21.00" fill="#FDF0DF"/>
+<text x="553.00" y="556.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">上界达到 3,000 元，只能说明尚未排除</text>
+<line x1="32.00" y1="579.00" x2="1128.00" y2="579.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="614.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">各单元格取所有线路与时刻的最大上界，仍计装具质量和外廓。两倍面积仅放松算式，不授权堆叠。</text>
+</svg>

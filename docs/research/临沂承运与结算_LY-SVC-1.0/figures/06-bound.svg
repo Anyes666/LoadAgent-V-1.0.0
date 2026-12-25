@@ -1,0 +1,55 @@
+<svg viewBox="0 0 1120 588" width="1120" height="588" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>经营资金能够支撑几辆车</title><desc>同一参考车费 7,300 元  /  每车目标 3,000 元</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="588" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">06</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">经营资金能够支撑几辆车</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">同一参考车费 7,300 元  /  每车目标 3,000 元</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<rect x="313" y="105" width="19" height="16" rx="2" fill="#163E52"/>
+<text x="340" y="119" font-size="17" fill="#163E52" font-weight="600" text-anchor="start">至少需要</text>
+<rect x="548" y="105" width="19" height="16" rx="2" fill="#006D64"/>
+<text x="575" y="119" font-size="17" fill="#006D64" font-weight="600" text-anchor="start">净运费可支撑上限</text>
+<rect x="834" y="105" width="19" height="16" rx="2" fill="#AA4F14"/>
+<text x="861" y="119" font-size="17" fill="#AA4F14" font-weight="600" text-anchor="start">合计运费可支撑上限</text>
+<text x="36" y="185" font-size="20" fill="#142F43" font-weight="650" text-anchor="start">459 票按点直发</text>
+<text x="36" y="217" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">已发单元，净地板单层</text>
+<rect x="319" y="151" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="151" width="629" height="19" rx="2" fill="#163E52"/>
+<text x="958" y="167" font-size="17" fill="#163E52" font-weight="700" text-anchor="start">37</text>
+<rect x="319" y="180" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<text x="329" y="196" font-size="17" fill="#006D64" font-weight="700" text-anchor="start">0</text>
+<rect x="319" y="209" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="209" width="17" height="19" rx="2" fill="#AA4F14"/>
+<text x="346" y="225" font-size="17" fill="#AA4F14" font-weight="700" text-anchor="start">1</text>
+<line x1="33" y1="250" x2="1080" y2="250" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="305" font-size="20" fill="#142F43" font-weight="650" text-anchor="start">459 票跨线合并</text>
+<text x="36" y="337" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">保留单元，取消线路和点限制</text>
+<rect x="319" y="271" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="271" width="442" height="19" rx="2" fill="#163E52"/>
+<text x="771" y="287" font-size="17" fill="#163E52" font-weight="700" text-anchor="start">26</text>
+<rect x="319" y="300" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="300" width="85" height="19" rx="2" fill="#006D64"/>
+<text x="414" y="316" font-size="17" fill="#006D64" font-weight="700" text-anchor="start">5</text>
+<rect x="319" y="329" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="329" width="119" height="19" rx="2" fill="#AA4F14"/>
+<text x="448" y="345" font-size="17" fill="#AA4F14" font-weight="700" text-anchor="start">7</text>
+<line x1="33" y1="370" x2="1080" y2="370" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="425" font-size="20" fill="#142F43" font-weight="650" text-anchor="start">1,399 票跨线合并</text>
+<text x="36" y="457" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">已发不变，其余理想填充</text>
+<rect x="319" y="391" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="391" width="663" height="19" rx="2" fill="#163E52"/>
+<text x="992" y="407" font-size="17" fill="#163E52" font-weight="700" text-anchor="start">39</text>
+<rect x="319" y="420" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="420" width="459" height="19" rx="2" fill="#006D64"/>
+<text x="788" y="436" font-size="17" fill="#006D64" font-weight="700" text-anchor="start">27</text>
+<rect x="319" y="449" width="680" height="19" rx="3" fill="#F3F7FA"/>
+<rect x="319" y="449" width="629" height="19" rx="2" fill="#AA4F14"/>
+<text x="958" y="465" font-size="17" fill="#AA4F14" font-weight="700" text-anchor="start">37</text>
+<text x="33" y="509" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">同一刻度为 0 至 40 车。按点直发时，分别在各点取整，组间不调剂收入。</text>
+<line x1="30" y1="533" x2="1090" y2="533" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="566" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">只计算数量必要条件。没有构造跨线装车方案，没有证明可装或按时。</text>
+<text x="1088" y="566" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-SVC-1.0 · C1</text>
+</svg>

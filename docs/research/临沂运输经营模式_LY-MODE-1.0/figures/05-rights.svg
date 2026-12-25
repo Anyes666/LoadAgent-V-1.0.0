@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="613" viewBox="0 0 1160 613" role="img" aria-label="总量有余，具体交接点仍然可能缺班">
+<title>总量有余，具体交接点仍然可能缺班</title><desc>C4-E  ·  按截单日统计。30 天收货形成 31 个有预约的自然日，橙色为有单窗分池缺口的日期。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="613.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">总量有余，具体交接点仍然可能缺班</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   05</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">C4-E  ·  按截单日统计。30 天收货形成 31 个有预约的自然日，橙色为有单窗分池缺口的日期。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<line x1="93.00" y1="380.00" x2="1116.00" y2="380.00" stroke="#D6E1E6" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="84.00" y="386.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="end">0</text>
+<line x1="93.00" y1="305.94" x2="1116.00" y2="305.94" stroke="#D6E1E6" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="84.00" y="311.94" fill="#4C6376" font-size="15" font-weight="500" text-anchor="end">250</text>
+<line x1="93.00" y1="231.88" x2="1116.00" y2="231.88" stroke="#D6E1E6" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="84.00" y="237.88" fill="#4C6376" font-size="15" font-weight="500" text-anchor="end">500</text>
+<line x1="93.00" y1="159.00" x2="1116.00" y2="159.00" stroke="#4C6376" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="84.00" y="165.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="end">746</text>
+<text x="1108.00" y="143.00" fill="#4C6376" font-size="16" font-weight="500" text-anchor="end">日总额 746 班</text>
+<rect x="104.00" y="289.94" width="21.00" height="90.06" fill="#00756E"/>
+<text x="114.00" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D01</text>
+<rect x="136.70" y="268.61" width="21.00" height="111.39" fill="#945207"/>
+<rect x="169.40" y="297.94" width="21.00" height="82.06" fill="#945207"/>
+<rect x="202.10" y="297.64" width="21.00" height="82.36" fill="#945207"/>
+<rect x="234.80" y="267.43" width="21.00" height="112.57" fill="#945207"/>
+<rect x="267.50" y="276.61" width="21.00" height="103.39" fill="#945207"/>
+<text x="277.50" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D06</text>
+<rect x="300.20" y="278.39" width="21.00" height="101.61" fill="#00756E"/>
+<rect x="332.90" y="273.94" width="21.00" height="106.06" fill="#945207"/>
+<rect x="365.60" y="248.17" width="21.00" height="131.83" fill="#00756E"/>
+<rect x="398.30" y="294.98" width="21.00" height="85.02" fill="#945207"/>
+<rect x="431.00" y="306.53" width="21.00" height="73.47" fill="#945207"/>
+<text x="441.00" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D11</text>
+<rect x="463.70" y="277.50" width="21.00" height="102.50" fill="#945207"/>
+<rect x="496.40" y="257.06" width="21.00" height="122.94" fill="#945207"/>
+<rect x="529.10" y="282.83" width="21.00" height="97.17" fill="#945207"/>
+<rect x="561.80" y="283.42" width="21.00" height="96.58" fill="#945207"/>
+<rect x="594.50" y="240.47" width="21.00" height="139.53" fill="#945207"/>
+<text x="604.50" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D16</text>
+<rect x="627.20" y="268.61" width="21.00" height="111.39" fill="#945207"/>
+<rect x="659.90" y="247.28" width="21.00" height="132.72" fill="#945207"/>
+<rect x="692.60" y="280.76" width="21.00" height="99.24" fill="#945207"/>
+<rect x="725.30" y="268.91" width="21.00" height="111.09" fill="#945207"/>
+<rect x="758.00" y="267.13" width="21.00" height="112.87" fill="#945207"/>
+<text x="768.00" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D21</text>
+<rect x="790.70" y="294.38" width="21.00" height="85.62" fill="#945207"/>
+<rect x="823.40" y="247.87" width="21.00" height="132.13" fill="#00756E"/>
+<rect x="856.10" y="268.91" width="21.00" height="111.09" fill="#945207"/>
+<rect x="888.80" y="229.80" width="21.00" height="150.20" fill="#945207"/>
+<text x="898.80" y="220.80" fill="#142A3D" font-size="16" font-weight="700" text-anchor="middle">507</text>
+<rect x="921.50" y="289.05" width="21.00" height="90.95" fill="#945207"/>
+<text x="931.50" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D26</text>
+<rect x="954.20" y="264.76" width="21.00" height="115.24" fill="#00756E"/>
+<rect x="986.90" y="270.39" width="21.00" height="109.61" fill="#945207"/>
+<rect x="1019.60" y="292.61" width="21.00" height="87.39" fill="#945207"/>
+<rect x="1052.30" y="251.43" width="21.00" height="128.57" fill="#945207"/>
+<rect x="1085.00" y="358.08" width="21.00" height="21.92" fill="#00756E"/>
+<text x="1095.00" y="405.00" fill="#4C6376" font-size="15" font-weight="500" text-anchor="middle">D31</text>
+<rect x="36.00" y="435.00" width="262.00" height="102.00" fill="#ECF3FC"/>
+<text x="51.00" y="466.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">仅限每池单窗</text>
+<text x="51.00" y="513.00" fill="#173554" font-size="28" font-weight="700" text-anchor="start">49 班</text>
+<rect x="311.00" y="435.00" width="262.00" height="102.00" fill="#ECF3FC"/>
+<text x="326.00" y="466.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">仅限每池单日</text>
+<text x="326.00" y="513.00" fill="#173554" font-size="28" font-weight="700" text-anchor="start">175 班</text>
+<rect x="586.00" y="435.00" width="262.00" height="102.00" fill="#FDF0DF"/>
+<text x="601.00" y="466.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">两项一起限制</text>
+<text x="601.00" y="513.00" fill="#945207" font-size="28" font-weight="700" text-anchor="start">201 班</text>
+<rect x="861.00" y="435.00" width="262.00" height="102.00" fill="#FDF0DF"/>
+<text x="876.00" y="466.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">受影响票数</text>
+<text x="876.00" y="513.00" fill="#945207" font-size="28" font-weight="700" text-anchor="start">697 票</text>
+<line x1="32.00" y1="558.00" x2="1128.00" y2="558.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="593.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">单窗未获得的班次不扣减日额度。联合缺口按原班次顺序计算，不将两种缺口相加，不改变发车清单。</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "version": "OVGU-FIFO-1.0",
+  "scope": "STAGE_1_TWO_PUBLIC_FILES_ONLY",
+  "method": "FIFO_READY_IMMEDIATE",
+  "rules": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "pack": "AREA_DESC_LONG_DESC_TYPE_ASC_THEN_X_Y_0_90",
+  "public": {
+    "dispatch": "381_n060_m400_bt10.txt",
+    "audit_only": "366_n060_m400_bt10.txt",
+    "customers": 60,
+    "boxes": 400,
+    "types": 10,
+    "vehicle": [
+      60,
+      25,
+      30
+    ],
+    "payload": 12595
+  },
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "source_plan": "docs/plans/LoadAgent_单专线基础科研场景_20261216.md",
+  "plan_sha256": "469a22994e6fedce7652aae3332110894d52597b7389f49c0e84cfdf2a03914f",
+  "previous": "acceptance/临沂单专线科研方案核对_20261216_223014",
+  "previous_sha256": "34b75ab776e9fc95e43783ac9eb7f085b11a715b82812ffe9d9b9dd4123b3286",
+  "zip_sha256": "aa79fb5c64540526354ce45afd9d4f5261dcd7ff9af4ed0eb7a8ce3ae4bc56e6",
+  "parent": "artifacts/linyi_handling_units/RUN_20261216_205407_units",
+  "parent_sha256": "7328401596c81e519250f543f00ff2e7cc055ea30740ecb5b3f56938bf4efe71",
+  "orders": "research/r32_real_data_audit/data/Orders.csv",
+  "orders_sha256": "0bc31faadbb9b8ad5b8e7d98c8fe81a539343f8b9b3221cff3bda38d1dcbd2cc",
+  "expected_negative_control": [
+    15,
+    40,
+    54
+  ]
+}

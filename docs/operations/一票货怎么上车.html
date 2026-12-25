@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>临沂四条专线 · 一票货怎么上车 | LoadAgent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#142e36;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--ink:#142e36;--soft:#536568;--green:#086550;--line:#d1d9d4;--rust:#994417}
+main{max-width:1100px;margin:auto;padding:24px 42px 40px}
+header,footer,.heading,nav,.duel,.route,.data,.stats,.bar,.track{display:flex;align-items:center}
+header,footer,.heading,.bar{justify-content:space-between;gap:14px}
+header{padding-bottom:14px;border-bottom:1px solid #aebbb5;letter-spacing:1px;font-size:13px;color:#486066}
+.logo{font:800 20px/1.5 'Segoe UI',sans-serif;color:var(--green);letter-spacing:0}
+.logo i{display:inline-grid;grid-template-columns:repeat(2,7px);gap:3px;margin-right:9px;vertical-align:1px;transform:skewX(-11deg)}i b{background:var(--green);height:7px}i b:last-child{background:#cb642d}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.8vw,42px);line-height:1.3;letter-spacing:-1px;margin:24px 0 6px}
+h2{font-size:23px;line-height:1.45}h3{font-size:19px;line-height:1.5}
+.intro{color:#385258;max-width:920px}
+.track{list-style:none;gap:0;justify-content:space-between;padding:12px 18px;background:#15363b;color:white;border-radius:8px;margin:20px 0 24px;line-height:1.45;font-weight:600;font-size:15px}
+.track li{display:flex;align-items:center;gap:12px}.track li+li:before{content:'→';color:#7fcdb8;margin:0 12px 0 0;font-weight:400}
+section{margin:0 0 25px}
+small,.muted,footer{font-size:13px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;margin-right:12px;vertical-align:3px;color:var(--green);font-weight:700;letter-spacing:1px}
+nav{gap:8px}
+button{color:inherit;background:transparent;border:0;cursor:pointer;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #2685b0;outline-offset:3px}
+.route{gap:12px;align-items:stretch;margin:12px 0}
+.node{width:112px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#e6ebe5;border-radius:6px;font-weight:bold}
+.node small{font-weight:400}
+.lanes{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lanes button{text-align:left;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:6px;min-width:0}
+.lanes button:hover,.clock button:hover{border-color:#0d6a57;background:#e8f3ef}
+.lanes button[aria-pressed=true]{border:2px solid var(--green);padding:8px 13px;background:#e4f1eb;color:#055c49}
+.lanes span{display:block;white-space:nowrap;font-size:14px}.lanes b{font-size:19px}
+.bar{gap:6px;flex-wrap:wrap}.bar small{font-size:12px}
+.meter{height:5px;margin:8px 0 3px;background:#e0e7e2;border-radius:4px;overflow:hidden}.meter div{height:100%;background:#65817a}
+[aria-pressed=true] .meter div{background:var(--green)}
+.data{flex-wrap:wrap;gap:8px 22px;border-bottom:1px solid var(--line);padding:0 0 12px;font-size:14px}
+.data b{color:var(--green)}.data span{white-space:nowrap}
+.clock{margin:13px 0 0;gap:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.clock button{text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 5px;padding:9px 12px;font-size:13px;border:1px solid #c1cec6;border-radius:7px;background:#fff}
+.clock strong{font:700 16px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
+.clock button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.board{border-radius:8px;background:white;border:1px solid var(--line);margin-top:12px;padding:18px 22px}
+#scene{font-size:19px;font-weight:bold;line-height:1.5}#fact{font-size:15px;margin-top:5px;color:#425b61}
+.duel{margin:14px 0 10px;gap:12px;align-items:stretch}
+.case{width:50%;padding:14px 16px;border-radius:6px;color:var(--rust);background:#fbefe6}
+.case.alt{background:#e6f3ec;color:var(--green)}.case small{display:block;font-weight:600;color:inherit;letter-spacing:.5px}
+.case h3{font-size:21px;margin:2px 0 4px}.case p{color:#283d41;font-size:15px}
+#why{font-size:14px;color:#304c51;margin-top:12px}#why:before{content:'复核要点';color:var(--green);font-weight:bold;margin-right:12px}
+.stats{gap:22px;margin:12px 0;align-items:flex-start}
+.stats div{flex:1;border-top:2px solid #adc0b8;padding-top:7px}.stats strong{font-size:26px;color:var(--green);display:block}.stats span{font-size:14px}
+.note{font-size:14px;color:#44585d}
+footer{border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:810px){main{padding:18px 22px}.node{display:none}.track{padding:12px;gap:5px;font-size:14px}.track li+li:before{margin:0}.track li{gap:6px}.lanes button{padding:9px}.lanes button[aria-pressed=true]{padding:8px}.heading{display:block}.clock button{justify-content:flex-start}.data{gap:4px 12px}.stats{gap:12px}.stats strong{font-size:22px}}
+@media(max-width:600px){main{padding:12px 16px 24px}header{font-size:11px;letter-spacing:0}.logo{font-size:18px}h1{font-size:clamp(20px,6vw,27px);letter-spacing:-.4px}.intro{font-size:15px}.track{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;padding:12px 8px}.track li{font-size:13px;justify-content:center}.track li:before,.track li+li:before{content:attr(data-i);font:600 12px/1.5 "Segoe UI";color:#94d9c6}.lanes,.clock{grid-template-columns:repeat(2,1fr)}.clock button{padding:8px 10px;justify-content:space-between}.clock strong{font-size:14px}.data span{font-size:13px}.data{gap:2px 10px}.heading h2{font-size:20px}.tag{margin-right:8px}.board{padding:14px}.duel{flex-direction:column;gap:8px}.case{width:100%;padding:10px 12px}.case h3{font-size:18px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats strong{font-size:21px}footer{gap:6px}}
+@media print{*{print-color-adjust:exact}body{background:white}main{max-width:none;padding:0;font-size:14px}.clock,.node,footer{display:none}.board,.stats{break-inside:avoid}.lanes{grid-template-columns:repeat(4,1fr)}h1{font-size:30px}.track{font-size:13px}.stats{display:flex}.duel{flex-direction:row}.case{width:50%}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>LoadAgent</div><span>旧四线对照　/　历史衍生仿真</span></header>
+<h1>临沂四条专线，一票货怎么上车？</h1>
+<p class="intro">商户送货或经市场短驳到仓。先按干线交接站分货，再核货主和合装许可。每票只归一辆车，开装后不再插单。</p>
+<ol class="track" aria-label="建议业务流程">
+<li data-i="01">扫码收货</li><li data-i="02">分线集货</li><li data-i="03">整票试装</li><li data-i="04">约车预留</li><li data-i="05">到车复核</li><li data-i="06">装车离场</li></ol>
+
+<section aria-labelledby="lanetitle">
+<div class="heading"><h2 id="lanetitle"><span class="tag">01</span>同一个仓，四个方向分别凑车</h2><small>选择方向查看 21 天汇总　·　条长代表入模票数</small></div>
+<div class="route">
+<div class="node">临沂始发仓<small>4,002 票入模</small></div>
+<nav class="lanes" aria-label="查看各方向数据">
+<button aria-pressed="false"><div class="bar"><b>兰州</b><small>1 号台</small></div><div class="meter"><div style="width:93.2%"></div></div><span>1,135 票　35 趟</span></button>
+<button aria-pressed="false"><div class="bar"><b>哈尔滨</b><small>2 号台</small></div><div class="meter"><div style="width:71.6%"></div></div><span>872 票　28 趟</span></button>
+<button aria-pressed="false"><div class="bar"><b>沈阳于洪</b><small>3 号台</small></div><div class="meter"><div style="width:100%"></div></div><span>1,218 票　35 趟</span></button>
+<button aria-pressed="true"><div class="bar"><b>长春</b><small>4 号台</small></div><div class="meter"><div style="width:63.8%"></div></div><span>777 票　29 趟</span></button>
+</nav></div>
+<div class="data" aria-live="polite" id="details"></div>
+</section>
+<section aria-labelledby="demo">
+<div class="heading"><h2 id="demo"><span class="tag">02</span>长春线，第二辆车该什么时候叫？</h2><small>点选时间，对照两份已保存的调度记录</small></div>
+<nav class="clock" aria-label="查看长春线不同时间的决策">
+<button aria-pressed="false"><strong>11:40</strong>首车预约</button>
+<button aria-pressed="true"><strong>12:05</strong>再叫一辆？</button>
+<button aria-pressed="false"><strong>12:10</strong>到车补配</button>
+<button aria-pressed="false"><strong>次日 08:31</strong>发车核账</button>
+</nav>
+<article class="board" aria-live="polite" aria-atomic="true">
+<div id="scene"></div><p id="fact"></p>
+<div class="duel">
+<div class="case"><small>原规则　/　预约时只记候选</small><h3 id="old"></h3><p id="oldwhy"></p></div>
+<div class="case alt"><small>实验 C　/　确认后预留整票</small><h3 id="proposed"></h3><p id="prowhy"></p></div>
+</div>
+<p id="why"></p></article>
+</section>
+
+<section aria-labelledby="total">
+<div class="heading"><h2 id="total"><span class="tag">03</span>把四条线放在一起核账</h2><small>21 天内进货，另留 48 小时收尾</small></div>
+<div class="stats"><div><span>有重叠的叫车次数</span><strong>3 → 0 次</strong></div>
+<div><span>各组实际离场</span><strong>均为 127 趟</strong></div>
+<div><span>逐票离场时间相同</span><strong>4,002 票</strong></div>
+<div><span>仿真运输费与等待费</span><strong>少 9,390 元</strong></div></div>
+<p class="note">按 2025 年 7 月同仓历史时序回放。原始 4,006 票，缺体积的 4 票单列。旧数据缺少货主标识，只用来解释预约。包装尺寸、费率与 30 分钟叫车响应含仿真假设。两组各 127 趟均等到最老票满 20 小时才获经营放行。差额约占原两项费用的 0.63%，无法据此认定企业盈利或现场节省。</p>
+</section>
+<footer><span>只读回放　·　实验 C 未接入日常默认流程</span><nav><a href="../plans/LoadAgent_大创多专线集货与装车_20261225.md">业务方案与来源</a>　<a href="四线复算汇总.json">核对数字</a></nav></footer>
+</main>
+<script>
+const choices=[
+['兰州','16–17 时','125','12,050','0','0'],
+['哈尔滨','17–18 时','116','12,950','2,280','0'],
+['沈阳于洪','17–18 时','166','8,650','3,430','2'],
+['长春','16–17 时','95','10,750','3,680','2']
+];
+const stages=[
+['第 6 天，长春已有 32 票可配。','32 票达到预约数量条件。最老票预计到车时已等满 20 小时，也通过经营检查。两组都为长春线预约了一辆 13.75 米车，预计 12:10 到仓。','列入首车的 32 票','车已预约。这 32 票仍会参与下一轮叫车判断。','预留给首车的 32 票','车辆预约与整票归属一起记录。后车只能用没有被预留的货进行试装。','确认预约只是划定可用货。到车后仍须核实车辆、月台、人员和实际摆放。'],
+['25 分钟新到 12 票，长春只占 1 票。','兰州 7 票、沈阳于洪 2 票、哈尔滨 2 票各归本线。长春这段时间只新增 1 票可配货，预报货仍不能参与。','把 33 票拿来再叫车','第二辆车的候选清单中，32 票已出现在第一辆车的预约里。系统据此又叫了一辆 17.5 米车。','只剩 1 票，继续集货','扣除首车已经预留的 32 票，当前没有足够的独立货量触发第二次预约。暂不叫车。','这里重复的是叫车时考虑的货。最终没有重复发货。'],
+['首车到仓前，长春又有 1 票转为可配。','第一辆车 12:10 到仓。两组均把原先的 32 票和新到的一票配成 33 票，复核后开装，12:40 离场。前一张新票留给下一辆车。','第二辆 12:35 到仓','原先预计的 33 票中，32 票已经给了第一辆车。第二辆要在仓里等后续到货。','先不让第二辆来等','同方向未装的货接着集。已开装的第一辆车不再插单，后续到货只参加下一批。','开装前允许补位并重新验装，开装后冻结清单。未装的货保留原来的入库时间。'],
+['次日 08:31，两组第二辆车发出的是同样的 29 票。','两组都在次日 08:05 开装。差别在于车什么时候到仓，以及需要多大车型。','等了 19 小时 30 分钟','17.5 米车报价 12,150 元。扣除免费半小时，计费 19 小时，等待费 2,280 元。两项合计 14,430 元。','到仓就开装','次日 07:35 再叫 13.75 米车，08:05 到仓。报价 10,750 元，等待费 0 元。','这一车的模拟费用低了 3,680 元，来自车型报价差 1,400 元和等待费差 2,280 元。未提前发货，也没少发一车。']
+];
+function bind(className, initial, render){
+ const buttons=Array.from(document.querySelectorAll(className+' button'));
+ function show(i){buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));render(i)}
+ buttons.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const j=(i+(e.key==='ArrowLeft'?-1:1)+buttons.length)%buttons.length;buttons[j].focus();show(j)})});show(initial)
+}
+bind('.lanes',3,i=>{
+ const [lane,h,n,p,d,missing]=choices[i];
+ const target=document.getElementById('details');target.replaceChildren();
+ for(const [tag,value] of [['b',lane+'线'],['span','入库高峰 '+h+'，共 '+n+' 票'],['span','13.75 米车 '+p+' 元 / 趟'],['span','预留组模拟费用减少 '+d+' 元'],['span','缺体积待核 '+missing+' 票']]){
+ const el=document.createElement(tag);el.textContent=value;target.append(el)
+ }
+});
+bind('.clock',1,i=>['scene','fact','old','oldwhy','proposed','prowhy','why'].forEach((k,j)=>document.getElementById(k).textContent=stages[i][j]));
+</script>
+</body>
+</html>

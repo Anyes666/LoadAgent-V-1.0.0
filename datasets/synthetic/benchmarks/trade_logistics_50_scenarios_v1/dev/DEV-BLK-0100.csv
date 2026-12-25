@@ -1,0 +1,9 @@
+﻿cargo_id,order_id,destination,length_cm,width_cm,height_cm,weight_kg,quantity,fragile,can_rotate,can_stack,unload_seq
+BLK-00001,ORD-BLK-0001,济南-01,74,48,40,80.2,3,no,yes,yes,1
+BLK-00002,ORD-BLK-0002,济南-01,50,53,42,15.2,11,no,yes,no,1
+BLK-00003,ORD-BLK-0003,济南-01,30,17,32,23.0,4,no,yes,yes,1
+BLK-00004,ORD-BLK-0004,济南-01,80,54,50,138.8,21,no,yes,yes,1
+BLK-00005,ORD-BLK-0005,济南-01,56,40,31,16.8,29,no,no,yes,1
+BLK-00006,ORD-BLK-0006,济南-01,77,35,42,88.5,5,no,yes,yes,1
+BLK-00007,ORD-BLK-0007,济南-01,52,55,49,47.3,12,no,no,yes,1
+BLK-00008,ORD-BLK-0008,济南-01,35,40,50,57.3,15,no,yes,yes,1

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="628" viewBox="0 0 1160 628" role="img" aria-label="四小时委托采购的责任与时间顺序">
+<title>四小时委托采购的责任与时间顺序</title><desc>临沂开发流  ·  实线为模型记录，右侧为需要独立核实的条件</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="628.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">四小时委托采购的责任与时间顺序</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   01</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">临沂开发流  ·  实线为模型记录，右侧为需要独立核实的条件</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="42.00" y="145.00" fill="#4C6376" font-size="16" font-weight="650" text-anchor="start">作业环节</text>
+<text x="276.00" y="145.00" fill="#4C6376" font-size="16" font-weight="650" text-anchor="start">业务规则</text>
+<text x="680.00" y="145.00" fill="#4C6376" font-size="16" font-weight="650" text-anchor="start">核对量</text>
+<text x="929.00" y="145.00" fill="#4C6376" font-size="16" font-weight="650" text-anchor="start">仍待核实</text>
+<rect x="34.00" y="164.00" width="866.00" height="59.00" fill="#E1F4EF"/>
+<rect x="912.00" y="164.00" width="214.00" height="59.00" fill="#FDF0DF"/>
+<text x="53.00" y="200.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">01</text>
+<text x="99.00" y="200.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">原始运单</text>
+<text x="276.00" y="200.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">首日 1,399 票，跨日整票重采样</text>
+<text x="680.00" y="200.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">30 天 41,334 票次</text>
+<text x="929.00" y="200.00" fill="#945207" font-size="16" font-weight="550" text-anchor="start">连续需求的代表性</text>
+<line x1="64.00" y1="223.00" x2="64.00" y2="240.00" stroke="#00756E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="34.00" y="240.00" width="866.00" height="59.00" fill="#F2F6F8"/>
+<rect x="912.00" y="240.00" width="214.00" height="59.00" fill="#FDF0DF"/>
+<text x="53.00" y="276.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">02</text>
+<text x="99.00" y="276.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">入仓与移交</text>
+<text x="276.00" y="276.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">入库扫描完成即起算 48 小时</text>
+<text x="680.00" y="276.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">移交完成才可预约</text>
+<text x="929.00" y="276.00" fill="#945207" font-size="16" font-weight="550" text-anchor="start">身份、包装和放行</text>
+<line x1="64.00" y1="299.00" x2="64.00" y2="316.00" stroke="#00756E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="34.00" y="316.00" width="866.00" height="59.00" fill="#E1F4EF"/>
+<rect x="912.00" y="316.00" width="214.00" height="59.00" fill="#FDF0DF"/>
+<text x="53.00" y="352.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">03</text>
+<text x="99.00" y="352.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">分班与装车</text>
+<text x="276.00" y="352.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">同点同类，先移交先登记，整票不拆</text>
+<text x="680.00" y="352.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">每 4 小时截单</text>
+<text x="929.00" y="352.00" fill="#945207" font-size="16" font-weight="550" text-anchor="start">舱位与装卸能力</text>
+<line x1="64.00" y1="375.00" x2="64.00" y2="392.00" stroke="#00756E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="34.00" y="392.00" width="866.00" height="59.00" fill="#F2F6F8"/>
+<rect x="912.00" y="392.00" width="214.00" height="59.00" fill="#FDF0DF"/>
+<text x="53.00" y="428.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">04</text>
+<text x="99.00" y="428.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">发车与到站</text>
+<text x="276.00" y="428.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">截单后 2 小时离场，另加行车代理</text>
+<text x="680.00" y="428.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">要求 10,932 班</text>
+<text x="929.00" y="428.00" fill="#945207" font-size="16" font-weight="550" text-anchor="start">实际线路与签收</text>
+<line x1="64.00" y1="451.00" x2="64.00" y2="468.00" stroke="#00756E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="34.00" y="468.00" width="866.00" height="59.00" fill="#E1F4EF"/>
+<rect x="912.00" y="468.00" width="214.00" height="59.00" fill="#FDF0DF"/>
+<text x="53.00" y="504.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">05</text>
+<text x="99.00" y="504.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">买方与承运方</text>
+<text x="276.00" y="504.00" fill="#142A3D" font-size="17" font-weight="400" text-anchor="start">按量采购与逐班补差在双方抵销</text>
+<text x="680.00" y="504.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">25.98 万元条件结余</text>
+<text x="929.00" y="504.00" fill="#945207" font-size="16" font-weight="550" text-anchor="start">逐车原有毛利和实收</text>
+<text x="38.00" y="557.00" fill="#945207" font-size="17" font-weight="650" text-anchor="start">固定采购额度同时限制时间窗和单日时，缺 201 班。全覆盖依赖跨池采购与既有客户班车。</text>
+<line x1="32.00" y1="573.00" x2="1128.00" y2="573.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="608.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">资料取自 LY-CAL D2 原生仓内事件和本轮 C4-E 班次凭证。跨池只改变购买权的用途，车辆仍同点同类。</text>
+</svg>

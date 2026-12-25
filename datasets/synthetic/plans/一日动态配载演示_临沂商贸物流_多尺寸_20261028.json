@@ -1,0 +1,2712 @@
+{
+  "contract_version": "loadagent-calendar-plan-v1",
+  "timezone": "UTC+08:00",
+  "generation": {
+    "scope": "SIMULATION_ONLY",
+    "seed": 20261027,
+    "method": "LINYI_TRADE_LOGISTICS_SYNTHETIC_V1",
+    "plan_date": "2026-10-28"
+  },
+  "events": [
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-01-1",
+      "idempotency_key": "LY-O-HB-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T06:32:59+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-01-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-HB-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 5620.0,
+        "fragile": false,
+        "urgent": true,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-01",
+      "idempotency_key": "LY-V-HB-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T06:53:14+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-01",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-01-1",
+      "idempotency_key": "LY-O-CC-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T07:08:40+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-01-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-CC-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 5240.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-01-1",
+      "idempotency_key": "LY-O-SY-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T07:11:12+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-01-1",
+        "cargo_name": "瓷砖（600×600）托盘",
+        "waybill_no": "WB-LY-1028-SY-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2040,
+        "freight_currency": 4480.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-01",
+      "idempotency_key": "LY-V-SY-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T07:28:54+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-01",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-CC-01",
+      "idempotency_key": "LY-V-CC-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T07:31:20+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-CC-01",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-01-1",
+      "idempotency_key": "LY-O-BJ-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T07:52:54+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-01-1",
+        "cargo_name": "食品（粮油调味·日配）托盘",
+        "waybill_no": "WB-LY-1028-BJ-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-01",
+      "idempotency_key": "LY-V-BJ-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T08:05:29+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-01",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-01-1",
+      "idempotency_key": "LY-O-LZ-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T08:06:58+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-01-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-LZ-011",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3842.03,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-01-1",
+      "idempotency_key": "LY-O-SH-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T08:29:10+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-01-1",
+        "cargo_name": "食品（调味品）托盘",
+        "waybill_no": "WB-LY-1028-SH-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2510.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-01-1",
+      "idempotency_key": "LY-O-HN-01-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T08:31:07+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-01-1",
+        "cargo_name": "食品（方便食品）托盘",
+        "waybill_no": "WB-LY-1028-HN-011",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.15,
+        "unit_weight_kg": 1220,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-01",
+      "idempotency_key": "LY-V-SH-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T08:46:14+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-01",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-01",
+      "idempotency_key": "LY-V-HN-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T08:51:34+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-01",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-01-2",
+      "idempotency_key": "LY-O-LZ-01-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T09:14:43+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-01-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-LZ-012",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3857.97,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-02-1",
+      "idempotency_key": "LY-O-HB-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T09:15:54+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-02-1",
+        "cargo_name": "水泥制品托盘",
+        "waybill_no": "WB-LY-1028-HB-021",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2070,
+        "freight_currency": 5620.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-02",
+      "idempotency_key": "LY-V-HB-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T09:27:35+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-02",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-02-1",
+      "idempotency_key": "LY-O-BJ-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T09:31:25+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-02-1",
+        "cargo_name": "日化洗护（清洁用品）托盘",
+        "waybill_no": "WB-LY-1028-BJ-021",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-02-1",
+      "idempotency_key": "LY-O-SY-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T09:32:10+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-02-1",
+        "cargo_name": "石材（花岗岩）托盘",
+        "waybill_no": "WB-LY-1028-SY-021",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2090,
+        "freight_currency": 4480.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-02",
+      "idempotency_key": "LY-V-BJ-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T09:41:55+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-02",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-02",
+      "idempotency_key": "LY-V-SY-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T09:42:29+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-02",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-LZ-01",
+      "idempotency_key": "LY-V-LZ-01",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T09:43:04+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-LZ-01",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-02-1",
+      "idempotency_key": "LY-O-SH-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T10:00:14+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-02-1",
+        "cargo_name": "日化洗护（纸品）托盘",
+        "waybill_no": "WB-LY-1028-SH-021",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1220,
+        "freight_currency": 2510.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-02",
+      "idempotency_key": "LY-V-SH-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T10:17:45+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-02",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-02-1",
+      "idempotency_key": "LY-O-CC-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T10:30:29+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-02-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-CC-021",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3286.79,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-02-1",
+      "idempotency_key": "LY-O-HN-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T10:35:23+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-02-1",
+        "cargo_name": "日化洗护（清洁用品）托盘",
+        "waybill_no": "WB-LY-1028-HN-021",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-02",
+      "idempotency_key": "LY-V-HN-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T10:55:41+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-02",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-02-2",
+      "idempotency_key": "LY-O-CC-02-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T10:55:54+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-02-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-CC-022",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3273.21,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-03-1",
+      "idempotency_key": "LY-O-BJ-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T11:08:31+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-03-1",
+        "cargo_name": "五金件（紧固件）托盘",
+        "waybill_no": "WB-LY-1028-BJ-031",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-CC-02",
+      "idempotency_key": "LY-V-CC-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T11:14:32+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-CC-02",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-03-1",
+      "idempotency_key": "LY-O-HB-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T11:15:37+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-03-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-HB-031",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3507.75,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-03",
+      "idempotency_key": "LY-V-BJ-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T11:19:19+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-03",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-03-1",
+      "idempotency_key": "LY-O-SH-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T11:45:45+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-03-1",
+        "cargo_name": "五金件（紧固件）托盘",
+        "waybill_no": "WB-LY-1028-SH-031",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2510.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-02-1",
+      "idempotency_key": "LY-O-LZ-02-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T11:45:54+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-02-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-LZ-021",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3857.97,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-03",
+      "idempotency_key": "LY-V-SH-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T11:59:41+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-03",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-03-2",
+      "idempotency_key": "LY-O-HB-03-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T12:05:49+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-03-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-HB-032",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3522.25,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-04-1",
+      "idempotency_key": "LY-O-BJ-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T12:15:25+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-04-1",
+        "cargo_name": "劳保用品（手套口罩）托盘",
+        "waybill_no": "WB-LY-1028-BJ-041",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-03-1",
+      "idempotency_key": "LY-O-SY-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T12:16:07+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-03-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-SY-031",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 2788.43,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-03",
+      "idempotency_key": "LY-V-HB-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T12:18:50+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-03",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-03-1",
+      "idempotency_key": "LY-O-HN-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T12:23:59+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-03-1",
+        "cargo_name": "劳保用品（手套口罩）托盘",
+        "waybill_no": "WB-LY-1028-HN-031",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-02-2",
+      "idempotency_key": "LY-O-LZ-02-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T12:30:29+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-02-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-LZ-022",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3842.03,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-04",
+      "idempotency_key": "LY-V-BJ-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T12:35:18+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-04",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-03",
+      "idempotency_key": "LY-V-HN-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T12:39:51+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-03",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-LZ-02",
+      "idempotency_key": "LY-V-LZ-02",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T12:55:08+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-LZ-02",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-04-1",
+      "idempotency_key": "LY-O-HB-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T13:07:16+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-04-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-HB-041",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3507.72,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-03-2",
+      "idempotency_key": "LY-O-SY-03-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T13:09:33+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-03-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-SY-032",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 2811.57,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-03",
+      "idempotency_key": "LY-V-SY-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T13:21:19+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-03",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-03-1",
+      "idempotency_key": "LY-O-CC-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T13:22:07+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-03-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-CC-031",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3293.55,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-04-2",
+      "idempotency_key": "LY-O-HB-04-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T13:22:55+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-04-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-HB-042",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3522.28,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-04-1",
+      "idempotency_key": "LY-O-SH-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T13:25:18+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-04-1",
+        "cargo_name": "劳保用品（棉纱手套）托盘",
+        "waybill_no": "WB-LY-1028-SH-041",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1220,
+        "freight_currency": 2510.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-05-1",
+      "idempotency_key": "LY-O-BJ-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T13:28:03+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-05-1",
+        "cargo_name": "食品（粮油调味·日配）托盘",
+        "waybill_no": "WB-LY-1028-BJ-051",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 1230,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-04",
+      "idempotency_key": "LY-V-HB-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T13:39:24+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-04",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-04",
+      "idempotency_key": "LY-V-SH-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T13:47:40+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-04",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-04-1",
+      "idempotency_key": "LY-O-HN-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T13:48:48+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-04-1",
+        "cargo_name": "食品（方便食品）托盘",
+        "waybill_no": "WB-LY-1028-HN-041",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.15,
+        "unit_weight_kg": 1220,
+        "freight_currency": 2400.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-05",
+      "idempotency_key": "LY-V-BJ-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T13:54:18+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-05",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-04",
+      "idempotency_key": "LY-V-HN-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T14:00:15+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-04",
+        "vehicle_type_id": "6.8米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 6.7,
+          "inner_width_m": 2.4,
+          "inner_height_m": 2.5,
+          "max_weight_kg": 10000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-04-1",
+      "idempotency_key": "LY-O-SY-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T14:13:42+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-04-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-SY-041",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 2811.57,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-03-2",
+      "idempotency_key": "LY-O-CC-03-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T14:31:14+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-03-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-CC-032",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3266.45,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-06-1",
+      "idempotency_key": "LY-O-BJ-06-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T14:41:10+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-06-1",
+        "cargo_name": "玻璃器皿木箱",
+        "waybill_no": "WB-LY-1028-BJ-061",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 2050,
+        "freight_currency": 2800.0,
+        "fragile": true,
+        "urgent": false,
+        "can_stack": false,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": null,
+        "support_status": null
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-CC-03",
+      "idempotency_key": "LY-V-CC-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T14:42:09+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-CC-03",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-03-1",
+      "idempotency_key": "LY-O-LZ-03-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T14:44:21+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-03-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-LZ-031",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 4474.21,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-05-1",
+      "idempotency_key": "LY-O-HB-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T14:48:43+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-05-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-HB-051",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3529.52,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-06",
+      "idempotency_key": "LY-V-BJ-06",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T14:56:21+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-06",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-05-1",
+      "idempotency_key": "LY-O-SH-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T14:59:08+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-05-1",
+        "cargo_name": "石材（花岗岩）托盘",
+        "waybill_no": "WB-LY-1028-SH-051",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2090,
+        "freight_currency": 3040.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-03-2",
+      "idempotency_key": "LY-O-LZ-03-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T15:00:29+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-03-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-LZ-032",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 4455.79,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-04-2",
+      "idempotency_key": "LY-O-SY-04-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T15:11:53+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-04-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-SY-042",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 2788.43,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-LZ-03",
+      "idempotency_key": "LY-V-LZ-03",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T15:13:45+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-LZ-03",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-05-2",
+      "idempotency_key": "LY-O-HB-05-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T15:14:57+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-05-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-HB-052",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3500.48,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-05",
+      "idempotency_key": "LY-V-SH-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T15:25:11+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-05",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-04",
+      "idempotency_key": "LY-V-SY-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T15:32:11+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-04",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-05",
+      "idempotency_key": "LY-V-HB-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T15:34:09+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-05",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-05-1",
+      "idempotency_key": "LY-O-HN-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T15:34:10+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-05-1",
+        "cargo_name": "水泥制品托盘",
+        "waybill_no": "WB-LY-1028-HN-051",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2070,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-07-1",
+      "idempotency_key": "LY-O-BJ-07-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T15:37:27+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-07-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-BJ-071",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-04-1",
+      "idempotency_key": "LY-O-CC-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T15:49:19+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-04-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-CC-041",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3792.16,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-06-1",
+      "idempotency_key": "LY-O-SH-06-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T15:59:32+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-06-1",
+        "cargo_name": "玻璃器皿木箱",
+        "waybill_no": "WB-LY-1028-SH-061",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 2050,
+        "freight_currency": 3040.0,
+        "fragile": true,
+        "urgent": false,
+        "can_stack": false,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": null,
+        "support_status": null
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-05",
+      "idempotency_key": "LY-V-HN-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T15:59:50+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-05",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-07",
+      "idempotency_key": "LY-V-BJ-07",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T16:04:11+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-07",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-05-1",
+      "idempotency_key": "LY-O-SY-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T16:12:05+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-05-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-SY-051",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3243.27,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-06",
+      "idempotency_key": "LY-V-SH-06",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T16:13:18+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-06",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-06-1",
+      "idempotency_key": "LY-O-HB-06-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T16:34:44+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-06-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-HB-061",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 4083.44,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-06-1",
+      "idempotency_key": "LY-O-HN-06-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T16:48:55+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-06-1",
+        "cargo_name": "五金件（紧固件·整托）托盘",
+        "waybill_no": "WB-LY-1028-HN-061",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2040,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-04-2",
+      "idempotency_key": "LY-O-CC-04-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T16:59:30+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-04-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-CC-042",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3807.84,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-08-1",
+      "idempotency_key": "LY-O-BJ-08-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T17:06:08+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-08-1",
+        "cargo_name": "玻璃器皿木箱",
+        "waybill_no": "WB-LY-1028-BJ-081",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 2050,
+        "freight_currency": 2800.0,
+        "fragile": true,
+        "urgent": false,
+        "can_stack": false,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": null,
+        "support_status": null
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-CC-04",
+      "idempotency_key": "LY-V-CC-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T17:09:53+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-CC-04",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-06",
+      "idempotency_key": "LY-V-HN-06",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T17:12:00+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-06",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-05-2",
+      "idempotency_key": "LY-O-SY-05-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T17:13:26+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-05-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-SY-052",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3256.73,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-08",
+      "idempotency_key": "LY-V-BJ-08",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T17:21:27+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-08",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-07-1",
+      "idempotency_key": "LY-O-SH-07-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T17:21:42+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-07-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-SH-071",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 3040.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-06-2",
+      "idempotency_key": "LY-O-HB-06-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T17:23:18+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-06-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-HB-062",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 4066.56,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-05",
+      "idempotency_key": "LY-V-SY-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T17:32:26+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-05",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-07",
+      "idempotency_key": "LY-V-SH-07",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T17:47:05+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-07",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-09-1",
+      "idempotency_key": "LY-O-BJ-09-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T17:48:33+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-09-1",
+        "cargo_name": "瓷砖（600×600）托盘",
+        "waybill_no": "WB-LY-1028-BJ-091",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2040,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-04-1",
+      "idempotency_key": "LY-O-LZ-04-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T17:50:16+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-04-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-LZ-041",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 4446.55,
+        "fragile": false,
+        "urgent": true,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-06",
+      "idempotency_key": "LY-V-HB-06",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T17:51:02+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-06",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-05-1",
+      "idempotency_key": "LY-O-CC-05-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T17:54:26+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-05-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-CC-051",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3815.7,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-09",
+      "idempotency_key": "LY-V-BJ-09",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T18:04:38+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-09",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-06-1",
+      "idempotency_key": "LY-O-SY-06-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T18:13:27+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-06-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-SY-061",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 3256.7,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-07-1",
+      "idempotency_key": "LY-O-HB-07-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T18:17:35+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-07-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-HB-071",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 4058.16,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-07-1",
+      "idempotency_key": "LY-O-HN-07-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T18:20:04+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-07-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-HN-071",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-LZ-04-2",
+      "idempotency_key": "LY-O-LZ-04-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T18:29:38+08:00",
+      "payload": {
+        "order_id": "LY-O-LZ-04-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-LZ-042",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 4483.45,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HB-07-2",
+      "idempotency_key": "LY-O-HB-07-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T18:40:06+08:00",
+      "payload": {
+        "order_id": "LY-O-HB-07-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-HB-072",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 4091.84,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-CC-05-2",
+      "idempotency_key": "LY-O-CC-05-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T18:40:12+08:00",
+      "payload": {
+        "order_id": "LY-O-CC-05-2",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-CC-052",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 3784.3,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-LZ-04",
+      "idempotency_key": "LY-V-LZ-04",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "兰州",
+      "at": "2026-10-28T18:43:39+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-LZ-04",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-07",
+      "idempotency_key": "LY-V-HN-07",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T18:45:06+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-07",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-08-1",
+      "idempotency_key": "LY-O-SH-08-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T18:47:05+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-08-1",
+        "cargo_name": "玻璃器皿木箱",
+        "waybill_no": "WB-LY-1028-SH-081",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.2,
+        "unit_weight_kg": 2050,
+        "freight_currency": 3040.0,
+        "fragile": true,
+        "urgent": false,
+        "can_stack": false,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": null,
+        "support_status": null
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-10-1",
+      "idempotency_key": "LY-O-BJ-10-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T18:50:28+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-10-1",
+        "cargo_name": "瓷砖（800×800）托盘",
+        "waybill_no": "WB-LY-1028-BJ-101",
+        "quantity": 8,
+        "unit_length_m": 1.15,
+        "unit_width_m": 0.95,
+        "unit_height_m": 1.25,
+        "unit_weight_kg": 2060,
+        "freight_currency": 2800.0,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": true,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HB-07",
+      "idempotency_key": "LY-V-HB-07",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "哈尔滨",
+      "at": "2026-10-28T18:52:56+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HB-07",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SY-06-2",
+      "idempotency_key": "LY-O-SY-06-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T18:54:27+08:00",
+      "payload": {
+        "order_id": "LY-O-SY-06-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-SY-062",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 3243.3,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-CC-05",
+      "idempotency_key": "LY-V-CC-05",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "长春",
+      "at": "2026-10-28T18:56:09+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-CC-05",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-08",
+      "idempotency_key": "LY-V-SH-08",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T19:03:55+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-08",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SY-06",
+      "idempotency_key": "LY-V-SY-06",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "沈阳",
+      "at": "2026-10-28T19:06:15+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SY-06",
+        "vehicle_type_id": "17.5米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 17.5,
+          "inner_width_m": 3.0,
+          "inner_height_m": 3.0,
+          "max_weight_kg": 31000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-10",
+      "idempotency_key": "LY-V-BJ-10",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T19:07:47+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-10",
+        "vehicle_type_id": "9.6米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 9.5,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.6,
+          "max_weight_kg": 18000.0
+        }
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-11-1",
+      "idempotency_key": "LY-O-BJ-11-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T19:51:17+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-11-1",
+        "cargo_name": "多层板捆（杨木）",
+        "waybill_no": "WB-LY-1028-BJ-111",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4820,
+        "freight_currency": 1892.15,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-08-1",
+      "idempotency_key": "LY-O-HN-08-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T19:54:00+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-08-1",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-HN-081",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 1903.92,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-09-1",
+      "idempotency_key": "LY-O-SH-09-1",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T19:55:13+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-09-1",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-SH-091",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 1896.08,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-HN-08-2",
+      "idempotency_key": "LY-O-HN-08-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T20:39:33+08:00",
+      "payload": {
+        "order_id": "LY-O-HN-08-2",
+        "cargo_name": "生态板捆（杉木芯）",
+        "waybill_no": "WB-LY-1028-HN-082",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4840,
+        "freight_currency": 1896.08,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-BJ-11-2",
+      "idempotency_key": "LY-O-BJ-11-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T20:42:03+08:00",
+      "payload": {
+        "order_id": "LY-O-BJ-11-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-BJ-112",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 1907.85,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "ORDER_ARRIVAL-LY-O-SH-09-2",
+      "idempotency_key": "LY-O-SH-09-2",
+      "kind": "ORDER_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T20:49:21+08:00",
+      "payload": {
+        "order_id": "LY-O-SH-09-2",
+        "cargo_name": "密度板捆",
+        "waybill_no": "WB-LY-1028-SH-092",
+        "quantity": 3,
+        "unit_length_m": 2.42,
+        "unit_width_m": 1.2,
+        "unit_height_m": 2.35,
+        "unit_weight_kg": 4860,
+        "freight_currency": 1903.92,
+        "fragile": false,
+        "urgent": false,
+        "can_stack": true,
+        "can_rotate": false,
+        "dimension_source": "synthetic",
+        "load_bearing_status": "adequate",
+        "support_status": "adequate"
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-HN-08",
+      "idempotency_key": "LY-V-HN-08",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "河南",
+      "at": "2026-10-28T20:54:34+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-HN-08",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-BJ-11",
+      "idempotency_key": "LY-V-BJ-11",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "北京",
+      "at": "2026-10-28T21:06:25+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-BJ-11",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    },
+    {
+      "event_id": "VEHICLE_ARRIVAL-LY-V-SH-09",
+      "idempotency_key": "LY-V-SH-09",
+      "kind": "VEHICLE_ARRIVAL",
+      "lane": "上海",
+      "at": "2026-10-28T21:07:21+08:00",
+      "payload": {
+        "vehicle_id": "LY-V-SH-09",
+        "vehicle_type_id": "13.75米",
+        "count": 1,
+        "vehicle_spec": {
+          "schema": "loadagent-vehicle-spec-v1",
+          "inner_length_m": 13.6,
+          "inner_width_m": 2.45,
+          "inner_height_m": 2.9,
+          "max_weight_kg": 32000.0
+        }
+      }
+    }
+  ]
+}

@@ -5,9 +5,9 @@
 在 showcase-workbench 根目录运行，依赖见本目录的 `requirements.txt`。
 
 ```text
-python -m warehouse_execution run --scenario tests/fixtures/warehouse_execution/b.json --p0 artifacts/warehouse-rack-p0/20261112-011041 --output artifacts/warehouse-execution-p1/<new-run>
-python -m warehouse_execution replay --run artifacts/warehouse-execution-p1/<new-run>
-python -m warehouse_execution resume --run artifacts/warehouse-execution-p1/<new-run>
+python -B -m warehouse_execution run --scenario tests/fixtures/warehouse_execution/b.json --p0 tests/fixtures/warehouse_execution/p0 --output artifacts/warehouse-execution-p1/<new-run>
+python -B -m warehouse_execution replay --run artifacts/warehouse-execution-p1/<new-run>
+python -B -m warehouse_execution resume --run artifacts/warehouse-execution-p1/<new-run>
 python -m pytest -q tests/test_warehouse_execution_a1.py tests/test_warehouse_execution_b.py tests/test_warehouse_execution_c.py
 ```
 
@@ -15,7 +15,7 @@ python -m pytest -q tests/test_warehouse_execution_a1.py tests/test_warehouse_ex
 
 每个完成的运行保存 `manifest.json`、`route_admission.json`、`ledger.sqlite3`、`events.jsonl`、`tasks.json`、`b2.json`、`resource_intervals.json`、`state.json` 和 `summary.json`。事件时间为已确认的逻辑时刻，预计时刻和临停后的修订另记。
 
-[P1-B 验收](../artifacts/warehouse-execution-p1/20261112-021702-b-acceptance/P1-B-验收.md)
+[P1-B 验收摘要与批次定位](../docs/evidence/warehouse-validation.md)
 
 ## P1-D 原表容量诊断
 

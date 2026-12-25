@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="565" viewBox="0 0 1160 565" role="img" aria-label="仅靠本批货另开整车，能否收支平衡">
+<title>仅靠本批货另开整车，能否收支平衡</title><desc>先取消固定班表、候发成本、装卸时长与几何约束。越过虚线即使在宽松条件下也缺钱。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="565.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">仅靠本批货另开整车，能否收支平衡</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   06</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">先取消固定班表、候发成本、装卸时长与几何约束。越过虚线即使在宽松条件下也缺钱。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="150.00" fill="#4C6376" font-size="17" font-weight="650" text-anchor="start">分组条件</text>
+<text x="243.00" y="150.00" fill="#4C6376" font-size="17" font-weight="650" text-anchor="start">费用下界 / 万元</text>
+<rect x="726.00" y="135.00" width="19.00" height="12.00" fill="#00756E"/>
+<text x="754.00" y="148.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">仅车费</text>
+<rect x="841.00" y="135.00" width="19.00" height="12.00" fill="#4676BA"/>
+<text x="870.00" y="148.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">另含逐车 3,000 元目标</text>
+<text x="36.00" y="207.00" fill="#173554" font-size="18" font-weight="650" text-anchor="start">同点同类</text>
+<text x="150.00" y="207.00" fill="#4C6376" font-size="15" font-weight="400" text-anchor="start">≥2,123 班</text>
+<rect x="243.00" y="181.00" width="434.73" height="17.00" fill="#00756E"/>
+<text x="685.73" y="195.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">1,263.74</text>
+<rect x="243.00" y="203.00" width="652.25" height="17.00" fill="#4676BA"/>
+<text x="903.25" y="217.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">1,896.07</text>
+<text x="36.00" y="275.00" fill="#173554" font-size="18" font-weight="650" text-anchor="start">只要求同点</text>
+<text x="150.00" y="275.00" fill="#4C6376" font-size="15" font-weight="400" text-anchor="start">≥655 班</text>
+<rect x="243.00" y="249.00" width="168.91" height="17.00" fill="#00756E"/>
+<text x="419.91" y="263.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">491.02</text>
+<rect x="243.00" y="271.00" width="235.69" height="17.00" fill="#4676BA"/>
+<text x="498.39" y="285.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">685.14</text>
+<text x="36.00" y="343.00" fill="#173554" font-size="18" font-weight="650" text-anchor="start">只要求同线</text>
+<text x="150.00" y="343.00" fill="#4C6376" font-size="15" font-weight="400" text-anchor="start">≥571 班</text>
+<rect x="243.00" y="317.00" width="159.56" height="17.00" fill="#00756E"/>
+<text x="410.56" y="331.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">463.84</text>
+<rect x="243.00" y="339.00" width="217.72" height="17.00" fill="#4676BA"/>
+<text x="498.39" y="353.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">632.92</text>
+<text x="36.00" y="411.00" fill="#173554" font-size="18" font-weight="650" text-anchor="start">放宽至全域</text>
+<text x="150.00" y="411.00" fill="#4C6376" font-size="15" font-weight="400" text-anchor="start">≥561 班</text>
+<rect x="243.00" y="385.00" width="158.69" height="17.00" fill="#00756E"/>
+<text x="409.69" y="399.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">461.30</text>
+<rect x="243.00" y="407.00" width="216.53" height="17.00" fill="#4676BA"/>
+<text x="498.39" y="421.00" fill="#142A3D" font-size="16" font-weight="550" text-anchor="start">629.45</text>
+<line x1="485.39" y1="167.00" x2="485.39" y2="435.00" stroke="#AA462E" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="485.39" y="472.00" fill="#AA462E" font-size="18" font-weight="700" text-anchor="middle">买方乐观预算 704.63 万元</text>
+<line x1="32.00" y1="510.00" x2="1128.00" y2="510.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="545.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">按 5 个模拟合同车型和固定移交时间推算。下界不超过预算仅表示尚不能排除，不证明有可装、可行的排班方案。</text>
+</svg>

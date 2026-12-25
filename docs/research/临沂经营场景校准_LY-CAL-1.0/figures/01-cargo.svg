@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="593" viewBox="0 0 1160 593" role="img" aria-label="全量订单分流与整车资格复核">
+<title>全量订单分流与整车资格复核</title><desc>首日按票计。上图三类互斥，下图只复核旧版整车候选，候选票数不能与全量分流相加。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="593.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">全量订单分流与整车资格复核</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-CAL   /   01</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">首日按票计。上图三类互斥，下图只复核旧版整车候选，候选票数不能与全量分流相加。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="158.00" fill="#142A3D" font-size="18" font-weight="700" text-anchor="start">全部原始模板</text>
+<text x="36.00" y="182.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">1,399 票</text>
+<rect x="205.00" y="136.00" width="418.87" height="52.00" fill="#00756E"/>
+<text x="415.44" y="169.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">普通   640</text>
+<rect x="625.87" y="136.00" width="213.04" height="52.00" fill="#4676BA"/>
+<text x="733.39" y="169.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">专项   327</text>
+<rect x="840.91" y="136.00" width="282.09" height="52.00" fill="#173554"/>
+<text x="982.96" y="169.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">隔离   432</text>
+<text x="36.00" y="227.00" fill="#142A3D" font-size="18" font-weight="700" text-anchor="start">其中旧版未发</text>
+<text x="36.00" y="251.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">940 票</text>
+<rect x="205.00" y="205.00" width="304.34" height="52.00" fill="#00756E"/>
+<text x="358.17" y="238.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">普通   313</text>
+<rect x="511.34" y="205.00" width="257.36" height="52.00" fill="#4676BA"/>
+<text x="641.02" y="238.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">专项   265</text>
+<rect x="770.70" y="205.00" width="352.30" height="52.00" fill="#173554"/>
+<text x="947.85" y="238.00" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle">隔离   362</text>
+<line x1="32.00" y1="282.00" x2="1128.00" y2="282.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="318.00" fill="#142A3D" font-size="20" font-weight="700" text-anchor="start">原候选的逐步核减</text>
+<rect x="36.00" y="345.00" width="239.00" height="149.00" fill="#ECF3FC"/>
+<text x="54.00" y="376.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">原整车候选</text>
+<text x="54.00" y="432.00" fill="#00756E" font-size="40" font-weight="700" text-anchor="start">31</text>
+<text x="54.00" y="471.00" fill="#4C6376" font-size="17" font-weight="400" text-anchor="start">含形态冲突</text>
+<line x1="281.00" y1="417.00" x2="310.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="302.00" y1="410.00" x2="310.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="302.00" y1="424.00" x2="310.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<rect x="318.00" y="345.00" width="239.00" height="149.00" fill="#ECF3FC"/>
+<text x="336.00" y="376.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">复查货形后</text>
+<text x="336.00" y="432.00" fill="#00756E" font-size="40" font-weight="700" text-anchor="start">20</text>
+<text x="336.00" y="471.00" fill="#4C6376" font-size="17" font-weight="400" text-anchor="start">仍需申报 19 票</text>
+<line x1="563.00" y1="417.00" x2="592.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="584.00" y1="410.00" x2="592.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="584.00" y1="424.00" x2="592.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<rect x="600.00" y="345.00" width="239.00" height="149.00" fill="#ECF3FC"/>
+<text x="618.00" y="376.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">再检查身份</text>
+<text x="618.00" y="432.00" fill="#00756E" font-size="40" font-weight="700" text-anchor="start">1</text>
+<text x="618.00" y="471.00" fill="#4C6376" font-size="17" font-weight="400" text-anchor="start">仍缺实测凭证</text>
+<line x1="845.00" y1="417.00" x2="874.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="866.00" y1="410.00" x2="874.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<line x1="866.00" y1="424.00" x2="874.00" y2="417.00" stroke="#4C6376" stroke-width="2" stroke-dasharray="none"/>
+<rect x="882.00" y="345.00" width="239.00" height="149.00" fill="#FDF0DF"/>
+<text x="900.00" y="376.00" fill="#142A3D" font-size="18" font-weight="400" text-anchor="start">模拟整车发运</text>
+<text x="900.00" y="432.00" fill="#945207" font-size="40" font-weight="700" text-anchor="start">0</text>
+<text x="900.00" y="471.00" fill="#4C6376" font-size="17" font-weight="400" text-anchor="start">首日均转外购</text>
+<line x1="32.00" y1="538.00" x2="1128.00" y2="538.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="573.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">形态复查移出 11 票。普通路径仍需按票审核，专项与隔离路径保留交接、费用和未核实状态。</text>
+</svg>

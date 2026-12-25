@@ -1,0 +1,59 @@
+<svg viewBox="0 0 1120 619" width="1120" height="619" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>未解析的登记票如何进入仓内作业</title><desc>条件复量  /  互斥去向  /  票</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="619" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">01</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">未解析的登记票如何进入仓内作业</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">条件复量  /  互斥去向  /  票</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<rect x="34" y="244" width="186" height="79" rx="7" fill="#F3F7FA"/>
+<rect x="34" y="244" width="5" height="79" rx="2" fill="#163E52"/>
+<text x="52" y="275" font-size="20" fill="#163E52" font-weight="700" text-anchor="start">原组  817</text>
+<text x="52" y="303" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">整票保留</text>
+<path d="M 220 283 H 261 V 146 H 309" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="312" y="107" width="274" height="79" rx="7" fill="#FFF2E6"/>
+<rect x="312" y="107" width="5" height="79" rx="2" fill="#AA4F14"/>
+<text x="330" y="138" font-size="20" fill="#AA4F14" font-weight="700" text-anchor="start">隔离  82</text>
+<text x="330" y="166" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">风险提示，单独交接</text>
+<path d="M 220 283 H 261 V 255 H 309" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="312" y="216" width="274" height="79" rx="7" fill="#F3F7FA"/>
+<rect x="312" y="216" width="5" height="79" rx="2" fill="#425D6E"/>
+<text x="330" y="247" font-size="20" fill="#425D6E" font-weight="700" text-anchor="start">待补证  190</text>
+<text x="330" y="275" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">宽泛名称，保留未知</text>
+<path d="M 220 283 H 261 V 364 H 309" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="312" y="325" width="274" height="79" rx="7" fill="#F3F7FA"/>
+<rect x="312" y="325" width="5" height="79" rx="2" fill="#425D6E"/>
+<text x="330" y="356" font-size="20" fill="#425D6E" font-weight="700" text-anchor="start">专项复核  155</text>
+<text x="330" y="384" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">货形、包装和语义歧义</text>
+<path d="M 220 283 H 261 V 473 H 309" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="312" y="434" width="274" height="79" rx="7" fill="#E8F5F2"/>
+<rect x="312" y="434" width="5" height="79" rx="2" fill="#006D64"/>
+<text x="330" y="465" font-size="20" fill="#006D64" font-weight="700" text-anchor="start">假设可复量  390</text>
+<text x="330" y="493" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">逐票试算件重、尺寸及装具</text>
+<path d="M 586 473 H 646 V 146 H 706" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="709" y="107" width="380" height="79" rx="7" fill="#E8F5F2"/>
+<rect x="709" y="107" width="5" height="79" rx="2" fill="#006D64"/>
+<text x="727" y="138" font-size="20" fill="#006D64" font-weight="700" text-anchor="start">复核组托  249</text>
+<text x="727" y="166" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">571 托，固有朝向按层码放</text>
+<path d="M 586 473 H 646 V 255 H 706" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="709" y="216" width="380" height="79" rx="7" fill="#E8F5F2"/>
+<rect x="709" y="216" width="5" height="79" rx="2" fill="#006D64"/>
+<text x="727" y="247" font-size="20" fill="#006D64" font-weight="700" text-anchor="start">原封散件  89</text>
+<text x="727" y="275" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">213 箱，逐箱进厢，形成 113 列</text>
+<path d="M 586 473 H 646 V 364 H 706" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="709" y="325" width="380" height="79" rx="7" fill="#E8F5F2"/>
+<rect x="709" y="325" width="5" height="79" rx="2" fill="#006D64"/>
+<text x="727" y="356" font-size="20" fill="#006D64" font-weight="700" text-anchor="start">周转箱  10</text>
+<text x="727" y="384" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">30 箱，闭盖后组成 13 列</text>
+<path d="M 586 473 H 646 V 473 H 706" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="709" y="434" width="380" height="79" rx="7" fill="#FFF2E6"/>
+<rect x="709" y="434" width="5" height="79" rx="2" fill="#AA4F14"/>
+<text x="727" y="465" font-size="20" fill="#AA4F14" font-weight="700" text-anchor="start">工程检查未过  42</text>
+<text x="727" y="493" font-size="16" fill="#142F43" font-weight="400" text-anchor="start">件重、外廓、密度、库存或整票限制</text>
+<text x="34" y="549" font-size="18" fill="#163E52" font-weight="600" text-anchor="start">共 348 票按条件发运，469 票移交。移交后不再分摊至已发车。</text>
+<line x1="30" y1="564" x2="1090" y2="564" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="597" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">每票按首个阻断原因计一次。复量及包装形态来自情景假设，真实件形仍待确认。</text>
+<text x="1088" y="597" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-SVC-1.0 · C1</text>
+</svg>

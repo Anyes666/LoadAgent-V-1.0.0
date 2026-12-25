@@ -1,0 +1,183 @@
+{
+  "checked_local": "2026-12-02T00:29:23.959863+08:00",
+  "history_unchanged": [
+    "RUN_20261201_224127_first-round-audit",
+    "RUN_20261201_231000_serviceability",
+    "RUN_20261201_234055_commitment-chain",
+    "RUN_20261201_234735_price-reference"
+  ],
+  "batches": {
+    "RUN_20261201_235600_prospective-booking": {
+      "covered_files": 542,
+      "manifest_sha256": "97aed3bd2840141b1b2c4c35c4f580eb7409302a5a2102c88fba1ac77f4d8d08",
+      "evidence_manifest_sha256": "744748d6fef8b41e676058633b79162901f08532bc1b010478e02f1f8df97213",
+      "source_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_gate": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "gate_exit_code": 0
+    },
+    "RUN_20261202_000400_grounded-qa": {
+      "covered_files": 33,
+      "manifest_sha256": "ee0cfe47647a768320fe270ef7060ac221388fe24cbac39472414569a9c764a8",
+      "evidence_manifest_sha256": "efcf1dbeb9a4b60486afd4e02f2bbb3e1fdba1776adc658f3a49817409a0d920",
+      "source_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_gate": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "gate_exit_code": 0
+    },
+    "RUN_20261202_000830_hidden-suffix": {
+      "covered_files": 161,
+      "manifest_sha256": "ce97e89f235f078a210f41caf53b859e6895e969c4452cef64387ce2d2b5ccb4",
+      "evidence_manifest_sha256": "43e2fff51aef902c1e6ae34f9baee986408cfcc103aef0511195ce9fa066b153",
+      "source_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_gate": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "gate_exit_code": 0
+    },
+    "RUN_20261202_001600_reservation-ablation": {
+      "covered_files": 161,
+      "manifest_sha256": "c2f9e04dc93c406ec808c7890d1979fa8b7e0e65e3966f5d22c73d3be90c83b4",
+      "evidence_manifest_sha256": "312e1ffcaf30935cf2b76a5a8434580bb5a2ddfc8ca714f5b329b054d9fa4766",
+      "source_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_gate": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "gate_exit_code": 0
+    }
+  },
+  "round_documents": {
+    "research/round-05-prospective/Comparison.md": "b590030e35028a57daa6b8838e1c304eef8a8d22a42e6ec78378b792f1786e59",
+    "research/round-05-prospective/Independent_Review.md": "85d0ef5f30fb62d08445c74c2f64d6a5c03d1577dd5678096ea3b7c98e059d47",
+    "research/round-05-prospective/Novelty_and_Claims.md": "086e56146595dbba594ac011eafcf65ec2664480a423fc77053bd00c396d7dc8",
+    "research/round-05-prospective/Policy.md": "4ac6f5a6216143f0f0d6eedbbf0f38d08c4bf10b4b5e90ae664e139a97692cc5",
+    "research/round-06-grounded-qa/Independent_Review.md": "056e550272700f0e12ad292ce8db73b0221b4ad84f4e4d20b64baea8bd235d93",
+    "research/round-06-grounded-qa/Study.md": "6afa209c57bc40d7ce53eb78c594ac1c39c974076300d0971b5fba8eb32e7a98",
+    "research/round-07-hidden-suffix/Comparison.md": "90ad199c695b9be1e726aeeed155ccedb1126eee4d1ecc2fa0e11ed364d94c73",
+    "research/round-07-hidden-suffix/Independent_Review.md": "43cf5cade511c9344ac7b6dfa0a75892a36834bc389af7ebe4d6cda90ccc29ec",
+    "research/round-08-reservation/Comparison.md": "58904fd6fc64d678d57ae32441223acf055be062695d8b05eda95cd982d99419",
+    "research/round-08-reservation/Contract_Evidence.md": "ad99f22b7b62bc961e7f036eb38a12337f1c6ff4ce1005c707974b8102d1863a",
+    "research/round-08-reservation/Decision.md": "72911769d7feba82e05c3b50e08243cd4cc66d5b8c82a63cbc57a1e465bc9897",
+    "research/round-08-reservation/Independent_Review.md": "d26982504e03dd3d6180d5fb45333fa308aed6856f6f945a7bf03c6b4827c0fc"
+  },
+  "files_across_batches": 897,
+  "actual_logistics_worlds": 30,
+  "real_model_turns": 3,
+  "physical_api_request_count": null,
+  "recomputed_r8": {
+    "matrix": {
+      "F0": {
+        "cash_cents": [
+          1042000,
+          1617400
+        ],
+        "deltas_s": {
+          "K1": -390,
+          "K2": 630
+        }
+      },
+      "F1": {
+        "cash_cents": [
+          1042000,
+          1602000
+        ],
+        "deltas_s": {
+          "K1": -5790,
+          "K2": -600,
+          "K3": -5790
+        }
+      },
+      "F2": {
+        "cash_cents": [
+          1837000,
+          1617400
+        ],
+        "deltas_s": {
+          "K1": -390,
+          "K2": 840,
+          "K3": -71190
+        }
+      }
+    },
+    "two_action_regret_cents": [
+      [
+        0,
+        0,
+        219600
+      ],
+      [
+        575400,
+        560000,
+        0
+      ]
+    ],
+    "minimax_cents": 219600
+  },
+  "tests": {
+    "command": "python -B -X utf8 -m unittest discover -s tests -p 'test_serviceability*.py' -v",
+    "exit_code": 0,
+    "output": [
+      "test_bad_measurements_and_failure_statuses (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_fixed_axis_incompatibility_is_a_proof_at_low_aggregate_fill (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_frozen_and_constructed_evidence_statuses (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_insertion_and_unloading_fail_separately (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_missing_extra_and_duplicate_units (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_orientation_boundary_clearance_and_reservation (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_positive_contact_and_ancestor_load (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_supportable_superset_can_restore_a_bad_centre_of_mass (test_serviceability_certificate.GeometryCertificateTests) ... ok",
+      "test_dock_and_crew_use_different_release_boundaries (test_serviceability_certificate.ScheduleCertificateTests) ... ok",
+      "test_frozen_constructed_schedule_outcomes (test_serviceability_certificate.ScheduleCertificateTests) ... ok",
+      "test_ineligible_vehicle_and_wrong_assignment (test_serviceability_certificate.ScheduleCertificateTests) ... ok",
+      "test_same_order_not_assigned_twice (test_serviceability_certificate.ScheduleCertificateTests) ... ok",
+      "test_vehicle_reuse_waits_from_booking_until_return (test_serviceability_certificate.ScheduleCertificateTests) ... ok",
+      "test_adapter_refuses_omitted_commitments (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_complete_at_exact_readiness_and_deadline_in_serialized_manifest (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_layout_container_and_declared_freight_capacity (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_missing_manifest_sources_and_hu_dimensions (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_near_axis_threshold_is_not_infeasibility (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_released_too_early_and_cutoffs (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_rounding_cannot_admit_overlap_or_prove_tiny_boundary_failure (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_source_orders_unmask_smaller_hu_count_staging_and_future (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_two_real_replay_arms_and_reviewer_negatives (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "test_whole_order_scope_and_duplicates (test_serviceability_manifest.DispatchManifestTests) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 23 tests in 0.218s",
+      "",
+      "OK"
+    ],
+    "initial_import_diagnostic": "Using module names tests.test_serviceability_* resolved a different package and failed import before tests. Local discovery found and ran all 23."
+  },
+  "principal_recounts": {
+    "R05": "From trip/costs/orders CSV: 12815000 vs 19665800 vs 12815000 cents, 12/27/12 trips, 101 tickets late and 99 early for cheapest.",
+    "R06": "All raw, independently scored and R06 gate-tested outputs: ten correct answers and six correct abstentions per model output. Parser six correct answers, four missed, six correct abstentions. All four targeted binding traps passed the gate.",
+    "R07": "All 6 raw cost CSVs and order departures recounted: F0 [1042000,1486000], F1 [1042000,1486000], F2 [1837000,2091000] cents; all paired order seconds equal. F0,F1 cheaper-first arms retained obligations.",
+    "R08": "Independently from native costs and per-order departures, two-action regret matrix from cents; separate reviewer semantic adjudication and contract gate."
+  },
+  "unmeasured": [
+    "enterprise event prevalence and savings",
+    "actual contract cancellation and carrier payment",
+    "real delivery signatures in dispatch simulation",
+    "operator time saved",
+    "multi-agent superiority at equal realized compute",
+    "more general online lower bound or a policy over all admissible actions"
+  ],
+  "closure_condition": "Three authorized material roots reviewed for a new reconstructible prefix plus binding vehicle cancellation/deferral rights, carrier response, full settlement and ticket outcomes. 34/127 historical C departures included tickets not yet opened at booking; no complete new alternative-action/settlement chain was identified in the reviewed materials. Frozen scenario family closed.",
+  "document_verification": {
+    "files_with_markdown_links_reviewed": 24,
+    "local_link_targets_checked_before_team_append": 307,
+    "dangling": 0,
+    "round_report_hashes_verified": 12,
+    "business_source_diff": false
+  }
+}

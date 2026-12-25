@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "orders": 40,
+    "lots": 46,
+    "pieces": 369,
+    "events": 270,
+    "ops": 784,
+    "reservations": 1002,
+    "legs": 10574,
+    "movements": 1680,
+    "contacts": {
+      "BOTTOM": 34,
+      "VACUUM": 273,
+      "RECYCLE": 34,
+      "CART": 46,
+      "INBOUND": 46,
+      "OUTBOUND": 46,
+      "LOAD": 46,
+      "EXIT": 46
+    },
+    "stock_records": 39
+  },
+  "checked_stage_durations": 784,
+  "case_count": 9,
+  "usage": {
+    "reserved": 17627,
+    "cut": 28800
+  },
+  "ledger_counts_checked": 360,
+  "normal_mass_g": 5352180,
+  "normal_net_g": 4110180,
+  "volumes_mm3": {
+    "package_mm3": 15643800000,
+    "pallet_body_mm3": 8280000000,
+    "envelope_mm3": 34188000000,
+    "nominal_cube_mm3": 700330000000
+  },
+  "supported_scope": "Frozen event and resource ledgers, not field performance"
+}

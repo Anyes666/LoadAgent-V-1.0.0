@@ -1,0 +1,20 @@
+﻿ID,性质,来源（根目录相对路径或记录名称）,定位,依据,适用边界,SHA256
+D01,历史汇总,docs/LoadAgent_临沂V2_企业数据校准_12条专线25点.md,第 1–3 节,两份车辆配载导出与旧运单的汇总。95 批次、28 条部门或线路标签，支持候选网络命名,无法还原逐站实卸和全年频率,5f3b6e4a0f165ede3d89c3be716b7cf802baa614c693b3409c50ecd5d4560706
+D02,研究设计,docs/research/LoadAgent_临沂V2.1_RSX科研场景基线_20261213.md,第 1–4 节,历史约束、假设场景与压力测试的证据范围,企业原票扩展与本次构造任务分开,c1b694ca6621814f4da848c86c8d7df50e7c6a2c657f73d3ee0d23321fa33272
+D03,研究合同,docs/contracts/LoadAgent_临沂V2_科研场景定版建议_20261213.json,lines,12 条候选专线和 25 个候选交接点,当前车单仅用 L01–L08 各第 1 点,b21a27ce329bcfce3f60f8b543d1763f98838f6c9104690cb67b8a35790c1f3f
+D04,业务访谈转述,用户对负责人说法及 48 小时计时的补充确认,本项目业务规则讨论,3000 元每车、从入库扫描起算、超期会罚款,金额、核算扣项、例外审批未核实。出闸终点为研究定义,
+D05,上游构造规则,experiments/linyi_mech/supply.py,make_unit、synthetic 与固定车单段,到货、箱型与质量抽样，组托标记、叫车、确认和计划装载归属,仅使用构造路径，未在本次复算执行企业路径,4471ddd277940620d423acf8ee4b64919705f010a2cb980f774ee488c0a33551
+D06,上游参数,experiments/linyi_mech/settings.json,seed / trial_counts / unit,种子、分组规模与托盘构造输入,非历史估计分布,4789ef0935f381701175b1af8acfe61861ede1574fe9b37274d484a3a91407c8
+D07,上游构造订单,artifacts/linyi_mech/RUN_20261213_223927_cell/world.json,orders / units / trucks,已生成的构造班次、票托车关系及车内位置的前身,不读取旧出发结果作为当前结果,8da310f52e12edea2e1c7becdbe28f5d4e4ba24c9c4ce2e5c3364b87af18daf9
+D08,车型,artifacts/linyi_mech/RUN_20261213_223927_cell/vehicles.json,车型内尺寸及容量,教学车型,无现场计量依据,17c7db2de2b1dcfd5c46143447f59ca5bbbaaba2fd0dfe0f90d76a177832bbf5
+D09,基础情景,experiments/linyi_foundation/fixture.py,make / validate,网络与车单、运输和预约窗口、门位和名义费用字段,仓库设备节拍以后续自动化版本为准,554dbeaa044a1a53dff817e8f403749464b92c97659945cb64b9be18ec96c515
+D10,当前情景,experiments/linyi_automation/fixture.py,create / validate,保留车单和规则，更新设备与几何,工程假设,c43b11b44ae0d6b210d136ae7c1f256f8a7dcf0c28287213fddb9d112f4237db
+D11,运行参数,experiments/linyi_automation/scene.json,geom / sec / speed / lots / trips / cases,图表与动作的输入。共享参数仅将一处未启用的点名泛化,不同 JSON 排版导致文件哈希可不同,d1e0ed9c0ac97f913b73453c177e6328a71eca8946452dfea90d38429e37e22f
+D12,埋点与时间,experiments/linyi_automation/Facility.java.txt,第 3–56、193–251、254–565、566–729 行,动作、排队、机械接重、预约和票级结果,程序逻辑仅描述模拟现场,d4433199ec4a96910e5d3a4a75f467b04a31892df4cd5aabe12540c69936900e
+D13,事件时钟,experiments/linyi_automation/Experiment.java.txt,setupTrial 和 cellAdvance 驱动,引擎时钟与事件导出,与渲染刷新分离,e4913cfeb429cd1b699dfacb63f51a27cd8e965fde322c7d7388938a3136179a
+D14,原核算程序,experiments/linyi_automation/accounting.py,waits_for_trip / load_features / summarize,等待分解、名义容量、毛利和静态重心假设,本章另用 derive.py 复算并交叉核对,8ddf2e8589eae39c519ce25f218a6372873f5f38061f6849671608153f92ebb7
+D15,机械几何,experiments/linyi_automation/machines.py,_platform,底板、垫块与顶板结构,不代表真实木托强度,a79d26d4e88e895d4e7fc612f47f4036abe2a4d288f8a790b73919a0630a6794
+D16,仓内结构,experiments/linyi_automation/hall.py,固定托架绘制,托架位置与数量,设备布置是研究设计,bb7cae6106bcb8207ed1d8c5c554c592501486726c4c47e61291d473054580f7
+D17,网页事件端,src/linyiAutomation/simulate.ts,事件时序与动作生成,按参数独立计算的第二种实现,两端共享假设,e2af5f9331ab8cb6f6f81b3d95e8cec6c174d5e2298e7c804a60624c8c52cec9
+D18,派生表,derive.py,cases / normal,九份账本复算、历时与容量核对,计算结果仅适于给定任务,01be4430d8a497ff4eb2fa0393bb3e382d1617b7716c250bd3680415fa141689
+D19,图表,figures.py,8 幅图及原始帧索引,按坐标、动作和事件生成,实录为模型画面，非企业拍摄,6ef218e601c723eb1a8ec724efc1f15338be0d594922265e5fdafcbbcbac75d6

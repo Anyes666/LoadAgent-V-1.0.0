@@ -1,0 +1,265 @@
+{
+  "archive": "finite-fleet-v1.zip",
+  "archive_bytes": 100493,
+  "archive_sha256": "f5fabe03deb57655083bb1091c6b162b97a71bf1ee85750fb220f32f1c42222d",
+  "clean_directory": true,
+  "cold_commands": [
+    "python -I -S -B recount.py",
+    "python -I -S -B probes.py"
+  ],
+  "cold_outputs": {
+    "probes": {
+      "integrity": {
+        "exit_code": 1,
+        "stderr": "REJECTED: payload SHA-256 mismatch: ledger.json"
+      },
+      "semantic": {
+        "agreed_but_wrong_cash_event_and_csv": "cash events, tariff/wait recomputation and CSV differ",
+        "first_action_vehicle_forged": "chosen option outside first menu",
+        "future_visible_too_soon": "unknown order appeared in visible quote",
+        "lost_return_then_rebook": "call before return or cycle mismatch",
+        "placed_weight_forged": "HU physical figures differ",
+        "readiness_amount_forged": "duplicate or mistimed READY",
+        "terminal_cycle_forged": "terminal market roster disagrees"
+      },
+      "status": "PROBES_PASS"
+    },
+    "recount": {
+      "availability_24h": {
+        "branches": {
+          "L2": {
+            "alternate": {
+              "first_vehicle": "V4-02",
+              "suffix_late_lower": 0,
+              "suffix_neighbours": {
+                "B1": [
+                  "V1-02",
+                  "V2-02"
+                ],
+                "B2": [
+                  "V1-02",
+                  "V2-02"
+                ]
+              }
+            },
+            "normal": {
+              "first_vehicle": "V1-02",
+              "suffix_late_lower": 1,
+              "suffix_neighbours": {
+                "B1": [
+                  "V2-02"
+                ],
+                "B2": [
+                  "V2-02"
+                ]
+              }
+            }
+          },
+          "L4": {
+            "alternate": {
+              "first_vehicle": "V4-02",
+              "suffix_late_lower": 1,
+              "suffix_neighbours": {
+                "B1": [
+                  "V3-02"
+                ],
+                "B2": [
+                  "V3-02"
+                ]
+              }
+            },
+            "normal": {
+              "first_vehicle": "V1-02",
+              "suffix_late_lower": 0,
+              "suffix_neighbours": {
+                "B1": [
+                  "V3-02",
+                  "V4-02"
+                ],
+                "B2": [
+                  "V3-02",
+                  "V4-02"
+                ]
+              }
+            }
+          }
+        },
+        "earliest_first_vehicle_next_depart_s": 179220,
+        "earliest_initial_depart_s": 3210,
+        "eligible_without_prior_use": {
+          "L1": [
+            "V1-02",
+            "V4-02"
+          ],
+          "L2": [
+            "V1-02",
+            "V2-02"
+          ],
+          "L3": [
+            "V2-02",
+            "V3-02"
+          ],
+          "L4": [
+            "V3-02",
+            "V4-02"
+          ]
+        },
+        "if_initial_missed_min_late_tickets": 1,
+        "initial_due_s": 86400,
+        "reused_vehicle_min_lateness_s": 5820,
+        "reveal_s": 87000,
+        "suffix_due_s": 173400
+      },
+      "cells": {
+        "L2": {
+          "alternate": {
+            "cash_cents": 3394000,
+            "departures_s": {
+              "A": 44610,
+              "B1": 131610,
+              "B2": 133410
+            },
+            "first_vehicle": "V4-02",
+            "late_24": 0,
+            "late_48": 0,
+            "max_overdue_24_s": 0,
+            "max_wait_s": 46410,
+            "ready_to_departure_s": {
+              "A": 44610,
+              "B1": 44610,
+              "B2": 46410
+            },
+            "terminal_market_vehicles": 8,
+            "transport_cents": 3250000,
+            "trips": 3,
+            "wait_cents": 144000
+          },
+          "normal": {
+            "cash_cents": 3394000,
+            "departures_s": {
+              "A": 44610,
+              "B1": 131610,
+              "B2": 220620
+            },
+            "first_vehicle": "V1-02",
+            "late_24": 1,
+            "late_48": 0,
+            "max_overdue_24_s": 47220,
+            "max_wait_s": 133620,
+            "ready_to_departure_s": {
+              "A": 44610,
+              "B1": 44610,
+              "B2": 133620
+            },
+            "terminal_market_vehicles": 8,
+            "transport_cents": 3250000,
+            "trips": 3,
+            "wait_cents": 144000
+          }
+        },
+        "L4": {
+          "alternate": {
+            "cash_cents": 3014000,
+            "departures_s": {
+              "A": 44610,
+              "B1": 131610,
+              "B2": 220620
+            },
+            "first_vehicle": "V4-02",
+            "late_24": 1,
+            "late_48": 0,
+            "max_overdue_24_s": 47220,
+            "max_wait_s": 133620,
+            "ready_to_departure_s": {
+              "A": 44610,
+              "B1": 44610,
+              "B2": 133620
+            },
+            "terminal_market_vehicles": 8,
+            "transport_cents": 2870000,
+            "trips": 3,
+            "wait_cents": 144000
+          },
+          "normal": {
+            "cash_cents": 3014000,
+            "departures_s": {
+              "A": 44610,
+              "B1": 131610,
+              "B2": 133410
+            },
+            "first_vehicle": "V1-02",
+            "late_24": 0,
+            "late_48": 0,
+            "max_overdue_24_s": 0,
+            "max_wait_s": 46410,
+            "ready_to_departure_s": {
+              "A": 44610,
+              "B1": 44610,
+              "B2": 46410
+            },
+            "terminal_market_vehicles": 8,
+            "transport_cents": 2870000,
+            "trips": 3,
+            "wait_cents": 144000
+          }
+        }
+      },
+      "information": {
+        "first_offer_vehicles": [
+          "V1-02",
+          "V4-02"
+        ],
+        "first_public_rows": 244,
+        "same_action_pre_reveal_rows": {
+          "alternate": {
+            "events": 52,
+            "quotes": 308
+          },
+          "normal": {
+            "events": 52,
+            "quotes": 308
+          }
+        }
+      },
+      "late_24_minimax": {
+        "adaptive_after_observing_first_action": 1,
+        "deterministic_minimax": 1,
+        "oblivious_randomized_minimax_expected": "1/2",
+        "weight_normal": "1/2"
+      },
+      "late_48_minimax": {
+        "adaptive_after_observing_first_action": 0,
+        "deterministic_minimax": 0,
+        "oblivious_randomized_minimax_expected": "0",
+        "weight_normal": "0"
+      },
+      "paired_alt_minus_normal_cents": {
+        "L2": 0,
+        "L4": 0
+      },
+      "scope": "archived traces; no geometry or engine execution",
+      "status": "TRACE_RECOUNT_PASS",
+      "worst_absolute_paired_cash_difference_cents": 0,
+      "worst_same_future_cash_regret_cents": {
+        "alternate": 0,
+        "normal": 0
+      }
+    }
+  },
+  "duration_s": 0.782,
+  "extracted_file_hashes": {
+    "PAYLOAD.sha256": "589a325ca7158d97778457c5288c8d586823a59e2e959d5f243f2afe1f99ff49",
+    "README.md": "4bf05dd04cf035a600eab2042ce83f217ffffb637d12338085c466dc4e72fab7",
+    "extract.py": "8399bdbb56e829f479cb36fd973f7413d63f37cbafcc5667fa1eff8162875e22",
+    "ledger.json": "3cc45e166b5f6ff965336b8b88f6e6aed1070b8060cc90f7024a5f95c71284bd",
+    "probes.py": "46ff2c8d2747eb3999dbc051712e03b43faf0416a191c0a6e449e27f1b5bef3b",
+    "provenance.json": "5c20710e01ee5b868e3ced3b47536f83ff12c0e85f2ae6d7536f4691993f07cf",
+    "recount.py": "422df3f84581e65ecf869e043e8cb558337df4349730d3a2522cb7b030f5dc04"
+  },
+  "extraction_reproduced": true,
+  "files": 7,
+  "matches_archived_independent_recount_and_bound": true,
+  "original_source_hashes_checked": 58,
+  "python": "3.10.11",
+  "verified_at_utc": "2026-12-01T16:59:27.047185+00:00"
+}

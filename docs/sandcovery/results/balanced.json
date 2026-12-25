@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-26T00:55:34+08:00",
+  "source_sha256": "4f74300a77639b98aad969567620e1f6588b7e29799f2b8f88002b2266bbf7d0",
+  "main": 30372,
+  "entered": 567,
+  "blocks": 555,
+  "excluded_incomplete": 402,
+  "early": 17,
+  "later": 538
+}

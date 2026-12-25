@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="319pt" viewBox="0 0 518.740157 319" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>S1-loading</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>S1-loading</dc:title>
+    <dc:date>2026-12-14</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 319 
+L 518.740157 319 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.251969 35.2 
+L 104.251969 35.2 
+L 104.251969 124 
+L 30.251969 124 
+z
+" clip-path="url(#p44ce634529)" style="fill: #f3f6f8; stroke: #425768; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 30.251969 111.42 
+L 104.251969 111.42 
+L 104.251969 121.78 
+L 30.251969 121.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 32.027969 111.42 
+L 40.907969 111.42 
+L 40.907969 121.78 
+L 32.027969 121.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 62.811969 111.42 
+L 71.691969 111.42 
+L 71.691969 121.78 
+L 62.811969 121.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 93.595969 111.42 
+L 102.475969 111.42 
+L 102.475969 121.78 
+L 93.595969 121.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 30.251969 74.42 
+L 104.251969 74.42 
+L 104.251969 84.78 
+L 30.251969 84.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 32.027969 74.42 
+L 40.907969 74.42 
+L 40.907969 84.78 
+L 32.027969 84.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 62.811969 74.42 
+L 71.691969 74.42 
+L 71.691969 84.78 
+L 62.811969 84.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 93.595969 74.42 
+L 102.475969 74.42 
+L 102.475969 84.78 
+L 93.595969 84.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 30.251969 37.42 
+L 104.251969 37.42 
+L 104.251969 47.78 
+L 30.251969 47.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 32.027969 37.42 
+L 40.907969 37.42 
+L 40.907969 47.78 
+L 32.027969 47.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 62.811969 37.42 
+L 71.691969 37.42 
+L 71.691969 47.78 
+L 62.811969 47.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 93.595969 37.42 
+L 102.475969 37.42 
+L 102.475969 47.78 
+L 93.595969 47.78 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 154.251969 35.2 
+L 228.251969 35.2 
+L 228.251969 124 
+L 154.251969 124 
+z
+" clip-path="url(#p44ce634529)" style="fill: #f3f6f8; stroke: #425768; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 161.651969 42.6 
+L 191.251969 42.6 
+L 191.251969 79.6 
+L 161.651969 79.6 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 191.251969 42.6 
+L 220.851969 42.6 
+L 220.851969 79.6 
+L 191.251969 79.6 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 161.651969 79.6 
+L 191.251969 79.6 
+L 191.251969 116.6 
+L 161.651969 116.6 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 191.251969 79.6 
+L 220.851969 79.6 
+L 220.851969 116.6 
+L 191.251969 116.6 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 278.251969 35.2 
+L 352.251969 35.2 
+L 352.251969 124 
+L 278.251969 124 
+z
+" clip-path="url(#p44ce634529)" style="fill: #f3f6f8; stroke: #425768; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 285.651969 42.6 
+L 315.251969 42.6 
+L 315.251969 79.6 
+L 285.651969 79.6 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 402.251969 112.9 
+L 476.251969 112.9 
+L 476.251969 115.49 
+L 402.251969 115.49 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 402.251969 122.52 
+L 476.251969 122.52 
+L 476.251969 124 
+L 402.251969 124 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 404.027969 115.49 
+L 412.907969 115.49 
+L 412.907969 122.52 
+L 404.027969 122.52 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 434.811969 115.49 
+L 443.691969 115.49 
+L 443.691969 122.52 
+L 434.811969 122.52 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 465.595969 115.49 
+L 474.475969 115.49 
+L 474.475969 122.52 
+L 465.595969 122.52 
+z
+" clip-path="url(#p44ce634529)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 409.651969 92.18 
+L 439.251969 92.18 
+L 439.251969 112.9 
+L 409.651969 112.9 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 439.251969 92.18 
+L 468.851969 92.18 
+L 468.851969 112.9 
+L 439.251969 112.9 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 409.651969 71.46 
+L 439.251969 71.46 
+L 439.251969 92.18 
+L 409.651969 92.18 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 439.251969 71.46 
+L 468.851969 71.46 
+L 468.851969 92.18 
+L 439.251969 92.18 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 409.651969 50.74 
+L 439.251969 50.74 
+L 439.251969 71.46 
+L 409.651969 71.46 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 34.251969 194 
+L 326.651969 194 
+L 326.651969 299.35 
+L 34.251969 299.35 
+z
+" clip-path="url(#p44ce634529)" style="fill: #f3f6f8; stroke: #142f44; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 38.551969 201.525 
+L 90.151969 201.525 
+L 90.151969 244.525 
+L 38.551969 244.525 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 38.551969 248.825 
+L 90.151969 248.825 
+L 90.151969 291.825 
+L 38.551969 291.825 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 92.301969 201.525 
+L 143.901969 201.525 
+L 143.901969 244.525 
+L 92.301969 244.525 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 92.301969 248.825 
+L 143.901969 248.825 
+L 143.901969 291.825 
+L 92.301969 291.825 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 146.051969 201.525 
+L 197.651969 201.525 
+L 197.651969 244.525 
+L 146.051969 244.525 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 146.051969 248.825 
+L 197.651969 248.825 
+L 197.651969 291.825 
+L 146.051969 291.825 
+z
+" clip-path="url(#p44ce634529)" style="fill: #e5f3ef; stroke: #006b63; stroke-width: 0.68; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 482.251969 50.74 
+L 482.251969 124 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 479.251969 50.74 
+L 485.251969 50.74 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 479.251969 124 
+L 485.251969 124 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 10.251969 149 
+L 508.251969 149 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #dae2e8; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 34.251969 186 
+L 326.651969 186 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 34.251969 183 
+L 34.251969 189 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 326.651969 183 
+L 326.651969 189 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #425768; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 347.251969 268 
+L 501.251969 268 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #dae2e8; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 313.651969 246.675 
+L 227.681969 246.675 
+" clip-path="url(#p44ce634529)" style="fill: none; stroke: #a64613; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 223.881969 246.675 
+L 228.081969 244.701 
+L 228.081969 248.649 
+z
+" clip-path="url(#p44ce634529)" style="fill: #a64613"/>
+   </g>
+   <g id="text_1">
+    <text font-size="9.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="10.251969" y="11.681656" transform="rotate(-0 10.251969 11.681656)">a</text>
+   </g>
+   <g id="text_2">
+    <text font-size="8.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="24.251969" y="11.477617" transform="rotate(-0 24.251969 11.477617)">S001.1 的分层方式与托盘结构</text>
+   </g>
+   <g id="text_3">
+    <text font-size="7.45" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="67.251969" y="28.171559" transform="rotate(-0 67.251969 28.171559)">底面与垫块</text>
+   </g>
+   <g id="text_4">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="67.251969" y="137.04075" transform="rotate(-0 67.251969 137.04075)">1,000 × 1,200</text>
+   </g>
+   <g id="text_5">
+    <text font-size="7.45" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="191.251969" y="28.171559" transform="rotate(-0 191.251969 28.171559)">第 1、2 层各 4 箱</text>
+   </g>
+   <g id="text_6">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="176.451969" y="63.286133" transform="rotate(-0 176.451969 63.286133)">1 / 5</text>
+   </g>
+   <g id="text_7">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="206.051969" y="63.286133" transform="rotate(-0 206.051969 63.286133)">2 / 6</text>
+   </g>
+   <g id="text_8">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="176.451969" y="100.286133" transform="rotate(-0 176.451969 100.286133)">3 / 7</text>
+   </g>
+   <g id="text_9">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="206.051969" y="100.286133" transform="rotate(-0 206.051969 100.286133)">4 / 8</text>
+   </g>
+   <g id="text_10">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="191.251969" y="137.04075" transform="rotate(-0 191.251969 137.04075)">单箱占地 400 × 500</text>
+   </g>
+   <g id="text_11">
+    <text font-size="7.45" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="315.251969" y="28.171559" transform="rotate(-0 315.251969 28.171559)">第 3 层 1 箱</text>
+   </g>
+   <g id="text_12">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="300.451969" y="63.286133" transform="rotate(-0 300.451969 63.286133)">9</text>
+   </g>
+   <g id="text_13">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="315.251969" y="137.04075" transform="rotate(-0 315.251969 137.04075)">按固定网格顺序摆放</text>
+   </g>
+   <g id="text_14">
+    <text font-size="7.45" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="439.251969" y="28.171559" transform="rotate(-0 439.251969 28.171559)">沿托盘长轴看</text>
+   </g>
+   <g id="text_15">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="439.251969" y="45.78075" transform="rotate(-0 439.251969 45.78075)">总高 990</text>
+   </g>
+   <g id="text_16">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="439.251969" y="137.04075" transform="rotate(-0 439.251969 137.04075)">托高 150，箱高 280</text>
+   </g>
+   <g id="text_17">
+    <text font-size="9.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="10.251969" y="164.681656" transform="rotate(-0 10.251969 164.681656)">b</text>
+   </g>
+   <g id="text_18">
+    <text font-size="8.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="24.251969" y="164.477617" transform="rotate(-0 24.251969 164.477617)">T01 厢底俯视与进厢顺序</text>
+   </g>
+   <g id="text_19">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="64.351969" y="219.063578" transform="rotate(-0 64.351969 219.063578)">#1</text>
+   </g>
+   <g id="text_20">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="64.351969" y="232.132406" transform="rotate(-0 64.351969 232.132406)">S001.1</text>
+   </g>
+   <g id="text_21">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="64.351969" y="266.363578" transform="rotate(-0 64.351969 266.363578)">#2</text>
+   </g>
+   <g id="text_22">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="64.351969" y="279.432406" transform="rotate(-0 64.351969 279.432406)">S002.1</text>
+   </g>
+   <g id="text_23">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="118.101969" y="219.063578" transform="rotate(-0 118.101969 219.063578)">#3</text>
+   </g>
+   <g id="text_24">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="118.101969" y="232.132406" transform="rotate(-0 118.101969 232.132406)">S003.1</text>
+   </g>
+   <g id="text_25">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="118.101969" y="266.363578" transform="rotate(-0 118.101969 266.363578)">#4</text>
+   </g>
+   <g id="text_26">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="118.101969" y="279.432406" transform="rotate(-0 118.101969 279.432406)">S003.2</text>
+   </g>
+   <g id="text_27">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="171.851969" y="219.063578" transform="rotate(-0 171.851969 219.063578)">#5</text>
+   </g>
+   <g id="text_28">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="171.851969" y="232.132406" transform="rotate(-0 171.851969 232.132406)">S004.1</text>
+   </g>
+   <g id="text_29">
+    <text font-size="7.8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="171.851969" y="266.363578" transform="rotate(-0 171.851969 266.363578)">#6</text>
+   </g>
+   <g id="text_30">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="171.851969" y="279.432406" transform="rotate(-0 171.851969 279.432406)">S005.1</text>
+   </g>
+   <g id="text_31">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="180.451969" y="180.012406" transform="rotate(-0 180.451969 180.012406)">6,800</text>
+   </g>
+   <g id="text_32">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="19.606219" y="246.675" transform="rotate(-90 19.606219 246.675)">厢宽 2,450</text>
+   </g>
+   <g id="text_33">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="38.251969" y="311.04075" transform="rotate(-0 38.251969 311.04075)">前壁</text>
+   </g>
+   <g id="text_34">
+    <text font-size="7.2" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: end" x="326.651969" y="311.04075" transform="rotate(-0 326.651969 311.04075)">尾门</text>
+   </g>
+   <g id="text_35">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: middle" x="268.171969" y="239.773687" transform="rotate(-0 268.171969 239.773687)">进厢方向</text>
+   </g>
+   <g id="text_36">
+    <text font-size="8" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="347.251969" y="191.508125" transform="rotate(-0 347.251969 191.508125)">名义间距 (mm)</text>
+   </g>
+   <g id="text_37">
+    <text font-size="7.5" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="207.125781" transform="rotate(-0 347.251969 207.125781)">前壁至首排 100</text>
+   </g>
+   <g id="text_38">
+    <text font-size="7.5" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="220.125781" transform="rotate(-0 347.251969 220.125781)">相邻排净距 50</text>
+   </g>
+   <g id="text_39">
+    <text font-size="7.5" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="233.125781" transform="rotate(-0 347.251969 233.125781)">两列之间 100</text>
+   </g>
+   <g id="text_40">
+    <text font-size="7.5" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="246.125781" transform="rotate(-0 347.251969 246.125781)">每侧距厢壁 175</text>
+   </g>
+   <g id="text_41">
+    <text font-size="7.5" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="259.148047" transform="rotate(-0 347.251969 259.148047)">最末排至尾门 3,000</text>
+   </g>
+   <g id="text_42">
+    <text font-size="7.4" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: start" x="347.251969" y="281.156984" transform="rotate(-0 347.251969 281.156984)">同票两托 S003.1 和 S003.2</text>
+   </g>
+   <g id="text_43">
+    <text font-size="7.25" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="347.251969" y="294.054922" transform="rotate(-0 347.251969 294.054922)">按第 3、4 位装入同一辆车。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p44ce634529">
+   <rect x="4.251969" y="0" width="510.23622" height="319"/>
+  </clipPath>
+ </defs>
+</svg>

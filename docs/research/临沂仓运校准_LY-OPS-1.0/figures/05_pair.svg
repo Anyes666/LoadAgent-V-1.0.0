@@ -1,0 +1,77 @@
+<svg viewBox="0 0 1120 560" width="1120" height="560" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>同一批货的车辆与时效变化</title><desc>248 票   /   501 个搬运单元   /   完整作业窗</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="560" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">05</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">同一批货的车辆与时效变化</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">248 票   /   501 个搬运单元   /   完整作业窗</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="128" font-size="18" fill="#425D6E" font-weight="600" text-anchor="start">运输情景</text>
+<text x="258" y="128" font-size="18" fill="#425D6E" font-weight="600" text-anchor="middle">车次</text>
+<text x="395" y="128" font-size="18" fill="#425D6E" font-weight="600" text-anchor="start">48 小时内离场票数</text>
+<rect x="668" y="114" width="15" height="15" rx="2" fill="#345E94"/>
+<text x="694" y="128" font-size="17" fill="#345E94" font-weight="600" text-anchor="start">估计到场起算</text>
+<rect x="871" y="114" width="15" height="15" rx="2" fill="#006D64"/>
+<text x="897" y="128" font-size="17" fill="#006D64" font-weight="600" text-anchor="start">模拟扫描起算</text>
+<rect x="28" y="156" width="1064" height="46" rx="3" fill="#E8F5F2"/>
+<text x="36" y="185" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">条件回线</text>
+<text x="258" y="185" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">234</text>
+<text x="36" y="237" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">混合车型</text>
+<text x="258" y="237" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">236</text>
+<text x="36" y="289" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">同点混装</text>
+<text x="258" y="289" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">233</text>
+<text x="36" y="341" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">独立层架</text>
+<text x="258" y="341" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">234</text>
+<rect x="28" y="364" width="1064" height="46" rx="3" fill="#FFF2E6"/>
+<text x="36" y="393" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">四小时集货</text>
+<text x="258" y="393" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">227</text>
+<text x="36" y="445" font-size="19" fill="#142F43" font-weight="650" text-anchor="start">运输组合</text>
+<text x="258" y="445" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">222</text>
+<line x1="394.0" y1="153" x2="394.0" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="394.0" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">0</text>
+<line x1="528.0" y1="153" x2="528.0" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="528.0" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">50</text>
+<line x1="662.0" y1="153" x2="662.0" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="662.0" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">100</text>
+<line x1="796.0" y1="153" x2="796.0" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="796.0" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">150</text>
+<line x1="930.0" y1="153" x2="930.0" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="930.0" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">200</text>
+<line x1="1058.6399999999999" y1="153" x2="1058.6399999999999" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="1058.6399999999999" y="489" font-size="15" fill="#425D6E" font-weight="400" text-anchor="middle">248</text>
+<line x1="857.6400000000001" y1="179" x2="954.12" y2="179" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="851.6400000000001" y="173" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="947.12" y="172" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="842.6400000000001" y="185" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">173</text>
+<text x="969.12" y="185" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">209</text>
+<line x1="814.76" y1="231" x2="940.72" y2="231" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="808.76" y="225" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="933.72" y="224" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="799.76" y="237" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">157</text>
+<text x="955.72" y="237" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">204</text>
+<line x1="868.36" y1="283" x2="951.44" y2="283" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="862.36" y="277" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="944.44" y="276" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="853.36" y="289" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">177</text>
+<text x="966.44" y="289" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">208</text>
+<line x1="852.28" y1="335" x2="954.12" y2="335" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="846.28" y="329" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="947.12" y="328" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="837.28" y="341" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">171</text>
+<text x="969.12" y="341" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">209</text>
+<line x1="785.28" y1="387" x2="887.12" y2="387" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="779.28" y="381" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="880.12" y="380" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="770.28" y="393" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">146</text>
+<text x="902.12" y="393" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">184</text>
+<line x1="790.6400000000001" y1="439" x2="895.1600000000001" y2="439" stroke="#7797A1" stroke-width="3" stroke-dasharray="none"/>
+<rect x="784.6400000000001" y="433" width="12" height="12" rx="2" fill="#345E94"/>
+<rect x="888.1600000000001" y="432" width="14" height="14" rx="7" fill="#006D64"/>
+<text x="775.6400000000001" y="445" font-size="18" fill="#345E94" font-weight="650" text-anchor="end">148</text>
+<text x="910.1600000000001" y="445" font-size="18" fill="#006D64" font-weight="650" text-anchor="start">187</text>
+<line x1="30" y1="504" x2="1090" y2="504" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="537" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">两种起点共用同一仓门离场时刻。运输组合同时改变四项规则，不能把组合结果归因于单项改变。</text>
+<text x="1085" y="537" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-OPS-1.0</text>
+</svg>

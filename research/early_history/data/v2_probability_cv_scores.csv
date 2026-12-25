@@ -1,0 +1,13 @@
+fold,target,method,n,Brier,log_loss,observed_positive_rate,mean_probability
+f1,y_30m_outer_volume_m3,hurdle,3743,0.052460,0.181285,0.265295,0.285767
+f1,y_30m_outer_volume_m3,frequency_baseline,3743,0.054365,0.198298,0.265295,0.278797
+f1,y_30m_weight_kg,hurdle,3751,0.052477,0.181145,0.266862,0.287424
+f1,y_30m_weight_kg,frequency_baseline,3751,0.054247,0.197868,0.266862,0.280347
+f2,y_30m_outer_volume_m3,hurdle,4863,0.063900,0.210094,0.232984,0.256799
+f2,y_30m_outer_volume_m3,frequency_baseline,4863,0.069237,0.235115,0.232984,0.271623
+f2,y_30m_weight_kg,hurdle,4865,0.064275,0.211904,0.233299,0.256709
+f2,y_30m_weight_kg,frequency_baseline,4865,0.069215,0.235083,0.233299,0.271943
+f3,y_30m_outer_volume_m3,hurdle,4735,0.052606,0.186518,0.251109,0.249426
+f3,y_30m_outer_volume_m3,frequency_baseline,4735,0.060798,0.221826,0.251109,0.259948
+f3,y_30m_weight_kg,hurdle,4743,0.052471,0.185775,0.252372,0.251360
+f3,y_30m_weight_kg,frequency_baseline,4743,0.060701,0.221486,0.252372,0.261190

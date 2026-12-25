@@ -1,0 +1,68 @@
+{
+  "pilot": {
+    "batch": "RUN_20261225_023630_pilot",
+    "valid": 4,
+    "tickets": 334,
+    "arms": [
+      "batch",
+      "density",
+      "immediate",
+      "near_start"
+    ],
+    "jobs": 16,
+    "excluded": 0,
+    "csv_sha256": "062ec4a678115015089c3d2909faf021cd3b4f08c1955daf6a07eef00ac7e3f9",
+    "gzip_sha256": "0debc936fa407e38dc225c6af43bdf05a913fbeb7c6da1fc23006e29f1e25469",
+    "bundle_sha256": "7baa94bc1f2b561b1e7a04c288b0aa10b9cafd433bf0ffc016f4a8c5915354be"
+  },
+  "sweep": {
+    "batch": "RUN_20261225_023742_sweep",
+    "valid": 6172,
+    "tickets": 2467560,
+    "arms": [
+      "batch",
+      "density",
+      "immediate",
+      "near_start"
+    ],
+    "jobs": 24688,
+    "excluded": 4,
+    "csv_sha256": "bbd5aa32bcb343fadcaa80a4c6b18abccdb73386ac949f27f76e1b7cb0ffa914",
+    "gzip_sha256": "7f81564dffc3b8122644ddc20330f1a042631852cf2e27befb7fe4e5eac78554",
+    "bundle_sha256": "ac7fb0c730b948c19612ef5eeaf7360006e0c6a0c88488623781ab36882145dc"
+  },
+  "guard": {
+    "batch": "RUN_20261225_024110_guard",
+    "valid": 12357,
+    "tickets": 4936894,
+    "arms": [
+      "batch",
+      "density",
+      "guard",
+      "immediate",
+      "near_start"
+    ],
+    "jobs": 61785,
+    "excluded": 10,
+    "csv_sha256": "106ab64b2336d71a91d2cb9553d7c90db8b995c0193feca88449857f0d54870f",
+    "gzip_sha256": "4575423f0d258ad4bdee399a3b1acd42fae112de3c9766736129f41cbcc1ea09",
+    "bundle_sha256": "e5c1b5488f0d378e100931d0bcdba991b3ccbd372d9f102969fb88243a530604"
+  },
+  "service": {
+    "batch": "RUN_20261225_030048_service",
+    "valid": 30372,
+    "tickets": 26463789,
+    "arms": [
+      "cover80",
+      "guard",
+      "limit30",
+      "near_start",
+      "residual"
+    ],
+    "jobs": 151860,
+    "excluded": 32,
+    "csv_sha256": "4f74300a77639b98aad969567620e1f6588b7e29799f2b8f88002b2266bbf7d0",
+    "gzip_sha256": "8ccb496daf83ca5d75b57b3ab9164d70f61a2f231089b5aa701f8eff63647580",
+    "bundle_sha256": "6f55bdd1ba08753e8f5011a324300f4a12052bc4a7c1f8cb6c2d2a1626c3ee06"
+  }
+}

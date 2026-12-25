@@ -1,0 +1,14 @@
+# Team verification environment, tested on CPython 3.10 x64
+-r requirements.txt
+-r warehouse_execution/requirements.txt
+pytest==9.1.1
+protobuf==6.33.6
+lxml==6.1.0
+beautifulsoup4==4.14.3
+markdown2==2.5.5
+psutil==7.2.2
+scipy==1.13.1
+matplotlib==3.9.4
+fonttools==4.62.1
+pillow==11.3.0
+pyarrow==24.0.0

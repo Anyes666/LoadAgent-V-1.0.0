@@ -1,0 +1,48 @@
+<svg viewBox="0 0 1120 477" width="1120" height="477" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>车次需求与单车目标之间的缺口</title><desc>RETURN   /   同一组 248 票   /   车次</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="477" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">06</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">车次需求与单车目标之间的缺口</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">RETURN   /   同一组 248 票   /   车次</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="120" font-size="18" fill="#425D6E" font-weight="600" text-anchor="start">允许归组的范围</text>
+<text x="236" y="120" font-size="18" fill="#425D6E" font-weight="600" text-anchor="start">每车至多 7 个搬运单元</text>
+<text x="731" y="120" font-size="17" fill="#425D6E" font-weight="600" text-anchor="middle">车次下界</text>
+<text x="872" y="120" font-size="17" fill="#425D6E" font-weight="600" text-anchor="middle">仅按总额</text>
+<text x="1020" y="120" font-size="17" fill="#425D6E" font-weight="600" text-anchor="middle">再限票数</text>
+<line x1="32" y1="199" x2="1084" y2="199" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="177" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">放宽到全网</text>
+<rect x="236" y="158" width="216" height="13" rx="2" fill="#345E94"/>
+<rect x="236" y="175" width="27" height="10" rx="2" fill="#006D64"/>
+<text x="731" y="177" font-size="21" fill="#345E94" font-weight="700" text-anchor="middle">72</text>
+<text x="872" y="177" font-size="21" fill="#006D64" font-weight="700" text-anchor="middle">9</text>
+<text x="1020" y="177" font-size="21" fill="#AA4F14" font-weight="700" text-anchor="middle">5</text>
+<line x1="32" y1="255" x2="1084" y2="255" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="233" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">同交接点</text>
+<rect x="236" y="214" width="237" height="13" rx="2" fill="#345E94"/>
+<rect x="236" y="231" width="6" height="10" rx="2" fill="#006D64"/>
+<text x="731" y="233" font-size="21" fill="#345E94" font-weight="700" text-anchor="middle">79</text>
+<text x="872" y="233" font-size="21" fill="#006D64" font-weight="700" text-anchor="middle">2</text>
+<text x="1020" y="233" font-size="21" fill="#AA4F14" font-weight="700" text-anchor="middle">1</text>
+<line x1="32" y1="311" x2="1084" y2="311" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="289" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">同点同族</text>
+<rect x="236" y="270" width="390" height="13" rx="2" fill="#345E94"/>
+<rect x="236" y="287" width="0" height="10" rx="2" fill="#006D64"/>
+<text x="731" y="289" font-size="21" fill="#345E94" font-weight="700" text-anchor="middle">130</text>
+<text x="872" y="289" font-size="21" fill="#006D64" font-weight="700" text-anchor="middle">0</text>
+<text x="1020" y="289" font-size="21" fill="#AA4F14" font-weight="700" text-anchor="middle">0</text>
+<line x1="32" y1="367" x2="1084" y2="367" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="36" y="345" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">同点有限混装</text>
+<rect x="236" y="326" width="363" height="13" rx="2" fill="#345E94"/>
+<rect x="236" y="343" width="0" height="10" rx="2" fill="#006D64"/>
+<text x="731" y="345" font-size="21" fill="#345E94" font-weight="700" text-anchor="middle">121</text>
+<text x="872" y="345" font-size="21" fill="#006D64" font-weight="700" text-anchor="middle">0</text>
+<text x="1020" y="345" font-size="21" fill="#AA4F14" font-weight="700" text-anchor="middle">0</text>
+<text x="35" y="405" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">蓝色为运完所需车次下界，绿色为按登记合计运费计算的达标车次上界。橙色再限制每车至多 7 票。</text>
+<line x1="30" y1="421" x2="1090" y2="421" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="454" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">车费为零，每车目标 3,000 元。忽略时窗、其他费用和几何冲突，仅用于必要条件检验。</text>
+<text x="1085" y="454" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-OPS-1.0</text>
+</svg>

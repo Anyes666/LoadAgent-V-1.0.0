@@ -1,0 +1,181 @@
+{
+  "checked_local": "2026-12-02T02:18:15.233022+08:00",
+  "git_head": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+  "business_working_tree_changes": [],
+  "preexisting_tracked_modifications": [
+    " M AGENTS.md",
+    " M CONTRIBUTING.md",
+    " M README.md",
+    " M artifacts/README.md"
+  ],
+  "prior": {
+    "verification_sha256": "179a16afd6b4261d5e659d046f357f8c32080be4fafa3bfa8a918febe378d598",
+    "checksummed_prior_batches": 5,
+    "prior_documents_and_supplements": 17
+  },
+  "batches": {
+    "RUN_20261202_013200_mixed-reassignment": {
+      "files": 32,
+      "evidence_manifest_sha256": "f7dccb6eb865a76e92262e56244a356b5d8d05debfc79883ac3a670453dd8bbe",
+      "manifest_sha256": "d6452ebcb2e5c4edb1df2d546d302f9c38c8ad8080e473516e44e239d55d94d7",
+      "source_snapshots": 19,
+      "all_data_and_configs_match": true,
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "primary_exit": 0,
+      "recovery_exit": null
+    },
+    "RUN_20261202_014000_return-clock": {
+      "files": 31,
+      "evidence_manifest_sha256": "c510ef233e80f7e352266a87fcb86374a7dbb7eac579576f8c8ea1ba63b1d65c",
+      "manifest_sha256": "6986429270ce1c0dc5b243de1f5875c30d8d140f26626aa808356391fb31dd55",
+      "source_snapshots": 5,
+      "all_data_and_configs_match": true,
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "primary_exit": 0,
+      "recovery_exit": null
+    },
+    "RUN_20261202_015000_support-competition": {
+      "files": 28,
+      "evidence_manifest_sha256": "920b13e3f7334d568de3e8ea12493140dea1ca9126bb6a86551806ab378acf21",
+      "manifest_sha256": "759cadac4e55bf9eac4134ce152c6a6a76ca04a3b1e8bdc476883f4f4242ff17",
+      "source_snapshots": 18,
+      "all_data_and_configs_match": true,
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "primary_exit": 0,
+      "recovery_exit": null
+    },
+    "RUN_20261202_015500_relief-truck": {
+      "files": 26,
+      "evidence_manifest_sha256": "6934af3decd951dd580eaf56ec09831ebc6a243357e054fd5d573f546eb73fd8",
+      "manifest_sha256": "4e69dd75d7a361c5a06054ffa2f9c5f18d6913fedb3d6c756347480851606ecc",
+      "source_snapshots": 6,
+      "all_data_and_configs_match": true,
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "primary_exit": 1,
+      "recovery_exit": 0
+    },
+    "RUN_20261202_020400_fleet-geometry": {
+      "files": 31,
+      "evidence_manifest_sha256": "1d9dc755005decb7b835d5af0609f79c72211803f6655e399d6606f6ca06f14b",
+      "manifest_sha256": "7eac08fae84a98396933304e753699b1b83f62a95254c2261c026e0ee6b94901",
+      "source_snapshots": 11,
+      "all_data_and_configs_match": true,
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      },
+      "primary_exit": 0,
+      "recovery_exit": null
+    }
+  },
+  "total_sealed_files": 148,
+  "extra_dynamic_worlds": 0,
+  "conditional_case": {
+    "source_tickets": 556,
+    "source_hus": 742,
+    "source_fixed_duties": 23,
+    "old_clock_paid_cny": 240910,
+    "old_clock_avoidable_cny": [
+      0,
+      3100
+    ],
+    "d_zero_named_fleet_min_median_max": [
+      17,
+      17,
+      18
+    ],
+    "slow_clock_fleet_cut": {
+      "demand": 66,
+      "available_with_one_extra": 65
+    },
+    "valid_example_operating_cny": 245960,
+    "spare_acquisition_cny": null,
+    "offline_in_sample": true
+  },
+  "pi_stdlib_recount": {
+    "sha256": "07f70f4af125e9b83d17be6ce09df64cafea0a060778c4530e914ba14ccd5b8a",
+    "python_flags": "-I -S -B",
+    "candidate_subsets": 12786
+  },
+  "tests": {
+    "整票可服务性": {
+      "tests": 23,
+      "exit_code": 0,
+      "command": "python -B -m unittest discover -s tests -p \"test_serviceability*.py\" -q",
+      "output": "----------------------------------------------------------------------\nRan 23 tests in 0.172s\n\nOK"
+    },
+    "具名车校验": {
+      "tests": 7,
+      "exit_code": 0,
+      "command": "python -B -m unittest discover -s tests -p \"test_finite_fleet_certificate.py\" -q",
+      "output": "----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK"
+    }
+  },
+  "links_checked": 376,
+  "missing_local_targets": [],
+  "source_reference_verifications": {
+    "VERIFIED": 3,
+    "PARTIAL": 0,
+    "CONFLICT": 0,
+    "UNVERIFIED": 0,
+    "UNAVAILABLE": 0
+  },
+  "figure_checks": {
+    "axes": "research/round-15-return-clock/figure/alignment.json",
+    "collision": "research/round-15-return-clock/figure/collision.json",
+    "pdf": "research/round-15-return-clock/figure/车次占用时间线.pdf",
+    "sources_matched_peaks": [
+      16,
+      17,
+      17,
+      17
+    ]
+  },
+  "round_documents": {
+    "research/reports/混合货装载与最少备用车数.md": "293a8988117587a400294a8cf9c17abf0bf37d460c434e2e369b8642f006e107",
+    "research/round-14-mixed-reassignment/Archive_Contract.md": "7167967555f46918c3759c8a2ec1f15438a7b0ef52f0c41923dce6dd282ceae8",
+    "research/round-14-mixed-reassignment/Booking_Visibility.md": "b66d9e37a0be531000e15e82188089cc9a61db82436d71240a6b96bf1e90fdce",
+    "research/round-14-mixed-reassignment/Cost_Bounds.md": "a4e6230c6aa9c692831a40f6a9637e3b920a1daecfc366d8fd4ec0a77ff41e9d",
+    "research/round-14-mixed-reassignment/Independent_Review.md": "9e46f7fbc9b497337240190f5dfffc189b333c2e670ec64190745fa3c55117a6",
+    "research/round-15-return-clock/figure/alignment.json": "d8dafb710a222b111baa267368d1ba65294d024030e827173290f4e44343a39d",
+    "research/round-15-return-clock/figure/collision.json": "e57622d49d0770e9b4cd89e2f930c0ab9722c8564b2b055558de74f691c08415",
+    "research/round-15-return-clock/figure/plot_occupancy.py": "07c00ef7d80141e66d133a67a1714757d1b2775df7e91d2c6b0fb77586b586aa",
+    "research/round-15-return-clock/figure/车次占用事件.csv": "fb7dbe493a562904aa834db46d3f07100642bbcace14ef8b846f8c5352e1c966",
+    "research/round-15-return-clock/figure/车次占用时间线.pdf": "b33f0a7e2899943afddf031e5e8e0fd8527e90b9e05e42ad8668f6242a1b9a9b",
+    "research/round-15-return-clock/figure/车次占用时间线.png": "3a4e3fbef52aa58ed703e50ae9b91842453df7fb541ca4270de7f8ddec949434",
+    "research/round-15-return-clock/Independent_Review.md": "d1bafe284d2028c81296360371660678fb34f73a3ded0738e6a4f0bc7736d8b5",
+    "research/round-15-return-clock/Thresholds.md": "fe2cec666cddb83b532f26a2f267b7d0b34eb2decaf18e6034e189ea01c8ea66",
+    "research/round-16-support-competition/Geometry_Refinement.md": "1e27f029bcb11eebd4ac12df993774311f511c63966d6bfdc8f0b4d913172269",
+    "research/round-16-support-competition/Independent_Review.md": "1c531d2c8b2f61573abb0fe12d5952863f5d395e96e073a71b4861a12e7f188f",
+    "research/round-16-support-competition/literature/citations.json": "fa3481f035a030c9180349ac9f810cd8bde9de64735bd62b37a707c2fe69dfd7",
+    "research/round-16-support-competition/literature/verified.json": "cbec85004c26ae7d9cee47e3ac00ecd07f6bb5d0f2b0a92666c52ed286be6dcd",
+    "research/round-16-support-competition/Literature_Boundary.md": "f09a57138d2017d2a6c523ac90418f5511ba651660729ae6f5518d989602f936",
+    "research/round-17-relief-truck/Independent_Review.md": "94eba9f899092d12341a328c8e2128e0799f2864616b2f1134e42849403727a2",
+    "research/round-17-relief-truck/Restoration.md": "0bd3ba635d3c41602e229dc2df4d3366320e614fa0d460271ad2ce1f7a3e43f5",
+    "research/round-18-fleet-geometry/Independent_Review.md": "192eb640b7f3f55cae0cced5bfe5e28a00952b4e08c2d08722710b9bc16d30fd",
+    "research/round-18-fleet-geometry/Minimum_Fleet.md": "037d51613f9d61d5f3eaf8cac535ad060916b8b1ce0a0872c610b662fe3babd4"
+  },
+  "field_outcomes": {
+    "actual_signed_deliveries": null,
+    "actual_return_kpis": null,
+    "procurement_cash": null,
+    "operator_minutes": null
+  }
+}

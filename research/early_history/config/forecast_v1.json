@@ -1,0 +1,66 @@
+{
+  "experiment_version": "arrival-30m-v1-20260921",
+  "targets": [
+    "y_30m_outer_volume_m3",
+    "y_30m_weight_kg"
+  ],
+  "random_seed": 20260921,
+  "thread_count": 4,
+  "gpu_ram_part": 0.25,
+  "iterations": 1500,
+  "early_stopping_rounds": 100,
+  "one_hot_max_size": 32,
+  "candidate_grid": [
+    {
+      "id": "rmse_d4_lr05",
+      "depth": 4,
+      "learning_rate": 0.05,
+      "loss_function": "RMSE"
+    },
+    {
+      "id": "rmse_d6_lr05",
+      "depth": 6,
+      "learning_rate": 0.05,
+      "loss_function": "RMSE"
+    },
+    {
+      "id": "rmse_d4_lr10",
+      "depth": 4,
+      "learning_rate": 0.1,
+      "loss_function": "RMSE"
+    },
+    {
+      "id": "rmse_d6_lr10",
+      "depth": 6,
+      "learning_rate": 0.1,
+      "loss_function": "RMSE"
+    },
+    {
+      "id": "mae_d6_lr05",
+      "depth": 6,
+      "learning_rate": 0.05,
+      "loss_function": "MAE"
+    }
+  ],
+  "selection_metric": "validation_MAE_after_nonnegative_clipping",
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "quantile_depth": 6,
+  "quantile_learning_rate": 0.05,
+  "quantile_postprocess": "clip_to_zero_then_row_sort; report_raw_crossing_rate",
+  "baseline_names": [
+    "zero",
+    "recent_30m",
+    "recent_60m",
+    "recent_120m",
+    "province_hour_mean",
+    "province_hour_median"
+  ],
+  "baseline_fit": "train_only; unseen province-hour falls back to train province then global",
+  "peak_definition": "province positive training y 90th percentile; global positive fallback",
+  "bootstrap": "2000 paired whole-day resamples; descriptive only with six test days",
+  "deployment_policy": "offline only; no solver runs, production writes or automatic promotion"
+}

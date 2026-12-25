@@ -1,0 +1,271 @@
+{
+  "as_of": "2026-12-02T09:51:44.278495+08:00",
+  "scope": "Report verification and offline evidence recount only; zero new dispatch simulations",
+  "report": "research/reports/LoadAgent科研总报告_R01-R31.md",
+  "report_sha256": "5fcfb1a9b8a57ce6ea97cb09e5fd01214be5e34397db853ad9b0b55bfc862929",
+  "utf8_bytes": 71055,
+  "lines": 356,
+  "han_characters": 17142,
+  "major_sections": 12,
+  "rounds_with_individual_rows": 31,
+  "original_research_questions": 10,
+  "long_term_outcomes": 7,
+  "prioritized_topics_and_future_experiments": 3,
+  "paper_topics": 2,
+  "engineering_priorities": 3,
+  "links": {
+    "in_document_anchors": 8,
+    "local_file_links": 116,
+    "source_line_locators": 1,
+    "external_source_links": 10
+  },
+  "local_link_targets_verified_after_receipt": true,
+  "all_batches_verified": 31,
+  "all_payloads_rehashed": 5300,
+  "unexpected_paths": 0,
+  "missing_paths": 0,
+  "hash_or_size_mismatches": 0,
+  "historical_receipts_checked": 7,
+  "batches": [
+    {
+      "round": "R01",
+      "batch": "RUN_20261201_224127_first-round-audit",
+      "payloads": 70,
+      "evidence_manifest_sha256": "edbca9938cbd08df6bceebbb34548fe5feee1e788a23189bc21fcce72ace97fc"
+    },
+    {
+      "round": "R02",
+      "batch": "RUN_20261201_231000_serviceability",
+      "payloads": 645,
+      "evidence_manifest_sha256": "6b59c1a7f52c989271ddd76da1082681e3d6dc67d84c46a52e3d6f971b136d6e"
+    },
+    {
+      "round": "R03",
+      "batch": "RUN_20261201_234055_commitment-chain",
+      "payloads": 85,
+      "evidence_manifest_sha256": "2a9418d912b9ee83fe132000ebdc41d3d849907e02ebe22ce0a9b5b22f73b253"
+    },
+    {
+      "round": "R04",
+      "batch": "RUN_20261201_234735_price-reference",
+      "payloads": 175,
+      "evidence_manifest_sha256": "fe72fe704fc10916a5ac53482551b752fa1fd4e6c38562d4ebe653e408ed7c50"
+    },
+    {
+      "round": "R05",
+      "batch": "RUN_20261201_235600_prospective-booking",
+      "payloads": 542,
+      "evidence_manifest_sha256": "744748d6fef8b41e676058633b79162901f08532bc1b010478e02f1f8df97213"
+    },
+    {
+      "round": "R06",
+      "batch": "RUN_20261202_000400_grounded-qa",
+      "payloads": 33,
+      "evidence_manifest_sha256": "efcf1dbeb9a4b60486afd4e02f2bbb3e1fdba1776adc658f3a49817409a0d920"
+    },
+    {
+      "round": "R07",
+      "batch": "RUN_20261202_000830_hidden-suffix",
+      "payloads": 161,
+      "evidence_manifest_sha256": "43e2fff51aef902c1e6ae34f9baee986408cfcc103aef0511195ce9fa066b153"
+    },
+    {
+      "round": "R08",
+      "batch": "RUN_20261202_001600_reservation-ablation",
+      "payloads": 161,
+      "evidence_manifest_sha256": "312e1ffcaf30935cf2b76a5a8434580bb5a2ddfc8ca714f5b329b054d9fa4766"
+    },
+    {
+      "round": "R09",
+      "batch": "RUN_20261202_003130_finite-fleet",
+      "payloads": 152,
+      "evidence_manifest_sha256": "f78f401d8d0bf522a90b5389d583053c751b53d06b99087b8a2be52643f72cea"
+    },
+    {
+      "round": "R10",
+      "batch": "RUN_20261202_004100_advance-notice",
+      "payloads": 366,
+      "evidence_manifest_sha256": "2606fbf0f2d2d6315d8ef28ac3981deadea3fb6373ce60146fdff75b56d1ec68"
+    },
+    {
+      "round": "R11",
+      "batch": "RUN_20261202_005600_defer-commitment",
+      "payloads": 315,
+      "evidence_manifest_sha256": "f033dd9cb660870d1e89bdf82a82e4c154fbbaa7832102a17dda11876f48f5df"
+    },
+    {
+      "round": "R12",
+      "batch": "RUN_20261202_010200_geometry-deadline",
+      "payloads": 35,
+      "evidence_manifest_sha256": "607a8a2e72784e8cdc3802b7115d07475a52e127f152e835879aa9257c11ecb3"
+    },
+    {
+      "round": "R13",
+      "batch": "RUN_20261202_011000_equal-area",
+      "payloads": 22,
+      "evidence_manifest_sha256": "25f329b12bd6544075df7926046221517ab85083b60085705b9d84646bfa0518"
+    },
+    {
+      "round": "R14",
+      "batch": "RUN_20261202_013200_mixed-reassignment",
+      "payloads": 32,
+      "evidence_manifest_sha256": "f7dccb6eb865a76e92262e56244a356b5d8d05debfc79883ac3a670453dd8bbe"
+    },
+    {
+      "round": "R15",
+      "batch": "RUN_20261202_014000_return-clock",
+      "payloads": 31,
+      "evidence_manifest_sha256": "c510ef233e80f7e352266a87fcb86374a7dbb7eac579576f8c8ea1ba63b1d65c"
+    },
+    {
+      "round": "R16",
+      "batch": "RUN_20261202_015000_support-competition",
+      "payloads": 28,
+      "evidence_manifest_sha256": "920b13e3f7334d568de3e8ea12493140dea1ca9126bb6a86551806ab378acf21"
+    },
+    {
+      "round": "R17",
+      "batch": "RUN_20261202_015500_relief-truck",
+      "payloads": 26,
+      "evidence_manifest_sha256": "6934af3decd951dd580eaf56ec09831ebc6a243357e054fd5d573f546eb73fd8"
+    },
+    {
+      "round": "R18",
+      "batch": "RUN_20261202_020400_fleet-geometry",
+      "payloads": 31,
+      "evidence_manifest_sha256": "1d9dc755005decb7b835d5af0609f79c72211803f6655e399d6606f6ca06f14b"
+    },
+    {
+      "round": "R19",
+      "batch": "RUN_20261202_022000_prospective-mixed",
+      "payloads": 356,
+      "evidence_manifest_sha256": "077febedbd0a508d0aeac238a99ad5efbf15281e160f9017a73195d9e9ee0c30"
+    },
+    {
+      "round": "R20",
+      "batch": "RUN_20261202_022850_first-call-choice",
+      "payloads": 216,
+      "evidence_manifest_sha256": "aa695f1f67250c04e8407b311df699f36c94c1b9616905981f482350d4c29053"
+    },
+    {
+      "round": "R21",
+      "batch": "RUN_20261202_023900_equal-quote-identity",
+      "payloads": 208,
+      "evidence_manifest_sha256": "829f6baf415455d8ae1860a0c6460b9652310c12e0849f5d8343fa74249a705b"
+    },
+    {
+      "round": "R22",
+      "batch": "RUN_20261202_024300_dense-admission",
+      "payloads": 111,
+      "evidence_manifest_sha256": "1be7f95b9d7b56758236812055f71154e50e7687b1d8345f715f0fbc66ef702a"
+    },
+    {
+      "round": "R23",
+      "batch": "RUN_20261202_030000_partial-quote",
+      "payloads": 18,
+      "evidence_manifest_sha256": "0e4da7eff102167a8921533befc72809362e60900cf60ff48b2782e089cc320e"
+    },
+    {
+      "round": "R24",
+      "batch": "RUN_20261202_030600_dynamic-partial",
+      "payloads": 660,
+      "evidence_manifest_sha256": "e811295ba510928cda19fc24ab39acec78c91c75dd4324d8fa1162f788e84b4f"
+    },
+    {
+      "round": "R25",
+      "batch": "RUN_20261202_031100_equal-service-bounds",
+      "payloads": 24,
+      "evidence_manifest_sha256": "10cb4e5a1d285f39f01daf07b0ea1ad6dff8922e903d571ed158475378195916"
+    },
+    {
+      "round": "R26",
+      "batch": "RUN_20261202_031900_fixed-booking-witness",
+      "payloads": 30,
+      "evidence_manifest_sha256": "c5b7a31132306f2beb63aa9c270bf47379a89fb0330c38d50083426ced41398c"
+    },
+    {
+      "round": "R27",
+      "batch": "RUN_20261202_032600_portfolio-support-bound",
+      "payloads": 28,
+      "evidence_manifest_sha256": "b5912d71ebbb922be9445d6acf4c53bdd424cc6a0b3f5fe5fd4d79ed0c6ed396"
+    },
+    {
+      "round": "R28",
+      "batch": "RUN_20261202_033400_actionable-quote",
+      "payloads": 179,
+      "evidence_manifest_sha256": "648fec7200d1a8c38872ed859007ccb7a8d38aebfaddec56223f7b0619f76a65"
+    },
+    {
+      "round": "R29",
+      "batch": "RUN_20261202_034100_prospective-compact",
+      "payloads": 13,
+      "evidence_manifest_sha256": "45a50782a2d32be14caab118ad5d888d31089aaa35983442b963119c6170780c"
+    },
+    {
+      "round": "R30",
+      "batch": "RUN_20261202_035000_continuous-certificate",
+      "payloads": 122,
+      "evidence_manifest_sha256": "20799697b36beaaec7c3270a7b8df8a23b8cb8b8445aacccf37aa33156081a2b"
+    },
+    {
+      "round": "R31",
+      "batch": "RUN_20261202_035900_holdout-continuous",
+      "payloads": 425,
+      "evidence_manifest_sha256": "bbc961057f87d66ebd2bf09d3998e2cdb43a3645872e4640f8c52e020b0eb7e7"
+    }
+  ],
+  "R23_R31_receipt_sha256": "50189b9ac36535833d17d34ad0c11bc5fea562b60fc2be28b7c624f2104fad60",
+  "portable_benchmark_cold_check": {
+    "archive_sha256": "f5fabe03deb57655083bb1091c6b162b97a71bf1ee85750fb220f32f1c42222d",
+    "checks": {
+      "recount.py": {
+        "marker": "TRACE_RECOUNT_PASS",
+        "exit": 0
+      },
+      "probes.py": {
+        "marker": "PROBES_PASS",
+        "exit": 0
+      }
+    },
+    "new_simulations": 0
+  },
+  "R30_frozen_ledger_recount": {
+    "balanced": {
+      "orders": 49,
+      "closed_cost_cents": [
+        5145000,
+        5145000,
+        5145000,
+        5145000
+      ]
+    },
+    "concentrated": {
+      "orders": 49,
+      "closed_cost_cents": [
+        4520000,
+        4520000,
+        5090000,
+        4350000
+      ]
+    }
+  },
+  "R30_concentrated_AB_vs_A": {
+    "earlier": 1,
+    "same": 43,
+    "later": 5,
+    "delta_cents": -740000
+  },
+  "R31_public_menu_check": {
+    "independent_draws": 4,
+    "eligible": 0,
+    "menus": 11,
+    "formal_runs": 17,
+    "trips_per_arm": 20,
+    "paid_cents_per_arm": 16885000,
+    "tickets_per_arm": 191,
+    "conditional_effect": null
+  },
+  "field_occurrence_rate": null,
+  "field_actual_savings": null,
+  "operator_minutes": null
+}

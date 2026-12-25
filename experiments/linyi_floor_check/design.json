@@ -1,0 +1,62 @@
+{
+  "version": "OVGU-FLOOR-1.0",
+  "mode": "STAGE2_GEOMETRY_AND_DISPATCH_AUDIT",
+  "prior_run": "artifacts/linyi_joint_check/RUN_20261216_233909_compare",
+  "prior_sha256": "76d1d262d716a0c7a19cc9624a4ee3110595177d01ffab8069ad7428495b4b91",
+  "prior_index": "acceptance/临沂配载与发车四组对照_20261216_233339/验收清单.json",
+  "prior_index_sha256": "7c93f902833918437084d4f19076aaf5267ac9009081545ba80358b6a3339d11",
+  "archived": [
+    "V0",
+    "V1",
+    "G0",
+    "G1"
+  ],
+  "added": [
+    "F0",
+    "F1"
+  ],
+  "display": [
+    "V0",
+    "F0",
+    "G0",
+    "V1",
+    "F1",
+    "G1"
+  ],
+  "profiles": [
+    "A",
+    "B"
+  ],
+  "archive_filter": "_n060_m400_bt10.txt",
+  "n_files": 40,
+  "rules": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "pack": "AREA_DESC_LONG_DESC_TYPE_ASC_THEN_X_Y_0_90",
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "selection": "ready head mandatory, all prefixes or one internal skip, longer then earlier IDs",
+  "wait": "one slot per queue head if a known pending order can join the confirmed current list",
+  "release": "same type, up to two layers, cross-bill; same fixed packer; remove last until certified",
+  "computation": "single process; exhaustive prescribed list scan; no tuning, wall stop, randomization or shared caches",
+  "floor": "By type aggregate eligible pairs across bills, certify footprint <= vehicle length * width. No coordinate access in proposal or forecast. Same final packer.",
+  "analysis": "Original 320 locked. Additional 160 area-only traces. Verify all 480. Keep prior 80/43, matched pairs and common panels; local final-call sensitivity only.",
+  "diagnosis": "With actual final send fixed in time, check longest leading prefix only, no further calls. Column reduction / footprint certificates on unchanged manifests only."
+}

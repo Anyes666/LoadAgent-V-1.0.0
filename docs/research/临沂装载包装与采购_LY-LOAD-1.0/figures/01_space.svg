@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 814" width="1200" height="814" role="img">
+<title>01    装入条件与固定需求</title>
+<style>text{font-family:"Microsoft YaHei UI", "Microsoft YaHei", sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0" width="1200.00" height="814" rx="0" fill="#ffffff"/>
+<text x="42.00" y="54" font-size="30" font-weight="700" fill="#18393a" text-anchor="start">01    装入条件与固定需求</text>
+<text x="1158.00" y="51" font-size="17" font-weight="600" fill="#34716a" text-anchor="end">LoadAgent    /    LY-LOAD-1.0</text>
+<text x="43.00" y="102" font-size="20" font-weight="400" fill="#506574" text-anchor="start">每行均核查 640 个固定货组 × 5 档车。按装入、静矩与既定时钟检查，再看倾覆趋势。</text>
+<rect x="44.00" y="135" width="18.00" height="18" rx="3" fill="#00766f"/>
+<text x="74.00" y="151" font-size="18" font-weight="400" fill="#18393a" text-anchor="start">未见倾覆超界或临界</text>
+<rect x="334.00" y="135" width="18.00" height="18" rx="3" fill="#cc762e"/>
+<text x="364.00" y="151" font-size="18" font-weight="400" fill="#18393a" text-anchor="start">至少一个界面超界或临界</text>
+<rect x="690.00" y="135" width="18.00" height="18" rx="3" fill="#dfe9eb"/>
+<text x="720.00" y="151" font-size="18" font-weight="400" fill="#18393a" text-anchor="start">未过装入或时钟条件</text>
+<text x="1155.00" y="151" font-size="18" font-weight="600" fill="#506574" text-anchor="end">通过数  /  其中有提示</text>
+<text x="45.00" y="213" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">S</text>
+<text x="118.00" y="213" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">单列</text>
+<rect x="245.00" y="192" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="192" width="175.49" height="27" rx="0" fill="#00766f"/>
+<rect x="420.49" y="192" width="222.30" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="214" font-size="20" font-weight="600" fill="#193841" text-anchor="end">1,861  /  1,040</text>
+<text x="45.00" y="267" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">P</text>
+<text x="118.00" y="267" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">并排</text>
+<rect x="245.00" y="246" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="246" width="198.79" height="27" rx="0" fill="#00766f"/>
+<rect x="443.79" y="246" width="375.56" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="268" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,687  /  1,757</text>
+<text x="45.00" y="321" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">R</text>
+<text x="118.00" y="321" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">并排平转</text>
+<rect x="245.00" y="300" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="300" width="88.92" height="27" rx="0" fill="#00766f"/>
+<rect x="333.92" y="300" width="482.22" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="322" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,672  /  2,256</text>
+<text x="45.00" y="375" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">D60</text>
+<text x="118.00" y="375" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">两层 60 kg</text>
+<rect x="245.00" y="354" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="354" width="144.28" height="27" rx="0" fill="#00766f"/>
+<rect x="389.28" y="354" width="433.91" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="376" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,705  /  2,030</text>
+<text x="45.00" y="429" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">D120</text>
+<text x="118.00" y="429" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">两层 120 kg</text>
+<rect x="245.00" y="408" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="408" width="106.88" height="27" rx="0" fill="#00766f"/>
+<rect x="351.88" y="408" width="475.38" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="430" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,724  /  2,224</text>
+<text x="45.00" y="483" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">T120</text>
+<text x="118.00" y="483" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">三层 120 kg</text>
+<rect x="245.00" y="462" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="462" width="95.12" height="27" rx="0" fill="#00766f"/>
+<rect x="340.12" y="462" width="487.56" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="484" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,726  /  2,281</text>
+<text x="45.00" y="537" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">RT</text>
+<text x="118.00" y="537" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">三层平转</text>
+<rect x="245.00" y="516" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="516" width="68.40" height="27" rx="0" fill="#00766f"/>
+<rect x="313.40" y="516" width="516.42" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="538" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,736  /  2,416</text>
+<text x="45.00" y="591" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">C36</text>
+<text x="118.00" y="591" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">原箱 36</text>
+<rect x="245.00" y="570" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="570" width="196.86" height="27" rx="0" fill="#00766f"/>
+<rect x="441.86" y="570" width="375.13" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="592" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,676  /  1,755</text>
+<text x="45.00" y="645" font-size="18" font-weight="700" fill="#00766f" text-anchor="start">C65</text>
+<text x="118.00" y="645" font-size="18" font-weight="600" fill="#18393a" text-anchor="start">原箱 65</text>
+<rect x="245.00" y="624" width="684.00" height="27" rx="0" fill="#dfe9eb"/>
+<rect x="245.00" y="624" width="196.65" height="27" rx="0" fill="#00766f"/>
+<rect x="441.65" y="624" width="374.06" height="27" rx="0" fill="#cc762e"/>
+<text x="1155.00" y="646" font-size="20" font-weight="600" fill="#193841" text-anchor="end">2,670  /  1,750</text>
+<rect x="42.00" y="694" width="1116.00" height="82" rx="10" fill="#eef6f5"/>
+<text x="62.00" y="727" font-size="19" font-weight="600" fill="#18393a" text-anchor="start">并排新增 862 个条件通过组合，其中 737 个出现倾覆提示。原有 36 个组合因横向偏心失去资格。</text>
+<text x="62.00" y="757" font-size="17" font-weight="400" fill="#506574" text-anchor="start">没有倾覆提示也可能滑移。装具和底货的实际抗力未知，未签发安全结论。</text>
+</svg>

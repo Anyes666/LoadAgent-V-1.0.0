@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 584" width="1200" height="584" role="img" aria-labelledby="figTitle">
+<title id="figTitle">离场货物的在仓时间分解</title>
+<defs><marker id="a" markerWidth="8" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 1 L7 4 L0 7 Z" fill="#527180"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei", "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="584" fill="white" rx="0"/>
+<rect x="32" y="32" width="6" height="32" fill="#00786f" rx="0"/>
+<text x="55" y="58" font-size="28" fill="#163348" font-weight="700" text-anchor="start">离场货物的在仓时间分解</text>
+<text x="1163" y="57" font-size="18" fill="#4b6070" font-weight="500" text-anchor="end">241 票 · 累计票时</text>
+<line x1="32" y1="86" x2="1168" y2="86" stroke="#e6edf0" stroke-width="2"/>
+<text x="36" y="132" font-size="19" fill="#4b6070" font-weight="400" text-anchor="start">互斥区段</text>
+<text x="991" y="132" font-size="19" fill="#4b6070" font-weight="600" text-anchor="end">票时</text>
+<text x="1153" y="132" font-size="19" fill="#4b6070" font-weight="600" text-anchor="end">占比</text>
+<text x="35" y="182" font-size="21" fill="#163348" font-weight="400" text-anchor="start">仅缺暂存位</text>
+<rect x="256" y="164" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="164" width="355.069550888917" height="22" fill="#00786f" rx="0"/>
+<text x="991" y="182" font-size="21" fill="#163348" font-weight="600" text-anchor="end">4,821.78</text>
+<text x="1153" y="182" font-size="21" fill="#163348" font-weight="600" text-anchor="end">60.49%</text>
+<text x="35" y="235" font-size="21" fill="#163348" font-weight="400" text-anchor="start">排队复核</text>
+<rect x="256" y="217" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="217" width="157.8178941151352" height="22" fill="#2a5887" rx="0"/>
+<text x="991" y="235" font-size="21" fill="#163348" font-weight="600" text-anchor="end">2,143.14</text>
+<text x="1153" y="235" font-size="21" fill="#163348" font-weight="600" text-anchor="end">26.89%</text>
+<text x="35" y="288" font-size="21" fill="#163348" font-weight="400" text-anchor="start">货齐等门检</text>
+<rect x="256" y="270" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="270" width="51.01427893555144" height="22" fill="#2a5887" rx="0"/>
+<text x="991" y="288" font-size="21" fill="#163348" font-weight="600" text-anchor="end">692.76</text>
+<text x="1153" y="288" font-size="21" fill="#163348" font-weight="600" text-anchor="end">8.69%</text>
+<text x="35" y="341" font-size="21" fill="#163348" font-weight="400" text-anchor="start">同时缺载具与存位</text>
+<rect x="256" y="323" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="323" width="12.377736477130778" height="22" fill="#ad4729" rx="0"/>
+<text x="991" y="341" font-size="21" fill="#163348" font-weight="600" text-anchor="end">168.09</text>
+<text x="1153" y="341" font-size="21" fill="#163348" font-weight="600" text-anchor="end">2.11%</text>
+<text x="35" y="394" font-size="21" fill="#163348" font-weight="400" text-anchor="start">仅缺载具</text>
+<rect x="256" y="376" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="376" width="0.9306493418606694" height="22" fill="#ad4729" rx="0"/>
+<text x="991" y="394" font-size="21" fill="#163348" font-weight="600" text-anchor="end">12.64</text>
+<text x="1153" y="394" font-size="21" fill="#163348" font-weight="600" text-anchor="end">0.16%</text>
+<text x="35" y="447" font-size="21" fill="#163348" font-weight="400" text-anchor="start">其他环节</text>
+<rect x="256" y="429" width="587" height="22" fill="#e6edf0" rx="0"/>
+<rect x="256" y="429" width="9.78989024140493" height="22" fill="#4b6070" rx="0"/>
+<text x="991" y="447" font-size="21" fill="#163348" font-weight="600" text-anchor="end">132.94</text>
+<text x="1153" y="447" font-size="21" fill="#163348" font-weight="600" text-anchor="end">1.67%</text>
+<text x="36" y="500" font-size="18" fill="#4b6070" font-weight="400" text-anchor="start">合计 7,971.36 票时。其他环节包括扫描排队、收货服务、处理、等同车票、等月台和月台作业。</text>
+<line x1="32" y1="525" x2="1168" y2="525" stroke="#e6edf0" stroke-width="2"/>
+<text x="32" y="561" font-size="18" fill="#4b6070" font-weight="400" text-anchor="start">每票按自身在仓时间分解，票时可并行累加。缺存位反映当时的资源状态，不能直接换算为新增存位的收益。</text>
+</svg>

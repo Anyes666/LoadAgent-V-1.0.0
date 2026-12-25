@@ -1,0 +1,198 @@
+{
+  "schema": "warehouse-rack-p0-design-v1",
+  "baseline_run": "RUN-a7f48f7c431c",
+  "mode": "SIMULATION",
+  "layout": {
+    "working_floor_xz": [
+      -40,
+      -27,
+      40,
+      27
+    ],
+    "floor_y": 1.2,
+    "min_clear_y": 6,
+    "rows_z": [
+      -21,
+      -9,
+      3
+    ],
+    "first_x": 24,
+    "columns": 17,
+    "pitch_x": 2.87,
+    "fast_bays_per_row": 4,
+    "bay_outer_xz_m": [
+      2.76,
+      1.4
+    ],
+    "rack_clear_lwh_m": [
+      2.6,
+      1.2,
+      1.65
+    ],
+    "shelf_heights_above_floor_m": [
+      0.17,
+      2.17
+    ],
+    "deck_thickness_m": 0.08,
+    "slot_max_gross_kg": 200,
+    "cargo_horizontal_clearance_m": 0.08,
+    "cargo_vertical_clearance_m": 0.025,
+    "min_fork_engagement_ratio": 0.8,
+    "insertion_lift_margin_m": 0.025,
+    "carrier": {
+      "lwh_m": [
+        2.5,
+        1.1,
+        0.12
+      ],
+      "tare_kg": 20,
+      "tunnel_height_m": 0.1,
+      "basis": "仿真承载板，货架搬运用，车厢载荷仍按原订单"
+    },
+    "spine_x": 30,
+    "hub_z": 22.8,
+    "aisle_offset_m": 6.9,
+    "receiving_contact_xz": [
+      30,
+      15
+    ],
+    "b2_xz": [
+      38,
+      -15.6
+    ],
+    "fixed_obstacles": {
+      "SCENE-RACK-01": [
+        -39,
+        -24.7,
+        -33,
+        -23.3
+      ],
+      "SCENE-RACK-02": [
+        -39,
+        -21.2,
+        -33,
+        -19.8
+      ],
+      "CHARGE-A": [
+        5.4,
+        -25.7,
+        6.6,
+        -25.1
+      ],
+      "CHARGE-B": [
+        12.4,
+        -25.7,
+        13.6,
+        -25.1
+      ],
+      "AMR-01": [
+        -3.1,
+        21.4,
+        -1.9,
+        22.6
+      ],
+      "AMR-02": [
+        -0.1,
+        21.4,
+        1.1,
+        22.6
+      ],
+      "PJ-01": [
+        31.5,
+        21,
+        32.5,
+        23
+      ],
+      "PJ-02": [
+        34.5,
+        21,
+        35.5,
+        23
+      ],
+      "NORTH-POST-01": [
+        -24.1,
+        -26.9,
+        -23.5,
+        -26.3
+      ],
+      "NORTH-POST-02": [
+        19.5,
+        -26.9,
+        20.1,
+        -26.3
+      ],
+      "SOUTH-POST-01": [
+        -24.1,
+        26.3,
+        -23.5,
+        26.9
+      ],
+      "SOUTH-POST-02": [
+        19.5,
+        26.3,
+        20.1,
+        26.9
+      ]
+    },
+    "protected_areas_xz": {
+      "RECEIVING_QUEUE_ZONE": [
+        -38,
+        -16,
+        -27,
+        16
+      ],
+      "RECEIVING_HANDOFF": [
+        27.5,
+        12.8,
+        34,
+        19.5
+      ],
+      "SPINE": [
+        27.5,
+        -24,
+        34,
+        25
+      ],
+      "B2_HANDOFF": [
+        35,
+        -17.2,
+        40,
+        -14
+      ],
+      "DOCK_01": [
+        37,
+        -21,
+        40,
+        -16.9
+      ],
+      "DOCK_07": [
+        37,
+        15.2,
+        40,
+        21
+      ]
+    }
+  },
+  "equipment": {
+    "asset_nominal_lwh_m": [
+      4.125,
+      1.52,
+      2.45
+    ],
+    "chassis_local_bounds_forward_lateral": [
+      -1.62,
+      -0.76,
+      1.23,
+      0.76
+    ],
+    "load_center_reach_m": 2.12,
+    "fork_tip_reach_m": 2.5,
+    "modeled_lift_max_m": 2.5,
+    "modeled_payload_kg": 200,
+    "centerline_turn_radius_m": 3,
+    "travel_clearance_m": 0.1,
+    "quarter_turn_subdivisions": 90,
+    "rack_lift_m_s": 0.25,
+    "fork_tine_height_m": 0.055
+  }
+}

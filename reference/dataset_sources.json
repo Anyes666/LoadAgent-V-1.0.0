@@ -66,5 +66,35 @@
     "source_label": "2000票多品类合成展示",
     "source_description": "固定种子20261112，六类不同尺寸货物、7专线、68辆车的合成场景",
     "source_basis": "artifacts\\s1-2000-demo\\20261112-154728\\create_mixed_plan.py"
+  },
+  "9f8f2aca5342ab359c22579168a695126a735798973e3308c8a8e890bf343480": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "30 票 / 40 单元。内置构造示例。仅供仿真。",
+    "source_basis": "templates/四方向实验订单示例.xlsx"
+  },
+  "ab2203cffeda0c14cb6daf5fc79f6b6811a58a82a37d8bc3023e4d3226ec1462": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "4002 票 / 5276 单元。脱敏汇总校准的 21 天仿真，重新构造订单时刻、件重与费用。仅供仿真。",
+    "source_basis": "datasets/four_direction/四方向_21天.xlsx"
+  },
+  "2fda606d3b252ca4129e7237597e60c24110387da9677b587714830053784ef1": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "556 票 / 742 单元。历史时段重采样、构造货物与模拟计费。仅供仿真。",
+    "source_basis": "datasets/four_direction/四方向_3天.xlsx"
+  },
+  "5e69d63c5c35196b6bc102a8a567d7f6e4447cff3afadce6de5019c0b2c9d2f1": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "73 票 / 98 单元。演练时段与货物重新构造，只沿用原演示的方向票数和历史分布。仅供仿真。",
+    "source_basis": "datasets/four_direction/四方向_73票.xlsx"
+  },
+  "9f9ae8e6248a7a22142e23f006cbc2dc08cde5578a1b8f0c26c131f76ca3f7df": {
+    "source_kind": "SYNTHETIC_DEMO",
+    "source_label": "合成演示数据",
+    "source_description": "1423 票 / 1859 单元。从 21 天共享仿真取第 5 至 11 天。仅供仿真。",
+    "source_basis": "datasets/four_direction/四方向_7天.xlsx"
   }
 }

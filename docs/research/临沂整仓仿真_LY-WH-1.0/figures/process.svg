@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 768" width="1200" height="768" role="img" aria-labelledby="figTitle">
+<title id="figTitle">一票货如何分流、占位并等到离场</title>
+<defs><marker id="a" markerWidth="8" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 1 L7 4 L0 7 Z" fill="#527180"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei", "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="768" fill="white" rx="0"/>
+<rect x="32" y="32" width="6" height="32" fill="#00786f" rx="0"/>
+<text x="55" y="58" font-size="28" fill="#163348" font-weight="700" text-anchor="start">一票货如何分流、占位并等到离场</text>
+<text x="1163" y="57" font-size="18" fill="#4b6070" font-weight="500" text-anchor="end">标准情景 · 票与车</text>
+<line x1="32" y1="86" x2="1168" y2="86" stroke="#e6edf0" stroke-width="2"/>
+<rect x="34" y="128" width="268" height="85" fill="#edf7f4" rx="6"/>
+<rect x="34" y="128" width="4" height="85" fill="#00786f" rx="0"/>
+<text x="51" y="160" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">入仓估计 · 1,399 票</text>
+<text x="51" y="191" font-size="18" fill="#163348" font-weight="400" text-anchor="start">双扫描口，每票 8 秒</text>
+<rect x="390" y="128" width="340" height="85" fill="#edf7f4" rx="6"/>
+<rect x="390" y="128" width="4" height="85" fill="#00786f" rx="0"/>
+<text x="407" y="160" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">普通托 · 74 票</text>
+<text x="407" y="191" font-size="18" fill="#163348" font-weight="400" text-anchor="start">满足箱件与普通托的模型条件</text>
+<rect x="34" y="277" width="268" height="85" fill="#eef4fb" rx="6"/>
+<rect x="34" y="277" width="4" height="85" fill="#2a5887" rx="0"/>
+<text x="51" y="309" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">非普通托 · 1,325 票</text>
+<text x="51" y="340" font-size="18" fill="#163348" font-weight="400" text-anchor="start">复核 212 秒，2 个席位</text>
+<rect x="390" y="277" width="340" height="85" fill="#eef4fb" rx="6"/>
+<rect x="390" y="277" width="4" height="85" fill="#2a5887" rx="0"/>
+<text x="407" y="309" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">专用载具 · 167 票</text>
+<text x="407" y="340" font-size="18" fill="#163348" font-weight="400" text-anchor="start">形态匹配并通过专具与车厢筛查</text>
+<rect x="822" y="128" width="342" height="110" fill="#edf7f4" rx="6"/>
+<rect x="822" y="128" width="4" height="110" fill="#00786f" rx="0"/>
+<text x="839" y="160" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">整票预留并编入波次</text>
+<text x="839" y="191" font-size="18" fill="#163348" font-weight="400" text-anchor="start">按票同时扣减载具与暂存位</text>
+<text x="839" y="218" font-size="18" fill="#163348" font-weight="400" text-anchor="start">共享 14 个存位，同点同具组车</text>
+<rect x="822" y="329" width="342" height="110" fill="#edf7f4" rx="6"/>
+<rect x="822" y="329" width="4" height="110" fill="#00786f" rx="0"/>
+<text x="839" y="361" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">货物作业</text>
+<text x="839" y="392" font-size="18" fill="#163348" font-weight="400" text-anchor="start">组托或装入专具，转运至暂存位</text>
+<text x="839" y="419" font-size="18" fill="#163348" font-weight="400" text-anchor="start">同车全部单元落位后货齐</text>
+<rect x="390" y="414" width="340" height="110" fill="#eef4fb" rx="6"/>
+<rect x="390" y="414" width="4" height="110" fill="#2a5887" rx="0"/>
+<text x="407" y="446" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">外调车辆</text>
+<text x="407" y="477" font-size="18" fill="#163348" font-weight="400" text-anchor="start">每 2 小时一波，每波最多 6 辆</text>
+<text x="407" y="504" font-size="18" fill="#163348" font-weight="400" text-anchor="start">确认、来仓、候车与门检</text>
+<rect x="34" y="438" width="268" height="110" fill="#fff3ea" rx="6"/>
+<rect x="34" y="438" width="4" height="110" fill="#ad4729" rx="0"/>
+<text x="51" y="470" font-size="22" fill="#ad4729" font-weight="700" text-anchor="start">留置 · 1,158 票</text>
+<text x="51" y="501" font-size="18" fill="#163348" font-weight="400" text-anchor="start">额度内 157 票</text>
+<text x="51" y="528" font-size="18" fill="#163348" font-weight="400" text-anchor="start">超额需求 1,001 票</text>
+<rect x="390" y="571" width="340" height="110" fill="#edf7f4" rx="6"/>
+<rect x="390" y="571" width="4" height="110" fill="#00786f" rx="0"/>
+<text x="407" y="603" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">全部单元装毕 · 221 车</text>
+<text x="407" y="634" font-size="18" fill="#163348" font-weight="400" text-anchor="start">固定复核 240 秒，离场 40 秒</text>
+<text x="407" y="661" font-size="18" fill="#163348" font-weight="400" text-anchor="start">241 票离场，其中 69 票超时</text>
+<rect x="822" y="571" width="342" height="110" fill="#eef4fb" rx="6"/>
+<rect x="822" y="571" width="4" height="110" fill="#2a5887" rx="0"/>
+<text x="839" y="603" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">货齐与门检完成后排队</text>
+<text x="839" y="634" font-size="18" fill="#163348" font-weight="400" text-anchor="start">占月台、靠台、搭接、逐位交托</text>
+<text x="839" y="661" font-size="18" fill="#163348" font-weight="400" text-anchor="start">接货后释放该单元暂存位</text>
+<polyline points="302,171 384,171" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="167,213 167,270" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="302,319 384,319" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="167,362 167,432" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="730,171 816,171" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="730,319 775,319 775,213 816,213" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="993,238 993,323" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="993,281 798,281 798,469 736,469" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="993,439 993,565" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="580,524 580,548 881,548 881,565" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="822,626 736,626" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="34" y="607" font-size="19" fill="#4b6070" font-weight="500" text-anchor="start">留置票继续计龄。</text>
+<text x="34" y="643" font-size="19" fill="#4b6070" font-weight="500" text-anchor="start">作业和叫车可以并行。</text>
+<line x1="32" y1="709" x2="1168" y2="709" stroke="#e6edf0" stroke-width="2"/>
+<text x="32" y="745" font-size="18" fill="#4b6070" font-weight="400" text-anchor="start">图中箭头描述业务关系。设备资源不足时排队，门内候车上限为 2 辆，门外等待单列。</text>
+</svg>

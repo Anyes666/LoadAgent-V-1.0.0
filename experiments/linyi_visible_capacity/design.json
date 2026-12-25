@@ -1,0 +1,31 @@
+{
+  "version": "LY-VISIBLE-1.0",
+  "protocol": "b6020b8392f4cc0c1a1067e819a718b66e618ce910bec3f4a10b7f2395db3b6e",
+  "prior": "acceptance/临沂预留货单验证_20261217_215834/验收清单.json",
+  "prior_sha256": "e95b4b076e98fb7fc15b73c913e79b69662f08f318ec98d9dcf9011a09ebbd95",
+  "baseline": "RUN_20261217_220220_reference",
+  "old_check": "RUN_20261217_221440_cross",
+  "old_tight": "RUN_20261217_221824_tight",
+  "old_trade": "RUN_20261217_222444_trade",
+  "public_hash": "462d5e0631fab009b35e23ef1f43c3c940a41d32dc7a22d583f47adda2d42be4",
+  "transfer_hash": "efb6f14436bd6bbc0189850a6ab4522743a6ecad76fecd723a2c1ac30a6b7e05",
+  "focus": {
+    "468A": 6,
+    "468B": 3
+  },
+  "h": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "batch_limit": 180,
+  "geometric_limit": 12,
+  "seed": 0,
+  "nodes": 297216,
+  "solver_budget": 2,
+  "workers": 1,
+  "fixture_seed": 20261217
+}

@@ -1,0 +1,92 @@
+{
+  "version": "LY-ROLL-1.0",
+  "design": "LoadAgent 单专线研究设计 1.0",
+  "seal": "acceptance/临沂数学模型与算法方案复核_20261217_032429/验收清单.json",
+  "seal_sha256": "22e63d1dd8524e97b70074671cafcac0dc9fb70dadc951d70c139acf34711190",
+  "rules": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "geometry": "LY-LOAD-CHECK-1.1",
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  },
+  "solver": {
+    "package": "ortools",
+    "version": "9.8.3296",
+    "workers": 1,
+    "mode": "satisfaction only"
+  },
+  "arms": [
+    "G0",
+    "P",
+    "T0",
+    "J0"
+  ],
+  "anchor": "G1",
+  "scope": "same 40 public files and 2 archived clocks only",
+  "pilot": [
+    "413A",
+    "475A",
+    "444B",
+    "381A",
+    "366A"
+  ],
+  "pilot_arms": [
+    "G0",
+    "G1",
+    "T0",
+    "P",
+    "J0"
+  ],
+  "alternate_slots": 213,
+  "alternate_positions": 1455,
+  "main_trajectories": 320,
+  "anchor_trajectories": 80,
+  "additional_checks_per_tick": 128,
+  "cap_rule": "only supplemental post time/mass/volume checks; abort before 129th and fallback; only recompute arms that reached 129",
+  "lookahead": 2,
+  "max_choices": 2,
+  "tail": "G0",
+  "wait_anchor": "S0",
+  "fallback": {
+    "P": "G0",
+    "T0": "G1",
+    "J0": "G1",
+    "T1": "G1",
+    "J1": "G1"
+  },
+  "objective": [
+    "all on time",
+    "trips",
+    "ticket seconds",
+    "longest among all departed"
+  ],
+  "tie_break": [
+    "S0",
+    "S1",
+    "WAIT"
+  ],
+  "oracle_limit": 6,
+  "algorithm_controls": "G0 and G1 use original queue, packing and time rules. T1/J1 only on hand cases. No new public data."
+}

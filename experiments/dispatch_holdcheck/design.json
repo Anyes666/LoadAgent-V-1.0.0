@@ -1,0 +1,44 @@
+{
+  "version": "LY-RESERVED-1.0",
+  "protocol_sha256": "a2fe1f9255dee39824732720843c2189d06ae7984294e9fdb6a0400da0cbac56",
+  "prior": "acceptance/临沂配载优化三小时研究_20261217_184725/验收清单.json",
+  "prior_sha256": "7ce1ae00ef20dcdbcff7c72840b9ae3d3bb159fa72af9d2f56fd65b0bdeb1521",
+  "transfer": "acceptance/临沂跨箱型配载与发车_20261217_180258/验收清单.json",
+  "transfer_sha256": "e0100910ea35295ea5b83d89598d0b3e77e4da5ab2daa691a89d9bbb572f0be9",
+  "window": "artifacts/linyi_window_plan/RUN_20261217_204250_window",
+  "types": [
+    3,
+    100
+  ],
+  "profiles": [
+    "A",
+    "B"
+  ],
+  "n": 20,
+  "cap": 128,
+  "nodes": 297216,
+  "seed": 0,
+  "threads": 1,
+  "h": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "primary_h": 5,
+  "primary_pair": "F_G",
+  "minimum": 10,
+  "per_offer": 16,
+  "max_checks": 400,
+  "reference_seconds": 1080,
+  "study_seconds": 900,
+  "deadline": "2026-12-17T22:25:00+08:00",
+  "pilot": [
+    "366A",
+    "385A",
+    "442A",
+    "473B"
+  ]
+}

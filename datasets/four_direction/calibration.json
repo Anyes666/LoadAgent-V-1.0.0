@@ -1,0 +1,4103 @@
+{
+  "兰州": {
+    "demo_count": 23,
+    "clock": [
+      {
+        "start_hour": 0,
+        "end_hour": 15,
+        "n": 19
+      },
+      {
+        "start_hour": 15,
+        "end_hour": 18,
+        "n": 15
+      },
+      {
+        "start_hour": 18,
+        "end_hour": 33,
+        "n": 13
+      },
+      {
+        "start_hour": 33,
+        "end_hour": 39,
+        "n": 12
+      },
+      {
+        "start_hour": 39,
+        "end_hour": 42,
+        "n": 12
+      },
+      {
+        "start_hour": 42,
+        "end_hour": 57,
+        "n": 14
+      },
+      {
+        "start_hour": 57,
+        "end_hour": 63,
+        "n": 22
+      },
+      {
+        "start_hour": 63,
+        "end_hour": 66,
+        "n": 20
+      },
+      {
+        "start_hour": 66,
+        "end_hour": 84,
+        "n": 15
+      },
+      {
+        "start_hour": 84,
+        "end_hour": 90,
+        "n": 19
+      },
+      {
+        "start_hour": 90,
+        "end_hour": 105,
+        "n": 12
+      },
+      {
+        "start_hour": 105,
+        "end_hour": 108,
+        "n": 12
+      },
+      {
+        "start_hour": 108,
+        "end_hour": 111,
+        "n": 15
+      },
+      {
+        "start_hour": 111,
+        "end_hour": 114,
+        "n": 12
+      },
+      {
+        "start_hour": 114,
+        "end_hour": 129,
+        "n": 12
+      },
+      {
+        "start_hour": 129,
+        "end_hour": 132,
+        "n": 20
+      },
+      {
+        "start_hour": 132,
+        "end_hour": 135,
+        "n": 16
+      },
+      {
+        "start_hour": 135,
+        "end_hour": 141,
+        "n": 25
+      },
+      {
+        "start_hour": 141,
+        "end_hour": 156,
+        "n": 22
+      },
+      {
+        "start_hour": 156,
+        "end_hour": 162,
+        "n": 25
+      },
+      {
+        "start_hour": 162,
+        "end_hour": 177,
+        "n": 16
+      },
+      {
+        "start_hour": 177,
+        "end_hour": 183,
+        "n": 18
+      },
+      {
+        "start_hour": 183,
+        "end_hour": 186,
+        "n": 13
+      },
+      {
+        "start_hour": 186,
+        "end_hour": 189,
+        "n": 13
+      },
+      {
+        "start_hour": 189,
+        "end_hour": 204,
+        "n": 19
+      },
+      {
+        "start_hour": 204,
+        "end_hour": 207,
+        "n": 12
+      },
+      {
+        "start_hour": 207,
+        "end_hour": 210,
+        "n": 14
+      },
+      {
+        "start_hour": 210,
+        "end_hour": 228,
+        "n": 24
+      },
+      {
+        "start_hour": 228,
+        "end_hour": 231,
+        "n": 19
+      },
+      {
+        "start_hour": 231,
+        "end_hour": 234,
+        "n": 24
+      },
+      {
+        "start_hour": 234,
+        "end_hour": 249,
+        "n": 16
+      },
+      {
+        "start_hour": 249,
+        "end_hour": 252,
+        "n": 16
+      },
+      {
+        "start_hour": 252,
+        "end_hour": 258,
+        "n": 34
+      },
+      {
+        "start_hour": 258,
+        "end_hour": 273,
+        "n": 12
+      },
+      {
+        "start_hour": 273,
+        "end_hour": 279,
+        "n": 23
+      },
+      {
+        "start_hour": 279,
+        "end_hour": 282,
+        "n": 15
+      },
+      {
+        "start_hour": 282,
+        "end_hour": 297,
+        "n": 12
+      },
+      {
+        "start_hour": 297,
+        "end_hour": 303,
+        "n": 23
+      },
+      {
+        "start_hour": 303,
+        "end_hour": 306,
+        "n": 20
+      },
+      {
+        "start_hour": 306,
+        "end_hour": 324,
+        "n": 22
+      },
+      {
+        "start_hour": 324,
+        "end_hour": 330,
+        "n": 34
+      },
+      {
+        "start_hour": 330,
+        "end_hour": 345,
+        "n": 15
+      },
+      {
+        "start_hour": 345,
+        "end_hour": 351,
+        "n": 16
+      },
+      {
+        "start_hour": 351,
+        "end_hour": 354,
+        "n": 21
+      },
+      {
+        "start_hour": 354,
+        "end_hour": 372,
+        "n": 20
+      },
+      {
+        "start_hour": 372,
+        "end_hour": 378,
+        "n": 25
+      },
+      {
+        "start_hour": 378,
+        "end_hour": 381,
+        "n": 13
+      },
+      {
+        "start_hour": 381,
+        "end_hour": 396,
+        "n": 20
+      },
+      {
+        "start_hour": 396,
+        "end_hour": 399,
+        "n": 15
+      },
+      {
+        "start_hour": 399,
+        "end_hour": 402,
+        "n": 16
+      },
+      {
+        "start_hour": 402,
+        "end_hour": 417,
+        "n": 14
+      },
+      {
+        "start_hour": 417,
+        "end_hour": 420,
+        "n": 15
+      },
+      {
+        "start_hour": 420,
+        "end_hour": 423,
+        "n": 15
+      },
+      {
+        "start_hour": 423,
+        "end_hour": 426,
+        "n": 15
+      },
+      {
+        "start_hour": 426,
+        "end_hour": 441,
+        "n": 15
+      },
+      {
+        "start_hour": 441,
+        "end_hour": 444,
+        "n": 18
+      },
+      {
+        "start_hour": 444,
+        "end_hour": 447,
+        "n": 13
+      },
+      {
+        "start_hour": 447,
+        "end_hour": 450,
+        "n": 17
+      },
+      {
+        "start_hour": 450,
+        "end_hour": 465,
+        "n": 12
+      },
+      {
+        "start_hour": 465,
+        "end_hour": 471,
+        "n": 20
+      },
+      {
+        "start_hour": 471,
+        "end_hour": 474,
+        "n": 16
+      },
+      {
+        "start_hour": 474,
+        "end_hour": 492,
+        "n": 34
+      },
+      {
+        "start_hour": 492,
+        "end_hour": 504,
+        "n": 39
+      }
+    ],
+    "cargo": [
+      {
+        "n": 20,
+        "kg": 13,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 15
+      },
+      {
+        "n": 20,
+        "kg": 20,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 19
+      },
+      {
+        "n": 20,
+        "kg": 20,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 20
+      },
+      {
+        "n": 21,
+        "kg": 21,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 20
+      },
+      {
+        "n": 20,
+        "kg": 25,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 22
+      },
+      {
+        "n": 20,
+        "kg": 30,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 24
+      },
+      {
+        "n": 20,
+        "kg": 35,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 36
+      },
+      {
+        "n": 21,
+        "kg": 51,
+        "pieces": 1.1,
+        "m3": 0.12,
+        "freight_yuan": 47
+      },
+      {
+        "n": 20,
+        "kg": 25,
+        "pieces": 1.4,
+        "m3": 0.2,
+        "freight_yuan": 27
+      },
+      {
+        "n": 20,
+        "kg": 32,
+        "pieces": 1.6,
+        "m3": 0.2,
+        "freight_yuan": 40
+      },
+      {
+        "n": 20,
+        "kg": 40,
+        "pieces": 1.7,
+        "m3": 0.2,
+        "freight_yuan": 36
+      },
+      {
+        "n": 21,
+        "kg": 45,
+        "pieces": 2.1,
+        "m3": 0.2,
+        "freight_yuan": 40
+      },
+      {
+        "n": 20,
+        "kg": 56,
+        "pieces": 1.9,
+        "m3": 0.2,
+        "freight_yuan": 52
+      },
+      {
+        "n": 20,
+        "kg": 68,
+        "pieces": 2.5,
+        "m3": 0.2,
+        "freight_yuan": 50
+      },
+      {
+        "n": 21,
+        "kg": 112,
+        "pieces": 3.2,
+        "m3": 0.2,
+        "freight_yuan": 82
+      },
+      {
+        "n": 20,
+        "kg": 65,
+        "pieces": 2.5,
+        "m3": 0.27,
+        "freight_yuan": 55
+      },
+      {
+        "n": 20,
+        "kg": 56,
+        "pieces": 2.9,
+        "m3": 0.3,
+        "freight_yuan": 68
+      },
+      {
+        "n": 20,
+        "kg": 70,
+        "pieces": 3.1,
+        "m3": 0.3,
+        "freight_yuan": 55
+      },
+      {
+        "n": 21,
+        "kg": 100,
+        "pieces": 3.5,
+        "m3": 0.3,
+        "freight_yuan": 64
+      },
+      {
+        "n": 20,
+        "kg": 137,
+        "pieces": 4.7,
+        "m3": 0.3,
+        "freight_yuan": 103
+      },
+      {
+        "n": 20,
+        "kg": 217,
+        "pieces": 6.0,
+        "m3": 0.3,
+        "freight_yuan": 180
+      },
+      {
+        "n": 20,
+        "kg": 56,
+        "pieces": 2.4,
+        "m3": 0.39,
+        "freight_yuan": 67
+      },
+      {
+        "n": 21,
+        "kg": 94,
+        "pieces": 3.8,
+        "m3": 0.4,
+        "freight_yuan": 62
+      },
+      {
+        "n": 20,
+        "kg": 176,
+        "pieces": 5.2,
+        "m3": 0.42,
+        "freight_yuan": 140
+      },
+      {
+        "n": 20,
+        "kg": 85,
+        "pieces": 3.2,
+        "m3": 0.5,
+        "freight_yuan": 90
+      },
+      {
+        "n": 20,
+        "kg": 142,
+        "pieces": 6.0,
+        "m3": 0.5,
+        "freight_yuan": 105
+      },
+      {
+        "n": 21,
+        "kg": 230,
+        "pieces": 6.1,
+        "m3": 0.5,
+        "freight_yuan": 132
+      },
+      {
+        "n": 20,
+        "kg": 319,
+        "pieces": 13.8,
+        "m3": 0.5,
+        "freight_yuan": 192
+      },
+      {
+        "n": 20,
+        "kg": 177,
+        "pieces": 4.5,
+        "m3": 0.58,
+        "freight_yuan": 165
+      },
+      {
+        "n": 21,
+        "kg": 165,
+        "pieces": 7.2,
+        "m3": 0.6,
+        "freight_yuan": 118
+      },
+      {
+        "n": 20,
+        "kg": 206,
+        "pieces": 10.8,
+        "m3": 0.66,
+        "freight_yuan": 144
+      },
+      {
+        "n": 20,
+        "kg": 191,
+        "pieces": 5.3,
+        "m3": 0.77,
+        "freight_yuan": 154
+      },
+      {
+        "n": 20,
+        "kg": 234,
+        "pieces": 19.4,
+        "m3": 0.86,
+        "freight_yuan": 156
+      },
+      {
+        "n": 21,
+        "kg": 136,
+        "pieces": 5.5,
+        "m3": 1.0,
+        "freight_yuan": 318
+      },
+      {
+        "n": 20,
+        "kg": 188,
+        "pieces": 9.3,
+        "m3": 1.0,
+        "freight_yuan": 235
+      },
+      {
+        "n": 20,
+        "kg": 279,
+        "pieces": 13.8,
+        "m3": 1.0,
+        "freight_yuan": 234
+      },
+      {
+        "n": 20,
+        "kg": 372,
+        "pieces": 18.6,
+        "m3": 1.0,
+        "freight_yuan": 238
+      },
+      {
+        "n": 21,
+        "kg": 493,
+        "pieces": 23.3,
+        "m3": 1.0,
+        "freight_yuan": 249
+      },
+      {
+        "n": 20,
+        "kg": 541,
+        "pieces": 16.3,
+        "m3": 1.06,
+        "freight_yuan": 310
+      },
+      {
+        "n": 20,
+        "kg": 336,
+        "pieces": 12.3,
+        "m3": 1.21,
+        "freight_yuan": 204
+      },
+      {
+        "n": 20,
+        "kg": 251,
+        "pieces": 15.2,
+        "m3": 1.37,
+        "freight_yuan": 237
+      },
+      {
+        "n": 21,
+        "kg": 324,
+        "pieces": 13.0,
+        "m3": 1.5,
+        "freight_yuan": 195
+      },
+      {
+        "n": 20,
+        "kg": 752,
+        "pieces": 39.2,
+        "m3": 1.5,
+        "freight_yuan": 373
+      },
+      {
+        "n": 20,
+        "kg": 708,
+        "pieces": 22.4,
+        "m3": 1.61,
+        "freight_yuan": 361
+      },
+      {
+        "n": 21,
+        "kg": 378,
+        "pieces": 19.3,
+        "m3": 1.88,
+        "freight_yuan": 285
+      },
+      {
+        "n": 20,
+        "kg": 482,
+        "pieces": 22.8,
+        "m3": 2.0,
+        "freight_yuan": 312
+      },
+      {
+        "n": 20,
+        "kg": 868,
+        "pieces": 42.5,
+        "m3": 2.0,
+        "freight_yuan": 437
+      },
+      {
+        "n": 20,
+        "kg": 1055,
+        "pieces": 44.6,
+        "m3": 2.04,
+        "freight_yuan": 478
+      },
+      {
+        "n": 21,
+        "kg": 650,
+        "pieces": 24.6,
+        "m3": 2.58,
+        "freight_yuan": 384
+      },
+      {
+        "n": 20,
+        "kg": 798,
+        "pieces": 43.3,
+        "m3": 3.0,
+        "freight_yuan": 474
+      },
+      {
+        "n": 20,
+        "kg": 1195,
+        "pieces": 47.4,
+        "m3": 3.16,
+        "freight_yuan": 575
+      },
+      {
+        "n": 20,
+        "kg": 1071,
+        "pieces": 44.1,
+        "m3": 3.9,
+        "freight_yuan": 628
+      },
+      {
+        "n": 21,
+        "kg": 1285,
+        "pieces": 24.9,
+        "m3": 4.46,
+        "freight_yuan": 643
+      },
+      {
+        "n": 20,
+        "kg": 1466,
+        "pieces": 110.8,
+        "m3": 5.55,
+        "freight_yuan": 867
+      },
+      {
+        "n": 20,
+        "kg": 2621,
+        "pieces": 142.6,
+        "m3": 7.09,
+        "freight_yuan": 1146
+      },
+      {
+        "n": 21,
+        "kg": 2759,
+        "pieces": 180.5,
+        "m3": 13.65,
+        "freight_yuan": 1696
+      }
+    ],
+    "loads": [
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 13,
+        "pieces_per_unit": 1,
+        "envelope_l": 72,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 21,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 25,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 30,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 35,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 48,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 102,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 27,
+        "pieces_per_unit": 1.4,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 30,
+        "pieces_per_unit": 1.6,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 39,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 40,
+        "pieces_per_unit": 1.8,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 47,
+        "pieces_per_unit": 2.3,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 55,
+        "pieces_per_unit": 2.3,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 60,
+        "pieces_per_unit": 2.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 64,
+        "pieces_per_unit": 2.6,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 79,
+        "pieces_per_unit": 2.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 94,
+        "pieces_per_unit": 4.0,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 113,
+        "pieces_per_unit": 3.7,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 147,
+        "pieces_per_unit": 4.8,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 203,
+        "pieces_per_unit": 5.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 76,
+        "pieces_per_unit": 2.0,
+        "envelope_l": 735,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 67,
+        "pieces_per_unit": 2.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 80,
+        "pieces_per_unit": 3.1,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 93,
+        "pieces_per_unit": 4.0,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 101,
+        "pieces_per_unit": 3.7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 119,
+        "pieces_per_unit": 4.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 134,
+        "pieces_per_unit": 6.3,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 151,
+        "pieces_per_unit": 5.2,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 184,
+        "pieces_per_unit": 7.4,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 212,
+        "pieces_per_unit": 5.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 250,
+        "pieces_per_unit": 7.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 299,
+        "pieces_per_unit": 13.3,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 341,
+        "pieces_per_unit": 18,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 431,
+        "pieces_per_unit": 16.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 408,
+        "pieces_per_unit": 14.7,
+        "envelope_l": 967,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 158,
+        "pieces_per_unit": 9.5,
+        "envelope_l": 1171,
+        "lag_min": 5
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 245,
+        "pieces_per_unit": 9.3,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 393,
+        "pieces_per_unit": 26.1,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 604,
+        "pieces_per_unit": 25.9,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 341,
+        "pieces_per_unit": 16.9,
+        "envelope_l": 1380,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 378,
+        "pieces_per_unit": 20.5,
+        "envelope_l": 1402,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 541,
+        "pieces_per_unit": 16.3,
+        "envelope_l": 1555,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 398,
+        "pieces_per_unit": 16.9,
+        "envelope_l": 1740,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 770,
+        "pieces_per_unit": 36.5,
+        "envelope_l": 1757,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 392,
+        "pieces_per_unit": 17.8,
+        "envelope_l": 1920,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 23,
+        "kg_per_unit": 1000,
+        "pieces_per_unit": 26.4,
+        "envelope_l": 2212,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 414,
+        "pieces_per_unit": 21.4,
+        "envelope_l": 1004,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 42,
+        "kg_per_unit": 509,
+        "pieces_per_unit": 20.2,
+        "envelope_l": 1251,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 364,
+        "pieces_per_unit": 17.7,
+        "envelope_l": 1398,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 512,
+        "pieces_per_unit": 28.9,
+        "envelope_l": 1606,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 540,
+        "pieces_per_unit": 10.8,
+        "envelope_l": 1884,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 60,
+        "kg_per_unit": 479,
+        "pieces_per_unit": 17,
+        "envelope_l": 1685,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 60,
+        "kg_per_unit": 458,
+        "pieces_per_unit": 29.9,
+        "envelope_l": 1803,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 81,
+        "kg_per_unit": 541,
+        "pieces_per_unit": 36.0,
+        "envelope_l": 1806,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 153,
+        "kg_per_unit": 429,
+        "pieces_per_unit": 26.9,
+        "envelope_l": 1752,
+        "lag_min": 0
+      }
+    ]
+  },
+  "哈尔滨": {
+    "demo_count": 11,
+    "clock": [
+      {
+        "start_hour": 0,
+        "end_hour": 12,
+        "n": 12
+      },
+      {
+        "start_hour": 12,
+        "end_hour": 18,
+        "n": 19
+      },
+      {
+        "start_hour": 18,
+        "end_hour": 36,
+        "n": 12
+      },
+      {
+        "start_hour": 36,
+        "end_hour": 42,
+        "n": 24
+      },
+      {
+        "start_hour": 42,
+        "end_hour": 60,
+        "n": 13
+      },
+      {
+        "start_hour": 60,
+        "end_hour": 63,
+        "n": 15
+      },
+      {
+        "start_hour": 63,
+        "end_hour": 66,
+        "n": 15
+      },
+      {
+        "start_hour": 66,
+        "end_hour": 84,
+        "n": 18
+      },
+      {
+        "start_hour": 84,
+        "end_hour": 90,
+        "n": 20
+      },
+      {
+        "start_hour": 90,
+        "end_hour": 108,
+        "n": 12
+      },
+      {
+        "start_hour": 108,
+        "end_hour": 114,
+        "n": 21
+      },
+      {
+        "start_hour": 114,
+        "end_hour": 132,
+        "n": 14
+      },
+      {
+        "start_hour": 132,
+        "end_hour": 135,
+        "n": 15
+      },
+      {
+        "start_hour": 135,
+        "end_hour": 141,
+        "n": 18
+      },
+      {
+        "start_hour": 141,
+        "end_hour": 156,
+        "n": 16
+      },
+      {
+        "start_hour": 156,
+        "end_hour": 162,
+        "n": 29
+      },
+      {
+        "start_hour": 162,
+        "end_hour": 180,
+        "n": 22
+      },
+      {
+        "start_hour": 180,
+        "end_hour": 186,
+        "n": 21
+      },
+      {
+        "start_hour": 186,
+        "end_hour": 204,
+        "n": 18
+      },
+      {
+        "start_hour": 204,
+        "end_hour": 207,
+        "n": 13
+      },
+      {
+        "start_hour": 207,
+        "end_hour": 210,
+        "n": 18
+      },
+      {
+        "start_hour": 210,
+        "end_hour": 228,
+        "n": 16
+      },
+      {
+        "start_hour": 228,
+        "end_hour": 234,
+        "n": 23
+      },
+      {
+        "start_hour": 234,
+        "end_hour": 249,
+        "n": 15
+      },
+      {
+        "start_hour": 249,
+        "end_hour": 255,
+        "n": 18
+      },
+      {
+        "start_hour": 255,
+        "end_hour": 261,
+        "n": 19
+      },
+      {
+        "start_hour": 261,
+        "end_hour": 279,
+        "n": 21
+      },
+      {
+        "start_hour": 279,
+        "end_hour": 282,
+        "n": 19
+      },
+      {
+        "start_hour": 282,
+        "end_hour": 297,
+        "n": 20
+      },
+      {
+        "start_hour": 297,
+        "end_hour": 303,
+        "n": 13
+      },
+      {
+        "start_hour": 303,
+        "end_hour": 306,
+        "n": 17
+      },
+      {
+        "start_hour": 306,
+        "end_hour": 312,
+        "n": 12
+      },
+      {
+        "start_hour": 312,
+        "end_hour": 327,
+        "n": 14
+      },
+      {
+        "start_hour": 327,
+        "end_hour": 333,
+        "n": 18
+      },
+      {
+        "start_hour": 333,
+        "end_hour": 348,
+        "n": 12
+      },
+      {
+        "start_hour": 348,
+        "end_hour": 354,
+        "n": 22
+      },
+      {
+        "start_hour": 354,
+        "end_hour": 369,
+        "n": 14
+      },
+      {
+        "start_hour": 369,
+        "end_hour": 375,
+        "n": 17
+      },
+      {
+        "start_hour": 375,
+        "end_hour": 381,
+        "n": 16
+      },
+      {
+        "start_hour": 381,
+        "end_hour": 399,
+        "n": 17
+      },
+      {
+        "start_hour": 399,
+        "end_hour": 405,
+        "n": 17
+      },
+      {
+        "start_hour": 405,
+        "end_hour": 423,
+        "n": 23
+      },
+      {
+        "start_hour": 423,
+        "end_hour": 426,
+        "n": 13
+      },
+      {
+        "start_hour": 426,
+        "end_hour": 444,
+        "n": 15
+      },
+      {
+        "start_hour": 444,
+        "end_hour": 450,
+        "n": 19
+      },
+      {
+        "start_hour": 450,
+        "end_hour": 453,
+        "n": 13
+      },
+      {
+        "start_hour": 453,
+        "end_hour": 471,
+        "n": 17
+      },
+      {
+        "start_hour": 471,
+        "end_hour": 474,
+        "n": 16
+      },
+      {
+        "start_hour": 474,
+        "end_hour": 492,
+        "n": 14
+      },
+      {
+        "start_hour": 492,
+        "end_hour": 498,
+        "n": 25
+      },
+      {
+        "start_hour": 498,
+        "end_hour": 504,
+        "n": 12
+      }
+    ],
+    "cargo": [
+      {
+        "n": 20,
+        "kg": 19,
+        "pieces": 1.4,
+        "m3": 0.1,
+        "freight_yuan": 22
+      },
+      {
+        "n": 20,
+        "kg": 19,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 20
+      },
+      {
+        "n": 20,
+        "kg": 20,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 17
+      },
+      {
+        "n": 21,
+        "kg": 20,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 18
+      },
+      {
+        "n": 20,
+        "kg": 23,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 24
+      },
+      {
+        "n": 20,
+        "kg": 31,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 25
+      },
+      {
+        "n": 20,
+        "kg": 52,
+        "pieces": 1.3,
+        "m3": 0.17,
+        "freight_yuan": 47
+      },
+      {
+        "n": 21,
+        "kg": 22,
+        "pieces": 1.0,
+        "m3": 0.2,
+        "freight_yuan": 24
+      },
+      {
+        "n": 20,
+        "kg": 30,
+        "pieces": 1.4,
+        "m3": 0.2,
+        "freight_yuan": 33
+      },
+      {
+        "n": 20,
+        "kg": 38,
+        "pieces": 1.9,
+        "m3": 0.2,
+        "freight_yuan": 36
+      },
+      {
+        "n": 21,
+        "kg": 40,
+        "pieces": 1.9,
+        "m3": 0.2,
+        "freight_yuan": 39
+      },
+      {
+        "n": 20,
+        "kg": 48,
+        "pieces": 2.1,
+        "m3": 0.2,
+        "freight_yuan": 38
+      },
+      {
+        "n": 20,
+        "kg": 65,
+        "pieces": 3.1,
+        "m3": 0.2,
+        "freight_yuan": 49
+      },
+      {
+        "n": 20,
+        "kg": 134,
+        "pieces": 2.0,
+        "m3": 0.2,
+        "freight_yuan": 83
+      },
+      {
+        "n": 21,
+        "kg": 387,
+        "pieces": 5.9,
+        "m3": 0.21,
+        "freight_yuan": 197
+      },
+      {
+        "n": 20,
+        "kg": 41,
+        "pieces": 2.9,
+        "m3": 0.3,
+        "freight_yuan": 50
+      },
+      {
+        "n": 20,
+        "kg": 58,
+        "pieces": 2.5,
+        "m3": 0.3,
+        "freight_yuan": 61
+      },
+      {
+        "n": 21,
+        "kg": 71,
+        "pieces": 3.1,
+        "m3": 0.3,
+        "freight_yuan": 47
+      },
+      {
+        "n": 20,
+        "kg": 181,
+        "pieces": 5.1,
+        "m3": 0.3,
+        "freight_yuan": 140
+      },
+      {
+        "n": 20,
+        "kg": 136,
+        "pieces": 6.3,
+        "m3": 0.36,
+        "freight_yuan": 124
+      },
+      {
+        "n": 20,
+        "kg": 78,
+        "pieces": 3.8,
+        "m3": 0.4,
+        "freight_yuan": 63
+      },
+      {
+        "n": 21,
+        "kg": 200,
+        "pieces": 8.1,
+        "m3": 0.4,
+        "freight_yuan": 141
+      },
+      {
+        "n": 20,
+        "kg": 90,
+        "pieces": 5.8,
+        "m3": 0.5,
+        "freight_yuan": 98
+      },
+      {
+        "n": 20,
+        "kg": 166,
+        "pieces": 6.7,
+        "m3": 0.5,
+        "freight_yuan": 110
+      },
+      {
+        "n": 20,
+        "kg": 385,
+        "pieces": 15.7,
+        "m3": 0.52,
+        "freight_yuan": 202
+      },
+      {
+        "n": 21,
+        "kg": 247,
+        "pieces": 5.2,
+        "m3": 0.6,
+        "freight_yuan": 190
+      },
+      {
+        "n": 20,
+        "kg": 141,
+        "pieces": 15.4,
+        "m3": 0.68,
+        "freight_yuan": 145
+      },
+      {
+        "n": 20,
+        "kg": 203,
+        "pieces": 14.4,
+        "m3": 0.76,
+        "freight_yuan": 196
+      },
+      {
+        "n": 21,
+        "kg": 193,
+        "pieces": 12.5,
+        "m3": 0.88,
+        "freight_yuan": 159
+      },
+      {
+        "n": 20,
+        "kg": 182,
+        "pieces": 7.8,
+        "m3": 1.0,
+        "freight_yuan": 379
+      },
+      {
+        "n": 20,
+        "kg": 419,
+        "pieces": 16.9,
+        "m3": 1.0,
+        "freight_yuan": 279
+      },
+      {
+        "n": 20,
+        "kg": 1022,
+        "pieces": 6.5,
+        "m3": 1.0,
+        "freight_yuan": 443
+      },
+      {
+        "n": 21,
+        "kg": 286,
+        "pieces": 18.1,
+        "m3": 1.15,
+        "freight_yuan": 202
+      },
+      {
+        "n": 20,
+        "kg": 313,
+        "pieces": 18.7,
+        "m3": 1.36,
+        "freight_yuan": 244
+      },
+      {
+        "n": 20,
+        "kg": 592,
+        "pieces": 34.3,
+        "m3": 1.5,
+        "freight_yuan": 353
+      },
+      {
+        "n": 21,
+        "kg": 784,
+        "pieces": 39.9,
+        "m3": 1.72,
+        "freight_yuan": 430
+      },
+      {
+        "n": 20,
+        "kg": 793,
+        "pieces": 44.6,
+        "m3": 2.0,
+        "freight_yuan": 406
+      },
+      {
+        "n": 20,
+        "kg": 778,
+        "pieces": 48.9,
+        "m3": 2.41,
+        "freight_yuan": 461
+      },
+      {
+        "n": 20,
+        "kg": 1527,
+        "pieces": 61.2,
+        "m3": 3.03,
+        "freight_yuan": 756
+      },
+      {
+        "n": 21,
+        "kg": 1281,
+        "pieces": 116.9,
+        "m3": 3.96,
+        "freight_yuan": 723
+      },
+      {
+        "n": 20,
+        "kg": 1627,
+        "pieces": 180.8,
+        "m3": 5.34,
+        "freight_yuan": 895
+      },
+      {
+        "n": 20,
+        "kg": 2574,
+        "pieces": 187.4,
+        "m3": 6.47,
+        "freight_yuan": 1257
+      },
+      {
+        "n": 21,
+        "kg": 3204,
+        "pieces": 155.0,
+        "m3": 12.17,
+        "freight_yuan": 1735
+      }
+    ],
+    "loads": [
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 14,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 24,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 32,
+        "pieces_per_unit": 1.6,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 55,
+        "pieces_per_unit": 1.3,
+        "envelope_l": 126,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 22,
+        "pieces_per_unit": 1,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 30,
+        "pieces_per_unit": 1.4,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 36,
+        "pieces_per_unit": 1.6,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 40,
+        "pieces_per_unit": 2.0,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 40,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 49,
+        "pieces_per_unit": 2.6,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 55,
+        "pieces_per_unit": 2.2,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 61,
+        "pieces_per_unit": 2.7,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 76,
+        "pieces_per_unit": 5.2,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 100,
+        "pieces_per_unit": 4.0,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 159,
+        "pieces_per_unit": 5.2,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 288,
+        "pieces_per_unit": 6.2,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 300,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 542,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 71,
+        "pieces_per_unit": 3.0,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 87,
+        "pieces_per_unit": 5.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 103,
+        "pieces_per_unit": 7.4,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 122,
+        "pieces_per_unit": 8.0,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 149,
+        "pieces_per_unit": 6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 172,
+        "pieces_per_unit": 20.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 198,
+        "pieces_per_unit": 15.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 251,
+        "pieces_per_unit": 11.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 338,
+        "pieces_per_unit": 15.2,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 538,
+        "pieces_per_unit": 8.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 343,
+        "pieces_per_unit": 2.1,
+        "envelope_l": 1097,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 325,
+        "pieces_per_unit": 23.8,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 593,
+        "pieces_per_unit": 6.8,
+        "envelope_l": 1231,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 497,
+        "pieces_per_unit": 19.5,
+        "envelope_l": 1385,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 456,
+        "pieces_per_unit": 43.8,
+        "envelope_l": 1622,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 511,
+        "pieces_per_unit": 13.4,
+        "envelope_l": 1851,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 23,
+        "kg_per_unit": 761,
+        "pieces_per_unit": 22.2,
+        "envelope_l": 2695,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 394,
+        "pieces_per_unit": 28.1,
+        "envelope_l": 1078,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 464,
+        "pieces_per_unit": 48.1,
+        "envelope_l": 1525,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 52,
+        "kg_per_unit": 776,
+        "pieces_per_unit": 27.7,
+        "envelope_l": 1654,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 60,
+        "kg_per_unit": 581,
+        "pieces_per_unit": 57.9,
+        "envelope_l": 1724,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 73,
+        "kg_per_unit": 682,
+        "pieces_per_unit": 59.4,
+        "envelope_l": 1743,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 132,
+        "kg_per_unit": 563,
+        "pieces_per_unit": 28.6,
+        "envelope_l": 1767,
+        "lag_min": 5
+      }
+    ]
+  },
+  "沈阳于洪": {
+    "demo_count": 25,
+    "clock": [
+      {
+        "start_hour": 0,
+        "end_hour": 15,
+        "n": 14
+      },
+      {
+        "start_hour": 15,
+        "end_hour": 18,
+        "n": 23
+      },
+      {
+        "start_hour": 18,
+        "end_hour": 33,
+        "n": 13
+      },
+      {
+        "start_hour": 33,
+        "end_hour": 39,
+        "n": 24
+      },
+      {
+        "start_hour": 39,
+        "end_hour": 42,
+        "n": 18
+      },
+      {
+        "start_hour": 42,
+        "end_hour": 60,
+        "n": 18
+      },
+      {
+        "start_hour": 60,
+        "end_hour": 63,
+        "n": 16
+      },
+      {
+        "start_hour": 63,
+        "end_hour": 69,
+        "n": 25
+      },
+      {
+        "start_hour": 69,
+        "end_hour": 84,
+        "n": 13
+      },
+      {
+        "start_hour": 84,
+        "end_hour": 87,
+        "n": 17
+      },
+      {
+        "start_hour": 87,
+        "end_hour": 90,
+        "n": 27
+      },
+      {
+        "start_hour": 90,
+        "end_hour": 108,
+        "n": 19
+      },
+      {
+        "start_hour": 108,
+        "end_hour": 111,
+        "n": 19
+      },
+      {
+        "start_hour": 111,
+        "end_hour": 114,
+        "n": 28
+      },
+      {
+        "start_hour": 114,
+        "end_hour": 132,
+        "n": 26
+      },
+      {
+        "start_hour": 132,
+        "end_hour": 138,
+        "n": 40
+      },
+      {
+        "start_hour": 138,
+        "end_hour": 153,
+        "n": 13
+      },
+      {
+        "start_hour": 153,
+        "end_hour": 156,
+        "n": 13
+      },
+      {
+        "start_hour": 156,
+        "end_hour": 159,
+        "n": 15
+      },
+      {
+        "start_hour": 159,
+        "end_hour": 162,
+        "n": 23
+      },
+      {
+        "start_hour": 162,
+        "end_hour": 165,
+        "n": 12
+      },
+      {
+        "start_hour": 165,
+        "end_hour": 180,
+        "n": 14
+      },
+      {
+        "start_hour": 180,
+        "end_hour": 186,
+        "n": 33
+      },
+      {
+        "start_hour": 186,
+        "end_hour": 189,
+        "n": 12
+      },
+      {
+        "start_hour": 189,
+        "end_hour": 204,
+        "n": 17
+      },
+      {
+        "start_hour": 204,
+        "end_hour": 210,
+        "n": 30
+      },
+      {
+        "start_hour": 210,
+        "end_hour": 228,
+        "n": 18
+      },
+      {
+        "start_hour": 228,
+        "end_hour": 231,
+        "n": 14
+      },
+      {
+        "start_hour": 231,
+        "end_hour": 234,
+        "n": 21
+      },
+      {
+        "start_hour": 234,
+        "end_hour": 237,
+        "n": 12
+      },
+      {
+        "start_hour": 237,
+        "end_hour": 252,
+        "n": 15
+      },
+      {
+        "start_hour": 252,
+        "end_hour": 258,
+        "n": 34
+      },
+      {
+        "start_hour": 258,
+        "end_hour": 273,
+        "n": 12
+      },
+      {
+        "start_hour": 273,
+        "end_hour": 276,
+        "n": 18
+      },
+      {
+        "start_hour": 276,
+        "end_hour": 282,
+        "n": 31
+      },
+      {
+        "start_hour": 282,
+        "end_hour": 297,
+        "n": 16
+      },
+      {
+        "start_hour": 297,
+        "end_hour": 303,
+        "n": 18
+      },
+      {
+        "start_hour": 303,
+        "end_hour": 306,
+        "n": 22
+      },
+      {
+        "start_hour": 306,
+        "end_hour": 321,
+        "n": 13
+      },
+      {
+        "start_hour": 321,
+        "end_hour": 324,
+        "n": 18
+      },
+      {
+        "start_hour": 324,
+        "end_hour": 330,
+        "n": 35
+      },
+      {
+        "start_hour": 330,
+        "end_hour": 333,
+        "n": 17
+      },
+      {
+        "start_hour": 333,
+        "end_hour": 351,
+        "n": 12
+      },
+      {
+        "start_hour": 351,
+        "end_hour": 354,
+        "n": 23
+      },
+      {
+        "start_hour": 354,
+        "end_hour": 372,
+        "n": 32
+      },
+      {
+        "start_hour": 372,
+        "end_hour": 378,
+        "n": 25
+      },
+      {
+        "start_hour": 378,
+        "end_hour": 384,
+        "n": 14
+      },
+      {
+        "start_hour": 384,
+        "end_hour": 402,
+        "n": 26
+      },
+      {
+        "start_hour": 402,
+        "end_hour": 405,
+        "n": 14
+      },
+      {
+        "start_hour": 405,
+        "end_hour": 423,
+        "n": 31
+      },
+      {
+        "start_hour": 423,
+        "end_hour": 426,
+        "n": 27
+      },
+      {
+        "start_hour": 426,
+        "end_hour": 429,
+        "n": 16
+      },
+      {
+        "start_hour": 429,
+        "end_hour": 444,
+        "n": 17
+      },
+      {
+        "start_hour": 444,
+        "end_hour": 450,
+        "n": 35
+      },
+      {
+        "start_hour": 450,
+        "end_hour": 465,
+        "n": 15
+      },
+      {
+        "start_hour": 465,
+        "end_hour": 471,
+        "n": 15
+      },
+      {
+        "start_hour": 471,
+        "end_hour": 474,
+        "n": 19
+      },
+      {
+        "start_hour": 474,
+        "end_hour": 477,
+        "n": 13
+      },
+      {
+        "start_hour": 477,
+        "end_hour": 492,
+        "n": 13
+      },
+      {
+        "start_hour": 492,
+        "end_hour": 498,
+        "n": 23
+      },
+      {
+        "start_hour": 498,
+        "end_hour": 504,
+        "n": 12
+      }
+    ],
+    "cargo": [
+      {
+        "n": 20,
+        "kg": 8,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 13
+      },
+      {
+        "n": 20,
+        "kg": 10,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 11
+      },
+      {
+        "n": 20,
+        "kg": 14,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 13
+      },
+      {
+        "n": 21,
+        "kg": 19,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 14
+      },
+      {
+        "n": 20,
+        "kg": 20,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 14
+      },
+      {
+        "n": 20,
+        "kg": 20,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 18
+      },
+      {
+        "n": 21,
+        "kg": 25,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 25
+      },
+      {
+        "n": 20,
+        "kg": 34,
+        "pieces": 1.9,
+        "m3": 0.1,
+        "freight_yuan": 19
+      },
+      {
+        "n": 20,
+        "kg": 60,
+        "pieces": 2.6,
+        "m3": 0.1,
+        "freight_yuan": 49
+      },
+      {
+        "n": 21,
+        "kg": 99,
+        "pieces": 2.4,
+        "m3": 0.12,
+        "freight_yuan": 47
+      },
+      {
+        "n": 20,
+        "kg": 36,
+        "pieces": 3.1,
+        "m3": 0.17,
+        "freight_yuan": 23
+      },
+      {
+        "n": 20,
+        "kg": 24,
+        "pieces": 1.2,
+        "m3": 0.2,
+        "freight_yuan": 26
+      },
+      {
+        "n": 20,
+        "kg": 34,
+        "pieces": 1.8,
+        "m3": 0.2,
+        "freight_yuan": 30
+      },
+      {
+        "n": 21,
+        "kg": 40,
+        "pieces": 2.0,
+        "m3": 0.2,
+        "freight_yuan": 35
+      },
+      {
+        "n": 20,
+        "kg": 48,
+        "pieces": 2.4,
+        "m3": 0.2,
+        "freight_yuan": 38
+      },
+      {
+        "n": 20,
+        "kg": 58,
+        "pieces": 2.4,
+        "m3": 0.2,
+        "freight_yuan": 38
+      },
+      {
+        "n": 21,
+        "kg": 71,
+        "pieces": 4.3,
+        "m3": 0.2,
+        "freight_yuan": 40
+      },
+      {
+        "n": 20,
+        "kg": 117,
+        "pieces": 4.7,
+        "m3": 0.2,
+        "freight_yuan": 77
+      },
+      {
+        "n": 20,
+        "kg": 106,
+        "pieces": 5.7,
+        "m3": 0.23,
+        "freight_yuan": 55
+      },
+      {
+        "n": 21,
+        "kg": 44,
+        "pieces": 3.8,
+        "m3": 0.3,
+        "freight_yuan": 47
+      },
+      {
+        "n": 20,
+        "kg": 61,
+        "pieces": 4.0,
+        "m3": 0.3,
+        "freight_yuan": 54
+      },
+      {
+        "n": 20,
+        "kg": 87,
+        "pieces": 3.5,
+        "m3": 0.3,
+        "freight_yuan": 59
+      },
+      {
+        "n": 20,
+        "kg": 122,
+        "pieces": 5.6,
+        "m3": 0.3,
+        "freight_yuan": 61
+      },
+      {
+        "n": 21,
+        "kg": 192,
+        "pieces": 7.0,
+        "m3": 0.3,
+        "freight_yuan": 101
+      },
+      {
+        "n": 20,
+        "kg": 356,
+        "pieces": 11.3,
+        "m3": 0.31,
+        "freight_yuan": 149
+      },
+      {
+        "n": 20,
+        "kg": 62,
+        "pieces": 3.5,
+        "m3": 0.4,
+        "freight_yuan": 66
+      },
+      {
+        "n": 21,
+        "kg": 102,
+        "pieces": 5.0,
+        "m3": 0.4,
+        "freight_yuan": 66
+      },
+      {
+        "n": 20,
+        "kg": 159,
+        "pieces": 7.5,
+        "m3": 0.4,
+        "freight_yuan": 88
+      },
+      {
+        "n": 20,
+        "kg": 252,
+        "pieces": 11.4,
+        "m3": 0.45,
+        "freight_yuan": 133
+      },
+      {
+        "n": 21,
+        "kg": 98,
+        "pieces": 7.3,
+        "m3": 0.5,
+        "freight_yuan": 83
+      },
+      {
+        "n": 20,
+        "kg": 144,
+        "pieces": 8.2,
+        "m3": 0.5,
+        "freight_yuan": 77
+      },
+      {
+        "n": 20,
+        "kg": 198,
+        "pieces": 7.8,
+        "m3": 0.5,
+        "freight_yuan": 103
+      },
+      {
+        "n": 20,
+        "kg": 259,
+        "pieces": 13.4,
+        "m3": 0.5,
+        "freight_yuan": 125
+      },
+      {
+        "n": 21,
+        "kg": 414,
+        "pieces": 13.5,
+        "m3": 0.5,
+        "freight_yuan": 148
+      },
+      {
+        "n": 20,
+        "kg": 258,
+        "pieces": 14.7,
+        "m3": 0.55,
+        "freight_yuan": 124
+      },
+      {
+        "n": 20,
+        "kg": 201,
+        "pieces": 10.4,
+        "m3": 0.6,
+        "freight_yuan": 128
+      },
+      {
+        "n": 21,
+        "kg": 194,
+        "pieces": 11.5,
+        "m3": 0.69,
+        "freight_yuan": 148
+      },
+      {
+        "n": 20,
+        "kg": 204,
+        "pieces": 20.1,
+        "m3": 0.8,
+        "freight_yuan": 119
+      },
+      {
+        "n": 20,
+        "kg": 178,
+        "pieces": 18.3,
+        "m3": 0.96,
+        "freight_yuan": 135
+      },
+      {
+        "n": 21,
+        "kg": 168,
+        "pieces": 7.7,
+        "m3": 1.0,
+        "freight_yuan": 336
+      },
+      {
+        "n": 20,
+        "kg": 243,
+        "pieces": 13.4,
+        "m3": 1.0,
+        "freight_yuan": 175
+      },
+      {
+        "n": 20,
+        "kg": 361,
+        "pieces": 20.2,
+        "m3": 1.0,
+        "freight_yuan": 158
+      },
+      {
+        "n": 20,
+        "kg": 458,
+        "pieces": 25.9,
+        "m3": 1.0,
+        "freight_yuan": 177
+      },
+      {
+        "n": 21,
+        "kg": 676,
+        "pieces": 21.8,
+        "m3": 1.0,
+        "freight_yuan": 230
+      },
+      {
+        "n": 20,
+        "kg": 918,
+        "pieces": 9.4,
+        "m3": 1.0,
+        "freight_yuan": 335
+      },
+      {
+        "n": 20,
+        "kg": 412,
+        "pieces": 26.4,
+        "m3": 1.16,
+        "freight_yuan": 225
+      },
+      {
+        "n": 21,
+        "kg": 432,
+        "pieces": 23.1,
+        "m3": 1.4,
+        "freight_yuan": 197
+      },
+      {
+        "n": 20,
+        "kg": 616,
+        "pieces": 37.0,
+        "m3": 1.63,
+        "freight_yuan": 320
+      },
+      {
+        "n": 20,
+        "kg": 402,
+        "pieces": 41.3,
+        "m3": 1.95,
+        "freight_yuan": 277
+      },
+      {
+        "n": 21,
+        "kg": 719,
+        "pieces": 32.4,
+        "m3": 2.0,
+        "freight_yuan": 301
+      },
+      {
+        "n": 20,
+        "kg": 1222,
+        "pieces": 37.1,
+        "m3": 2.0,
+        "freight_yuan": 409
+      },
+      {
+        "n": 20,
+        "kg": 1432,
+        "pieces": 50.9,
+        "m3": 2.12,
+        "freight_yuan": 456
+      },
+      {
+        "n": 20,
+        "kg": 648,
+        "pieces": 77.1,
+        "m3": 2.69,
+        "freight_yuan": 340
+      },
+      {
+        "n": 21,
+        "kg": 606,
+        "pieces": 33.8,
+        "m3": 3.0,
+        "freight_yuan": 447
+      },
+      {
+        "n": 20,
+        "kg": 1576,
+        "pieces": 49.3,
+        "m3": 3.0,
+        "freight_yuan": 491
+      },
+      {
+        "n": 20,
+        "kg": 934,
+        "pieces": 123.0,
+        "m3": 3.49,
+        "freight_yuan": 406
+      },
+      {
+        "n": 21,
+        "kg": 1742,
+        "pieces": 120.0,
+        "m3": 4.08,
+        "freight_yuan": 615
+      },
+      {
+        "n": 20,
+        "kg": 1643,
+        "pieces": 75.9,
+        "m3": 4.98,
+        "freight_yuan": 601
+      },
+      {
+        "n": 20,
+        "kg": 1606,
+        "pieces": 164.7,
+        "m3": 6.64,
+        "freight_yuan": 794
+      },
+      {
+        "n": 21,
+        "kg": 3364,
+        "pieces": 142.7,
+        "m3": 11.01,
+        "freight_yuan": 1266
+      }
+    ],
+    "loads": [
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 8,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 10,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 14,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 19,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 25,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 34,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 60,
+        "pieces_per_unit": 2.6,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 89,
+        "pieces_per_unit": 2.4,
+        "envelope_l": 139,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 28,
+        "pieces_per_unit": 1.2,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 32,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 40,
+        "pieces_per_unit": 2.1,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 42,
+        "pieces_per_unit": 2.3,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 50,
+        "pieces_per_unit": 2.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 56,
+        "pieces_per_unit": 3,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 60,
+        "pieces_per_unit": 3.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 68,
+        "pieces_per_unit": 4.7,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 79,
+        "pieces_per_unit": 5.3,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 94,
+        "pieces_per_unit": 4.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 112,
+        "pieces_per_unit": 5.8,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 144,
+        "pieces_per_unit": 5.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 212,
+        "pieces_per_unit": 7.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 354,
+        "pieces_per_unit": 8.4,
+        "envelope_l": 219,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 50,
+        "pieces_per_unit": 2.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 74,
+        "pieces_per_unit": 4.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 94,
+        "pieces_per_unit": 7.0,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 100,
+        "pieces_per_unit": 7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 110,
+        "pieces_per_unit": 6.4,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 127,
+        "pieces_per_unit": 8.7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 147,
+        "pieces_per_unit": 10.3,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 158,
+        "pieces_per_unit": 11.2,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 191,
+        "pieces_per_unit": 11.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 200,
+        "pieces_per_unit": 8.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 217,
+        "pieces_per_unit": 18.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 253,
+        "pieces_per_unit": 22.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 302,
+        "pieces_per_unit": 17.1,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 368,
+        "pieces_per_unit": 21.3,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 459,
+        "pieces_per_unit": 16.7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 614,
+        "pieces_per_unit": 20.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 758,
+        "pieces_per_unit": 11.9,
+        "envelope_l": 856,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 163,
+        "pieces_per_unit": 7.7,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 289,
+        "pieces_per_unit": 23.7,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 452,
+        "pieces_per_unit": 25.8,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 663,
+        "pieces_per_unit": 18.3,
+        "envelope_l": 1234,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 607,
+        "pieces_per_unit": 28.8,
+        "envelope_l": 1418,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 368,
+        "pieces_per_unit": 34.5,
+        "envelope_l": 1740,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 1042,
+        "pieces_per_unit": 28.9,
+        "envelope_l": 1767,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 616,
+        "pieces_per_unit": 32.6,
+        "envelope_l": 1920,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 29,
+        "kg_per_unit": 758,
+        "pieces_per_unit": 8.5,
+        "envelope_l": 2021,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 490,
+        "pieces_per_unit": 23.6,
+        "envelope_l": 1041,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 476,
+        "pieces_per_unit": 25.7,
+        "envelope_l": 1275,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 42,
+        "kg_per_unit": 323,
+        "pieces_per_unit": 37.7,
+        "envelope_l": 1395,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 436,
+        "pieces_per_unit": 29,
+        "envelope_l": 1538,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 627,
+        "pieces_per_unit": 55.9,
+        "envelope_l": 1785,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 53,
+        "kg_per_unit": 758,
+        "pieces_per_unit": 31.6,
+        "envelope_l": 1572,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 60,
+        "kg_per_unit": 407,
+        "pieces_per_unit": 36.4,
+        "envelope_l": 1606,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 75,
+        "kg_per_unit": 545,
+        "pieces_per_unit": 48.1,
+        "envelope_l": 1644,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 125,
+        "kg_per_unit": 589,
+        "pieces_per_unit": 25.7,
+        "envelope_l": 1699,
+        "lag_min": 0
+      }
+    ]
+  },
+  "长春": {
+    "demo_count": 14,
+    "clock": [
+      {
+        "start_hour": 0,
+        "end_hour": 15,
+        "n": 19
+      },
+      {
+        "start_hour": 15,
+        "end_hour": 18,
+        "n": 16
+      },
+      {
+        "start_hour": 18,
+        "end_hour": 36,
+        "n": 17
+      },
+      {
+        "start_hour": 36,
+        "end_hour": 42,
+        "n": 15
+      },
+      {
+        "start_hour": 42,
+        "end_hour": 60,
+        "n": 13
+      },
+      {
+        "start_hour": 60,
+        "end_hour": 66,
+        "n": 16
+      },
+      {
+        "start_hour": 66,
+        "end_hour": 84,
+        "n": 14
+      },
+      {
+        "start_hour": 84,
+        "end_hour": 90,
+        "n": 19
+      },
+      {
+        "start_hour": 90,
+        "end_hour": 108,
+        "n": 14
+      },
+      {
+        "start_hour": 108,
+        "end_hour": 114,
+        "n": 21
+      },
+      {
+        "start_hour": 114,
+        "end_hour": 117,
+        "n": 12
+      },
+      {
+        "start_hour": 117,
+        "end_hour": 135,
+        "n": 22
+      },
+      {
+        "start_hour": 135,
+        "end_hour": 141,
+        "n": 18
+      },
+      {
+        "start_hour": 141,
+        "end_hour": 159,
+        "n": 18
+      },
+      {
+        "start_hour": 159,
+        "end_hour": 162,
+        "n": 16
+      },
+      {
+        "start_hour": 162,
+        "end_hour": 180,
+        "n": 15
+      },
+      {
+        "start_hour": 180,
+        "end_hour": 186,
+        "n": 19
+      },
+      {
+        "start_hour": 186,
+        "end_hour": 204,
+        "n": 13
+      },
+      {
+        "start_hour": 204,
+        "end_hour": 210,
+        "n": 26
+      },
+      {
+        "start_hour": 210,
+        "end_hour": 228,
+        "n": 13
+      },
+      {
+        "start_hour": 228,
+        "end_hour": 231,
+        "n": 14
+      },
+      {
+        "start_hour": 231,
+        "end_hour": 234,
+        "n": 14
+      },
+      {
+        "start_hour": 234,
+        "end_hour": 252,
+        "n": 14
+      },
+      {
+        "start_hour": 252,
+        "end_hour": 258,
+        "n": 18
+      },
+      {
+        "start_hour": 258,
+        "end_hour": 276,
+        "n": 14
+      },
+      {
+        "start_hour": 276,
+        "end_hour": 282,
+        "n": 26
+      },
+      {
+        "start_hour": 282,
+        "end_hour": 300,
+        "n": 16
+      },
+      {
+        "start_hour": 300,
+        "end_hour": 306,
+        "n": 19
+      },
+      {
+        "start_hour": 306,
+        "end_hour": 324,
+        "n": 16
+      },
+      {
+        "start_hour": 324,
+        "end_hour": 330,
+        "n": 14
+      },
+      {
+        "start_hour": 330,
+        "end_hour": 345,
+        "n": 12
+      },
+      {
+        "start_hour": 345,
+        "end_hour": 348,
+        "n": 12
+      },
+      {
+        "start_hour": 348,
+        "end_hour": 354,
+        "n": 28
+      },
+      {
+        "start_hour": 354,
+        "end_hour": 372,
+        "n": 14
+      },
+      {
+        "start_hour": 372,
+        "end_hour": 381,
+        "n": 12
+      },
+      {
+        "start_hour": 381,
+        "end_hour": 399,
+        "n": 12
+      },
+      {
+        "start_hour": 399,
+        "end_hour": 405,
+        "n": 16
+      },
+      {
+        "start_hour": 405,
+        "end_hour": 420,
+        "n": 12
+      },
+      {
+        "start_hour": 420,
+        "end_hour": 426,
+        "n": 18
+      },
+      {
+        "start_hour": 426,
+        "end_hour": 441,
+        "n": 12
+      },
+      {
+        "start_hour": 441,
+        "end_hour": 447,
+        "n": 24
+      },
+      {
+        "start_hour": 447,
+        "end_hour": 450,
+        "n": 15
+      },
+      {
+        "start_hour": 450,
+        "end_hour": 465,
+        "n": 12
+      },
+      {
+        "start_hour": 465,
+        "end_hour": 471,
+        "n": 19
+      },
+      {
+        "start_hour": 471,
+        "end_hour": 474,
+        "n": 16
+      },
+      {
+        "start_hour": 474,
+        "end_hour": 492,
+        "n": 18
+      },
+      {
+        "start_hour": 492,
+        "end_hour": 504,
+        "n": 24
+      }
+    ],
+    "cargo": [
+      {
+        "n": 20,
+        "kg": 10,
+        "pieces": 1.5,
+        "m3": 0.1,
+        "freight_yuan": 16
+      },
+      {
+        "n": 20,
+        "kg": 16,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 15
+      },
+      {
+        "n": 21,
+        "kg": 20,
+        "pieces": 1.0,
+        "m3": 0.1,
+        "freight_yuan": 15
+      },
+      {
+        "n": 20,
+        "kg": 25,
+        "pieces": 1.1,
+        "m3": 0.1,
+        "freight_yuan": 35
+      },
+      {
+        "n": 21,
+        "kg": 52,
+        "pieces": 1.1,
+        "m3": 0.11,
+        "freight_yuan": 29
+      },
+      {
+        "n": 20,
+        "kg": 22,
+        "pieces": 1.5,
+        "m3": 0.2,
+        "freight_yuan": 25
+      },
+      {
+        "n": 21,
+        "kg": 33,
+        "pieces": 1.8,
+        "m3": 0.2,
+        "freight_yuan": 35
+      },
+      {
+        "n": 20,
+        "kg": 44,
+        "pieces": 1.9,
+        "m3": 0.2,
+        "freight_yuan": 32
+      },
+      {
+        "n": 21,
+        "kg": 108,
+        "pieces": 2.4,
+        "m3": 0.2,
+        "freight_yuan": 67
+      },
+      {
+        "n": 20,
+        "kg": 52,
+        "pieces": 2.5,
+        "m3": 0.29,
+        "freight_yuan": 47
+      },
+      {
+        "n": 20,
+        "kg": 54,
+        "pieces": 2.9,
+        "m3": 0.3,
+        "freight_yuan": 54
+      },
+      {
+        "n": 21,
+        "kg": 91,
+        "pieces": 4.8,
+        "m3": 0.3,
+        "freight_yuan": 73
+      },
+      {
+        "n": 20,
+        "kg": 155,
+        "pieces": 4.5,
+        "m3": 0.3,
+        "freight_yuan": 96
+      },
+      {
+        "n": 21,
+        "kg": 140,
+        "pieces": 8.3,
+        "m3": 0.35,
+        "freight_yuan": 109
+      },
+      {
+        "n": 20,
+        "kg": 80,
+        "pieces": 4.0,
+        "m3": 0.4,
+        "freight_yuan": 71
+      },
+      {
+        "n": 21,
+        "kg": 210,
+        "pieces": 6.0,
+        "m3": 0.4,
+        "freight_yuan": 141
+      },
+      {
+        "n": 20,
+        "kg": 77,
+        "pieces": 8.4,
+        "m3": 0.49,
+        "freight_yuan": 78
+      },
+      {
+        "n": 21,
+        "kg": 125,
+        "pieces": 6.0,
+        "m3": 0.5,
+        "freight_yuan": 105
+      },
+      {
+        "n": 20,
+        "kg": 291,
+        "pieces": 10.5,
+        "m3": 0.5,
+        "freight_yuan": 188
+      },
+      {
+        "n": 20,
+        "kg": 260,
+        "pieces": 7.8,
+        "m3": 0.56,
+        "freight_yuan": 146
+      },
+      {
+        "n": 21,
+        "kg": 168,
+        "pieces": 16.0,
+        "m3": 0.66,
+        "freight_yuan": 121
+      },
+      {
+        "n": 20,
+        "kg": 132,
+        "pieces": 7.5,
+        "m3": 0.8,
+        "freight_yuan": 122
+      },
+      {
+        "n": 21,
+        "kg": 235,
+        "pieces": 19.2,
+        "m3": 0.87,
+        "freight_yuan": 144
+      },
+      {
+        "n": 20,
+        "kg": 129,
+        "pieces": 3.8,
+        "m3": 1.0,
+        "freight_yuan": 335
+      },
+      {
+        "n": 21,
+        "kg": 309,
+        "pieces": 15.9,
+        "m3": 1.0,
+        "freight_yuan": 172
+      },
+      {
+        "n": 20,
+        "kg": 516,
+        "pieces": 17.4,
+        "m3": 1.04,
+        "freight_yuan": 301
+      },
+      {
+        "n": 21,
+        "kg": 334,
+        "pieces": 19.3,
+        "m3": 1.26,
+        "freight_yuan": 196
+      },
+      {
+        "n": 20,
+        "kg": 465,
+        "pieces": 25.1,
+        "m3": 1.44,
+        "freight_yuan": 220
+      },
+      {
+        "n": 20,
+        "kg": 632,
+        "pieces": 35.3,
+        "m3": 1.51,
+        "freight_yuan": 287
+      },
+      {
+        "n": 21,
+        "kg": 279,
+        "pieces": 29.8,
+        "m3": 1.87,
+        "freight_yuan": 229
+      },
+      {
+        "n": 20,
+        "kg": 685,
+        "pieces": 23.8,
+        "m3": 2.0,
+        "freight_yuan": 393
+      },
+      {
+        "n": 21,
+        "kg": 888,
+        "pieces": 45.5,
+        "m3": 2.17,
+        "freight_yuan": 382
+      },
+      {
+        "n": 20,
+        "kg": 566,
+        "pieces": 39.0,
+        "m3": 2.76,
+        "freight_yuan": 386
+      },
+      {
+        "n": 21,
+        "kg": 1140,
+        "pieces": 63.2,
+        "m3": 3.12,
+        "freight_yuan": 548
+      },
+      {
+        "n": 20,
+        "kg": 1002,
+        "pieces": 74.4,
+        "m3": 3.95,
+        "freight_yuan": 586
+      },
+      {
+        "n": 21,
+        "kg": 2350,
+        "pieces": 65.6,
+        "m3": 4.77,
+        "freight_yuan": 940
+      },
+      {
+        "n": 20,
+        "kg": 2044,
+        "pieces": 69.3,
+        "m3": 6.66,
+        "freight_yuan": 1014
+      },
+      {
+        "n": 21,
+        "kg": 3881,
+        "pieces": 256.0,
+        "m3": 12.42,
+        "freight_yuan": 1582
+      }
+    ],
+    "loads": [
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 10,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 16,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 20,
+        "pieces_per_unit": 1,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 25,
+        "pieces_per_unit": 1.6,
+        "envelope_l": 75,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 51,
+        "pieces_per_unit": 1.1,
+        "envelope_l": 90,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 18,
+        "pieces_per_unit": 1.4,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 28,
+        "pieces_per_unit": 1.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 39,
+        "pieces_per_unit": 1.9,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 45,
+        "pieces_per_unit": 2.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 56,
+        "pieces_per_unit": 2.7,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 73,
+        "pieces_per_unit": 4.1,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 100,
+        "pieces_per_unit": 4.5,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 162,
+        "pieces_per_unit": 4.4,
+        "envelope_l": 154,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 164,
+        "pieces_per_unit": 4.3,
+        "envelope_l": 492,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 52,
+        "pieces_per_unit": 4.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 78,
+        "pieces_per_unit": 3.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 99,
+        "pieces_per_unit": 4.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 110,
+        "pieces_per_unit": 5.6,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 136,
+        "pieces_per_unit": 9.7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 160,
+        "pieces_per_unit": 13.8,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 199,
+        "pieces_per_unit": 15.1,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 247,
+        "pieces_per_unit": 16.9,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 319,
+        "pieces_per_unit": 16.0,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 508,
+        "pieces_per_unit": 11.7,
+        "envelope_l": 800,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 198,
+        "pieces_per_unit": 4.7,
+        "envelope_l": 1136,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 298,
+        "pieces_per_unit": 22.9,
+        "envelope_l": 1171,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 537,
+        "pieces_per_unit": 19.8,
+        "envelope_l": 1260,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 352,
+        "pieces_per_unit": 23.4,
+        "envelope_l": 1403,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 401,
+        "pieces_per_unit": 12.2,
+        "envelope_l": 1622,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 21,
+        "kg_per_unit": 523,
+        "pieces_per_unit": 27.9,
+        "envelope_l": 1800,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 20,
+        "kg_per_unit": 680,
+        "pieces_per_unit": 24.2,
+        "envelope_l": 2304,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 37,
+        "kg_per_unit": 690,
+        "pieces_per_unit": 22.0,
+        "envelope_l": 1409,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 372,
+        "pieces_per_unit": 24.6,
+        "envelope_l": 1213,
+        "lag_min": 5
+      },
+      {
+        "n": 21,
+        "units": 42,
+        "kg_per_unit": 366,
+        "pieces_per_unit": 30.3,
+        "envelope_l": 1542,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 40,
+        "kg_per_unit": 493,
+        "pieces_per_unit": 34.5,
+        "envelope_l": 1821,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 58,
+        "kg_per_unit": 736,
+        "pieces_per_unit": 29.7,
+        "envelope_l": 1820,
+        "lag_min": 0
+      },
+      {
+        "n": 20,
+        "units": 71,
+        "kg_per_unit": 599,
+        "pieces_per_unit": 27.1,
+        "envelope_l": 2001,
+        "lag_min": 0
+      },
+      {
+        "n": 21,
+        "units": 135,
+        "kg_per_unit": 634,
+        "pieces_per_unit": 37.5,
+        "envelope_l": 1734,
+        "lag_min": 0
+      }
+    ]
+  }
+}

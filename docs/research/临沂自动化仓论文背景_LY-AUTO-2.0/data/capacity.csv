@@ -1,0 +1,8 @@
+﻿resource,limit,peak,sum_s
+scan,35,25,114269
+inlet,12,12,148402
+sorting,6,6,96899
+yard,2,2,30367
+dock,2,2,12714
+buffers,56,9,86236
+nest_physical,56,8,74432

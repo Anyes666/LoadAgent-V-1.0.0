@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>两票货，值不值得等到 16 点？ · LoadAgent</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e3b;--gray:#4d6167;--teal:#09685b;--sand:#f6ecdb;--red:#983f1b;--line:#cbd6d4}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,footer,header{max-width:1100px;margin:auto;padding-inline:30px}
+header{padding-top:27px}
+.kicker{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:13px;color:var(--gray);border-bottom:1px solid var(--line);padding-bottom:12px}
+.brand{font-weight:800;letter-spacing:.03em;color:var(--teal);font-size:16px}
+h1{font-size:clamp(25px,3.6vw,40px);line-height:1.3;letter-spacing:-.025em;margin:18px 0 8px}
+h2{font-size:21px;line-height:1.46;margin:0 0 10px}
+p{margin:0}
+.intro{color:var(--gray);font-size:16px}
+.flow{display:grid;grid-template-columns:1.28fr 1fr;gap:18px;align-items:stretch;margin-top:19px}
+article{background:white;border:1px solid #dbe3de;border-radius:15px;padding:22px 24px}
+.step{font-size:14px;color:var(--teal);display:block;font-weight:700;margin-bottom:4px}
+.small,figcaption{font-size:14px;color:var(--gray)}
+figure{margin:14px 0 0}
+svg{width:100%;height:auto;display:block;font-family:"Microsoft YaHei",sans-serif}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--gray)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:3px}
+.math{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.math strong{font-size:18px;white-space:nowrap}
+.ok{color:var(--teal)}
+.no{color:var(--red)}
+.calc{margin-top:16px;font-size:15px}
+.result{padding:13px 15px;border-radius:9px;background:#e9f5ef;color:#064d42}
+.result strong{font-size:19px;line-height:1.45;display:block;margin-bottom:5px}
+.warn{background:#fff0df;color:#853213}
+.choices{display:grid;grid-template-columns:1fr 1fr;font-size:15px;gap:5px;margin:13px 0;background:#eff3f3;border-radius:10px;padding:4px}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+label{border-radius:7px;cursor:pointer;font-weight:700;text-align:center;padding:9px 3px;color:#41565f}
+#normal:checked~.choices [for=normal],#urgent:checked~.choices [for=urgent]{background:var(--ink);color:white}
+#normal:focus-visible~.choices [for=normal],#urgent:focus-visible~.choices [for=urgent]{outline:3px solid #bf631a;outline-offset:2px}
+#normal:checked~.forecast .urgent,#urgent:checked~.forecast .normal{display:none}
+fieldset{padding:0;border:0;margin:0;min-inline-size:0}
+legend{font-size:15px;font-weight:700;padding:0;margin-top:9px}
+.clock{padding:9px 0 13px}
+.flight{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 9px;font-size:15px;padding-block:9px}
+.flight+.flight{border-top:1px solid var(--line)}
+.flight span{font-size:14px;color:var(--gray);grid-column:1/-1}
+.flight b{font-size:19px}
+.now{margin:0 0 17px}
+.insight{margin-top:17px;background:var(--ink);color:white;padding:16px 23px;border-radius:12px;display:flex;gap:18px;align-items:center}
+.insight b{font-size:18px;white-space:nowrap;color:#f8dca6}
+footer{padding-block:17px 24px;color:var(--gray);font-size:13px}
+a{color:var(--teal);text-underline-offset:3px}
+.links{display:flex;gap:9px 16px;flex-wrap:wrap;margin-top:5px}
+@media(max-width:880px){.flow{grid-template-columns:1fr}.insight{display:block}.insight b{display:block;margin-bottom:5px}main,header,footer{max-width:670px;padding-inline:18px}}
+@media(max-width:480px){article{padding:16px 14px}.intro{font-size:15px}.kicker{font-size:11px}.brand{font-size:14px}.legend{gap:10px}h2{font-size:19px}header{padding-top:18px}.flow{margin-top:14px;gap:14px}main,header,footer{padding-inline:12px}.math{gap:6px;font-size:14px}.math strong{font-size:16px}.choices{font-size:14px}.flight{font-size:14px}.result{font-size:15px}.insight{font-size:15px;padding:14px}}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,header,footer{max-width:100%;padding-inline:3mm}.flow{grid-template-columns:1.25fr 1fr;gap:3mm}article{padding:3mm}header{padding-top:0}h1{font-size:21pt}h2{font-size:14pt}.choices{display:none}.forecast .urgent,.forecast .normal{display:block!important;margin-top:6px}.result strong{font-size:12pt}.result{padding:8px}footer{font-size:9pt}.insight{padding:8px}.links{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker"><span class="brand">LoadAgent</span><span>单专线研究　/　公开箱货 · 手算示例</span></div>
+<h1>两票货，值不值得等到 16 点？</h1>
+<p class="intro">现在是中午 12 点。04 票的 4 箱已齐，16 票的 5 箱再过 15 分钟就齐。每 4 小时有一次叫车机会。</p>
+</header>
+<main>
+<div class="flow">
+<article>
+<span class="step">01　先看能不能装在一起</span>
+<h2>两票各有一个同规格的 10 号箱</h2>
+<p class="small">车底长 60、宽 25，面积 1,500。只在各票内叠放，两票合起来多占 6。若允许相同箱型跨票叠放，可省 247。</p>
+<figure>
+<svg viewBox="0 0 480 229" role="img" aria-labelledby="diagram description">
+<title id="diagram">合装后七个落地位置，九箱货</title>
+<desc id="description">车底从上至下分成宽十三、六、六的三行。第一行放四号箱、跨票叠放的两个十号箱和三号箱。第二行放七号和两个同票八号箱。最后一行放六号和一个八号箱。</desc>
+<g fill="none" stroke="#7b8b8e" stroke-width="1.3"><path d="M30 16V7 M30 11H462 M462 7V16 M20 30H12 M16 30V210 M20 210H12"/></g>
+<rect x="222" y="1" width="48" height="22" fill="white"/>
+<rect x="0" y="106" width="27" height="28" fill="white"/>
+<g fill="#405560" font-size="17" text-anchor="middle" font-weight="700"><text x="246" y="17">60</text><text x="14" y="126">25</text></g>
+<g transform="translate(30 30) scale(7.2)">
+<rect width="60" height="25" fill="#e6ece9"/>
+<rect data-type="4" data-orders="4" x="0" y="0" width="14" height="13" stroke="white" stroke-width=".32" fill="#0e7365"/>
+<rect data-type="10" data-orders="4,16" x="14" y="0" width="19" height="13" stroke="white" stroke-width=".32" fill="#f2bc63"/>
+<rect data-type="3" data-orders="16" x="33" y="0" width="22" height="9" stroke="white" stroke-width=".32" fill="#365c80"/>
+<rect data-type="7" data-orders="4" x="0" y="13" width="34" height="6" stroke="white" stroke-width=".32" fill="#0e7365"/>
+<rect data-type="8" data-orders="16,16" x="34" y="13" width="24" height="6" stroke="white" stroke-width=".32" fill="#365c80"/>
+<rect data-type="6" data-orders="16" x="0" y="19" width="28" height="5" stroke="white" stroke-width=".32" fill="#365c80"/>
+<rect data-type="8" data-orders="4" x="28" y="19" width="24" height="6" stroke="white" stroke-width=".32" fill="#0e7365"/>
+<rect width="60" height="25" stroke="#183646" stroke-width=".35" fill="none"/>
+</g>
+<g fill="white" font-size="18" font-weight="700" text-anchor="middle">
+<text x="80.4" y="83">4 号</text>
+<text fill="#463211" x="199.2" y="71">10 号 × 2</text><text fill="#463211" x="199.2" y="94" font-size="16">跨票叠放</text>
+<text x="346.8" y="69">3 号</text>
+<text x="152.4" y="152">7 号</text><text x="361.2" y="152">8 号 × 2</text>
+<text x="130.8" y="191">6 号</text><text x="318" y="195">8 号</text>
+</g></svg>
+<figcaption>
+<div class="legend"><span><i class="dot" style="background:#0e7365"></i>04 票</span><span><i class="dot" style="background:#365c80"></i>16 票</span><span><i class="dot" style="background:#f2bc63"></i>两票各一箱</span><span><i class="dot" style="background:#e6ece9"></i>空位</span></div>
+</figcaption>
+</figure>
+<div class="calc">
+<div class="math"><span>全部单层</span><strong class="no">1,650　超 150</strong></div>
+<div class="math"><span>先叠 16 票的两箱 8 号</span><strong class="no">1,506　超 6</strong></div>
+<div class="math"><span>再叠两票的 10 号</span><strong class="ok">1,259　余 241</strong></div>
+</div>
+<p class="small">俯视图按比例绘制。两列双层的高度为 16、18，车高 30。箱号代表规格，“× 2”表示上下叠了两箱。</p>
+</article>
+<article>
+<span class="step">02　再看等不等得起</span>
+<h2>同一张装车图，两种截止时间</h2>
+<p class="small now">只看这两票，至少还有两个整车名额。每票要在登记后 48 小时内离场。16 票今天 11:45 登记。</p>
+<fieldset>
+<legend>切换 04 票最晚离场时间</legend>
+<input type="radio" name="cutoff" id="normal" checked>
+<input type="radio" name="cutoff" id="urgent">
+<div class="choices"><label for="normal">后天 11:00</label><label for="urgent">今天 15:00</label></div>
+<div class="clock">
+<div class="flight"><strong>12 点先发，16 点再发</strong><b>2 趟</b><span>04 票 12:39:40 离场<br>16 票 16:40:10 离场</span></div>
+<div class="flight"><strong>16 点两票一起发</strong><b>1 趟</b><span>两票都在 16:42:10 离场</span></div>
+</div>
+<div class="forecast" aria-live="polite">
+<div class="result normal">
+<strong>可以等，少跑一趟</strong>
+两票都按时。04 票多等 4 小时 2 分 30 秒，16 票多等 2 分钟。若优先减少整车趟数，合发更合适。
+</div>
+<div class="result warn urgent">
+<strong>先发 04 票，别等</strong>
+合发会让 04 票迟发 1 小时 42 分 10 秒。即使能装进一辆车，也已经赶不上 15 点的期限。
+</div>
+</div>
+</fieldset>
+<p class="small" style="margin-top:15px">时刻为手算假设。每趟从叫车到离场需 37 分 40 秒，另加每箱 30 秒。未给等待时间定价。</p>
+</article>
+</div>
+<div class="insight"><b>这个例子能证明什么？</b><span>选哪几票同车可能改变实际占地。发不发，还要看最急的一票。这个例子只需同型箱配对和车底排布就能解释。</span></div>
+</main>
+<footer>
+<p>箱货取自 Krebs、Ehmke、Koch（2020）公开算例 366 的客户 04、16。改为同一到站，另设时钟并手工排布。整组仍有 3 票超限。图中数值采用算例单位，不能当作企业装车记录或节省金额。</p>
+<div class="links"><a href="../evidence/single-lane.md">历史证据摘要</a><a href="../plans/LoadAgent_单专线基础科研场景_20261216.md">研究方案</a><a href="https://open-science.ub.ovgu.de/items/227c71ae-9306-4e6d-adc3-ab7db75189a0">马格德堡大学原始数据</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">公开数据改编 · CC BY-SA 4.0</a></div>
+</footer>
+</body></html>

@@ -1,0 +1,48 @@
+<svg viewBox="0 0 1120 522" width="1120" height="522" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>从接货到两种终态</title><desc>RETURN   /   票数   /   完整作业窗</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="522" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">01</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">从接货到两种终态</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">RETURN   /   票数   /   完整作业窗</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<rect x="30" y="116" width="210" height="90" rx="8" fill="#F3F7FA"/>
+<text x="135.0" y="151" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">1,399 票到场需求</text>
+<text x="135.0" y="183" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">收货区按整票占位</text>
+<rect x="290" y="116" width="214" height="90" rx="8" fill="#F3F7FA"/>
+<text x="397.0" y="151" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">卸车、入库扫描</text>
+<text x="397.0" y="183" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">非自动托盘再初审</text>
+<rect x="560" y="116" width="210" height="90" rx="8" fill="#E8F5F2"/>
+<text x="665.0" y="151" font-size="20" fill="#006D64" font-weight="650" text-anchor="middle">237 票直接入线</text>
+<text x="665.0" y="183" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">预留载具与暂存位</text>
+<rect x="818" y="116" width="270" height="90" rx="8" fill="#E8F5F2"/>
+<text x="953.0" y="151" font-size="20" fill="#006D64" font-weight="650" text-anchor="middle">248 票正常离场</text>
+<text x="953.0" y="183" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">501 个搬运单元 · 234 车次</text>
+<rect x="290" y="265" width="214" height="90" rx="8" fill="#F3F7FA"/>
+<text x="397.0" y="300" font-size="20" fill="#142F43" font-weight="650" text-anchor="middle">1,162 票复核</text>
+<text x="397.0" y="332" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">待核、隔离分区接收</text>
+<rect x="560" y="265" width="210" height="90" rx="8" fill="#E8F5F2"/>
+<text x="665.0" y="300" font-size="20" fill="#006D64" font-weight="650" text-anchor="middle">11 票条件回线</text>
+<text x="665.0" y="332" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">复量通过后重新组具</text>
+<rect x="818" y="265" width="270" height="90" rx="8" fill="#FFF2E6"/>
+<text x="953.0" y="300" font-size="20" fill="#AA4F14" font-weight="650" text-anchor="middle">1,151 票移交外部</text>
+<text x="953.0" y="332" font-size="17" fill="#425D6E" font-weight="400" text-anchor="middle">后续运输和签收未知</text>
+<path d="M240 161H288" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M504 161H558" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M770 161H816" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M397 206V263" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M504 310H558" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M665 265V234H793V163" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<path d="M397 355V406H953V357" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<rect x="540" y="385" width="254" height="44" rx="0" fill="white"/>
+<text x="665" y="412" font-size="17" fill="#425D6E" font-weight="500" text-anchor="middle">按窗口确认并完成搬运</text>
+<text x="31" y="282" font-size="17" fill="#006D64" font-weight="650" text-anchor="start">时效对照</text>
+<text x="31" y="312" font-size="17" fill="#425D6E" font-weight="400" text-anchor="start">到场需求为估计值</text>
+<text x="31" y="340" font-size="17" fill="#425D6E" font-weight="400" text-anchor="start">模拟扫描发生在卸车后</text>
+<text x="31" y="368" font-size="17" fill="#425D6E" font-weight="400" text-anchor="start">两者均跟踪到仓门离场</text>
+<line x1="30" y1="466" x2="1090" y2="466" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="499" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">各票全程保留。进入常规作业线包括自动组托和专具作业两条路径。退接只结束本仓处理。</text>
+<text x="1085" y="499" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-OPS-1.0</text>
+</svg>

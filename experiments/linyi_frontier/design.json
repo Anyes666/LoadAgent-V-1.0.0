@@ -1,0 +1,48 @@
+{
+  "version": "LY-FRONTIER-1.0",
+  "play": "offline",
+  "protocol_sha256": "70026a6e40c6320ee7cc26cf4ac29380d962d9da97c04ffc36c76e0ac627d4d5",
+  "development": "RUN_20261217_180947_dev",
+  "development_sha256": "4fdea2d717a2a9085046405f09a188adfd7ed59516ef1de8d370f8de491018f2",
+  "previous_checks": "acceptance/临沂跨箱型配载与发车_20261217_180258/RUN_20261217_100258_transfer/raw/bt10",
+  "proof_hashes": {
+    "checked.json": "8a2ce872ae81bcb2b69d0c8c0bc30ea4301bf36e4815b3d37766f98b4e50a389",
+    "bounds.json": "501032a8959045aec58f8d1171c54676c5594239fe1238009a6b73c673c9a41c",
+    "carriers.json": "f6d7a7b5c067658b7896c5f665cb8fe0f83d15515beb8e5a8727126729158d4b"
+  },
+  "reference": "R",
+  "stratum": 10,
+  "modes": [
+    "exact",
+    "slot",
+    "one",
+    "due"
+  ],
+  "exposure": "development_only",
+  "new_checks_limit_per_file": 64,
+  "check_cutoff_seconds": 2400,
+  "known_counts": {
+    "total": 80,
+    "ref_complete": 40,
+    "full_files": 20,
+    "original_complete_trips": 384
+  },
+  "arms": [
+    "G1",
+    "R",
+    "E1",
+    "G2",
+    "E2"
+  ],
+  "stages": [
+    "hands",
+    "frontier"
+  ],
+  "seed": 0,
+  "workers": 1,
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "verified_local": "2026-12-02T09:46:21.562275+08:00",
+  "git_head": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+  "preexisting_tracked_changes": [
+    " M AGENTS.md",
+    " M CONTRIBUTING.md",
+    " M README.md",
+    " M artifacts/README.md"
+  ],
+  "prior_receipt_sha256": "34495400bcc97795ab3e0d2f113ab45cd9135c8dae3772d90add8489bb298faa",
+  "prior_immutable_documents": 10,
+  "prior_files_rehashed": 891,
+  "earlier_receipt_sha256": "18bd11ec4e757b6d75bff088f6b574f074d6feef226c95caca28953877d3fba5",
+  "batches": {
+    "RUN_20261202_030000_partial-quote": {
+      "file_count": 18,
+      "source_count": 25,
+      "references": {
+        "data_hash": 2,
+        "config_hash": 2,
+        "evidence": 4
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "0e4da7eff102167a8921533befc72809362e60900cf60ff48b2782e089cc320e",
+      "source_archive_sha256": "128409bb45ffe6e44e041e3c010b10b6e7173e8a7a2f5cf399f90f7e8e12b86c",
+      "manifest_sha256": "d807c962e9e1332ce671b991c79c0a50ef28b619f0b740715a02bad79ed3a718"
+    },
+    "RUN_20261202_030600_dynamic-partial": {
+      "file_count": 660,
+      "source_count": 444,
+      "references": {
+        "data_hash": 9,
+        "config_hash": 6,
+        "evidence": 5
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "e811295ba510928cda19fc24ab39acec78c91c75dd4324d8fa1162f788e84b4f",
+      "source_archive_sha256": "e2b6b08534fe059a89307635d0bf2b6c8cda994defa36bd9a2747da8af7a77ea",
+      "manifest_sha256": "dc467729c6e57ed0ccf54ee7a1259dc5bab01a411df317bd2731a52e762f5436"
+    },
+    "RUN_20261202_031100_equal-service-bounds": {
+      "file_count": 24,
+      "source_count": 7,
+      "references": {
+        "data_hash": 17,
+        "config_hash": 4,
+        "evidence": 6
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "10cb4e5a1d285f39f01daf07b0ea1ad6dff8922e903d571ed158475378195916",
+      "source_archive_sha256": "1c5b14a671ad08bb1dba079874e87a3fbf62f7534a907d110435201c1e05bc74",
+      "manifest_sha256": "abbf77abe3f9ae06a9e30dccfaa187f79face015755aeb571a3a63b61e17fe01"
+    },
+    "RUN_20261202_031900_fixed-booking-witness": {
+      "file_count": 30,
+      "source_count": 520,
+      "references": {
+        "data_hash": 10,
+        "config_hash": 3,
+        "evidence": 6
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "c5b7a31132306f2beb63aa9c270bf47379a89fb0330c38d50083426ced41398c",
+      "source_archive_sha256": "e04ab5498f021149bca9d70417a2a8b09927f562ba3876558b5b5e2d0c1ab36e",
+      "manifest_sha256": "1e35b8f1937f6ef79409cda6e76c69b3808836105a8acb3a3dcaab3b06ae9013"
+    },
+    "RUN_20261202_032600_portfolio-support-bound": {
+      "file_count": 28,
+      "source_count": 12,
+      "references": {
+        "data_hash": 10,
+        "config_hash": 4,
+        "evidence": 8
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "b5912d71ebbb922be9445d6acf4c53bdd424cc6a0b3f5fe5fd4d79ed0c6ed396",
+      "source_archive_sha256": "5a34d961c533a6a3d073d96877b72d178695bf4b03e860cb86d2c294fd334d8f",
+      "manifest_sha256": "ba06f45a772990b4a827214384f64912e76279521b492f0f527dff2d80631163"
+    },
+    "RUN_20261202_033400_actionable-quote": {
+      "file_count": 179,
+      "source_count": 536,
+      "references": {
+        "data_hash": 3,
+        "config_hash": 6,
+        "evidence": 9
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "648fec7200d1a8c38872ed859007ccb7a8d38aebfaddec56223f7b0619f76a65",
+      "source_archive_sha256": "bf12d29cee683439acbe5fe3839d56692785082c7b6fe467e7481fba0184e5bf",
+      "manifest_sha256": "49bef351a790bf3cb8a7cb3df53a2014dd5b16b206301302888644c7717c1869"
+    },
+    "RUN_20261202_034100_prospective-compact": {
+      "file_count": 13,
+      "source_count": 1,
+      "references": {
+        "data_hash": 1,
+        "config_hash": 3,
+        "evidence": 3
+      },
+      "standard_validator": "PASS",
+      "execution_status": "PARTIAL",
+      "research_status": "NO_GO",
+      "evidence_sha256": "45a50782a2d32be14caab118ad5d888d31089aaa35983442b963119c6170780c",
+      "source_archive_sha256": "c69dfdd876909d3d51f629ff337ba1d07267ab1d41cfd2b9b869f1afa5a3dd79",
+      "manifest_sha256": "e285c0e22c5548291af3359fe7a2593108cb75c7e517c4770e2c60bb60c9d653"
+    },
+    "RUN_20261202_035000_continuous-certificate": {
+      "file_count": 122,
+      "source_count": 475,
+      "references": {
+        "data_hash": 2,
+        "config_hash": 5,
+        "evidence": 7
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "20799697b36beaaec7c3270a7b8df8a23b8cb8b8445aacccf37aa33156081a2b",
+      "source_archive_sha256": "e099b2aba54f5980e4d8e69ff68167ffa92a59bfb1a33adcaac353ed15ef2423",
+      "manifest_sha256": "b66d83b22e2842f753191573b6d742b667618d6e34c2bca6b1d490e4b2eb610c"
+    },
+    "RUN_20261202_035900_holdout-continuous": {
+      "file_count": 425,
+      "source_count": 426,
+      "references": {
+        "data_hash": 5,
+        "config_hash": 9,
+        "evidence": 9
+      },
+      "standard_validator": "PASS",
+      "execution_status": "SUCCESS",
+      "research_status": "COMPLETED",
+      "evidence_sha256": "bbc961057f87d66ebd2bf09d3998e2cdb43a3645872e4640f8c52e020b0eb7e7",
+      "source_archive_sha256": "b680d4751f407608f1f3c66a9fb502ecc8d424f7662e5817f33df7426114e3f4",
+      "manifest_sha256": "07598ac0851a64a4606875c61abcd33cf76837bd3a07113d7f4f0f2c5be08f6c"
+    }
+  },
+  "sealed_files": 1499,
+  "checked_links": {
+    "markdown_links": 665,
+    "local_paths": 659,
+    "http_or_email": 6,
+    "references_to_this_receipt": 2,
+    "local_path_check": true
+  },
+  "immutable_research_documents": {
+    "research/round-23-partial-quote/Independent_Review.md": "b46a546aab33a334cffe9524fd0c2d49a531ec0eaaef6734537f50ac443f8fae",
+    "research/round-23-partial-quote/Method.md": "db6bdb0f10e8e14cb545a2382efc00ffd42bd0f18584515fb66c277a5a69a07e",
+    "research/round-23-partial-quote/Rank_and_Commitment.md": "8a219c56391bd34cb084f44aefe8f1763b63c26073bdac81f2490c4e997973cc",
+    "research/round-24-dynamic-partial/Independent_Review.md": "f32eb47ebf306814dccf9a1a2ab04dc98314f1e5e6444c3465e4cf3e6f2ca502",
+    "research/round-24-dynamic-partial/Simulation.md": "2fa7ae5209027768aeeabccec5913fbcc863d1de3ce52cb7137945101462f439",
+    "research/round-24-dynamic-partial/Study.md": "6c9d2e522c0cae484946dfe6881c7cb98dc6e188d6e515351fc6070054eaec94",
+    "research/round-25-equal-service-bounds/Bounds.md": "e6a8b25313d204d7760ea6d2a8b18e6d9213b0e7289014bf14c4f570430fead9",
+    "research/round-25-equal-service-bounds/Independent_Review.md": "448818f53535e641585bf507ca21a3d2b38614c78d79091b488b439f31169d76",
+    "research/round-26-fixed-booking-witness/Independent_Review.md": "35f37826ee45c043fe4da870017c868a19f602a7c3747e6fabbb758f54c53751",
+    "research/round-26-fixed-booking-witness/Method.md": "e89c9db0f0b4ba24a98c25f93517cc827814959e0dfb9786de517c054b530a88",
+    "research/round-27-portfolio-support/Independent_Review.md": "017910a6a1bf06ec35b8c69a9b70fff070ad58e0332d98ae5efb5b213fd8c2c0",
+    "research/round-27-portfolio-support/Matching_Check.md": "6e47a38a48e3fe4de206d5e73439b7cb7337789646bf8e6200f7cebbee4f1d38",
+    "research/round-27-portfolio-support/Proof_and_Value.md": "01f6b93dd76d3976c91ce9a531f37c3da46dec490a9a31594b25d1eaa3beb864",
+    "research/round-28-actionable-quote/Fixed_Alternative.md": "06be0e25e7964ade8ca0fe38576f51c878ac27196761f5721260ccee241ad13f",
+    "research/round-28-actionable-quote/Independent_Review.md": "8c28fde209819db45989a45d01cd108155e43220539f06357c04ac4a50dba954",
+    "research/round-28-actionable-quote/Study.md": "82d917641faf352759410fe99ee22c334eaa5e69e7880ef4041e1cf7e04f5db6",
+    "research/round-29-prospective-compact/Stop.md": "dc05c70443015dce2c70d30c57d5a834e06fd7b4a8e4c86681daf0eb932aa2db",
+    "research/round-30-continuous-certificate/Independent_Review.md": "8c1d2ab02fb78c2b75142be018bcf1be360554d89e29ffc2399c7360dffaaa98",
+    "research/round-30-continuous-certificate/Study.md": "3e2a592fe592b948d0c61e3ee8645fd4402f53662163e90209ea012c6941d383",
+    "research/round-31-holdout-continuous/Independent_Review.md": "6517a22f6657d6ae4152424dea4c331343e9316dd1fbb1291c7257bcc4f91e2e",
+    "research/round-31-holdout-continuous/Study.md": "33ba632856f27c811b2817df0973aae9aade699fac5a74951e9e40e1bf71eb60",
+    "research/reports/研究结项目标核查_R28.md": "1ecf05c6c6f3260939ad710cdeb35cfa19111ae06f23873b66ae9a5e92460915",
+    "research/reports/整票装载与具名车辆的成本边界.md": "aad8e2af86b370323c2fa81a31a90f7eac0c62e3264a73a4d2e96b38dd7def66"
+  },
+  "orientation_documents_at_handoff": {
+    "research/README.md": "be23312edf937f089a2a68231465fb00579329f3aafde0d3a340ef6e9f682ee6",
+    "research/CURRENT_STATUS.md": "781fbcbbe236bf3c0cb76394c10f1bdd1959f17e158b471d1de896a4984ff620",
+    "research/Experiment_Registry.md": "edd1f9eba4e3440cfff08bddf2b33a478072494b2f0280d0fdf2f671c9fad193",
+    "research/Decision_Log.md": "2bd245a3a782c0689c278854a0c166d5a41f790f266742f3ee4cb7ab39beb29b",
+    "research/Research_Questions.md": "dbe399a0ffdd91631cb63ac2436ffb0eee6be2bfe7ff833616bf111192704528",
+    "research/Research_Team.md": "b3b78421c91b03006ee218d3a9039f15b4ed25e0c94047f0de12fcfe56610f90",
+    "research/Research_Roadmap.md": "9d393f1b0863b4da974aa4d01165cda9c95af93c99fac803a45123986cc31f92"
+  },
+  "formal_full_worlds": {
+    "R24": 25,
+    "R28": 7,
+    "R29": 0,
+    "R30": 4,
+    "R31": 17
+  },
+  "development_worlds": {
+    "R24": 7,
+    "R28": 0,
+    "R29": 0,
+    "R30": 0,
+    "R31": 0
+  },
+  "R31": {
+    "formal_worlds": 17,
+    "independent_draws": 4,
+    "treatment_worlds_and_native": 16,
+    "bare": 1,
+    "development": 0,
+    "menus": 11,
+    "eligible_draws": 0,
+    "quotes_changed": 0,
+    "load_repairs": 0,
+    "totals_per_arm": {
+      "paid": 16885000,
+      "departed": 191,
+      "within24": 191,
+      "within48": 191,
+      "trips": 20,
+      "complete": 4,
+      "triggers": 0
+    },
+    "draws": {
+      "P01": {
+        "tickets": 48,
+        "cash_cents": 4415000,
+        "trips": 5,
+        "worst_s": 74569,
+        "menus": 2
+      },
+      "P02": {
+        "tickets": 49,
+        "cash_cents": 5145000,
+        "trips": 6,
+        "worst_s": 74521,
+        "menus": 4
+      },
+      "P03": {
+        "tickets": 47,
+        "cash_cents": 3835000,
+        "trips": 5,
+        "worst_s": 73696,
+        "menus": 3
+      },
+      "P04": {
+        "tickets": 47,
+        "cash_cents": 3490000,
+        "trips": 4,
+        "worst_s": 73731,
+        "menus": 2
+      }
+    },
+    "strict_raw_inventory": "Numerical indeterminacy retained for all 17 worlds; zero identity fixes required",
+    "independent_derived_witnesses": 17,
+    "decision": "HOLD_UNEXPOSED_STOP_THIS_SAMPLING_BRANCH",
+    "conditional_effect": null,
+    "field_rate": null,
+    "field_savings": null
+  },
+  "test_results": {
+    "serviceability": 23,
+    "finite_fleet": 7,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "output": "artifacts/research-initiative/RUN_20261202_035000_continuous-certificate/logs/rule-tests.txt"
+  },
+  "field_signed_deliveries": null,
+  "field_occurrence_rate": null,
+  "field_savings": null,
+  "actual_operator_minutes": null
+}

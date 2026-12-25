@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 532" width="1200" height="532" role="img" aria-labelledby="figTitle">
+<title id="figTitle">从原表到可核验的整仓事件账本</title>
+<defs><marker id="a" markerWidth="8" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 1 L7 4 L0 7 Z" fill="#527180"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei", "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="532" fill="white" rx="0"/>
+<rect x="32" y="32" width="6" height="32" fill="#00786f" rx="0"/>
+<text x="55" y="58" font-size="28" fill="#163348" font-weight="700" text-anchor="start">从原表到可核验的整仓事件账本</text>
+<text x="1163" y="57" font-size="18" fill="#4b6070" font-weight="500" text-anchor="end">数据与证据</text>
+<line x1="32" y1="86" x2="1168" y2="86" stroke="#e6edf0" stroke-width="2"/>
+<text x="35" y="127" font-size="20" fill="#4b6070" font-weight="600" text-anchor="start">输入分层</text>
+<text x="446" y="127" font-size="20" fill="#4b6070" font-weight="600" text-anchor="start">事件与空间模型</text>
+<text x="856" y="127" font-size="20" fill="#4b6070" font-weight="600" text-anchor="start">独立复算与回放</text>
+<rect x="35" y="152" width="306" height="85" fill="#edf7f4" rx="6"/>
+<rect x="35" y="152" width="4" height="85" fill="#00786f" rx="0"/>
+<text x="52" y="184" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">企业登记 · F11</text>
+<text x="52" y="215" font-size="18" fill="#163348" font-weight="400" text-anchor="start">目的点、件数、重量和体积</text>
+<rect x="35" y="260" width="306" height="85" fill="#eef4fb" rx="6"/>
+<rect x="35" y="260" width="4" height="85" fill="#2a5887" rx="0"/>
+<text x="52" y="292" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">原表派生</text>
+<text x="52" y="323" font-size="18" fill="#163348" font-weight="400" text-anchor="start">行号、名称线索、估计入仓时间</text>
+<rect x="35" y="368" width="306" height="85" fill="#fff3ea" rx="6"/>
+<rect x="35" y="368" width="4" height="85" fill="#ad4729" rx="0"/>
+<text x="52" y="400" font-size="22" fill="#ad4729" font-weight="700" text-anchor="start">工程假设</text>
+<text x="52" y="431" font-size="18" fill="#163348" font-weight="400" text-anchor="start">供车、工位、节拍、等效外形</text>
+<rect x="446" y="152" width="300" height="110" fill="#edf7f4" rx="6"/>
+<rect x="446" y="152" width="4" height="110" fill="#00786f" rx="0"/>
+<text x="463" y="184" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">AnyLogic 整仓模型</text>
+<text x="463" y="215" font-size="18" fill="#163348" font-weight="400" text-anchor="start">每个情景保留 1,399 票</text>
+<text x="463" y="242" font-size="18" fill="#163348" font-weight="400" text-anchor="start">事件钟、排队、资源互斥</text>
+<rect x="446" y="328" width="300" height="110" fill="#eef4fb" rx="6"/>
+<rect x="446" y="328" width="4" height="110" fill="#2a5887" rx="0"/>
+<text x="463" y="360" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">局部机构与单排几何</text>
+<text x="463" y="391" font-size="18" fill="#163348" font-weight="400" text-anchor="start">普通托动作、专具示意</text>
+<text x="463" y="418" font-size="18" fill="#163348" font-weight="400" text-anchor="start">独立检查进出路径与承托</text>
+<rect x="856" y="152" width="307" height="110" fill="#edf7f4" rx="6"/>
+<rect x="856" y="152" width="4" height="110" fill="#00786f" rx="0"/>
+<text x="873" y="184" font-size="22" fill="#00786f" font-weight="700" text-anchor="start">Python 复算</text>
+<text x="873" y="215" font-size="18" fill="#163348" font-weight="400" text-anchor="start">逐票分解、供给下界与截面</text>
+<text x="873" y="242" font-size="18" fill="#163348" font-weight="400" text-anchor="start">历史路时和金额只在此加入</text>
+<rect x="856" y="328" width="307" height="110" fill="#eef4fb" rx="6"/>
+<rect x="856" y="328" width="4" height="110" fill="#2a5887" rx="0"/>
+<text x="873" y="360" font-size="22" fill="#2a5887" font-weight="700" text-anchor="start">React 离线回放</text>
+<text x="873" y="391" font-size="18" fill="#163348" font-weight="400" text-anchor="start">按同一台账定位单元与车次</text>
+<text x="873" y="418" font-size="18" fill="#163348" font-weight="400" text-anchor="start">另附 40 票合成联调</text>
+<line x1="341" y1="195" x2="396" y2="195" stroke="#4b6070" stroke-width="2"/>
+<line x1="341" y1="303" x2="396" y2="303" stroke="#4b6070" stroke-width="2"/>
+<line x1="341" y1="411" x2="396" y2="411" stroke="#4b6070" stroke-width="2"/>
+<line x1="396" y1="195" x2="396" y2="411" stroke="#4b6070" stroke-width="2"/>
+<polyline points="396,209 440,209" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="746,209 850,209" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="396,384 440,384" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="746,384 850,384" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="594,266 594,322" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<polyline points="1011,266 1011,322" stroke="#527180" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<line x1="32" y1="473" x2="1168" y2="473" stroke="#e6edf0" stroke-width="2"/>
+<text x="32" y="509" font-size="18" fill="#4b6070" font-weight="400" text-anchor="start">后验路时、票侧金额与试算价格均不回写调度。局部动作验证和整仓吞吐验证使用不同分母。</text>
+</svg>

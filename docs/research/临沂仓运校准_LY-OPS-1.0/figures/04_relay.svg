@@ -1,0 +1,54 @@
+<svg viewBox="0 0 1120 612" width="1120" height="612" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>同一托货的交接与设备释放</title><desc>普通托   /   短行程   /   相对秒数</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="612" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">04</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">同一托货的交接与设备释放</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">普通托   /   短行程   /   相对秒数</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<rect x="184.0" y="105" width="255.27999999999997" height="42" rx="4" fill="#E8F5F2"/>
+<text x="311.64" y="133" font-size="17" fill="#142F43" font-weight="600" text-anchor="middle">缠膜贴标</text>
+<rect x="441.28" y="105" width="70.96000000000004" height="42" rx="4" fill="#F3F7FA"/>
+<text x="476.76" y="133" font-size="17" fill="#142F43" font-weight="600" text-anchor="middle">接驳</text>
+<rect x="514.24" y="105" width="243.76" height="42" rx="4" fill="#E8F5F2"/>
+<text x="636.12" y="133" font-size="17" fill="#142F43" font-weight="600" text-anchor="middle">带载转运</text>
+<rect x="760.0" y="105" width="147.76" height="42" rx="4" fill="#F3F7FA"/>
+<text x="833.88" y="133" font-size="17" fill="#142F43" font-weight="600" text-anchor="middle">龙门交接</text>
+<rect x="909.76" y="105" width="140.07999999999993" height="42" rx="4" fill="#E8F5F2"/>
+<text x="979.8" y="133" font-size="17" fill="#142F43" font-weight="600" text-anchor="middle">空返</text>
+<text x="34" y="133" font-size="18" fill="#142F43" font-weight="650" text-anchor="start">工序</text>
+<line x1="183.0" y1="182" x2="183.0" y2="459" stroke="#D8E2E5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="183.0" y="172" font-size="16" fill="#425D6E" font-weight="600" text-anchor="middle">0</text>
+<line x1="440.28" y1="182" x2="440.28" y2="459" stroke="#D8E2E5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="440.28" y="172" font-size="16" fill="#425D6E" font-weight="600" text-anchor="middle">67</text>
+<line x1="513.24" y1="182" x2="513.24" y2="459" stroke="#D8E2E5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="513.24" y="172" font-size="16" fill="#425D6E" font-weight="600" text-anchor="middle">86</text>
+<line x1="759.0" y1="182" x2="759.0" y2="459" stroke="#D8E2E5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="759.0" y="172" font-size="16" fill="#425D6E" font-weight="600" text-anchor="middle">150</text>
+<line x1="908.76" y1="182" x2="908.76" y2="459" stroke="#AA4F14" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="908.76" y="172" font-size="16" fill="#AA4F14" font-weight="600" text-anchor="middle">189</text>
+<line x1="1050.84" y1="182" x2="1050.84" y2="459" stroke="#D8E2E5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1050.84" y="172" font-size="16" fill="#425D6E" font-weight="600" text-anchor="middle">226</text>
+<text x="35" y="221" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">组托单元</text>
+<rect x="183.0" y="199" width="257.28" height="31" rx="4" fill="#006D64"/>
+<text x="311.64" y="221" font-size="16" fill="#fff" font-weight="650" text-anchor="middle">67 秒</text>
+<text x="35" y="273" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">缠膜机</text>
+<rect x="183.0" y="251" width="330.24" height="31" rx="4" fill="#006D64"/>
+<text x="348.12" y="273" font-size="16" fill="#fff" font-weight="650" text-anchor="middle">86 秒</text>
+<text x="35" y="325" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">接驳台</text>
+<rect x="440.28" y="303" width="318.72" height="31" rx="4" fill="#006D64"/>
+<text x="599.64" y="325" font-size="16" fill="#fff" font-weight="650" text-anchor="middle">83 秒</text>
+<text x="35" y="377" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">潜伏搬运车</text>
+<rect x="513.24" y="355" width="537.5999999999999" height="31" rx="4" fill="#345E94"/>
+<text x="782.04" y="377" font-size="16" fill="#fff" font-weight="650" text-anchor="middle">140 秒</text>
+<text x="35" y="429" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">龙门架</text>
+<rect x="759.0" y="407" width="149.76" height="31" rx="4" fill="#006D64"/>
+<text x="833.88" y="429" font-size="16" fill="#fff" font-weight="650" text-anchor="middle">39 秒</text>
+<rect x="30" y="471" width="1060" height="60" rx="5" fill="#FFF2E6"/>
+<text x="54" y="508" font-size="19" fill="#142F43" font-weight="600" text-anchor="start">第 189 秒完成落位，龙门架释放。此时货物已到暂存位，搬运车还需 37 秒空返。</text>
+<line x1="30" y1="556" x2="1090" y2="556" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="589" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">条形表示服务时占用的资源，同一时刻可同时占用多个设备。起点为缠膜开始，暂存位已先行预留。</text>
+<text x="1085" y="589" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-OPS-1.0</text>
+</svg>

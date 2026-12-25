@@ -1,0 +1,40 @@
+{
+  "version": "LY-NOTICE-1.0",
+  "protocol_sha256": "fdf628f1b0c325d4b29b57bb1764cb90ab7c471fe04f1fb30374ab41ab33ade4",
+  "parent": "RUN_20261217_201851_study",
+  "parent_sha256": "ac5c15d393e82851bb3ee0654f334721ea420a4a1c87014169952acb2dcecb61",
+  "ideal": "RUN_20261217_202844_rejoin",
+  "ideal_sha256": "f15dd7b55c8d5640e5ce851dc0ab582c6551090043125a4a0c7ba78a61daa155",
+  "shown": 40,
+  "failed": 40,
+  "waits": 67,
+  "prior": 38,
+  "fresh": 29,
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "new_observed": [
+    "P0",
+    "P2"
+  ],
+  "hypothetical": [
+    "N1",
+    "H0",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5"
+  ],
+  "seed": 0,
+  "workers": 1,
+  "cap": 128,
+  "max_nodes": 297216,
+  "deterministic_limit": 2,
+  "stage_seconds": 1800
+}

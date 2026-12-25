@@ -1,0 +1,38 @@
+{
+  "version": "LY-SHADOW-FILL-1.0",
+  "protocol": "db61afbae73381ffd0953e3163e783dafcc6af00bc935a91b9091f84476bc2de",
+  "guards": [
+    "V1",
+    "C1",
+    "D1",
+    "A1",
+    "U1"
+  ],
+  "methods": [
+    "R",
+    "T",
+    "P",
+    "F"
+  ],
+  "pairs": [
+    "R_T",
+    "R_P",
+    "R_F",
+    "T_F",
+    "P_F",
+    "T_P"
+  ],
+  "max_distinct": 38,
+  "combinations": 80,
+  "first_changes": 90,
+  "whole": 400,
+  "parent": "RUN_20261217_195942_study",
+  "parent_sha256": "c620b4295ccea6fd00f8e9c9287c002a74303c0b40f3d227c878bb015edd142d",
+  "workers": 1,
+  "seed": 0,
+  "max_nodes": 297216,
+  "deterministic_limit": 2,
+  "cap": 128,
+  "max_wall_s": 2700,
+  "hands": 35
+}

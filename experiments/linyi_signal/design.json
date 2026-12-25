@@ -1,0 +1,47 @@
+{
+  "version": "LY-SIGNAL-1.0",
+  "protocol": "f12be7c8be64fd09bca2dcef7fabca14cd94f79e2f33c3c822129785fb73a262",
+  "parent_version": "LY-TRANSFER-1.0",
+  "parent_dev": "RUN_20261217_180947_dev",
+  "parent_sha256": "4fdea2d717a2a9085046405f09a188adfd7ed59516ef1de8d370f8de491018f2",
+  "pilot_R": [
+    "366A",
+    "381A"
+  ],
+  "arms": [
+    "R",
+    "V",
+    "D",
+    "L",
+    "J"
+  ],
+  "pairs": [
+    "R_V",
+    "R_D",
+    "V_D",
+    "R_L",
+    "D_J",
+    "R_J",
+    "L_J"
+  ],
+  "reference": "R",
+  "clock": "as parent",
+  "source": "earlier 10-kind development set only",
+  "customers": 60,
+  "boxes": 400,
+  "n_series": 80,
+  "n_files": 40,
+  "n_fresh": 320,
+  "n_examples": 35,
+  "stage_cutoff_s": 3600,
+  "cap": 128,
+  "delay_cap_s": 14400,
+  "workers": 1,
+  "seed": 0,
+  "max_nodes": 297216,
+  "deterministic_limit": 2,
+  "repetitions": 1,
+  "audit": "timings include optional signals but not external review, first-difference and ticket departure arithmetic checked",
+  "order": "rotate V D L J by case index, fresh controllers and caches",
+  "algorithm_knowledge": "Only visible tickets, past releases/waited heads, quota and public equipment. No cross-day lookahead or forecasts from actual future."
+}

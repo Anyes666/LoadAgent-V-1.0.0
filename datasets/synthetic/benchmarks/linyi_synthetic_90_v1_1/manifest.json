@@ -1,0 +1,612 @@
+{
+  "dataset": "linyi_synthetic_90_v1_1",
+  "synthetic": true,
+  "real_business_data": false,
+  "vehicle_pool": "vehicle_pool.csv",
+  "counts": {
+    "dev": 40,
+    "validation": 20
+  },
+  "cases": [
+    {
+      "id": "LYS-DEV-001",
+      "partition": "dev",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026073210,
+      "input_units": 120,
+      "pieces": 494,
+      "path": "dev/LYS-DEV-001.csv",
+      "sha256": "a353079a88982df9d7c8df2b314862f0f66c11714e824a2a96683b9757af3c67"
+    },
+    {
+      "id": "LYS-DEV-002",
+      "partition": "dev",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026074219,
+      "input_units": 31,
+      "pieces": 138,
+      "path": "dev/LYS-DEV-002.csv",
+      "sha256": "5e822549d2557f507628736652d6180f530c1cb0d3bfb99241f1fba076f57e68"
+    },
+    {
+      "id": "LYS-DEV-003",
+      "partition": "dev",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026075228,
+      "input_units": 7,
+      "pieces": 35,
+      "path": "dev/LYS-DEV-003.csv",
+      "sha256": "b0ccdee7fa1396fcd82011ffdf3f67279161e15f22f61cc71f617e79857bf521"
+    },
+    {
+      "id": "LYS-DEV-004",
+      "partition": "dev",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026076237,
+      "input_units": 82,
+      "pieces": 331,
+      "path": "dev/LYS-DEV-004.csv",
+      "sha256": "57bd9ec119b02ef96454e61359b4b7a3fa46c63eea4053ef1bc69e17de369f08"
+    },
+    {
+      "id": "LYS-DEV-005",
+      "partition": "dev",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026077246,
+      "input_units": 17,
+      "pieces": 66,
+      "path": "dev/LYS-DEV-005.csv",
+      "sha256": "15fa70b54b2bd3a31c1dfa3a6608fe76a253ae0753c74fda13decb02dba14598"
+    },
+    {
+      "id": "LYS-DEV-006",
+      "partition": "dev",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026078255,
+      "input_units": 117,
+      "pieces": 480,
+      "path": "dev/LYS-DEV-006.csv",
+      "sha256": "92dc54b870d580c618965c07154299fe9fd85d6a5494b4febafc50853c66c797"
+    },
+    {
+      "id": "LYS-DEV-007",
+      "partition": "dev",
+      "scenario": "TAIL_RISK",
+      "seed": 2026079264,
+      "input_units": 13,
+      "pieces": 137,
+      "path": "dev/LYS-DEV-007.csv",
+      "sha256": "45ba0100863b0306fcd72f848854717cd35b8a0f6be659b6810cce16893ed974"
+    },
+    {
+      "id": "LYS-DEV-008",
+      "partition": "dev",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026080273,
+      "input_units": 26,
+      "pieces": 310,
+      "path": "dev/LYS-DEV-008.csv",
+      "sha256": "31159f70f09c117224506502663e09e49944e7dd5a02d360c0d024d3531cb73a"
+    },
+    {
+      "id": "LYS-DEV-009",
+      "partition": "dev",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026081282,
+      "input_units": 84,
+      "pieces": 326,
+      "path": "dev/LYS-DEV-009.csv",
+      "sha256": "6dd830de5ee17749546899239c52169f222c86a5d2e809107eec1715c104ee78"
+    },
+    {
+      "id": "LYS-DEV-010",
+      "partition": "dev",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026082291,
+      "input_units": 110,
+      "pieces": 428,
+      "path": "dev/LYS-DEV-010.csv",
+      "sha256": "ae4be4169ddb955eadb3a852f573a9415a6c071d3c01ad56120062f5c8fa67ee"
+    },
+    {
+      "id": "LYS-DEV-011",
+      "partition": "dev",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026083300,
+      "input_units": 121,
+      "pieces": 456,
+      "path": "dev/LYS-DEV-011.csv",
+      "sha256": "adc77d0a80e9b6c6696bd95b20ec419b03162263c2339cad60985b8866c0220a"
+    },
+    {
+      "id": "LYS-DEV-012",
+      "partition": "dev",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026084309,
+      "input_units": 37,
+      "pieces": 136,
+      "path": "dev/LYS-DEV-012.csv",
+      "sha256": "8fd1129b246024ff05f2960188dccf434f6edfaf6d3af3cba28b1f2690547afe"
+    },
+    {
+      "id": "LYS-DEV-013",
+      "partition": "dev",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026085318,
+      "input_units": 10,
+      "pieces": 36,
+      "path": "dev/LYS-DEV-013.csv",
+      "sha256": "d372e691f15dbf5cc6d2ebb37367c6c2190c2ff284cfd2a34da5e4ba8a668051"
+    },
+    {
+      "id": "LYS-DEV-014",
+      "partition": "dev",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026086327,
+      "input_units": 61,
+      "pieces": 263,
+      "path": "dev/LYS-DEV-014.csv",
+      "sha256": "93efdbb2512f2939c2fd9bdd8c60fa65df231971ac0c8f40665461dd2e6928ba"
+    },
+    {
+      "id": "LYS-DEV-015",
+      "partition": "dev",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026087336,
+      "input_units": 19,
+      "pieces": 75,
+      "path": "dev/LYS-DEV-015.csv",
+      "sha256": "ce50e39ce91c73c16a80f920953a76531a55c3dec7ee9860d38639dcf9cffc7e"
+    },
+    {
+      "id": "LYS-DEV-016",
+      "partition": "dev",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026088345,
+      "input_units": 122,
+      "pieces": 490,
+      "path": "dev/LYS-DEV-016.csv",
+      "sha256": "b877ae950b6fa547186d7099111ee1db9a0238257c34e99466a4699f0d0780c6"
+    },
+    {
+      "id": "LYS-DEV-017",
+      "partition": "dev",
+      "scenario": "TAIL_RISK",
+      "seed": 2026089354,
+      "input_units": 10,
+      "pieces": 135,
+      "path": "dev/LYS-DEV-017.csv",
+      "sha256": "cb5d905327e341f977be4a3ea4aebdd34d67e46cbec8f54bb4776a9a0fb360be"
+    },
+    {
+      "id": "LYS-DEV-018",
+      "partition": "dev",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026090363,
+      "input_units": 25,
+      "pieces": 325,
+      "path": "dev/LYS-DEV-018.csv",
+      "sha256": "ccc3f412e7ac8b881d83a9e82ae0355fc9add2d7eafc364016489885435973ff"
+    },
+    {
+      "id": "LYS-DEV-019",
+      "partition": "dev",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026091372,
+      "input_units": 80,
+      "pieces": 326,
+      "path": "dev/LYS-DEV-019.csv",
+      "sha256": "f28c3c1a411965f3a0ede3c45d4115f54d2308c2daf7af318f1c2d3ddd40fe5b"
+    },
+    {
+      "id": "LYS-DEV-020",
+      "partition": "dev",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026092381,
+      "input_units": 110,
+      "pieces": 431,
+      "path": "dev/LYS-DEV-020.csv",
+      "sha256": "5b0e0b70c47a84e2163f4749f842598f5c7e8871ec16f829f5719dc609bb061c"
+    },
+    {
+      "id": "LYS-DEV-021",
+      "partition": "dev",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026093390,
+      "input_units": 118,
+      "pieces": 470,
+      "path": "dev/LYS-DEV-021.csv",
+      "sha256": "f4949d7a11d08e2a9e0cb0b755faf72ede6c4f659f4d67a958173199263e5fc7"
+    },
+    {
+      "id": "LYS-DEV-022",
+      "partition": "dev",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026094399,
+      "input_units": 46,
+      "pieces": 171,
+      "path": "dev/LYS-DEV-022.csv",
+      "sha256": "0ceba49b666a50a05b5558f040022b40605bedd4850986a62c61214147951ca5"
+    },
+    {
+      "id": "LYS-DEV-023",
+      "partition": "dev",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026095408,
+      "input_units": 8,
+      "pieces": 34,
+      "path": "dev/LYS-DEV-023.csv",
+      "sha256": "aceba0997f3f496687191759af8fef6b2194a17b75db45196aedc8511e9d7f09"
+    },
+    {
+      "id": "LYS-DEV-024",
+      "partition": "dev",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026096417,
+      "input_units": 82,
+      "pieces": 309,
+      "path": "dev/LYS-DEV-024.csv",
+      "sha256": "84e786d99400788b963ac4bbcdf90d287c69a1d7293b502377e6ebf8a3a15b26"
+    },
+    {
+      "id": "LYS-DEV-025",
+      "partition": "dev",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026097426,
+      "input_units": 17,
+      "pieces": 63,
+      "path": "dev/LYS-DEV-025.csv",
+      "sha256": "c55d5206df19293c6f46c15c3375f684c9a623cdfad274adfbeeef159cbc871b"
+    },
+    {
+      "id": "LYS-DEV-026",
+      "partition": "dev",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026098435,
+      "input_units": 113,
+      "pieces": 452,
+      "path": "dev/LYS-DEV-026.csv",
+      "sha256": "8f14b6c46b0eae8ac9127dc98c0071b35a69f8de564beece0f080739f84f54e4"
+    },
+    {
+      "id": "LYS-DEV-027",
+      "partition": "dev",
+      "scenario": "TAIL_RISK",
+      "seed": 2026099444,
+      "input_units": 13,
+      "pieces": 164,
+      "path": "dev/LYS-DEV-027.csv",
+      "sha256": "b736f1a8fb3336c7a0f172ab24411f0ae41deb4dede1d4cf4f191319d6563161"
+    },
+    {
+      "id": "LYS-DEV-028",
+      "partition": "dev",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026100453,
+      "input_units": 25,
+      "pieces": 324,
+      "path": "dev/LYS-DEV-028.csv",
+      "sha256": "64cb60d31eea5a154653fac296decd78898ef8e97ab8e189c1294d05656f6496"
+    },
+    {
+      "id": "LYS-DEV-029",
+      "partition": "dev",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026101462,
+      "input_units": 80,
+      "pieces": 308,
+      "path": "dev/LYS-DEV-029.csv",
+      "sha256": "38b9a973f26f20f2d19e90991a6422d80f74f440a6898417c3fa8c0ccedff16f"
+    },
+    {
+      "id": "LYS-DEV-030",
+      "partition": "dev",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026102471,
+      "input_units": 113,
+      "pieces": 437,
+      "path": "dev/LYS-DEV-030.csv",
+      "sha256": "25b151cfdcddb27501a49aa30575ce44ae1bb02476c469d66c4e0dfb1b0217eb"
+    },
+    {
+      "id": "LYS-DEV-031",
+      "partition": "dev",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026103480,
+      "input_units": 114,
+      "pieces": 442,
+      "path": "dev/LYS-DEV-031.csv",
+      "sha256": "786055e5bc9040a561c48dff4763dd3019b43d940bd3fbb573a992d66054b4ba"
+    },
+    {
+      "id": "LYS-DEV-032",
+      "partition": "dev",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026104489,
+      "input_units": 44,
+      "pieces": 175,
+      "path": "dev/LYS-DEV-032.csv",
+      "sha256": "11dace0ebb23d30b8b651858d001bd0314fc4a2959e41d9bd16ef04170abe133"
+    },
+    {
+      "id": "LYS-DEV-033",
+      "partition": "dev",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026105498,
+      "input_units": 7,
+      "pieces": 24,
+      "path": "dev/LYS-DEV-033.csv",
+      "sha256": "d387f07ce5a5b6afc4a7fdf0a5e0e3aa16c5032d78146097c0d4e558fb42a625"
+    },
+    {
+      "id": "LYS-DEV-034",
+      "partition": "dev",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026106507,
+      "input_units": 68,
+      "pieces": 286,
+      "path": "dev/LYS-DEV-034.csv",
+      "sha256": "a14127ce89e46cbae684e1a60f14d52846c89397ca9054492a70a1f51c61fdfd"
+    },
+    {
+      "id": "LYS-DEV-035",
+      "partition": "dev",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026107516,
+      "input_units": 16,
+      "pieces": 66,
+      "path": "dev/LYS-DEV-035.csv",
+      "sha256": "11fa794e2d57c2166ee6a1ff6497159c9c35cce51ff14da99f2707e46052a008"
+    },
+    {
+      "id": "LYS-DEV-036",
+      "partition": "dev",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026108525,
+      "input_units": 122,
+      "pieces": 487,
+      "path": "dev/LYS-DEV-036.csv",
+      "sha256": "5cf6dea8792b4f3c7213eaad97bbcb91665e7d184eb7ca7ac23bab2eca7770c8"
+    },
+    {
+      "id": "LYS-DEV-037",
+      "partition": "dev",
+      "scenario": "TAIL_RISK",
+      "seed": 2026109534,
+      "input_units": 12,
+      "pieces": 161,
+      "path": "dev/LYS-DEV-037.csv",
+      "sha256": "bfb387b7929622d50053571aa730de4f6dd5dfbe11d57a796c92617f1f191d89"
+    },
+    {
+      "id": "LYS-DEV-038",
+      "partition": "dev",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026110543,
+      "input_units": 26,
+      "pieces": 313,
+      "path": "dev/LYS-DEV-038.csv",
+      "sha256": "7b0a50818244f678bb24cc9c115e78330caec3e175dc0258fd94bc63b3ef7b0e"
+    },
+    {
+      "id": "LYS-DEV-039",
+      "partition": "dev",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026111552,
+      "input_units": 79,
+      "pieces": 332,
+      "path": "dev/LYS-DEV-039.csv",
+      "sha256": "565ab317512ced09fd30b75035a7ce15bb4cc798b84305b44b192becb5146268"
+    },
+    {
+      "id": "LYS-DEV-040",
+      "partition": "dev",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026112561,
+      "input_units": 114,
+      "pieces": 477,
+      "path": "dev/LYS-DEV-040.csv",
+      "sha256": "99d2f4ab8642889cfcb6fac3184e4b9f2317b828a93af24a266cd64a49b2f2ee"
+    },
+    {
+      "id": "LYS-VAL-001",
+      "partition": "validation",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026073211,
+      "input_units": 114,
+      "pieces": 465,
+      "path": "validation/LYS-VAL-001.csv",
+      "sha256": "0272909de231ac5deb4b4966b0965e6f4ed54dc1c15cf57e0f4248c762e7c9e5"
+    },
+    {
+      "id": "LYS-VAL-002",
+      "partition": "validation",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026074220,
+      "input_units": 37,
+      "pieces": 153,
+      "path": "validation/LYS-VAL-002.csv",
+      "sha256": "e5a62da6b87b9d41494c350e74b42feaaf49b47afb0dd740f65e0f6e4286b60e"
+    },
+    {
+      "id": "LYS-VAL-003",
+      "partition": "validation",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026075229,
+      "input_units": 7,
+      "pieces": 32,
+      "path": "validation/LYS-VAL-003.csv",
+      "sha256": "088458140b2a995c0535ba91bc18329fb80321e72e6ea77a3a2a0d8588300953"
+    },
+    {
+      "id": "LYS-VAL-004",
+      "partition": "validation",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026076238,
+      "input_units": 70,
+      "pieces": 272,
+      "path": "validation/LYS-VAL-004.csv",
+      "sha256": "82bba29b75f6f20bb1545c8575f8cfb7277b2122b2097532fb6f752b4dd54f90"
+    },
+    {
+      "id": "LYS-VAL-005",
+      "partition": "validation",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026077247,
+      "input_units": 17,
+      "pieces": 67,
+      "path": "validation/LYS-VAL-005.csv",
+      "sha256": "d2d4ffcfb18e343d1519b310d6fb76a41b22bb479135846f26c2bac75d9ec526"
+    },
+    {
+      "id": "LYS-VAL-006",
+      "partition": "validation",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026078256,
+      "input_units": 115,
+      "pieces": 469,
+      "path": "validation/LYS-VAL-006.csv",
+      "sha256": "244c1cd99f10b8945cbffcfe03bd0ca507c7530c9db7e4a50219fc9704e9b23b"
+    },
+    {
+      "id": "LYS-VAL-007",
+      "partition": "validation",
+      "scenario": "TAIL_RISK",
+      "seed": 2026079265,
+      "input_units": 11,
+      "pieces": 153,
+      "path": "validation/LYS-VAL-007.csv",
+      "sha256": "8e593c94b1c42ab1cd4536092974b82d8505e25cdbf4c5082b71596f9f3818ed"
+    },
+    {
+      "id": "LYS-VAL-008",
+      "partition": "validation",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026080274,
+      "input_units": 23,
+      "pieces": 315,
+      "path": "validation/LYS-VAL-008.csv",
+      "sha256": "c26b1a4fe72856609732981333959ec695367344b59ea2a1bd1876920adc22e9"
+    },
+    {
+      "id": "LYS-VAL-009",
+      "partition": "validation",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026081283,
+      "input_units": 78,
+      "pieces": 329,
+      "path": "validation/LYS-VAL-009.csv",
+      "sha256": "d9908d8341bd911781e3bf7d791b6a33675f76471040b0434cb65997e2507eab"
+    },
+    {
+      "id": "LYS-VAL-010",
+      "partition": "validation",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026082292,
+      "input_units": 124,
+      "pieces": 465,
+      "path": "validation/LYS-VAL-010.csv",
+      "sha256": "0acc7c7e26dabe7c0ff8a7ff254d1f2f1633090e6dd346888f8725b1b1c9e4d6"
+    },
+    {
+      "id": "LYS-VAL-011",
+      "partition": "validation",
+      "scenario": "SINGLE_ROUTE_BALANCED",
+      "seed": 2026083301,
+      "input_units": 124,
+      "pieces": 460,
+      "path": "validation/LYS-VAL-011.csv",
+      "sha256": "a1b7b55cffafde363e6bfe08eb890ae6a450be7c2382c21d06f4234928381938"
+    },
+    {
+      "id": "LYS-VAL-012",
+      "partition": "validation",
+      "scenario": "MULTI_ROUTE_BALANCED",
+      "seed": 2026084310,
+      "input_units": 47,
+      "pieces": 184,
+      "path": "validation/LYS-VAL-012.csv",
+      "sha256": "d6de6ee81aa4361a7189828e118d5e35d39a52840a0eac04aa36ab7c7ab622e3"
+    },
+    {
+      "id": "LYS-VAL-013",
+      "partition": "validation",
+      "scenario": "LIGHT_BULKY",
+      "seed": 2026085319,
+      "input_units": 9,
+      "pieces": 32,
+      "path": "validation/LYS-VAL-013.csv",
+      "sha256": "836b8072418359dcdba9fd6589540e60b964689bbb8f1f16fa819b61bda6ba61"
+    },
+    {
+      "id": "LYS-VAL-014",
+      "partition": "validation",
+      "scenario": "HEAVY_DENSE",
+      "seed": 2026086328,
+      "input_units": 87,
+      "pieces": 340,
+      "path": "validation/LYS-VAL-014.csv",
+      "sha256": "8780e1aba407781ca8ce2eeaea740323b2489e1643702bfb4085708d87a6eefe"
+    },
+    {
+      "id": "LYS-VAL-015",
+      "partition": "validation",
+      "scenario": "FRAGILE_NONSTACK",
+      "seed": 2026087337,
+      "input_units": 13,
+      "pieces": 61,
+      "path": "validation/LYS-VAL-015.csv",
+      "sha256": "3a17203347085490525af1af6bce05ced96f9c88293bfd274c6fe42afdf10c90"
+    },
+    {
+      "id": "LYS-VAL-016",
+      "partition": "validation",
+      "scenario": "ROTATION_LIMITED",
+      "seed": 2026088346,
+      "input_units": 112,
+      "pieces": 445,
+      "path": "validation/LYS-VAL-016.csv",
+      "sha256": "5bfd016456f72c210098d925a74e8016ba583f4c6c474ba7b8bdc3090f9c40f7"
+    },
+    {
+      "id": "LYS-VAL-017",
+      "partition": "validation",
+      "scenario": "TAIL_RISK",
+      "seed": 2026089355,
+      "input_units": 15,
+      "pieces": 178,
+      "path": "validation/LYS-VAL-017.csv",
+      "sha256": "ec3bba2daaeb163d2c269ed92326afbe16ec6beaaa40edd7cfb4d0cb4d31a546"
+    },
+    {
+      "id": "LYS-VAL-018",
+      "partition": "validation",
+      "scenario": "TIGHT_CAPACITY",
+      "seed": 2026090364,
+      "input_units": 26,
+      "pieces": 332,
+      "path": "validation/LYS-VAL-018.csv",
+      "sha256": "5ebfae445e6eacbd63e1f941672d5e094d9d99bacfe3dab45f64f6be415fd72e"
+    },
+    {
+      "id": "LYS-VAL-019",
+      "partition": "validation",
+      "scenario": "ITEM_FIT_LIMITED",
+      "seed": 2026091373,
+      "input_units": 74,
+      "pieces": 302,
+      "path": "validation/LYS-VAL-019.csv",
+      "sha256": "a6815315febc9cda3531e31740dc1cef7ad12fff071a69c7b363bcd1e87398cf"
+    },
+    {
+      "id": "LYS-VAL-020",
+      "partition": "validation",
+      "scenario": "TIME_PRESSURE",
+      "seed": 2026092382,
+      "input_units": 114,
+      "pieces": 478,
+      "path": "validation/LYS-VAL-020.csv",
+      "sha256": "7bdfd4a059a1061a43476f80742f965a912b41fccae6f0b0c747a4f6c81556a2"
+    }
+  ]
+}

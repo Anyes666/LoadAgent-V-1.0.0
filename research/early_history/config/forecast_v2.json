@@ -1,0 +1,84 @@
+{
+  "experiment": "arrival-v2-methods-and-time-block-augmentation-20260921",
+  "seed": 20260922,
+  "targets": [
+    "y_30m_outer_volume_m3",
+    "y_30m_weight_kg"
+  ],
+  "folds": [
+    {
+      "id": "f1",
+      "train_end": "2025-07-08",
+      "valid_start": "2025-07-09",
+      "valid_end": "2025-07-11"
+    },
+    {
+      "id": "f2",
+      "train_end": "2025-07-11",
+      "valid_start": "2025-07-12",
+      "valid_end": "2025-07-14"
+    },
+    {
+      "id": "f3",
+      "train_end": "2025-07-14",
+      "valid_start": "2025-07-15",
+      "valid_end": "2025-07-17"
+    }
+  ],
+  "methods": [
+    "cat_rmse",
+    "cat_mae",
+    "lgbm_rmse",
+    "lgbm_tweedie13",
+    "lgbm_tweedie17",
+    "hurdle_gamma"
+  ],
+  "baselines": [
+    "zero",
+    "recent_60m",
+    "province_hour_mean",
+    "province_hour_median",
+    "shrunken_hour_mean"
+  ],
+  "n_estimators": 400,
+  "learning_rate": 0.05,
+  "cat_depth": 5,
+  "num_leaves": 15,
+  "min_child_samples": 60,
+  "reg_lambda": 5.0,
+  "threads": 4,
+  "fit_policy": "Fixed budgets, no early stopping on scoring windows; numeric scaling fit on training rows only; no test-based reselection",
+  "mean_selection_metric": "pooled rolling-fold RMSE; disclose MAE, Bias, nonzero, northern7, peak and per-day results",
+  "median_selection_metric": "pooled rolling-fold MAE; no claim to estimate expected capacity",
+  "augmentation": {
+    "modes": [
+      "none",
+      "half",
+      "full"
+    ],
+    "pool_days_multiplier": 1.0,
+    "synthetic_row_weight": 0.5,
+    "time_scale_choices": [
+      0.95,
+      1.0,
+      1.05
+    ],
+    "time_shift_minutes_choices": [
+      -15,
+      0,
+      15
+    ],
+    "perturb_quantity_weight_volume": false,
+    "calendar_policy": "Synthetic replicas keep parent weekday and date for time-feature construction; uniquely named synthetic_day_id, never a claimed real future month",
+    "selection": "after real-only CV chooses one mean-model family per target; compare none/half/full on same real CV windows, then freeze"
+  },
+  "historical_evaluation": {
+    "validation": "2025-07-18..21",
+    "test": "2025-07-22..27",
+    "external_period": "2026-04-01",
+    "status": "All previously used in v1; historical comparison only, not fresh independent confirmation",
+    "access_gate": "selection and code hashes frozen before loading these splits"
+  },
+  "promotion": "never automatic; real-only and augmentation validation gains are exploratory, test already seen in v1",
+  "feature_policy": "Same 37 frozen v1 features for all methods; no extra feature engineering in this controlled experiment"
+}

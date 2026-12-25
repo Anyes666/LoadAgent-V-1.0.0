@@ -1,0 +1,92 @@
+{
+  "version": "OVGU-HOLD-DIAG-1.0",
+  "purpose": "single-occasion replay and accounting, no policy selection",
+  "source": "artifacts/linyi_six_recheck/RUN_20261217_020154_six/manifest.json",
+  "source_sha256": "1c3869a2295654ffc062f4b1cedc2f6df9a3c7d82b1c2bdea5b85e02f2a3d796",
+  "sealed": "acceptance/临沂六组冻结验装复验_20261217_020154/验收清单.json",
+  "sealed_sha256": "4c340edb9ada96ffcd617ae874e9c73452eb6fb1f508a26de83b292c701588cf",
+  "source_design": "OVGU-SIX-LC11-1.0",
+  "checker": "LY-LOAD-CHECK-1.1",
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  },
+  "solver": {
+    "package": "ortools",
+    "version": "9.8.3296",
+    "workers": 1,
+    "mode": "satisfaction only"
+  },
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "rule": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "comparison": "G0 vs G1 in frozen six; G1 vs G1 with WAIT disabled at only one original tick",
+  "schedule": "G1 at all other ticks, G0 at the single exogenously marked tick, fresh trial cache per trajectory, one process",
+  "panels": {
+    "cases": 80,
+    "controls": 160,
+    "common": 37,
+    "more_wait_same_trips": 16,
+    "less_trips": 19,
+    "no_change": 2,
+    "recovered": 3,
+    "incomplete": 40,
+    "waited_cases": 38,
+    "waits": 71,
+    "main_waits": 65,
+    "protected_waits": 6
+  },
+  "windows": "from the WAIT call through the call before the next G1 WAIT, or through the end. Service first, compare trips and time on identical ticket sets only.",
+  "replay": "cut = slot in archived G1 with action WAIT. Keep original queues, emit certified at cut, resume G1 on its endogenous queue. Do not impose the remaining historical holds.",
+  "comparison_order": "cut minus G1 for trips saved, G1 minus cut for additional waiting, incomplete outcomes service only",
+  "signals": [
+    [
+      "headroom",
+      "1500 - floor(certified)"
+    ],
+    [
+      "predicted_floor",
+      "floor(forecast)"
+    ],
+    [
+      "growth",
+      "floor(forecast) - floor(certified)"
+    ],
+    [
+      "extra_tickets",
+      "count(forecast) - count(certified)"
+    ],
+    [
+      "clears_visible",
+      "forecast contains every revealed unsent ticket"
+    ]
+  ],
+  "analysis": "univariate diagnostic only, larger hypothesized to mean more chance of saving. Equal file weights, compare across files within a profile and within a fixed call of that profile. No cutoffs, training, parameter or schedule search.",
+  "guardrails": [
+    "all original 80 cases accounted for",
+    "clock details remain private",
+    "load uncertainty stays unknown",
+    "no new capacity or revenue",
+    "no optimization or live operation"
+  ]
+}

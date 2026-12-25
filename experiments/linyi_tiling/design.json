@@ -1,0 +1,16 @@
+{
+  "version": "LY-TILING-1.0",
+  "parent": "RUN_20261217_190015_offline",
+  "parent_sha256": "a00d6110bca58e6759aaac51437ecfc8b0dc6d6190935a9fcc10fa77ff75a67e",
+  "selection": "acceptance/临沂配载优化三小时研究_20261217_184725/RUN_20261217_105139_frontier/raw/待核装法.json",
+  "selection_sha256": "2255e1f82e0276acf44ad32994c5a9ffc50a882eae999ae97b73c19c58104454",
+  "protocol_sha256": "2f976adf10bb7181acc1bb141d1a0cf505d9e505a77a1e9bca5a6fecf158638d",
+  "affected": 10,
+  "expected": 23,
+  "workers": 1,
+  "seed": 0,
+  "initial": 297216,
+  "extra": 2097152,
+  "projection": 2.0,
+  "total_seconds": 1800
+}

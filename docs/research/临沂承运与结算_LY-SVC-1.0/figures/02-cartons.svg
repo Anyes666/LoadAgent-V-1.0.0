@@ -1,0 +1,86 @@
+<svg viewBox="0 0 1120 619" width="1120" height="619" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>一列三箱怎样完成三次进厢</title><desc>模型实例  /  侧视示意  /  毫米、秒</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#58778B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="619" rx="0" fill="#fff"/>
+<rect x="30" y="24" width="56" height="34" rx="5" fill="#006D64"/>
+<text x="58" y="48" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">02</text>
+<text x="104" y="50" font-size="27" fill="#142F43" font-weight="700" text-anchor="start">一列三箱怎样完成三次进厢</text>
+<text x="1084" y="48" font-size="16" fill="#425D6E" font-weight="500" text-anchor="end">模型实例  /  侧视示意  /  毫米、秒</text>
+<line x1="30" y1="77" x2="1090" y2="77" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="113" font-size="18" fill="#425D6E" font-weight="400" text-anchor="start">备货按列，接驳按箱。下层放稳后再送下一箱，最后一箱交出后释放相应占位。</text>
+<rect x="33" y="139" width="330" height="205" rx="8" fill="#F3F7FA"/>
+<text x="50" y="171" font-size="19" fill="#163E52" font-weight="700" text-anchor="start">第 1 箱</text>
+<line x1="46" y1="310" x2="348" y2="310" stroke="#425D6E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="247" y="305" width="86" height="5" rx="1" fill="#AA4F14"/>
+<rect x="65" y="270" width="49" height="29" rx="4" fill="#566F7F"/>
+<circle cx="76" cy="301" r="8" fill="#163E52"/>
+<circle cx="104" cy="301" r="8" fill="#163E52"/>
+<rect x="113" y="253" width="7" height="51" rx="0" fill="#163E52"/>
+<rect x="120" y="294" width="82" height="4" rx="0" fill="#163E52"/>
+<rect x="124" y="263" width="78" height="31" rx="3" fill="#006D64"/>
+<text x="163" y="285" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">1</text>
+<path d="M 208 277 H 291 V 303" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<text x="198" y="333" font-size="16" fill="#142F43" font-weight="600" text-anchor="middle">箱底落位  20 mm</text>
+<rect x="391" y="139" width="330" height="205" rx="8" fill="#F3F7FA"/>
+<text x="408" y="171" font-size="19" fill="#163E52" font-weight="700" text-anchor="start">第 2 箱</text>
+<line x1="404" y1="310" x2="706" y2="310" stroke="#425D6E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="605" y="305" width="86" height="5" rx="1" fill="#AA4F14"/>
+<rect x="609" y="273" width="78" height="31" rx="2" fill="#006D64"/>
+<text x="648" y="296" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">1</text>
+<rect x="423" y="270" width="49" height="29" rx="4" fill="#566F7F"/>
+<circle cx="434" cy="301" r="8" fill="#163E52"/>
+<circle cx="462" cy="301" r="8" fill="#163E52"/>
+<rect x="471" y="221" width="7" height="83" rx="0" fill="#163E52"/>
+<rect x="478" y="262" width="82" height="4" rx="0" fill="#163E52"/>
+<rect x="482" y="231" width="78" height="31" rx="3" fill="#345E94"/>
+<text x="521" y="253" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">2</text>
+<path d="M 566 245 H 649 V 271" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<text x="556" y="333" font-size="16" fill="#142F43" font-weight="600" text-anchor="middle">箱底落位  430 mm</text>
+<rect x="749" y="139" width="330" height="205" rx="8" fill="#F3F7FA"/>
+<text x="766" y="171" font-size="19" fill="#163E52" font-weight="700" text-anchor="start">第 3 箱</text>
+<line x1="762" y1="310" x2="1064" y2="310" stroke="#425D6E" stroke-width="2" stroke-dasharray="none"/>
+<rect x="963" y="305" width="86" height="5" rx="1" fill="#AA4F14"/>
+<rect x="967" y="273" width="78" height="31" rx="2" fill="#006D64"/>
+<text x="1006" y="296" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">1</text>
+<rect x="967" y="241" width="78" height="31" rx="2" fill="#345E94"/>
+<text x="1006" y="264" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">2</text>
+<rect x="781" y="270" width="49" height="29" rx="4" fill="#566F7F"/>
+<circle cx="792" cy="301" r="8" fill="#163E52"/>
+<circle cx="820" cy="301" r="8" fill="#163E52"/>
+<rect x="829" y="189" width="7" height="115" rx="0" fill="#163E52"/>
+<rect x="836" y="230" width="82" height="4" rx="0" fill="#163E52"/>
+<rect x="840" y="199" width="78" height="31" rx="3" fill="#765184"/>
+<text x="879" y="221" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">3</text>
+<path d="M 924 213 H 1007 V 239" fill="none" stroke="#58778B" stroke-width="2.2" marker-end="url(#cap)"/>
+<text x="914" y="333" font-size="16" fill="#142F43" font-weight="600" text-anchor="middle">箱底落位  840 mm</text>
+<text x="34" y="380" font-size="17" fill="#163E52" font-weight="700" text-anchor="start">原生时钟</text>
+<rect x="206" y="366" width="19" height="14" rx="2" fill="#AA4F14"/>
+<text x="233" y="380" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">对位</text>
+<rect x="357" y="366" width="19" height="14" rx="2" fill="#345E94"/>
+<text x="384" y="380" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">承托交接</text>
+<rect x="551" y="366" width="19" height="14" rx="2" fill="#006D64"/>
+<text x="578" y="380" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">进厢、落放与返回</text>
+<text x="811" y="380" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">本例无额外排队</text>
+<text x="36" y="425" font-size="17" fill="#163E52" font-weight="400" text-anchor="start">第 1 箱</text>
+<rect x="153" y="405" width="824" height="26" rx="2" fill="#F6F8F9"/>
+<rect x="153.0" y="405" width="19.975757575757576" height="26" rx="2" fill="#AA4F14"/>
+<rect x="172.97575757575757" y="405" width="64.92121212121212" height="26" rx="2" fill="#345E94"/>
+<rect x="237.89696969696968" y="405" width="189.76969696969698" height="26" rx="2" fill="#006D64"/>
+<text x="1080" y="424" font-size="17" fill="#425D6E" font-weight="600" text-anchor="end">110 s</text>
+<text x="36" y="471" font-size="17" fill="#163E52" font-weight="400" text-anchor="start">第 2 箱</text>
+<rect x="153" y="451" width="824" height="26" rx="2" fill="#F6F8F9"/>
+<rect x="427.6666666666667" y="451" width="19.975757575757576" height="26" rx="2" fill="#AA4F14"/>
+<rect x="447.6424242424242" y="451" width="64.92121212121212" height="26" rx="2" fill="#345E94"/>
+<rect x="512.5636363636363" y="451" width="189.76969696969698" height="26" rx="2" fill="#006D64"/>
+<text x="1080" y="470" font-size="17" fill="#425D6E" font-weight="600" text-anchor="end">220 s</text>
+<text x="36" y="517" font-size="17" fill="#163E52" font-weight="400" text-anchor="start">第 3 箱</text>
+<rect x="153" y="497" width="824" height="26" rx="2" fill="#F6F8F9"/>
+<rect x="702.3333333333334" y="497" width="19.975757575757576" height="26" rx="2" fill="#AA4F14"/>
+<rect x="722.3090909090909" y="497" width="64.92121212121212" height="26" rx="2" fill="#345E94"/>
+<rect x="787.230303030303" y="497" width="189.76969696969698" height="26" rx="2" fill="#006D64"/>
+<text x="1080" y="516" font-size="17" fill="#425D6E" font-weight="600" text-anchor="end">330 s</text>
+<line x1="30" y1="564" x2="1090" y2="564" stroke="#D8E2E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="32" y="597" font-size="16" fill="#425D6E" font-weight="400" text-anchor="start">右端数字为自首次对位起累计到本箱返回的秒数。图形不按比例，图中不含叉具抽离空间校核。</text>
+<text x="1088" y="597" font-size="15" fill="#425D6E" font-weight="600" text-anchor="end">LY-SVC-1.0 · C1</text>
+</svg>

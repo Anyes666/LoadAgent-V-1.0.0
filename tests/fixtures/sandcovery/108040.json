@@ -1,0 +1,69 @@
+{
+  "index": 108040,
+  "seed": 202612348040,
+  "orders": 120,
+  "units": 190,
+  "data_hash": "6fc81753c2eb40503e0086e05df38ab68011e2dbbd08d7b1ea53d9a07166a169",
+  "arms": {
+    "near_start": {
+      "dispatched_trips": 9,
+      "pending": 0,
+      "within_24h": 120,
+      "within_48h": 120,
+      "guard_skips": 0,
+      "delayed_6h": 0,
+      "cost_cents": 14964700,
+      "cutoff_cents": 6396000,
+      "delta_cost_ex_cutoff_cents": 0,
+      "delta_total_seconds": 0
+    },
+    "guard": {
+      "dispatched_trips": 9,
+      "pending": 0,
+      "within_24h": 120,
+      "within_48h": 120,
+      "guard_skips": 39,
+      "delayed_6h": 5,
+      "cost_cents": 8318000,
+      "cutoff_cents": 0,
+      "delta_cost_ex_cutoff_cents": -250700,
+      "delta_total_seconds": 132450
+    },
+    "cover80": {
+      "dispatched_trips": 9,
+      "pending": 0,
+      "within_24h": 120,
+      "within_48h": 120,
+      "guard_skips": 0,
+      "delayed_6h": 0,
+      "cost_cents": 14964700,
+      "cutoff_cents": 6396000,
+      "delta_cost_ex_cutoff_cents": 0,
+      "delta_total_seconds": 0
+    },
+    "limit30": {
+      "dispatched_trips": 10,
+      "pending": 0,
+      "within_24h": 120,
+      "within_48h": 120,
+      "guard_skips": 24,
+      "delayed_6h": 6,
+      "cost_cents": 9633700,
+      "cutoff_cents": 0,
+      "delta_cost_ex_cutoff_cents": 1065000,
+      "delta_total_seconds": 201060
+    },
+    "residual": {
+      "dispatched_trips": 9,
+      "pending": 0,
+      "within_24h": 120,
+      "within_48h": 120,
+      "guard_skips": 0,
+      "delayed_6h": 0,
+      "cost_cents": 14964700,
+      "cutoff_cents": 6396000,
+      "delta_cost_ex_cutoff_cents": 0,
+      "delta_total_seconds": 0
+    }
+  }
+}

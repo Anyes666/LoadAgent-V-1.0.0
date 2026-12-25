@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="612" viewBox="0 0 1160 612" role="img" aria-label="从账面余量到买方条件结余">
+<title>从账面余量到买方条件结余</title><desc>C4-E  ·  30 天  ·  单位为万元。对同一批货逐项扣费，条宽表示扣费后的剩余金额。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="612.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">从账面余量到买方条件结余</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   03</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">C4-E  ·  30 天  ·  单位为万元。对同一批货逐项扣费，条宽表示扣费后的剩余金额。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="40.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="start">项目</text>
+<text x="375.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="end">本步变化</text>
+<text x="1115.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="end">剩余金额</text>
+<text x="40.00" y="186.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">已发票净运费</text>
+<text x="375.00" y="186.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">+ 849.51</text>
+<rect x="410.00" y="167.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="167.00" width="559.00" height="21.00" fill="#00756E"/>
+<text x="1115.00" y="186.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">849.51</text>
+<text x="40.00" y="233.00" fill="#173554" font-size="18" font-weight="400" text-anchor="start">按量采购</text>
+<text x="375.00" y="233.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 598.57</text>
+<rect x="410.00" y="214.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="214.00" width="165.12" height="21.00" fill="#4676BA"/>
+<text x="1115.00" y="233.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">250.94</text>
+<text x="40.00" y="280.00" fill="#173554" font-size="18" font-weight="400" text-anchor="start">必要岗位工资</text>
+<text x="375.00" y="280.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 62.21</text>
+<rect x="410.00" y="261.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="261.00" width="124.19" height="21.00" fill="#4676BA"/>
+<text x="1115.00" y="280.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">188.73</text>
+<text x="40.00" y="327.00" fill="#173554" font-size="18" font-weight="400" text-anchor="start">移交与包装</text>
+<text x="375.00" y="327.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 82.67</text>
+<rect x="410.00" y="308.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="308.00" width="69.79" height="21.00" fill="#4676BA"/>
+<text x="1115.00" y="327.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">106.06</text>
+<text x="40.00" y="374.00" fill="#173554" font-size="18" font-weight="400" text-anchor="start">备好至移交等待</text>
+<text x="375.00" y="374.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 1.88</text>
+<rect x="410.00" y="355.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="355.00" width="68.55" height="21.00" fill="#4676BA"/>
+<text x="1115.00" y="374.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">104.18</text>
+<text x="40.00" y="421.00" fill="#173554" font-size="18" font-weight="400" text-anchor="start">等卸及移交后待发</text>
+<text x="375.00" y="421.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 48.80</text>
+<rect x="410.00" y="402.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="402.00" width="36.44" height="21.00" fill="#4676BA"/>
+<text x="1115.00" y="421.00" fill="#173554" font-size="18" font-weight="500" text-anchor="end">55.38</text>
+<text x="40.00" y="468.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">逐班保底补差</text>
+<text x="375.00" y="468.00" fill="#4C6376" font-size="18" font-weight="500" text-anchor="end">− 29.40</text>
+<rect x="410.00" y="449.00" width="559.00" height="21.00" fill="#F0F4F5"/>
+<rect x="410.00" y="449.00" width="17.10" height="21.00" fill="#00756E"/>
+<text x="1115.00" y="468.00" fill="#00756E" font-size="18" font-weight="700" text-anchor="end">25.98</text>
+<rect x="36.00" y="491.00" width="1089.00" height="45.00" fill="#E1F4EF"/>
+<text x="52.00" y="520.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">扣完补差余 25.98 万元，全部岗位排班余 13.02 万元。实际回款、罚金及未用权利收费尚未核实。</text>
+<line x1="32.00" y1="557.00" x2="1128.00" y2="557.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="592.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">买方支付与承运方收入为同一笔款，合并时抵销。保底仅弥补新增成本，原客户贡献不计入本企业收入。</text>
+</svg>

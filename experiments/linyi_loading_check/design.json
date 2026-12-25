@@ -1,0 +1,256 @@
+{
+  "version": "LY-LOAD-CHECK-1.1",
+  "scope": "fixed-manifest correction and one previously studied G1 trace only",
+  "base": "artifacts/linyi_floor_check/RUN_20261217_002209_floor/manifest.json",
+  "base_sha256": "ba98cb1936cc1c0a52815bc82055ea1c8d52fb1d6d9ead5cb48ddfc5f67a35c3",
+  "evidence": [
+    {
+      "path": "acceptance/临沂两组传统调度验收_20261216_230540/验收清单.json",
+      "sha256": "211b70a32fdf77d32a1e1a245bfa563ab71e91620a84420825709fe485d022a4"
+    },
+    {
+      "path": "acceptance/临沂配载与发车四组对照_20261216_233339/验收清单.json",
+      "sha256": "7c93f902833918437084d4f19076aaf5267ac9009081545ba80358b6a3339d11"
+    },
+    {
+      "path": "acceptance/临沂占地试摆与发车复核_20261217_001756/验收清单.json",
+      "sha256": "603ec84621f4bcde68bef33374385fb835398c80225ca004229d3d2f97324cc4"
+    }
+  ],
+  "positive": {
+    "direct": 27,
+    "cropped": 3,
+    "files": 13,
+    "boxes": 1172
+  },
+  "crop": [
+    [
+      "385A",
+      [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    [
+      "444B",
+      [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60
+      ],
+      [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59
+      ]
+    ],
+    [
+      "444B",
+      [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ]
+    ]
+  ],
+  "negative": [
+    [
+      2
+    ],
+    [
+      31
+    ],
+    [
+      7,
+      29
+    ],
+    [
+      15
+    ],
+    [
+      40
+    ],
+    [
+      54
+    ]
+  ],
+  "challenges": [
+    [
+      "475A",
+      [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    ],
+    [
+      "381A",
+      [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    ],
+    [
+      "381A",
+      [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    ],
+    [
+      "381A",
+      [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    ],
+    [
+      "381B",
+      [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    ]
+  ],
+  "regression": {
+    "n_files": 40,
+    "n_traces": 480,
+    "departures": 3255,
+    "boxes": 100460,
+    "singles_366": 47
+  },
+  "integration": {
+    "key": "472B",
+    "arm": "G1",
+    "prior_trips": 13,
+    "prior_untouched": [
+      55,
+      59,
+      60
+    ]
+  },
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  },
+  "method": "preserve original; full floor block joins; bounded skyline with fixed and seeded starts; CP-SAT feasibility",
+  "workers": 1,
+  "ortools": "9.8.3296",
+  "use_saved_layouts_as_input": false,
+  "development": [
+    {
+      "path": "artifacts/linyi_loading_check/RUN_20261217_012646_recheck/manifest.json",
+      "sha256": "627c4a78ca0c6168460a00b0204e3ca797d6da8687b9b90d3399de182b5ce32e"
+    },
+    {
+      "path": "artifacts/linyi_loading_check/RUN_20261217_013029_probe/manifest.json",
+      "sha256": "058f3a750a8bca5e0e25b9f38563de955f81483d29c608944edd2d7e8e84cf8d"
+    },
+    {
+      "path": "artifacts/linyi_loading_check/RUN_20261217_013147_probe/manifest.json",
+      "sha256": "0480f5cc2a73a8cbbcd26282d5bb5594300a5976ffd70ef34b05d25dcca5b9b1"
+    }
+  ],
+  "constructive": {
+    "max_side": 128,
+    "max_columns": 96,
+    "max_slack": 700,
+    "small_columns": 10,
+    "small_nodes": 8192,
+    "full_floor_blocks": 65536,
+    "pair_limit_multiplier": 64,
+    "initial_starts": [
+      8,
+      256,
+      8,
+      4096
+    ],
+    "seeded_starts": [
+      128,
+      640
+    ],
+    "deep_starts": [
+      8,
+      32768
+    ],
+    "seed_each_list": 0
+  }
+}

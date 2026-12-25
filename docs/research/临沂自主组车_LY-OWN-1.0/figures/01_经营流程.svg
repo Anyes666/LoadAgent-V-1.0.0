@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="704" viewBox="0 0 1200 704" role="img">
+<title>企业承担整车费用时，谁决定每一票的去向？</title><desc>本仓订单全量保留。外部整批只有在可选择承接且取得整车调度权的情景下，才能进入企业账本。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="704" rx="0" fill="#ffffff"/>
+<text x="38" y="49" fill="#153947" font-size="28" font-weight="700" text-anchor="start">企业承担整车费用时，谁决定每一票的去向？</text>
+<text x="38" y="86" fill="#496779" font-size="19" font-weight="400" text-anchor="start">本仓订单全量保留。外部整批只有在可选择承接且取得整车调度权的情景下，才能进入企业账本。</text>
+<rect x="38" y="127" width="292" height="118" rx="8" fill="#ecf6f4"/>
+<text x="56" y="162" fill="#153947" font-size="22" font-weight="650" text-anchor="start">本仓到货</text>
+<text x="56" y="197" fill="#496779" font-size="18" font-weight="400" text-anchor="start">入仓卸货、扫描、量检</text>
+<text x="56" y="225" fill="#496779" font-size="18" font-weight="400" text-anchor="start">扫描完成起计 48 小时</text>
+<rect x="399" y="127" width="348" height="118" rx="8" fill="#ecf6f4"/>
+<text x="417" y="162" fill="#153947" font-size="22" font-weight="650" text-anchor="start">预留与备货</text>
+<text x="417" y="197" fill="#496779" font-size="18" font-weight="400" text-anchor="start">首份、同点、整票与声明尺寸</text>
+<text x="417" y="225" fill="#496779" font-size="18" font-weight="400" text-anchor="start">复包、组装、固定、上架</text>
+<rect x="820" y="127" width="342" height="118" rx="8" fill="#ecf6f4"/>
+<text x="838" y="162" fill="#153947" font-size="22" font-weight="650" text-anchor="start">次日 04 时评审</text>
+<text x="838" y="197" fill="#496779" font-size="18" font-weight="400" text-anchor="start">核车源、时限、重量与占位</text>
+<text x="838" y="225" fill="#496779" font-size="18" font-weight="400" text-anchor="start">两种毛利和额外支出逐车检查</text>
+<rect x="38" y="308" width="292" height="118" rx="8" fill="#edf2f6"/>
+<text x="56" y="343" fill="#153947" font-size="22" font-weight="650" text-anchor="start">不参加整车的货</text>
+<text x="56" y="378" fill="#496779" font-size="18" font-weight="400" text-anchor="start">普通、专门、隔离各自分池</text>
+<text x="56" y="406" fill="#496779" font-size="18" font-weight="400" text-anchor="start">未获资格的货不删除</text>
+<rect x="399" y="308" width="348" height="118" rx="8" fill="#fcf1ec"/>
+<text x="417" y="343" fill="#153947" font-size="22" font-weight="650" text-anchor="start">可选择承接的预装整批</text>
+<text x="417" y="378" fill="#496779" font-size="18" font-weight="400" text-anchor="start">保留原运费、扣项与全部载量</text>
+<text x="417" y="406" fill="#496779" font-size="18" font-weight="400" text-anchor="start">先独立过线，额外承运权待证</text>
+<rect x="820" y="308" width="342" height="118" rx="8" fill="#ecf6f4"/>
+<text x="838" y="343" fill="#153947" font-size="22" font-weight="650" text-anchor="start">受控车离场</text>
+<text x="838" y="378" fill="#496779" font-size="18" font-weight="400" text-anchor="start">预约到门、查验、靠台和装车</text>
+<text x="838" y="406" fill="#496779" font-size="18" font-weight="400" text-anchor="start">补装失败时允许原批单发</text>
+<rect x="38" y="495" width="292" height="118" rx="8" fill="#edf2f6"/>
+<text x="56" y="530" fill="#153947" font-size="22" font-weight="650" text-anchor="start">购买承运服务</text>
+<text x="56" y="565" fill="#496779" font-size="18" font-weight="400" text-anchor="start">移交、严格下个 4 小时截班</text>
+<text x="56" y="593" fill="#496779" font-size="18" font-weight="400" text-anchor="start">班次补差、库存和额度核对</text>
+<rect x="399" y="495" width="348" height="118" rx="8" fill="#ecf6f4"/>
+<text x="417" y="530" fill="#153947" font-size="22" font-weight="650" text-anchor="start">企业同货源比较</text>
+<text x="417" y="565" fill="#496779" font-size="18" font-weight="400" text-anchor="start">整车和委托各计一次收入</text>
+<text x="417" y="593" fill="#496779" font-size="18" font-weight="400" text-anchor="start">仅比较承接相同基础货的结余</text>
+<rect x="820" y="495" width="342" height="118" rx="8" fill="#edf2f6"/>
+<text x="838" y="530" fill="#153947" font-size="22" font-weight="650" text-anchor="start">履约和周转</text>
+<text x="838" y="565" fill="#496779" font-size="18" font-weight="400" text-anchor="start">目的地卸货、在途与返程占用</text>
+<text x="838" y="593" fill="#496779" font-size="18" font-weight="400" text-anchor="start">到达时长为代理值，签收未知</text>
+<polyline points="330,184 399,184" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M399,184 l-10,6 l0,-12 Z" fill="#496779"/>
+<polyline points="747,184 820,184" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M820,184 l-10,6 l0,-12 Z" fill="#496779"/>
+<polyline points="184,245 184,308" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M184,308 l-6,-10 l12,0 Z" fill="#496779"/>
+<polyline points="184,426 184,495" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M184,495 l-6,-10 l12,0 Z" fill="#496779"/>
+<polyline points="747,362 783,362 783,221 820,221" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M820,221 l-10,6 l0,-12 Z" fill="#496779"/>
+<polyline points="992,245 992,308" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M992,308 l-6,-10 l12,0 Z" fill="#496779"/>
+<polyline points="992,426 992,495" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M992,495 l-6,-10 l12,0 Z" fill="#496779"/>
+<polyline points="330,555 399,555" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M399,555 l-10,6 l0,-12 Z" fill="#496779"/>
+<polyline points="820,555 747,555" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M747,555 l10,-6 l0,12 Z" fill="#496779"/>
+<rect x="776" y="265" width="14" height="12" rx="0" fill="#ffffff"/>
+<polyline points="884,245 884,271 361,271 361,467 241,467 241,495" fill="none" stroke="#496779" stroke-width="2.5"/>
+<path d="M241,495 l-6,-10 l12,0 Z" fill="#496779"/>
+<text x="402" y="296" fill="#ae412b" font-size="16" font-weight="400" text-anchor="start">未上车的备货仍计作业和等待，回退委托</text>
+<rect x="38" y="642" width="1124" height="1" rx="4" fill="#d9e5e8"/>
+<text x="38" y="680" fill="#496779" font-size="17" font-weight="400" text-anchor="start">LY-OWN-1.0    /    两条运输路径共享同一仓内资源。原货包价、接受权和委托额度均为模拟条件。</text>
+</svg>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoadAgent · 临沂 28 条专线业务演练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#153639;font:14px/1.58 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--green:#006758;--line:#d6e0da;--gray:#536b6d;--shade:#e5f3ed}
+button,select,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #c6d2cd;padding:7px 11px;background:#fff;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}button:hover:enabled,select:hover{border-color:var(--green);color:var(--green);background:#eef8f1}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #60a6db;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}button.primary{background:#006858;color:white;border-color:#006858;font-weight:bold}button.primary:enabled:hover{color:white;background:#004c42}button.red{color:#9c3b25}
+button.flat{background:transparent;border-color:#728e8d;color:white}
+h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:20px;letter-spacing:.4px}h2{font-size:23px}h3{font-size:16px}small,.dim{font-size:12.5px;color:var(--gray)}header{background:#143c3d;color:white}
+.flex,.top,.controls,.actions,.docks,.count{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between,.top{justify-content:space-between}
+.top,main{max-width:1470px;margin:auto;padding:16px 26px}
+.mark{font:750 23px 'Segoe UI',sans-serif;color:#99e0be}.top .label{color:#c7e7e1;font-size:12px;border:1px solid #618987;border-radius:5px;padding:1px 7px}
+.clock{font-size:17px;font-weight:600;letter-spacing:.4px}.card,aside{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0}
+.workspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+aside{padding:15px 13px}.card+.card{margin-top:14px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;color:#415e60}
+.banner b{color:#006758}.banner button{font-size:13px}
+#filter{width:100%;margin:10px 0}.lanegrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lanegrid button{display:block;text-align:left;padding:7px 9px;border:1px solid #e1e8e4;background:#f8faf9;position:relative}
+.lanegrid button b{display:block;font-size:14px;white-space:nowrap}
+.lanegrid button small{font-size:11.5px}
+.lanegrid button[aria-pressed=true]{border:1px solid #107c63;background:var(--shade);box-shadow:inset 3px 0 #107c63;color:#005c4f}
+.lanegrid button.busy:after{content:"";position:absolute;right:6px;top:6px;display:block;width:6px;height:6px;border-radius:50%;background:#d17b1f}
+aside p{margin-top:11px}.badge{color:var(--green);background:var(--shade);font-size:12px;border-radius:5px;padding:3px 8px}
+.profile{display:grid;grid-template-columns:1fr minmax(250px,40%);gap:16px;align-items:center}
+.hist{height:52px;display:flex;gap:3px;align-items:flex-end;border-bottom:1px solid #c6d5d0}
+.hist i{flex:1;background:#9cc4b7;border-radius:3px 3px 0 0}.hist i.peak{background:#006758}
+.stats{margin:6px 0;font-size:14px}.stats b{color:#006758;font-size:17px}
+hr{border:0;border-top:1px solid #e0e7e4;margin:13px 0}
+.controls{gap:10px;margin:10px 0}.controls label{color:#486467;font-size:13px;flex:1;white-space:nowrap}.controls select{display:block;margin-top:3px;width:100%;color:#153639}
+.actions{gap:7px}#fee{width:85px}.count{justify-content:space-between;background:#f4f7f5;border-radius:8px;padding:10px 16px;margin:10px 0;gap:6px}
+.count div{display:flex;align-items:baseline;gap:9px}.count b{font-size:22px;line-height:1.35}.count span{color:#516661;font-size:13px}
+.num{display:inline-flex;align-items:center;justify-content:center;background:#e6f2ed;color:#086b54;font-size:13px;border-radius:20px;width:23px;height:23px;margin-right:6px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;margin:8px 0}
+th,td{font-size:13px;padding:8px 10px;border-bottom:1px solid #e2e9e4}th{font-weight:500;color:#496262;background:#f4f7f6}
+td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{text-align:left}
+tr.pick{background:#edfaf3;color:#00594d;font-weight:600}
+td button{padding:4px 8px;font-size:13px}
+#hint{border-radius:7px;background:#f9f2df;color:#7c5114;margin:8px 0;padding:9px 13px;font-size:14px}
+#hint.ok{background:var(--shade);color:#005d4e}
+.next{margin:11px 0 4px}.next label{display:flex;align-items:center;gap:3px}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+.docks{flex-wrap:nowrap;gap:8px;margin:10px 0}.docks div{background:#f1f6f4;padding:9px 10px;flex:1;border-radius:7px;font-size:13px;white-space:nowrap}.docks .occupied{background:#ffefd1;color:#734408}.docks b{display:block;font-size:14px}
+summary{font-weight:600;padding:4px 0;color:#0b6257}details p{margin:6px 0}.log{max-height:205px;overflow:auto}.log p{padding:5px;border-bottom:1px solid var(--line);font-size:13px}
+#queues{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#queues button{font-size:13px;padding:4px 8px}
+footer{margin:14px 0 0;font-size:12px;color:var(--gray)}#notice{font-weight:600;color:#904709}#alert{color:#943918;font-weight:600}.layout{max-height:275px;overflow:auto}
+@media(max-width:1120px){.workspace{grid-template-columns:250px minmax(0,1fr)}.card{padding:13px 15px}.top,main{padding:14px}.profile{grid-template-columns:1fr 230px}.docks{display:grid;grid-template-columns:1fr 1fr}.controls label{min-width:130px}.lanegrid button{padding:6px}}
+@media(max-width:890px){.workspace{grid-template-columns:1fr}aside{padding:12px}.lanegrid{grid-template-columns:repeat(4,1fr);max-height:160px;overflow:auto}.profile{grid-template-columns:1fr 1fr}aside p{margin:5px 0 0}#filter{width:100%;margin:6px 0}.top,main{padding:12px}.count{flex-wrap:wrap}}
+@media(max-width:560px){.top,main{padding:10px}.mark{font-size:17px}h1{font-size:16px}h2{font-size:20px}.label{display:none}.flex,.controls{gap:6px}.clock{font-size:15px}.top button,.actions button{padding:6px 8px;font-size:13px}.lanegrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:128px;gap:4px}.lanegrid button b{font-size:13px;white-space:normal}.profile{grid-template-columns:1fr;gap:6px}.hist{height:34px}.count{display:grid;grid-template-columns:repeat(3,1fr);padding:9px}.count div{gap:5px}.count b{font-size:18px}.count span{font-size:12px}.workspace{gap:10px}.card{padding:12px}.controls{display:grid;grid-template-columns:1fr 1fr}.controls label{min-width:0}.docks div{font-size:12px;white-space:normal}.actions{gap:6px}.banner{font-size:13px}th,td{padding:6px}.hist i{min-width:0}#queues button{white-space:normal}}
+</style>
+</head><body>
+<header><div class="top">
+<div class="flex"><span class="mark">LoadAgent</span><h1>临沂 · 28 条专线</h1><span class="label">本地业务演练</span></div>
+<div class="flex"><span class="clock" id="now"></span>
+<button class="flat" id="five">+5 分钟</button><button class="flat" id="half">+30 分钟</button><button class="flat" id="long">+10 小时</button></div>
+</div></header>
+<main>
+<div class="banner"><span><b>操作顺序</b>　选方向与交接站 → 录入齐货 → 确认约车 → 推进到车 → 复核开装 → 离场</span>
+<div class="actions"><button id="day" class="primary">28 线同步到货</button><button id="example">长春补货示例</button><button id="demo">五线争台示例</button><button id="reset">新建空白演练</button><button id="save">导出本次记录</button></div></div>
+<div class="banner" id="mode" hidden style="display:none"></div>
+<div class="workspace">
+<aside>
+<div class="flex between"><h3>方向目录</h3><small>28 线 · 46 个交接标签</small></div>
+<input id="filter" type="search" aria-label="搜索线路或交接站" placeholder="搜索方向、城市或编号">
+<div class="lanegrid" id="lanes"></div><p class="dim" id="caption">数字为 2025 年 21 天样本日均票数。橙点表示本次有未完成业务。没有时钟样本的线路仍可演练。</p>
+</aside>
+<div style="min-width:0">
+<section class="card">
+<div class="profile"><div><div class="flex"><h2 id="title"></h2><span id="level" class="badge"></span></div>
+<div id="stats" class="stats"></div><div class="dim" id="history"></div></div>
+<div><div id="hist" class="hist"></div><div class="flex between"><small>00 时</small><small id="peak"></small><small>23 时</small></div></div></div>
+<hr>
+<div class="flex between"><h3><span class="num">1</span>分线集货</h3><small>下方全部是构造货物，每个队列单独试装</small></div>
+<div class="controls">
+<label>干线交接站<select id="stop"></select></label>
+<label>模拟货主<select id="owner"><option>甲</option><option>乙</option></select></label>
+<label>本组包装<select id="kind"></select></label>
+<label>本组每票收入（元）<div class="actions" style="margin-top:3px"><input type="number" id="fee" min="0" max="100000" step="1"><button id="price">设置</button></div></label>
+</div>
+<div class="actions"><button id="receive">齐货 +30 票</button><button id="six">齐货 +6 票</button><button id="one">齐货 +1 票</button>
+<button id="pending">只到部分 +1 票</button><button id="complete">补齐待齐货</button></div>
+<div class="count" id="counts"></div><div class="dim" id="spec"></div><div id="alert" role="alert"></div></section>
+<section class="card">
+<div class="flex between"><h3><span class="num">2</span>整票试装与约车</h3><small id="tariff"></small></div>
+<div class="scroll"><table><thead><tr><th>车型</th><th>可装</th><th>重量</th><th>容积</th><th>车价</th><th>预计贡献</th><th>判断</th><th>操作</th></tr></thead><tbody id="offers"></tbody></table></div>
+<div id="hint" role="status"></div><div class="actions"><button class="primary" id="action"></button><button class="red" id="cancel">撤销预约</button><span id="notice" aria-live="polite"></span></div>
+<div class="actions next" id="verify"><label><input type="checkbox" id="confirm">已核对车厢、票件、合装许可与异常项</label></div>
+<details id="layout"><summary>查看装车顺序、货位坐标与规则</summary><div id="evidence"></div></details>
+</section>
+<section class="card">
+<div class="flex between"><h3><span class="num">3</span>共享月台与余货交班</h3><small id="crew"></small></div>
+<div id="docks" class="docks"></div>
+<div class="dim" id="total"></div><div id="queues"></div>
+<hr><details open><summary>操作记录</summary><div class="log" id="log"></div></details>
+</section>
+<section class="card"><details><summary>怎么看懂规则、数据与限制</summary>
+<p>模拟一家承运企业。2025 年 7 月按入库时钟归入 25 个研究方向。2026 年 4 月 1 日另看开单的目的网点，28 个方向中有 27 个当日匹配到货源。两期未逐票相连，图表不代表当前库存或真实班次。</p>
+<p>演练只按同方向、同交接站、同货主、同包装排队。一组只允许一张待开装预约。按现有四种车型试装，先比较能带出的整票数，同票数选模拟报价较低者。预约时先预留整票。车来后允许同组补位，开装后冻结。任何时刻都可切换队列。</p>
+<p>预约需接近开装且预计通过经营判断。队列达到 30 票、46 单元或最老齐货满 10 小时任一。经营判断为重量或容积至少 50% 且扣车费与等待费后贡献至少 3,000 元，或最老齐货满 20 小时。开装还需 24 票、36 单元、80% 载量或 12 小时票龄任一。48 小时从扫描到离场独立计时，待齐也计。超时风险转人工。</p>
+<p>预约后 30 分钟到仓。到仓后前 30 分钟免费，随后每小时 120 元。07–19 时 4 组，其余时间 2 组。跨班开装先校验夜班人数。装完还要封车 10 分钟才释放月台。每车占用一对叉车与最多 4 个周转位。计费未含取消费等未知项。</p>
+<p>「28 线同步到货」按 25 线各自的 21 天分小时平均数构造一天，整点放入上小时新增票。西安、郑州、新疆缺时钟，在 16 时分别给 12、6、3 票。每线用第一个交接标签、甲、标准托盘，未还原真实班次和货物组成。车辆仍需手动预约。第一天结束后停止自动收货。</p>
+<p>本页用原装载程序预先校验过的同规格票组，最多查看首批 52 个装载单元，未覆盖一般混装、实际轴荷、绑扎与实车放行。只读本地文件，不连接运输平台。刷新清空操作记录，可先导出。</p>
+</details></section>
+</div></div>
+<footer>LoadAgent　·　LY-28-DEMO-1.0　·　未连接业务库或派车平台。历史资料只展示汇总。模拟报价不作为签约依据。</footer>
+</main>
+<script id="dataset" type="application/json">__PAYLOAD__</script>
+<script>__RULES__</script><script>__APP__</script></body></html>

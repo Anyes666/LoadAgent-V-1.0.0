@@ -1,0 +1,275 @@
+{
+  "schema": "loadagent-warehouse-execution-p0-v1",
+  "clock": {
+    "time_format": "RFC3339 with explicit UTC offset",
+    "replay_sort": [
+      "at",
+      "phase",
+      "sequence"
+    ],
+    "phases": {
+      "confirmed_release": 0,
+      "actual_completion_and_arrival": 1,
+      "expiry_of_unstarted_tasks": 2,
+      "new_reservation": 3
+    },
+    "same_piece_causal_priority": "Transitions emitted by one operation are atomic. A release conditional on transfer and the transfer share one atomic event. Causal dependencies are checked before sorting independent events."
+  },
+  "event_envelope": {
+    "required": [
+      "event_id",
+      "at",
+      "sequence",
+      "kind",
+      "source"
+    ],
+    "piece_transition_required": [
+      "physical_id",
+      "order_id",
+      "task_id",
+      "from_state",
+      "to_state",
+      "from_position",
+      "to_position"
+    ],
+    "reservation_required": [
+      "reservation_id",
+      "resource_id",
+      "physical_id",
+      "order_id",
+      "task_id",
+      "trip_id",
+      "planned_start",
+      "planned_end",
+      "expected_arrival"
+    ],
+    "source_types": [
+      "INPUT_RECEIPT",
+      "WAREHOUSE_EXECUTION",
+      "RESOURCE_CALENDAR",
+      "DISPATCH_COMMIT",
+      "VEHICLE_FEEDBACK"
+    ],
+    "null_policy": "from_position is null for first receipt. Actual-only timestamps stay null until their event. No fallback to planned time.",
+    "idempotency": "Replay identical event_id and payload as a no-op. Reject conflicting duplicate, stale position or invalid transition. Persist one atomic reservation/location update."
+  },
+  "inventory": {
+    "states": [
+      "RECEIVING",
+      "MOVING",
+      "STORED",
+      "FAST_STAGED",
+      "IN_B2",
+      "ON_VEHICLE",
+      "DEPARTED",
+      "ISOLATED"
+    ],
+    "transitions": {
+      "RECEIVED": {
+        "from": [
+          null
+        ],
+        "to": [
+          "RECEIVING"
+        ]
+      },
+      "PUTAWAY_PICKED": {
+        "from": [
+          "RECEIVING"
+        ],
+        "to": [
+          "MOVING"
+        ]
+      },
+      "PUTAWAY_PLACED": {
+        "from": [
+          "MOVING"
+        ],
+        "to": [
+          "STORED",
+          "FAST_STAGED"
+        ]
+      },
+      "OUTBOUND_PICKED": {
+        "from": [
+          "STORED",
+          "FAST_STAGED"
+        ],
+        "to": [
+          "MOVING"
+        ]
+      },
+      "B2_DROPPED": {
+        "from": [
+          "MOVING"
+        ],
+        "to": [
+          "IN_B2"
+        ]
+      },
+      "B2_PICKED": {
+        "from": [
+          "IN_B2"
+        ],
+        "to": [
+          "MOVING"
+        ]
+      },
+      "CARGO_PLACED": {
+        "from": [
+          "MOVING"
+        ],
+        "to": [
+          "ON_VEHICLE"
+        ]
+      },
+      "VEHICLE_DEPARTED": {
+        "from": [
+          "ON_VEHICLE"
+        ],
+        "to": [
+          "DEPARTED"
+        ]
+      },
+      "ISOLATION_CONFIRMED": {
+        "from": [
+          "RECEIVING",
+          "MOVING",
+          "STORED",
+          "FAST_STAGED"
+        ],
+        "to": [
+          "ISOLATED"
+        ]
+      },
+      "ISOLATION_RELEASED": {
+        "from": [
+          "ISOLATED"
+        ],
+        "to": [
+          "RECEIVING",
+          "STORED"
+        ]
+      },
+      "OUTBOUND_RETURNED": {
+        "from": [
+          "MOVING"
+        ],
+        "to": [
+          "STORED",
+          "FAST_STAGED",
+          "RECEIVING"
+        ]
+      }
+    },
+    "reserve_only_events": [
+      "PUTAWAY_RESERVED",
+      "PICK_RESERVED",
+      "B2_RESERVED",
+      "RESERVATION_CANCELLED",
+      "RESERVATION_EXPIRED"
+    ],
+    "conservation": "Cumulative received equals the sum of all eight mutually exclusive physical states, including DEPARTED. Each active slot has at most one physical piece. Physical identity is stable through the entire lifecycle.",
+    "order_rule": "The frozen set of expected piece IDs is authoritative. All required pieces must be physically ready at permitted locations, quality released, and reachable by the selected resource schedule to authorize START. Any missing, isolated, or unreceived piece yields NOT_READY. Order DEPARTED requires every required piece on the same confirmed departing trip."
+  },
+  "resources": {
+    "types": [
+      "DEVICE",
+      "RACK_SLOT",
+      "FAST_SLOT",
+      "AISLE",
+      "B2",
+      "DOCK"
+    ],
+    "calendar_interval": "[planned_start,planned_end); actual occupation and any retained reservation take precedence over forecasts",
+    "b2": {
+      "capacity": 1,
+      "scope": "shared by dock 1 and dock 7",
+      "states": [
+        "RESERVED",
+        "IN_TRANSIT",
+        "OCCUPIED",
+        "RELEASED",
+        "EXPIRED",
+        "CANCELLED"
+      ],
+      "on_transitions": {
+        "RESERVE": [
+          "NONE",
+          "RESERVED"
+        ],
+        "START": [
+          "RESERVED",
+          "IN_TRANSIT"
+        ],
+        "DROP": [
+          "IN_TRANSIT",
+          "OCCUPIED"
+        ],
+        "PICK": [
+          "OCCUPIED",
+          "RELEASED"
+        ],
+        "EXPIRE": [
+          "RESERVED",
+          "EXPIRED"
+        ],
+        "CANCEL": [
+          "RESERVED",
+          "CANCELLED"
+        ],
+        "ABORT_CONFIRMED": [
+          "IN_TRANSIT",
+          "CANCELLED"
+        ]
+      },
+      "count_reserved_and_occupied_states": [
+        "RESERVED",
+        "IN_TRANSIT",
+        "OCCUPIED"
+      ],
+      "timestamps": [
+        "reserved_at",
+        "expected_arrival_at",
+        "actual_arrival_at",
+        "picked_at",
+        "released_at"
+      ],
+      "late_rule": "Only unstarted RESERVED can expire. In-transit abort releases only after positive confirmation that delivery will not occur. Occupied slot stays reserved until actual pickup. Mark late, reproject queued work and preserve committed sequence.",
+      "priority": [
+        "eligible head of committed load sequence",
+        "earliest cutoff",
+        "request time",
+        "stable task ID"
+      ],
+      "cross_trip": "Other trips may use an available interval only if no accepted B2 booking or protected load sequence is displaced."
+    }
+  },
+  "interfaces": {
+    "warehouse_projection_input": [
+      "visible_snapshot_revision",
+      "logical_time",
+      "order_ids",
+      "vehicle_id",
+      "packing_placements"
+    ],
+    "warehouse_projection_output": [
+      "status",
+      "piece_readiness",
+      "order_ready_at",
+      "earliest_departure_at",
+      "reservation_preview",
+      "conflicts",
+      "projection_revision"
+    ],
+    "commit_guard": "At current revision, recheck actual vehicle arrival, all required piece positions, geometry, cutoff and atomic resource lease. Commit retains order and vehicle bindings.",
+    "replay": "Derive the display from the same confirmed event log, accepted task routes and slot coordinates. Planned events use separate visual/state labels."
+  },
+  "metric_contract": {
+    "service_denominator": "All orders in the frozen service demand. Manual holds appear separately with coverage and reasons.",
+    "time": "Report asset busy duration and unladen distance, censored inventory dwell separately, time-weighted means on the shared shift.",
+    "warehouse_turns": "confirmed storage exits / time-weighted mean occupied slots, null for zero denominator",
+    "fleet_utilization": "actual departed load / sum of all frozen 18 vehicle effective capacities; volume and weight separate",
+    "unit_resource_cost": "(equipment usage + actual contract wait fees + storage occupation) / departed whole orders; show known subtotal and gaps; null when unknown components remain or departure count is zero"
+  }
+}

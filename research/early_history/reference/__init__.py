@@ -1,0 +1,1 @@
+"""Adapted historical research functions."""

@@ -1,0 +1,4 @@
+vehicle_type_id,vehicle_type,inner_length_cm,inner_width_cm,inner_height_cm,max_weight_kg,available_count,fixed_cost,cost_verified
+V002,6.8m厢式货车,675,230,230,8000,8,700,false
+V003,9.6m厢式货车,960,240,250,14000,8,1000,false
+V004,13m半挂车,1300,240,250,30000,6,1500,false

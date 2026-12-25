@@ -1,0 +1,40 @@
+{
+  "checked_local": "2026-12-01T23:54:18.661908+08:00",
+  "git_head": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+  "batches": {
+    "RUN_20261201_231000_serviceability": {
+      "standard_validator": "PASS (0 errors, 0 advisories)",
+      "manifest_sha256": "6b59c1a7f52c989271ddd76da1082681e3d6dc67d84c46a52e3d6f971b136d6e",
+      "files": 645,
+      "coverage_matches_directory": true
+    },
+    "RUN_20261201_234055_commitment-chain": {
+      "standard_validator": "PASS (0 errors, 0 advisories)",
+      "manifest_sha256": "2a9418d912b9ee83fe132000ebdc41d3d849907e02ebe22ce0a9b5b22f73b253",
+      "files": 85,
+      "coverage_matches_directory": true
+    },
+    "RUN_20261201_234735_price-reference": {
+      "standard_validator": "PASS (0 errors, 0 advisories)",
+      "manifest_sha256": "fe72fe704fc10916a5ac53482551b752fa1fd4e6c38562d4ebe653e408ed7c50",
+      "files": 175,
+      "coverage_matches_directory": true
+    }
+  },
+  "scope_tests": {
+    "source": "tests/test_serviceability_certificate.py and tests/test_serviceability_manifest.py",
+    "executed": 23,
+    "passed": 23
+  },
+  "validators": {
+    "native_phase1_cases": 31,
+    "source_order_cases": 16,
+    "R04_full_manifests_passed": 8
+  },
+  "unmeasured": [
+    "field frequency",
+    "company cash or signed delivery",
+    "human minutes",
+    "net return from global new policy on unseen weeks or limited fleet"
+  ]
+}

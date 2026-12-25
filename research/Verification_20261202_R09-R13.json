@@ -1,0 +1,152 @@
+{
+  "checked_local": "2026-12-02T01:30:01.853623+08:00",
+  "git_head": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+  "business_working_tree_changes": [],
+  "previous": {
+    "verification_sha256": "ebf2ff79a445f26124c1c3664fd8872443bee47fa41a131b2bf2c5cd5ed01335",
+    "unchanged_prior_run_manifests": 4,
+    "unchanged_prior_reports": 12
+  },
+  "batches": {
+    "RUN_20261202_003130_finite-fleet": {
+      "files": 152,
+      "manifest_sha256": "560f37b73dce4600c7d4d3cd19ead836ee201c9545b20137cf14f41a3dafa849",
+      "evidence_manifest_sha256": "f78f401d8d0bf522a90b5389d583053c751b53d06b99087b8a2be52643f72cea",
+      "run_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      }
+    },
+    "RUN_20261202_004100_advance-notice": {
+      "files": 366,
+      "manifest_sha256": "7e3004666ea4bd08b6f6bd5f440b38c682cb6e82e218c465db52a882ff8fc6ca",
+      "evidence_manifest_sha256": "2606fbf0f2d2d6315d8ef28ac3981deadea3fb6373ce60146fdff75b56d1ec68",
+      "run_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      }
+    },
+    "RUN_20261202_005600_defer-commitment": {
+      "files": 315,
+      "manifest_sha256": "5d9d89e949f78d09f5bfcde92acb7df3220886ce55958a57c760cbcd6272f5b0",
+      "evidence_manifest_sha256": "f033dd9cb660870d1e89bdf82a82e4c154fbbaa7832102a17dda11876f48f5df",
+      "run_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      }
+    },
+    "RUN_20261202_010200_geometry-deadline": {
+      "files": 35,
+      "manifest_sha256": "8b1bfd06fcc5c54413e484c9b15acec5c7697e69634177def281a09d754c0d4f",
+      "evidence_manifest_sha256": "607a8a2e72784e8cdc3802b7115d07475a52e127f152e835879aa9257c11ecb3",
+      "run_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      }
+    },
+    "RUN_20261202_011000_equal-area": {
+      "files": 22,
+      "manifest_sha256": "a19b8e4fe2395bf72b34276837d64e54dbde618607b3d4539253a777f0b101d9",
+      "evidence_manifest_sha256": "25f329b12bd6544075df7926046221517ab85083b60085705b9d84646bfa0518",
+      "run_identity": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+      "standard_verdict": {
+        "verdict": "PASS",
+        "errors": [],
+        "advisories": []
+      }
+    }
+  },
+  "files_across_five": 890,
+  "distinct_effective_file_hashes_checked": 421,
+  "new_dynamic_worlds": 25,
+  "source_ticket_records": 80,
+  "physical_return_events": 73,
+  "distinct_formal_static_schedules": {
+    "R09": 4,
+    "R12": 8,
+    "R13_rebound_with_new_geometry": 8
+  },
+  "additional_unreleased_static_schedules": {
+    "R12": 8
+  },
+  "solver_search_extra": {
+    "R12_formal_single_order_probes": 4,
+    "R12_unreleased_single_order_probes": 4,
+    "R13_new_packing_search_or_World": 0
+  },
+  "source_citations_verified": 6,
+  "tests": {
+    "regression-named-fleet.txt": {
+      "passed": 7,
+      "sha256": "5f0099ddf1bdbfeb5bfabfc42aabee584fe1b4ff8940a8c066f1f98fb2d9e0be"
+    },
+    "regression-source-manifest.txt": {
+      "passed": 23,
+      "sha256": "8e5b5f5d8fa186135ba1f8da674e7911232d1c098ce3f0fe522b4c830551008b"
+    }
+  },
+  "zip": {
+    "path": "research/benchmarks/finite-fleet-v1/finite-fleet-v1.zip",
+    "sha256": "f5fabe03deb57655083bb1091c6b162b97a71bf1ee85750fb220f32f1c42222d",
+    "bytes": 100493,
+    "pi_cold_commands": [
+      "python -I -S -B recount.py",
+      "python -I -S -B probes.py"
+    ],
+    "outcomes": [
+      "TRACE_RECOUNT_PASS",
+      "PROBES_PASS"
+    ]
+  },
+  "review": {
+    "registered_R12_original_deviation": "First eight unofficial schedules changed only B2 before independent release, separately archived and recounted; repaired run followed independent release with both future tickets changed.",
+    "R13": "registered equivalent footprint: SS exact deterministic worst 1 vs CC 0, permitted rotations break the negative, floor integer counts explain homogeneous edge differences.",
+    "decision": "Homogeneous fixed-orientation branch closed, decisions on heterogeneous cargo require a new identifiable opportunity and the strongest cheap baselines."
+  },
+  "round_documents": {
+    "research/benchmarks/finite-fleet-v1/README.md": "4bf05dd04cf035a600eab2042ce83f217ffffb637d12338085c466dc4e72fab7",
+    "research/reports/车辆承诺前需要哪些几何信息.md": "9d11e8b43bc3baf5ff33a478980cdaa841a114e22b8aab59a5c3b628604854d2",
+    "research/round-09-finite-fleet/Capacity_Proof.md": "06c965732e1e8a17f02d58d44575f025d1debe749a29e8daf33ef2bd4814fa54",
+    "research/round-09-finite-fleet/Comparison.md": "30df44ae89d10ecb8491257e674c5cca044a53fdd6ec1da5b8bde64a42906764",
+    "research/round-09-finite-fleet/Independent_Review.md": "ba09052b9d7a7e2d08fc35d7729d7704f22bf87940675dd07f42dd474c44efaf",
+    "research/round-10-advance-notice/Comparison.md": "973a9f65f2b3c9e4f9ca488e78486942b851e0eada59d03e4491fe0f2ed4723d",
+    "research/round-10-advance-notice/Independent_Review.md": "69c8b737bb642c5756cb60862baebddcfb6f4d8394cc1974d7310a62464b9247",
+    "research/round-11-defer-commitment/Comparison.md": "cbf5e6f52c549984c5e92d9fbd6d3261c6f45331fd57935af21479c3f8b49d7d",
+    "research/round-11-defer-commitment/Independent_Review.md": "b2496c7407400cde7bc618a650a964450faf7b3b26c5033b28afb41b57a2328b",
+    "research/round-12-geometry-deadline/Geometry_Proof.md": "95fd5bb76298cf79fcf9a0035e76e1ab4b965df010e2ae0c09866e4f7890700f",
+    "research/round-12-geometry-deadline/Independent_Review.md": "1be823987bd3a52407b2d7a274aa7232d38e0e3d60944fa74cccb41d0443fb77",
+    "research/round-12-geometry-deadline/Novelty_Review.md": "88440bbe85c762d83baa618f6aa78da753e87c380701fc5c6c28263fcdae81bc",
+    "research/round-13-equal-area/Existing_Evidence.md": "eb88808565668f6c77964e3b504f187103456890f58438ad52cd3e73a78298cb",
+    "research/round-13-equal-area/Geometry_Proof.md": "8444ea2656915949a2cd34c297189a7e66cce9f3da982c4c62aed90b0fd569dd",
+    "research/round-13-equal-area/Independent_Review.md": "4a2ef59137b086897db37ee0baddaf55d31d5561371196022665cc1da1ae011c"
+  },
+  "links_checked": 359,
+  "local_missing_targets": [],
+  "scope": "Warehouse departure and recorded simulation payments. No enterprise delivery savings, prevalence or operator time measured.",
+  "retrospective_base_supplement": {
+    "research/round-13-equal-area/existing-base/check_prefix.json": "8b0b3fcb6ec7d42bf264fe938f281285435ec8e84ecfdcfffeaf7c2d461ae2f9",
+    "research/round-13-equal-area/existing-base/check_prefix.py": "aec65d1bc5d8fdd3eea20ca5286f8d2625542a2382b2b15253831543dcab6395"
+  },
+  "retrospective_base_scope": {
+    "source_tickets": 556,
+    "queried_first_prefix_s": 156900,
+    "compared_tickets": 40,
+    "handling_units": 50,
+    "accepted_layouts": 3,
+    "chosen_quote_cny": 12950,
+    "bigger_alternative_cny": 14650,
+    "source_replay_worlds": 0,
+    "matched_independent_run": "PI re-ran check_prefix.py in a new interpreter and compared normalized output bytes with check_prefix.json.",
+    "exact_archived_shared_sim_found": false,
+    "source_lookup_scope": "51 named files in authorized roots and 3 historical named blobs in local workbench git; LF/CRLF checked on git versions.",
+    "causal_effect_identified": false
+  }
+}

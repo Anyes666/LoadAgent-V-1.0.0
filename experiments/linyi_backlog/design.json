@@ -1,0 +1,16 @@
+{
+  "version": "BL-1.0",
+  "parent": "RUN_20261216_205407_units",
+  "parent_sha256": "7328401596c81e519250f543f00ff2e7cc055ea30740ecb5b3f56938bf4efe71",
+  "case": "D2",
+  "checks": ["B", "D3"],
+  "grid_seconds": [14400, 3600],
+  "look_past_first_unfitted": [0, 5],
+  "ready_seconds": 1800,
+  "local_day_zero": "2025-07-01",
+  "posthoc_fifo_window": {"first_ordinal":398,"anchor_ordinal":446,"later_ordinals":[458,461]},
+  "coverage_cases":["B","D","L","D2","D3","S2","M2","T2"],
+  "release":false,
+  "optimization":false,
+  "seed":null
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>同一批货，改了哪一车？ · LoadAgent</title>
+<style>
+:root{--ink:#152f37;--body:#244149;--muted:#4f696c;--green:#006455;--brand:#004f47;--lite:#e1f3ec;--sun:#fcc968;--edge:#d4e0dd;--rust:#9a3924;--white:#fff;--bg:#f4f6f3;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;color:var(--body);font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,figure{margin:0}h1,h2,h3,strong,b{color:var(--ink)}
+main,.in{max-width:1232px;padding-inline:clamp(16px,4vw,56px);margin:auto}
+header{background:#123c42;color:#c6dcdb}header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:13px}
+header strong{color:white;font:700 18px/1.2 "Segoe UI",sans-serif;letter-spacing:-.3px}
+header i{display:inline-block;width:12px;height:12px;background:#71dfb9;box-shadow:6px -4px 0 #ecb55b;margin-inline-end:16px}
+header span{font-size:13px}header a{color:white;text-underline-offset:5px}
+main{padding-block:28px 56px}h1{font-size:clamp(26px,3vw,40px);line-height:1.32;letter-spacing:-.7px;margin:4px 0 8px}
+h2{font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.45}h3{font-size:17px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-block-end:24px}
+.kicker{font-size:12px;letter-spacing:1.4px;font-weight:700;color:var(--green)}
+label,.small,footer,summary{font-size:13px;color:var(--muted)}label{display:grid;gap:5px;font-weight:600}
+button,select{font:inherit;color:var(--ink);background:var(--white);border:1px solid #98aca9;padding:9px 12px;min-height:42px;border-radius:7px;max-width:100%;cursor:pointer;line-height:1.35}
+select{font-size:15px;font-weight:600;width:100%}button:hover,select:hover{border-color:var(--green);background:#edf7f3}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d07226;outline-offset:3px}
+#pair{min-width:min(302px,80vw)}section{background:white;border:1px solid var(--edge);border-radius:14px;margin-block:18px 28px;padding:clamp(16px,2.3vw,27px);min-width:0}
+.padless{padding:0;overflow:hidden}.sub{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.cap{padding:18px 22px;background:#e7efec;border-bottom:1px solid var(--edge)}
+.bad,.warn{color:var(--rust)}.good{color:var(--green)}.note{font-size:13px;line-height:1.7;color:var(--muted)}
+.footnote{padding:14px 22px;background:#fbfcfa;border-top:1px solid var(--edge)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:end;font-size:14px}th{font-size:12.5px;color:var(--muted);font-weight:500}
+th,td{padding:12px 15px;border-bottom:1px solid #e0e9e7;text-align:end}tr:last-child td{border:0}
+tbody tr.selected{background:#edf8f3}td:first-child,th:first-child{text-align:start}
+td button{padding:8px 12px;font-weight:600;color:var(--green);font-size:14px;min-height:36px}
+[aria-pressed=true].pick{background:var(--green);color:white;border-color:var(--green)}
+.overflow{overflow-x:auto;max-width:100%}.data-tip{display:none}
+#scoreline{font-size:14px;margin-block:12px 4px}.metric{font-size:17px;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-block:18px}
+.controls button{font-size:14px}.controls button:disabled{opacity:.52;cursor:default}
+.controls label{min-width:110px;flex:0 1 auto}.controls .grow{flex:1 1 175px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:var(--lite);color:var(--green);font-size:12px;border-radius:6px;padding:4px 9px;white-space:nowrap}
+.tag.neg{color:var(--rust);background:#fbeae3}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.compare{border:1px solid var(--edge);border-radius:10px;padding:15px 17px;min-width:0}
+.compare.vertical{padding:17px;display:flex;flex-direction:column;gap:9px}
+.id{font:700 13px/1.2 "Segoe UI",sans-serif;display:inline-block;background:#e9efee;padding:6px 9px;border-radius:5px;margin-inline-end:8px}
+.time{margin:11px 0 4px;display:flex;column-gap:23px;row-gap:6px;flex-wrap:wrap}
+.time strong{display:block;font-size:clamp(17px,2.2vw,21px);line-height:1.4}.time span{font-size:12px;color:var(--muted)}
+.decision{margin:17px 0 20px;padding:12px 15px;background:#eef4f2;border-inline-start:4px solid var(--green);color:var(--ink);overflow-wrap:anywhere}
+.timeline{display:grid;grid-template-columns:46px repeat(var(--n),minmax(27px,1fr));align-items:center;gap:4px;padding:5px 4px 7px;min-width:max-content}
+.timeline .axis{font-size:11px;text-align:center;color:var(--muted)}
+.timeline button{font-size:12px;font-weight:700;min-height:35px;min-width:0;padding:2px;border:1px solid transparent;border-radius:5px;white-space:nowrap}
+.timeline b{font-size:14px}.timeline button[data-s=SEND]{color:white;background:#137668}
+.timeline button[data-s=BLOCKED],.timeline button[data-s=NO_BUDGET]{color:#8c3228;background:#f6e0da}
+.timeline button[data-s=WAIT]{background:var(--sun);color:#513508}.timeline button[data-s=EMPTY]{background:#edf1f0;color:#68777b}
+.timeline button.diff{border-bottom:4px solid #e48731}.timeline button.current{outline:2px solid #112e38;outline-offset:1px}
+.timeline button:focus-visible{outline:3px solid #e67922;outline-offset:1px}
+#slotBar{margin-block:19px 13px}#slotBar select{width:auto}.legend{display:flex;flex-wrap:wrap;gap:5px 19px;margin-block-start:6px;font-size:12px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;background:var(--key)}
+.explain{line-height:1.7;font-size:14px;overflow-wrap:anywhere}.ticket{padding:2px 7px;display:inline-block;color:var(--ink);font:600 13px/1.7 "Segoe UI",sans-serif;background:#edf2f2;border-radius:4px;margin-inline-end:4px;margin-block-end:4px}
+svg{display:block;width:100%;height:auto;border:1px solid #92aaa8;background:#f4f7f5}
+.plan h4{font-size:13px;color:var(--muted);margin:8px 0 6px}.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block-start:auto}
+#plans .plan{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+details{margin-top:14px}summary{cursor:pointer;color:var(--green);font-weight:600;line-height:1.8}
+details ul{padding-inline-start:21px;margin-block-start:8px}details p{margin-block-start:10px}
+.toy{background:#153e42;color:#dae7e6;border:0}.toy h2,.toy b,.toy strong{color:white}.toy button{color:white;border-color:#9ab7b5;background:transparent;font-size:14px}
+.toy button[aria-pressed=true]{color:#10433f;background:#b0ebd9;border-color:#b0ebd9}
+.toy p{max-width:880px;margin-block:8px 15px}.toy .card{border:1px solid #537176;border-radius:10px;padding:16px}
+.route{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}.route span{color:white;background:#285a5d;padding:8px 10px;border-radius:5px;font-size:14px}
+.route .leftover{background:#f9c776;color:#4e3214}#insight{color:#c2ebd8;font-weight:600;margin-top:16px}
+footer{line-height:1.85}footer a{color:var(--green)}
+@media(max-width:850px){.data-tip{display:block}.controls label{flex:1 1 145px}.intro label{width:min(100%,450px)}.sub .note{flex-basis:100%}}
+@media(max-width:650px){.split{grid-template-columns:minmax(0,1fr)}header .in{gap:7px}header span.meta{display:none}.compare{padding:14px}.intro{gap:16px}.controls .grow{flex:1 1 160px}.timeline{grid-template-columns:40px repeat(var(--n),29px)}.cap,.footnote{padding-inline:16px}.sub{gap:8px}.time{column-gap:18px}.plan{gap:9px}body{font-size:14px}}
+@media print{header,.controls,.data-tip,#slotBar label{display:none}section{break-inside:avoid}body{background:white}.overflow{overflow:visible}th,td{padding:4px}main{padding:8px}.timeline{grid-template-columns:36px repeat(var(--n),minmax(14px,1fr));gap:2px}.timeline button{font-size:10px}}
+[hidden]{display:none!important}
+@media(max-width:650px){.controls .grow{flex-basis:100%}.controls button{flex:1 1 auto}}
+</style></head><body>
+<header><div class="in"><strong><i></i>LoadAgent</strong><span class="meta">单专线研究　 /　 五组配对核查</span><a href="#example">看换货反例 ↓</a></div></header>
+<main>
+<div class="intro"><div><span class="kicker">研究回放　·　LY-TRANSFER-1.0</span>
+<h1>同一批货，改了哪一车？</h1><p>先查能否按时发完，再比车次和等待。每批 60 票、400 箱，车额按公开货单固定。</p></div>
+<label>选择对照和候选方案<select id="pair"></select></label></div>
+<div class="tags" style="justify-content:start;margin:0 0 18px" id="shortcuts"></div>
+<section class="padless" aria-labelledby="sumTitle"><div class="cap sub"><h2 id="sumTitle">按货单来源比较</h2><span class="note">点击箱型档查看逐班记录</span></div>
+<div class="overflow"><table><thead><tr><th>研究样本</th><th>共同发完 / 有效批</th><th>双时段完成的货单</th><th>新增未发</th><th>发车趟数</th><th>每票少等</th><th>最长等待变差</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="footnote note"><span class="data-tip">左右滑动可查看全部指标。</span>趟数按共同发完批合计。等待先在同一货单内平均，再给每份货单相同权重。正值表示少等。新增未发核对全部有效批，不能用其他票的改善抵消。3 型 392 号原始汇总和明细冲突，A、B 两批另列，不换样。</div></section>
+<section aria-labelledby="checkTitle" id="cases">
+<div class="sub"><div><span class="kicker" id="which"></span><h2 id="checkTitle">逐班核对</h2></div><div id="status" class="tags"></div></div>
+<div class="sub"><p class="note" id="shift" aria-live="polite"></p><button id="largest" type="button">定位延后最多的一票</button></div>
+<div class="controls"><label>箱型档<select id="stratum"></select></label>
+<label class="grow">批次范围<select id="scope"><option value="all">全部有效批</option><option value="diff">有发车变化</option><option value="failed">至少一方未发完</option><option value="full">双方均发完</option></select></label>
+<label class="grow">公开货单与到货节奏<select id="batch"></select></label>
+<button id="prev" type="button" aria-label="上一批">← 上一批</button><button id="next" type="button">下一批 →</button></div>
+<div aria-live="polite" id="explanation"></div>
+<div id="workspace"><div class="split" id="summary"></div><div class="decision" id="reason" aria-live="polite"></div>
+<div class="line"><h3>发车时间线</h3><span class="small">点选任一格。第 0 班起，每 4 小时有一次发车机会。</span></div>
+<div class="overflow" id="track"><div id="timeline" class="timeline"></div></div>
+<div class="legend"><span style="--key:#137668">发车票数</span><span style="--key:#fcc968">主动等货</span><span style="--key:#edb69f">受阻 / 无车额</span><span style="--key:#dce6e2">无货可发</span><span style="--key:#e48731">动作不同</span></div>
+<div class="sub" id="slotBar"><h3 id="currentSlot"></h3><label>切换班次<select id="slot"></select></label></div>
+<div class="split" id="plans"></div>
+<p class="note" style="margin-block-start:12px">图中按装车坐标俯视，长 60、宽 25。数字和颜色对应公开票序，窄箱可悬停查看。上下两层分开显示。尺寸和载重沿用公开算例单位。</p></div>
+</section>
+<section class="toy" id="example"><div class="sub"><h2>同样的前四票，换货会怎样？</h2><div class="tags"><button id="quiet" aria-pressed="true">没有新货</button><button id="wave" aria-pressed="false">再来两票重货</button></div></div>
+<p>这是一道人工题，只有 3 个车额。第 1 班已经看见 1 至 4 号，4 号尚未备齐。原清单先发 1、2 号，留下的 3、4 号各宽 13，拼在一起超过车宽 25。允许换货时先发 1、3 号，余下的 2、4 号能拼成一车。</p>
+<div id="outcomes" class="split"></div><p id="insight" aria-live="polite"></p></section>
+<section><h2>怎样读这轮结果</h2><details open><summary>五种调度方式</summary><ul>
+<li><b>G1 原等货</b>　下一班能在原清单上再拼进待齐货，符合条件就等一班。</li>
+<li><b>R 简单余货</b>　有等待资格、车额足够、判断无未定时，首张外还有已齐货就先发。</li>
+<li><b>E1 已齐货先发</b>　还要有装不进一车的证据，比较先走和等货两种走法，要求当时看得见的货两车发完且没有一票更晚。</li>
+<li><b>G2 等货加换货、E2 先发加换货</b>　分别继承 G1、E1。没有等货资格且本班确定发车时，再比较同票数清单与下一车余货。</li></ul></details>
+<details><summary>时钟、车次下界和未完成批</summary><p>企业记录只提供 A、B 两段入库节奏，复用同一份货单。每次从空队列起步，假定登记 30 分钟后齐备、48 小时内离场。订单实际签收、利润和实车安全尚无验证。</p>
+<p>车次下界允许事先知道全批到货、任意等待和减装，保留整票、车额、队首和跳票限制。只排除已经证实不行的装法或时点。实发趟数达到下界时，同批车次无法继续减少。没有发完时不计省车或等待改善。</p></details></section>
+<footer>本地科研核查页　·　2026 年 12 月 17 日　·　仅用于可控仿真<br>货单改编自 Krebs、Ehmke、Koch（2020）<a href="https://open-science.ub.ovgu.de/items/227c71ae-9306-4e6d-adc3-ab7db75189a0">公开算例</a>。按客户合票、去除原路网和客户时窗，改编清单与装法按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 使用。企业时钟和私有映射未嵌入。</footer>
+</main>
+<script id="evidence" type="application/json">__DATA__</script>
+<script>
+__LOGIC__
+</script></body></html>

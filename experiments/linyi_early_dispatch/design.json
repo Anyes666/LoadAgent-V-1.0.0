@@ -1,0 +1,48 @@
+{
+  "version": "LY-EARLY-1.0",
+  "rule": "READY_OVERFLOW",
+  "mode": "paired regression only, no holdout",
+  "arms": [
+    "G1",
+    "E1"
+  ],
+  "secondary": "T0 archived only",
+  "sample": {
+    "files": 40,
+    "profiles": [
+      "A",
+      "B"
+    ],
+    "rows": 80,
+    "per_case": {
+      "tickets": 60,
+      "boxes": 400
+    },
+    "fresh_traces": 160
+  },
+  "parent": "acceptance/临沂首版联合决策验证_20261217_145109/验收清单.json",
+  "parent_sha256": "49cf3af730b431f5ea8ff9f1c40a6c962d5d1d14b2ece36dada929ae2ef82c82",
+  "main": "artifacts/linyi_rolling_v1/RUN_20261217_151457_main/manifest.json",
+  "main_sha256": "3ea343900a7ca87b383294874d8dcdff35d189dbe2746506c57fb089e6ffea50",
+  "g1": "artifacts/linyi_six_recheck/RUN_20261217_020154_six/manifest.json",
+  "g1_sha256": "1c3869a2295654ffc062f4b1cedc2f6df9a3c7d82b1c2bdea5b85e02f2a3d796",
+  "base_config_hash": "b560eaf10c61f94acec09141d05a5a7121dc1e1da6507dbcf0f394d984d636a9",
+  "admission": [
+    "G1 eligible to wait",
+    "remaining quota >= 2",
+    "ready alone cannot fit by strict mass, volume or minimum floor bound",
+    "one ready ticket left by first list",
+    "both dry runs finish on consecutive two departures",
+    "no unresolved access in this decision, including cache",
+    "no visible ticket later and at least one earlier",
+    "dock available at third next call arrival"
+  ],
+  "cap": 128,
+  "clock_from": "experiments/linyi_rolling_v1/design.json",
+  "deadline_visibility": "private exact, publish only bins of whole call intervals capped at 2",
+  "stress_cases": "artificial only; Q3 thin/wide, one-width, slack, late, quota, optional cap, cached unknown",
+  "timing": "wall time ns per decision; generation, cache, checker, recording and other; disjoint phases",
+  "gate": "all 80 no new unserved or late vs G1; paired complete overall, A, B, both no more total trips, positive file mean reduction in wait; no batch increases in longest wait; nonempty strata",
+  "stability": "leave a source file out secondary; do not select or refit",
+  "stop": "freeze once; keep failures and do not retune on this panel"
+}

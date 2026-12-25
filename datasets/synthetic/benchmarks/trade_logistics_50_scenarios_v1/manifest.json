@@ -1,0 +1,412 @@
+{
+  "dataset": "trade_logistics_50_scenarios_v1",
+  "synthetic": true,
+  "real_business_data": false,
+  "vehicle_pool": "vehicle_pool_60.csv",
+  "counts": {
+    "dev": 30,
+    "validation": 10
+  },
+  "cases": [
+    {
+      "id": "VAL-BAL-0050",
+      "partition": "validation",
+      "scenario": "BAL",
+      "seed": 20260802,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "validation/VAL-BAL-0050.csv",
+      "sha256": "0960b2f59d1ed868f9d647be37b4c0f3cf2f88e540af773bc1de4ed007e3ccfd"
+    },
+    {
+      "id": "DEV-BAL-0100",
+      "partition": "dev",
+      "scenario": "BAL",
+      "seed": 20260903,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "dev/DEV-BAL-0100.csv",
+      "sha256": "dafacc26b526588859ad08da72ee79299653fd6fcbcaafa80281b91221f053f9"
+    },
+    {
+      "id": "DEV-BAL-0500",
+      "partition": "dev",
+      "scenario": "BAL",
+      "seed": 20261105,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "dev/DEV-BAL-0500.csv",
+      "sha256": "a71a32111c3caadbec2d1608eb1160150b01ef14b9b793b81438fd644e2fafb8"
+    },
+    {
+      "id": "DEV-BAL-1000",
+      "partition": "dev",
+      "scenario": "BAL",
+      "seed": 20261206,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-BAL-1000.csv",
+      "sha256": "925f09039b28c73a67b54535c59375892b579753d2f07fd07907a11ec439fffb"
+    },
+    {
+      "id": "DEV-MUL-0050",
+      "partition": "dev",
+      "scenario": "MUL",
+      "seed": 20261811,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "dev/DEV-MUL-0050.csv",
+      "sha256": "41df45e0a6446c0e45233d2f2c3868cc50aa862c1018ba83043265bddc40f055"
+    },
+    {
+      "id": "VAL-MUL-0100",
+      "partition": "validation",
+      "scenario": "MUL",
+      "seed": 20261912,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "validation/VAL-MUL-0100.csv",
+      "sha256": "9f41ec35727adf0ee7dc528310cd6a8814064a1c1a93697f4767aea51e4a8a79"
+    },
+    {
+      "id": "DEV-MUL-0200",
+      "partition": "dev",
+      "scenario": "MUL",
+      "seed": 20262013,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-MUL-0200.csv",
+      "sha256": "bc953cad8f2e1a40e6fda13d2e768c551eeec5554bfaab41e762f552193b8ba3"
+    },
+    {
+      "id": "DEV-MUL-1000",
+      "partition": "dev",
+      "scenario": "MUL",
+      "seed": 20262215,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-MUL-1000.csv",
+      "sha256": "cada926ed5bfa1fb203c632e271f30ec757a8aa66c6ca593e532b80035a3a982"
+    },
+    {
+      "id": "DEV-LGT-0050",
+      "partition": "dev",
+      "scenario": "LGT",
+      "seed": 20262820,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "dev/DEV-LGT-0050.csv",
+      "sha256": "45d0003ca89a2f61aaf6c9dfb8fda31aca6c86ae240185d95076bb8667116d2c"
+    },
+    {
+      "id": "DEV-LGT-0100",
+      "partition": "dev",
+      "scenario": "LGT",
+      "seed": 20262921,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "dev/DEV-LGT-0100.csv",
+      "sha256": "aac451e14b568f119aa1f22ef59cdad1e5e3f0c9b9d8e7bb86c6bcbc619ef587"
+    },
+    {
+      "id": "VAL-LGT-0200",
+      "partition": "validation",
+      "scenario": "LGT",
+      "seed": 20263022,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "validation/VAL-LGT-0200.csv",
+      "sha256": "97d010cfee88791b7fb24a74ad0a811e88b6a0f8c530949c487900f92f14aa8c"
+    },
+    {
+      "id": "DEV-LGT-0500",
+      "partition": "dev",
+      "scenario": "LGT",
+      "seed": 20263123,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "dev/DEV-LGT-0500.csv",
+      "sha256": "b412b1776b4c29ebd5e68484964db77d0b4de81d2f8f65ddf3abb6ed66fcf47f"
+    },
+    {
+      "id": "DEV-HVY-0100",
+      "partition": "dev",
+      "scenario": "HVY",
+      "seed": 20263930,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "dev/DEV-HVY-0100.csv",
+      "sha256": "3724ade49122a4555d47f4569d0b69bdbb067e7e60a6d2cfee836933f4ba0bd4"
+    },
+    {
+      "id": "DEV-HVY-0200",
+      "partition": "dev",
+      "scenario": "HVY",
+      "seed": 20264031,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-HVY-0200.csv",
+      "sha256": "e66c4e962756cf77556b0f153cb9284c737176b3df0abf80291bfe57d2c8d3c3"
+    },
+    {
+      "id": "VAL-HVY-0500",
+      "partition": "validation",
+      "scenario": "HVY",
+      "seed": 20264132,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "validation/VAL-HVY-0500.csv",
+      "sha256": "b378539dff2c063d09254b66aff37cad7c5a01551048e15da79ab764a1002abd"
+    },
+    {
+      "id": "DEV-HVY-1000",
+      "partition": "dev",
+      "scenario": "HVY",
+      "seed": 20264233,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-HVY-1000.csv",
+      "sha256": "e6c8f185d1890683266029ce9ac250942e419334f4cc731b7a54ea1322236e0f"
+    },
+    {
+      "id": "DEV-FRG-0050",
+      "partition": "dev",
+      "scenario": "FRG",
+      "seed": 20264838,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "dev/DEV-FRG-0050.csv",
+      "sha256": "274b46a02c9fb532c94974b322dd3f31430b0afb300c5cc758b6feee17177c78"
+    },
+    {
+      "id": "DEV-FRG-0200",
+      "partition": "dev",
+      "scenario": "FRG",
+      "seed": 20265040,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-FRG-0200.csv",
+      "sha256": "40c01a48d2769dc6aec21957285ce160e44a1a3e275f742522f777fd8a6d118d"
+    },
+    {
+      "id": "DEV-FRG-0500",
+      "partition": "dev",
+      "scenario": "FRG",
+      "seed": 20265141,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "dev/DEV-FRG-0500.csv",
+      "sha256": "e2d352324ebe7ce8dadc29119c2e387843e535b663cecebb770cd0792d47451d"
+    },
+    {
+      "id": "VAL-FRG-1000",
+      "partition": "validation",
+      "scenario": "FRG",
+      "seed": 20265242,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "validation/VAL-FRG-1000.csv",
+      "sha256": "99aff48bacf371756459105d4cfc9321ae05465be07b1ee80b84e3b8ad026efc"
+    },
+    {
+      "id": "VAL-ROT-0050",
+      "partition": "validation",
+      "scenario": "ROT",
+      "seed": 20265847,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "validation/VAL-ROT-0050.csv",
+      "sha256": "0c3331ea492d8eebf97fa80c48de5ba36e8783c693a11637d599d25077559d63"
+    },
+    {
+      "id": "DEV-ROT-0100",
+      "partition": "dev",
+      "scenario": "ROT",
+      "seed": 20265948,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "dev/DEV-ROT-0100.csv",
+      "sha256": "c46e43ddb53a49d7e1ecfb60d021bb639b5deac4063fd54c54ec22f71ee3cba5"
+    },
+    {
+      "id": "DEV-ROT-0500",
+      "partition": "dev",
+      "scenario": "ROT",
+      "seed": 20266150,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "dev/DEV-ROT-0500.csv",
+      "sha256": "8de03c7b8785e0ab1d9aecc19998668b3e377f3564f659057ba12b63bf39e1b5"
+    },
+    {
+      "id": "DEV-ROT-1000",
+      "partition": "dev",
+      "scenario": "ROT",
+      "seed": 20266251,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-ROT-1000.csv",
+      "sha256": "498f7edb97b50426c20f9ed8c33c6c39fc01fb8c96b7aec0134359323ce9261d"
+    },
+    {
+      "id": "DEV-PAN-0050",
+      "partition": "dev",
+      "scenario": "PAN",
+      "seed": 20266856,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "dev/DEV-PAN-0050.csv",
+      "sha256": "cc6f6244d5d02de1eb2928e11e50abb4720fe2ef656c9f59ad2be335ece597ee"
+    },
+    {
+      "id": "VAL-PAN-0100",
+      "partition": "validation",
+      "scenario": "PAN",
+      "seed": 20266957,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "validation/VAL-PAN-0100.csv",
+      "sha256": "8701f491a1d79cee3c086d2fbfcb10fb266ee164d163d005cd342fbff0b25afe"
+    },
+    {
+      "id": "DEV-PAN-0200",
+      "partition": "dev",
+      "scenario": "PAN",
+      "seed": 20267058,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-PAN-0200.csv",
+      "sha256": "e7b3ba05ed81390bf9f24cad28513a47de38cc6d877221f653373c59befa2f38"
+    },
+    {
+      "id": "DEV-PAN-1000",
+      "partition": "dev",
+      "scenario": "PAN",
+      "seed": 20267260,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-PAN-1000.csv",
+      "sha256": "9c650237b55f52e12af5f78dac647621413ad80826f0528d9d0f73fd8b8d47ca"
+    },
+    {
+      "id": "DEV-BLK-0050",
+      "partition": "dev",
+      "scenario": "BLK",
+      "seed": 20267865,
+      "input_units": 8,
+      "pieces": 50,
+      "path": "dev/DEV-BLK-0050.csv",
+      "sha256": "6594f5c832809e5ed6ae1a029cbbe453a330816ea9fea5c356acb209177fddb2"
+    },
+    {
+      "id": "DEV-BLK-0100",
+      "partition": "dev",
+      "scenario": "BLK",
+      "seed": 20267966,
+      "input_units": 8,
+      "pieces": 100,
+      "path": "dev/DEV-BLK-0100.csv",
+      "sha256": "717d3f13651c144ae6e1b4490cfd698f031608ee3ea9685c0d47a1fc7181838c"
+    },
+    {
+      "id": "VAL-BLK-0200",
+      "partition": "validation",
+      "scenario": "BLK",
+      "seed": 20268067,
+      "input_units": 11,
+      "pieces": 200,
+      "path": "validation/VAL-BLK-0200.csv",
+      "sha256": "1e9643767f80db471ed7ba4c50894553d540f697c6b0b8954c528caf730c625a"
+    },
+    {
+      "id": "DEV-BLK-0500",
+      "partition": "dev",
+      "scenario": "BLK",
+      "seed": 20268168,
+      "input_units": 27,
+      "pieces": 500,
+      "path": "dev/DEV-BLK-0500.csv",
+      "sha256": "dc2dff369af2eaf437f7ebeb333d8d4e0a0915d3dcfc1ec1d560aa8ece3a5841"
+    },
+    {
+      "id": "DEV-SKU-0100",
+      "partition": "dev",
+      "scenario": "SKU",
+      "seed": 20268975,
+      "input_units": 100,
+      "pieces": 100,
+      "path": "dev/DEV-SKU-0100.csv",
+      "sha256": "32b4036e15853cbeffe64593afed72f8f20a46e92ac197d8bf14f841e6e601d0"
+    },
+    {
+      "id": "DEV-SKU-0200",
+      "partition": "dev",
+      "scenario": "SKU",
+      "seed": 20269076,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-SKU-0200.csv",
+      "sha256": "4f6e90825f49fb93df69b5f5b823fd1282f339dbad998a7a09aa31695a37cc01"
+    },
+    {
+      "id": "VAL-SKU-0500",
+      "partition": "validation",
+      "scenario": "SKU",
+      "seed": 20269177,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "validation/VAL-SKU-0500.csv",
+      "sha256": "669a9daeaff7866b5059989d821bfb0759b5a5e23c6111cb2de05442d7244ce7"
+    },
+    {
+      "id": "DEV-SKU-1000",
+      "partition": "dev",
+      "scenario": "SKU",
+      "seed": 20269278,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "dev/DEV-SKU-1000.csv",
+      "sha256": "af3155922f87c9db4e0191c94ef4347dbc61bc72167e790d6b2cbabe0fd8fa4f"
+    },
+    {
+      "id": "DEV-TAIL-0050",
+      "partition": "dev",
+      "scenario": "TAIL",
+      "seed": 20269883,
+      "input_units": 50,
+      "pieces": 50,
+      "path": "dev/DEV-TAIL-0050.csv",
+      "sha256": "3842848e32644b18899b443d7b157785dbd25328c14023b75571d546d1e42c69"
+    },
+    {
+      "id": "DEV-TAIL-0200",
+      "partition": "dev",
+      "scenario": "TAIL",
+      "seed": 20270085,
+      "input_units": 200,
+      "pieces": 200,
+      "path": "dev/DEV-TAIL-0200.csv",
+      "sha256": "49edf371b26eb074c0e53bd7dcf85712c130cede14419a6d78d103498e8c7c4d"
+    },
+    {
+      "id": "DEV-TAIL-0500",
+      "partition": "dev",
+      "scenario": "TAIL",
+      "seed": 20270186,
+      "input_units": 500,
+      "pieces": 500,
+      "path": "dev/DEV-TAIL-0500.csv",
+      "sha256": "89a3ad0f68726e36a7ab8c56829b609d2b7ef0ce89f9e70d83ceff28cb285ada"
+    },
+    {
+      "id": "VAL-TAIL-1000",
+      "partition": "validation",
+      "scenario": "TAIL",
+      "seed": 20270287,
+      "input_units": 1000,
+      "pieces": 1000,
+      "path": "validation/VAL-TAIL-1000.csv",
+      "sha256": "aca8bf06974f8a40b17632f0f300eae96f529cf7f2745a6331789299d90a16d5"
+    }
+  ]
+}

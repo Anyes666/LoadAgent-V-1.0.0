@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="720pt" viewBox="0 0 1296 720" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-14T16:29:05.841058</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 720 
+L 1296 720 
+L 1296 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 262.8 227.52 
+L 486 227.52 
+L 486 200.16 
+L 262.8 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 262.8 227.52 
+L 449.73 227.52 
+L 449.73 200.16 
+L 262.8 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #62829d"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 262.8 303.12 
+L 486 303.12 
+L 486 275.76 
+L 262.8 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 262.8 303.12 
+L 421.83 303.12 
+L 421.83 275.76 
+L 262.8 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 262.8 378.72 
+L 486 378.72 
+L 486 351.36 
+L 262.8 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 262.8 378.72 
+L 441.36 378.72 
+L 441.36 351.36 
+L 262.8 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 262.8 454.32 
+L 486 454.32 
+L 486 426.96 
+L 262.8 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 262.8 454.32 
+L 444.15 454.32 
+L 444.15 426.96 
+L 262.8 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 594 227.52 
+L 817.2 227.52 
+L 817.2 200.16 
+L 594 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 594 227.52 
+L 691.391304 227.52 
+L 691.391304 200.16 
+L 594 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #62829d"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 594 303.12 
+L 817.2 303.12 
+L 817.2 275.76 
+L 594 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 594 303.12 
+L 788.086957 303.12 
+L 788.086957 275.76 
+L 594 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 594 378.72 
+L 817.2 378.72 
+L 817.2 351.36 
+L 594 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 594 378.72 
+L 774.571429 378.72 
+L 774.571429 351.36 
+L 594 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 594 454.32 
+L 817.2 454.32 
+L 817.2 426.96 
+L 594 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 594 454.32 
+L 760.857143 454.32 
+L 760.857143 426.96 
+L 594 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 925.2 227.52 
+L 1148.4 227.52 
+L 1148.4 200.16 
+L 925.2 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 925.2 227.52 
+L 1118.538776 227.52 
+L 1118.538776 200.16 
+L 925.2 200.16 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #62829d"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 925.2 303.12 
+L 1148.4 303.12 
+L 1148.4 275.76 
+L 925.2 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 925.2 303.12 
+L 1100.82449 303.12 
+L 1100.82449 275.76 
+L 925.2 275.76 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 925.2 378.72 
+L 1148.4 378.72 
+L 1148.4 351.36 
+L 925.2 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 925.2 378.72 
+L 1102.84898 378.72 
+L 1102.84898 351.36 
+L 925.2 351.36 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 925.2 454.32 
+L 1148.4 454.32 
+L 1148.4 426.96 
+L 925.2 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #edf2f5"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 925.2 454.32 
+L 1104.367347 454.32 
+L 1104.367347 426.96 
+L 925.2 426.96 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #1b7e7b"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 61.92 630 
+L 1234.08 630 
+Q 1244.16 630 1244.16 619.92 
+L 1244.16 545.04 
+Q 1244.16 534.96 1234.08 534.96 
+L 61.92 534.96 
+Q 51.84 534.96 51.84 545.04 
+L 51.84 619.92 
+Q 51.84 630 61.92 630 
+z
+" clip-path="url(#p9295a8f1ce)" style="fill: #f2f6f8"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 51.84 97.2 
+L 1244.16 97.2 
+" clip-path="url(#p9295a8f1ce)" style="fill: none; stroke: #d7e3eb; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #193d61; font: 700 29px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="47.586328" transform="rotate(-0 51.84 47.586328)">档案回顾中的入库时刻误差</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #62829d; font: 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="76.512422" transform="rotate(-0 51.84 76.512422)">2025 年 7 月 21–27 日  ·  同一批 441 票  ·  按入库记录评分</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #193d61; font: 700 22px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="262.8" y="137.098594" transform="rotate(-0 262.8 137.098594)">中位绝对误差</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #62829d; font: 17px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="262.8" y="162.361641" transform="rotate(-0 262.8 162.361641)">秒  ·  越小越好</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="496.8" y="219.072422" transform="rotate(-0 496.8 219.072422)">67</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="496.8" y="294.672422" transform="rotate(-0 496.8 294.672422)">57</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="496.8" y="370.272422" transform="rotate(-0 496.8 370.272422)">64</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="496.8" y="445.872422" transform="rotate(-0 496.8 445.872422)">65</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #193d61; font: 700 22px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="594" y="137.098594" transform="rotate(-0 594 137.098594)">P95 绝对误差</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #62829d; font: 17px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="594" y="162.361641" transform="rotate(-0 594 162.361641)">秒  ·  越小越好</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="828" y="219.072422" transform="rotate(-0 828 219.072422)">980</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="828" y="294.672422" transform="rotate(-0 828 294.672422)">1,953</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="828" y="370.272422" transform="rotate(-0 828 370.272422)">1,817</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="828" y="445.872422" transform="rotate(-0 828 445.872422)">1,679</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #193d61; font: 700 22px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="925.2" y="137.098594" transform="rotate(-0 925.2 137.098594)">±5 分钟内命中</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #62829d; font: 17px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="925.2" y="162.361641" transform="rotate(-0 925.2 162.361641)">票 / 441  ·  越多越好</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="1159.2" y="219.072422" transform="rotate(-0 1159.2 219.072422)">382</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="1159.2" y="294.672422" transform="rotate(-0 1159.2 294.672422)">347</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="1159.2" y="370.272422" transform="rotate(-0 1159.2 370.272422)">351</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="1159.2" y="445.872422" transform="rotate(-0 1159.2 445.872422)">354</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #193d61; font: 700 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="219.072422" transform="rotate(-0 51.84 219.072422)">开单直接代理</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #193d61; font: 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="294.672422" transform="rotate(-0 51.84 294.672422)">时钟 101</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #193d61; font: 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="370.272422" transform="rotate(-0 51.84 370.272422)">时钟 202</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #193d61; font: 19px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="51.84" y="445.872422" transform="rotate(-0 51.84 445.872422)">时钟 303</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #193d61; font: 700 18px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="69.12" y="566.557031" transform="rotate(-0 69.12 566.557031)">与开单直接代理相比，三个时钟的中位误差更小，但 P95 更大，±5 分钟内命中更少。</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #62829d; font: 18px 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start" x="69.12" y="596.077031" transform="rotate(-0 69.12 596.077031)">这是 2025 年档案回顾，按历史入库记录评分，非独立验证，也不是 2026 年企业真值。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9295a8f1ce">
+   <rect x="0" y="0" width="1296" height="720"/>
+  </clipPath>
+ </defs>
+</svg>

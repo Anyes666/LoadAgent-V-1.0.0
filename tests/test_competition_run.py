@@ -7,6 +7,14 @@ from test_dispatch_safety import isolated_http
 from workbench.competition.input import SAMPLE, SHEET, ECONOMIC_RULE, WORKBENCH_POLICY, WORKBENCH_STRATEGY_NAME
 
 
+def test_builtin_order_source_is_tied_to_bytes():
+    from backend import parse, source_info
+    plan = parse(SAMPLE.read_bytes(), SAMPLE.name)
+    assert plan['source_kind'] == 'SYNTHETIC_DEMO'
+    assert '30 票' in plan['source_description']
+    assert source_info('0' * 64)['source_kind'] == 'USER_IMPORT'
+
+
 def test_single_strategy_archive_lifecycle(isolated_http):
     api = isolated_http
     status, sample = api('competition/sample', {})

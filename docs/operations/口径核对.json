@@ -1,0 +1,13 @@
+{
+  "groups": 28,
+  "all_vehicle_rows": 95,
+  "geo_vehicle_rows": 93,
+  "excluded_vehicle_labels": 2,
+  "distinct_stops": 46,
+  "total_april": 3210,
+  "direct": 3076,
+  "same_department": 1945,
+  "provisional": 51,
+  "unmapped": 83,
+  "volume_missing_or_nonpositive": 17
+}

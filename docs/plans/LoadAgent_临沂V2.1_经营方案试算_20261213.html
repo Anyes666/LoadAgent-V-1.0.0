@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoadAgent · 两个发车方案怎么选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#172d3a;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;margin:auto;padding:28px 25px 40px}
+header,nav,.flex,.bars label{display:flex;gap:10px;align-items:center;justify-content:space-between}header{border-bottom:1px solid #d4dfe2;padding-bottom:12px;color:#516876;font-size:13px}header b{color:#00695e;letter-spacing:1px}
+h1{font-size:clamp(23px,3.5vw,34px);margin:19px 0 3px;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 12px;color:#49616e}nav{flex-wrap:wrap;justify-content:flex-start;margin:16px 0;gap:8px}button,input,select{font:inherit;border-radius:7px;border:1px solid #beccd2;background:white;color:#173949;padding:6px 11px;max-width:100%}button{cursor:pointer;font-size:14px}button:hover{border-color:#067b70}button[aria-pressed=true]{background:#00695e;color:white;border-color:#00695e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df9203}
+section,aside{background:white;border:1px solid #dae3e7;border-radius:14px;padding:20px}
+#decision{background:#153a44;color:white;padding:18px 21px;margin:12px 0 18px;border:0}#decision.warn{background:#764016}#decision.stop{background:#793236}#decision h2{font-size:22px;margin:0 0 3px}#decision p{color:#f0f6f8;margin:0}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:16px;align-items:start}
+table{border-collapse:collapse;width:100%;text-align:right}th,td{border-bottom:1px solid #e6edef;padding:5px 2px}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#506573}td:first-child{font-size:14px}td input{width:116px;padding:3px 8px;text-align:right;background:#f4f9fa}td input:invalid{background:#fff0e4}td:nth-child(2){padding-right:12px;color:#5a6e81}
+small,.note{font-size:13px;color:#526977}.note{margin:11px 0 0}label.flex{margin:12px 0 0;flex-wrap:wrap;font-size:14px}select{font-size:14px;flex:1;min-width:145px}.bars{margin:15px 0 22px}.bars b{display:block;margin-bottom:5px}.bars label{font-size:13px;gap:7px;margin-top:4px}.bars label span{min-width:18px}.bars output{font-weight:bold;text-align:right;min-width:87px}.track{height:11px;border-radius:4px;background:#f0f3f6;flex:1;overflow:hidden}.track i{display:block;height:100%;background:#8296b0;border-radius:4px}.cand i{background:#008575}.accent{color:#00594f;font-weight:700;background:#e7f4f0;padding:13px;border-radius:7px}
+aside{margin-top:16px;background:#f8fafb}aside p:last-child{margin:0}#stamp{color:#7d5907;font-size:12px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}main{padding:14px}section,aside{padding:14px}header{flex-wrap:wrap}td input{width:95px}td:first-child{max-width:145px}td:nth-child(2){padding-right:5px}}
+@media print{nav{display:none}main{padding:0}#decision{background:white;color:black;border:1px solid gray}#decision p{color:black}}
+</style></head>
+<body><main>
+<header><b>LoadAgent　/　临沂 V2.1</b><span>经营判例　·　单趟直发　·　构造数据</span></header>
+<h1>装载率低一些，这趟还值得发吗？</h1>
+<p>两辆车分别承运同一批 60 立方米的货，比较到同一网点的完整交接。先核安全和承诺，再算整趟收入与支出。</p>
+<nav aria-label="选择演算情景" id="presets"></nav>
+<section id="decision" aria-live="polite"><h2 id="title">请选择情景</h2><p id="explain"></p></section>
+<div class="grid">
+<section>
+<div class="flex"><h2>两种方案的条件</h2><span id="stamp">可改 B 列</span></div>
+<table><thead><tr><th>单趟口径</th><th>基线 A</th><th>候选 B</th></tr></thead><tbody id="inputs"></tbody></table>
+<label class="flex">安全与作业复核<select id="safety"><option value="yes">假设全部通过</option><option value="unknown">固定或重心资料不全</option><option value="no">存在违规</option></select></label>
+<label class="flex">同批原票同等交接<select id="service"><option value="yes">全部完成</option><option value="no">少送或只送到中转站</option></select></label>
+<label class="flex">费用与毛利依据<select id="account"><option value="yes">假设全账明确</option><option value="no">缺运价、扣项或二程费</option></select></label>
+<p class="note">默认货物入库扫描时已齐。车辆到场至开始装车的分钟数单独记录，可能与货物等待重叠。等候费按本例给定的账单填写，不会随分钟数自动改变。</p>
+</section>
+<div>
+<section><h2>比较结果</h2><div id="bars"></div><div class="accent" id="edge"></div>
+<p class="note" id="time"></p></section>
+<aside>
+<h2>判定口径</h2>
+<p>本例假定单趟毛利等于全程履约贡献，以 3,000 元为下限。实际企业的扣项仍待核实。</p>
+<p>扫描到离场最多 48 小时，本例另设扫描至完整交接 40 小时的客户承诺。两条线分别判定，恰好到点不算迟到。</p>
+<p>金额均为构造值。未定费用下仅列已填金额的算术差。单次方案更优不能证明算法长期有效，页面无派车功能。</p>
+</aside></div></div>
+</main>
+<script>
+const $=k=>document.getElementById(k);
+const fields=[
+ ['cap','车厢可用容积（方）',80,100],['income','客户付给企业（元）',13000,13000],
+ ['fare','企业支付车费（元）',8500,8000],['work','装卸及中转（元）',500,700],
+ ['waitFee','车辆等候费（元）',200,0],['other','包装固定及其他（元）',400,400],
+ ['cargoWait','货物齐备至开装（小时）',6,3],['load','装车至离场（小时）',2,2],
+ ['travel','离场至交接（小时）',28,29],['truckWait','车辆到场待装（分钟）',90,15]
+];
+const scenarios=[
+ ['低装载率仍增利',{}],['多花 500 元装卸',{work:1200}],['多花 600 元装卸',{work:1300}],
+ ['提前走却迟交',{travel:36}],['少收 600 元',{income:12400}],['固定未核',{safety:'unknown'}],
+ ['只送到主站',{service:'no'}],['毛利不足',{other:1400}]
+];
+const fmt=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const base=Object.fromEntries(fields.map(a=>[a[0],a[2]]));
+for(const [key,label,a,b] of fields){
+ const t=document.createElement('tr');
+ t.innerHTML='<td><label for="'+key+'">'+label+'</label></td><td>'+fmt(a)+'</td><td><input type="number" required min="'+(key==='cap'||key==='load'||key==='travel'?0.01:0)+'" max="9999999" step="0.01" id="'+key+'" value="'+b+'"></td>';
+ $('inputs').append(t);
+}
+function total(o){
+ let cost=['fare','work','waitFee','other'].reduce((v,k)=>v+Math.round(o[k]*100),0);
+ let departure=Math.round(o.cargoWait*100)+Math.round(o.load*100);
+ return {cost:cost/100, profit:(Math.round(o.income*100)-cost)/100,fill:6000/o.cap,departure:departure/100,time:(departure+Math.round(o.travel*100))/100,wait:o.truckWait};
+}
+function compare(a,b){
+ $('bars').textContent='';
+ for(const [k,n,u] of [['cost','全程总支出',' 元'],['profit','同口径履约贡献',' 元'],['fill','净装载率','%'],['departure','扫描至离场',' 小时'],['time','扫描至完整交接',' 小时'],['wait','车辆到场待装',' 分钟']]){
+  const blk=document.createElement('div');blk.className='bars';
+  blk.innerHTML='<b>'+n+'</b>';
+  [a,b].forEach((v,i)=>{
+   const ratio=100*Math.abs(v[k])/Math.max(Math.abs(a[k]),Math.abs(b[k]),0.01);
+   blk.innerHTML+='<label class="'+(i?'cand':'')+'"><span>'+(i?'B':'A')+'</span><span class="track"><i style="width:'+ratio+'%;background:'+(v[k]<0?'#ad4030':i?'#008575':'#8296b0')+'"></i></span><output>'+fmt(v[k])+u+'</output></label>';
+  });
+  $('bars').append(blk);
+ }
+}
+function show(title,msg,state=''){
+ $('title').textContent=title;$('explain').textContent=msg;$('decision').className=state;
+}
+function update(){
+ const z={};
+ for(const [k]of fields){
+  if(!$(k).checkValidity()){
+   $('bars').textContent='';$('edge').textContent='等待完整输入';$('time').textContent='';
+   return show('数据待补','请填写有效的非负数，容积和作业、运输时长应大于零。','warn');
+  }
+  z[k]=$(k).valueAsNumber;
+ }
+ const a=total(base),b=total(z),diff=Math.round((b.profit-a.profit)*100)/100;
+ compare(a,b);
+ $('edge').textContent=diff>0?'按已填金额，B 再增加 '+fmt(diff)+' 元支出即与 A 持平。':diff<0?'按已填金额，B 还要节省 '+fmt(-diff)+' 元才能与 A 持平。':'按已填金额，两者贡献相同。';
+ $('time').textContent='B 的离场时限余量为 '+fmt(48-b.departure)+' 小时，交接时限余量为 '+fmt(40-b.time)+' 小时。负值表示已超过相应期限。';
+ if($('safety').value==='no'||z.cap<60)return show('排除 B','违反安全条件或可用容积不足，金额不参与取舍。','stop');
+ if($('service').value!=='yes')return show('服务范围不同','未完成相同需求，不能比较节省额。','stop');
+ if(b.departure>48||b.time>40)return show('B 未满足时效',[(b.departure>48?'离场超时 '+fmt(b.departure-48)+' 小时。':''),(b.time>40?'交接迟到 '+fmt(b.time-40)+' 小时。':'')].join(''),'stop');
+ if($('safety').value!=='yes')return show('安全待核','未确认固定能力和重心条件，不能认定方案可执行。','warn');
+ if($('account').value!=='yes')return show('经营待核','缺少必要费用，当前显示的贡献不能用于放行。','warn');
+ if(b.profit<3000)return show('B 低于单车目标','按本例口径差 '+fmt(3000-b.profit)+' 元，需另找方案或按权限复核。','stop');
+ let timing=b.time<a.time?'早 '+fmt(a.time-b.time)+' 小时交接。':b.time>a.time?'晚 '+fmt(b.time-a.time)+' 小时交接，仍在承诺内。':'交接用时相同。';
+ if(diff>0)return show('本例选 B · 多贡献 '+fmt(diff)+' 元','与 A 相比，B '+timing+'装载率只用于解释运力利用。');
+ if(diff===0)return show('经营持平','B '+timing+'不能声称利润增加。','warn');
+ return show('本例保留 A · B 少贡献 '+fmt(-diff)+' 元','B '+timing+'额外提速未计入客户付费。','warn');
+}
+function select(i){
+ const cfg=scenarios[i][1];
+ for(const [k,label,a,b]of fields)$(k).value=cfg[k]??b;
+ for(const k of ['safety','service','account'])$(k).value=cfg[k]??'yes';
+ Array.from($('presets').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));update();
+}
+scenarios.forEach(([name],i)=>{let btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>select(i);$('presets').append(btn)});
+document.querySelectorAll('input,select').forEach(ctrl=>ctrl.oninput=()=>{for(const btn of $('presets').children)btn.setAttribute('aria-pressed','false');update()});
+select(0);
+</script></body></html>

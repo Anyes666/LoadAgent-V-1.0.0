@@ -1,363 +1,85 @@
-# LoadAgent · 临沂零担仓配仿真与自主组车研究
+# LoadAgent · 智能配积载 Agent 决策辅助系统开发与验证
 
-**2026-12-16　｜　研究分支　｜　仓配仿真可演示，经营基准待验证**
+一票零担货到了临沂始发仓。**今天先发，还是再等一批？叫多大的车？哪几票能一起走？按什么顺序装得下？能否按时离场，费用是多少？** LoadAgent 把这五个问题放在同一条作业时间线上，供调度员复盘，也供团队在相同订单上比较策略。
 
-一批发往同一网点的货，今天该自己叫一辆车，还是继续向专线买舱位？这个分支把两件事连起来看。先追踪每一托从扫描到离场的作业和等待，再核算把同一批货交给不同承运方时，公司到底能多留下多少钱。
+当前交付是本地仿真工作台、独立业务演练和研究环境。可复算的结果包括订单履约、占用与等待、三维装载、车费和模拟贡献。尚无企业上线或实际净节省的证据。默认调度由本地算法执行，智能分析页单独选配。
 
-[仿真环境与研究进度](docs/research/linyi-simulation/README.md) · [12 条线的经营核查](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/README.md) · [运行与验证](docs/research/linyi-simulation/validation.md) · [下一阶段](docs/research/linyi-simulation/next.md)
+[系统架构与算法](系统架构与算法说明.md) · [业务术语](CONTEXT.md) · [工作台开发指南](docs/工作台开发指南.md) · [28 线全过程](docs/operations/README.md) · [企业统计](datasets/enterprise/README.md) · [研究总览](research/README.md) · [协作规范](CONTRIBUTING.md)
 
-### 从一托货开始
+## 第一次接手
 
-下载 [设备交接三维联调.html](experiments/linyi_demo/offline/设备交接三维联调.html) 并用桌面浏览器打开。GitHub 文件页可选 **Download raw file**，也可在克隆后直接双击。无需启动服务。选「正常班次 → 14 龙门接货」，拖动时间轴看侧叉接管托盘、移到托架、卸力退叉，再切到「17 靠台联锁」检查车辆锁止和桥板动作。
+**先看业务，无需安装。** 克隆后双击[临沂 28 线业务演练](docs/operations/临沂28线业务演练.html)，选“长春补货示例”。预约 30 票，到车前补 1 票，复核后开装，再加 1 票。最后应发出 31 票，另 1 票留给下车。改选“五线争台示例”，看封车占台如何让第五辆车等待。GitHub 网页查看 HTML 时先下载原文件。
 
-[![临沂教学班次中，G2 侧叉龙门接管 S006.1，右侧显示当前托底标高和承托方](docs/research/linyi-simulation/gantry.png)](experiments/linyi_demo/README.md)
+**再跑工作台。** 在有仓库访问权的 Windows 电脑上打开 PowerShell。建议在短路径下新克隆。交接环境为 64 位 CPython 3.10.11、Node.js 24.18.0、npm 11.16.0、Git。请使用有权限的个人账户进行 Git 认证。下列命令不需要激活脚本或修改 PowerShell 执行策略。
 
-| 想看什么 | 从这里开始 | 可以核对什么 |
-| --- | --- | --- |
-| 设备与异常 | [三维教学说明](experiments/linyi_demo/README.md) · [AnyLogic 工程](experiments/linyi_demo/anylogic/LinyiAutomatedHub.alp) | 40 票构造货、46 托、8 辆车、9 种情景。浏览器重算与历史原生台账对照 |
-| 整仓与连续到货 | [整仓事件](experiments/linyi_warehouse/contract.md) · [传统调度基准](experiments/linyi_continuous/contract.md) | 1,399 票企业开发日，扩展至 7、14、30 天。逐票明细单独保管 |
-| 经营判断 | [可运行的两票小例](experiments/linyi_public_case/README.md) · [整票与时效推导](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/01_货源门槛与整票证明.md) | 为什么单车毛利 3,500 元，公司仍可能比继续买舱位少赚 300 元 |
-| 后续实验 | [采购与底货](docs/research/临沂专线货源与采购边界_LY-SCALE-1.0/02_委托与自营分账.md) · [验收条件](docs/research/linyi-simulation/next.md) | 哪些运力、退款、改配权和交付条件会改变判断 |
-
-### 当前结论
-
-- **只靠本仓严格准入货物，12 条线均未达到自主组车条件。** 在固定朝向、单层、现有车费的模型中，放开货量后最有利的单车毛利上界为 2,479.52 元，离 3,000 元目标还差 520.48 元。
-- **购买舱位可以形成待检验的对照。** 30 天模拟覆盖 41,334 票，条件结余 130,249.25 元。其中 697 票依赖配额外调剂。货源、报价、改配权和交付还需分开验证，结余不能当作企业实绩。
-- **接下来先检验运力能否兑现。** 冻结同一批订单与收入，比较买舱位、已有底货时加装和独立包车。安全、覆盖、扫描后 48 小时内离场、逐车毛利和公司增量须同时成立。正式联合优化尚未启动。
-
-> 本分支基于 `main` 的 `27514a7`。企业原表、可识别映射、业务数据库和逐票交付包留在受控环境。下方是原有比赛工作台说明，其中的 20 小时开装规则独立于本研究的 48 小时离场时限。此次保留原入口、默认策略和端口。
-
----
-
-## LoadAgent 独立展示工作台（showcase-workbench）
-
-> 状态为 SIMULATION，用于演示和研究验证。项目规则见 [AGENTS.md](AGENTS.md)，详细开发流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-开发远端为 [Anyes666/LoadAgent-V-1.0.0](https://github.com/Anyes666/LoadAgent-V-1.0.0)，基线分支为 `main`。
-
-| 查找内容 | 入口 |
-| --- | --- |
-| 启动 | `启动独立展示工作台.bat`，前端 8611，后端 8612 |
-| 产品与算法 | `src/`、`workbench/`、`engines/`、`v2-native/` |
-| 实验记录与可复用脚本 | [实验记录指南](artifacts/README.md)，脚本按需进入 `experiments/<主题>/` |
-| 计划 | 执行中的任务在本地 `.Codex/plans/`，长期设计和决策在 `docs/plans/` |
-| 数据、验收与归档 | 活跃业务库在本地 `runtime/`，验收产物在 `acceptance/`，历史位置见 [归档索引](docs/workspace-archive.md) |
-
-企业原始数据在工作台外的受控位置。逐行来源映射、历史回放和历史大样本由本地持有。算法来源清单记录本地迁入的来源与校验值，其中部分历史车辆数据为本地资料。可使用仓库内的构造订单示例验证新任务。
-
-### 四方向比赛任务
-
-打开「任务管理 → 新建任务」，选择订单数据集，点击「开始配载」。六页展示工作台的新任务统一执行**成本驱动的动态集货配载**。底层使用整票配载策略 `S1_BATCH_V2` 与经营集货规则 `ECONOMIC_20H_V1`，两个版本标记随结果保存，默认运力场景是 `UNLIMITED_SOCIAL`。既有档案与待保存结果保留各自的策略记录。
-
-经营集货使用同线路已入库订单补配重货与轻货。重量或体积达到车辆容量的 50%，且整票运费扣线路参考车费和已产生车辆等待费后达到 3,000 元，可以提前开装。最早一票入库满 20 小时也可放行。开装还要满足策略、车源、月台、整票及三维装入约束。单车最多 80 个装载单元，最多循环使用 4 个周转货位。各线路车费采用 2025 年 7 月 1–8 日样本中位数。
-
-经营规则要求可计算订单的整票收入精确到分。保存后可在经营分析查看单车运费、车费、等待费和贡献，在作业过程查看实际开装理由。贡献仅扣除模拟运输与车辆等待费用。历史任务按已存结果回放。
-
----
-
-## 1. 项目简介
-
-这是 LoadAgent 当前的日常开发工作台，用于把货物到场、车辆到场、调度决策、仓储作业、三维装载和归档导出串成一条可演示的链路。
-
-| 项 | 说明 |
-|---|---|
-| 前端 | React 19 + TypeScript（strict）+ Vite，端口 **8611**；Three.js 三维场景 |
-| 后端 | **Python 标准库 `http.server.ThreadingHTTPServer`**，端口 **8612**；无 Web 框架 |
-| 数据 | 4 个本地 SQLite，位于 `runtime/` |
-| 调度 | 三种策略 `S1` / `COST_NATIVE` / `COST_V2`，由隔离子进程调用原生算法 |
-| 界面 | 六页：计划导入、仓储仿真、作业事件、智能分析、单车装载、运行档案 |
-
-**现行主系统**：以后在本目录开发和启动。前端与后端使用 8611/8612，运行数据位于 `runtime/`。
-
-**职责边界**：调度算法负责订单、车辆和时间决策；三维装载与规则引擎负责验证方案；Agent 只做工具组织、证据解释和人工处理提示，**不改写确定性计算结果**。本工作区对原生算法只读。
-
----
-
-## 2. 快速开始
-
-### 2.1 前置条件
-
-- Python 3（命令行 `python` 可用）。后端不依赖 Flask / FastAPI / uvicorn。
-- Node.js 和 npm。Vite 声明的 Node 范围是 `^20.19.0 || >=22.12.0`。启动器按 `LOADAGENT_NODE_BIN`、已验证系统路径、PATH 的顺序解析。运行 `python -B launch.py --check` 可检查本机环境及端口。
-- 本地 Chrome / Chromium：UI06 原生 PDF 导出与浏览器验收脚本需要。
-- **本地算法**：通用 S1 / COST_NATIVE 走 `engines/native/`，新任务走 `engines/competition/`，COST_V2 走 `v2-native/`。
-- 智能分析页（可选）需要 DeepSeek 配置，见 5.4。不配置时其余功能不受影响。
-
-### 2.2 首次安装
-
-在工作区根目录执行：
-
-```text
+```powershell
+git clone https://github.com/Anyes666/LoadAgent-V-1.0.0.git LoadAgent
+cd LoadAgent
+py -3.10 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-dev.txt
+& $py -m pip check
 npm ci
-python -m pip install -r requirements.txt
 npm run build
+& $py -B -X utf8 experiments/team_handoff/verify.py
+& $py -B launch.py --check
+& $py -B launch.py
 ```
 
-`npm run build` = `tsc --noEmit && vite build && npm run build:offline`，产出 `dist/` 与 `assets/offline/viewer.js`、`viewer.css`。
+如果系统只有 `python`，先确认 `python --version` 为 3.10 系列，再将 `py -3.10` 换成 `python`。后续可直接执行 `.\.venv\Scripts\python.exe -B launch.py`。原入口 [启动独立展示工作台.bat](启动独立展示工作台.bat) 使用当前 PATH 的 Python，需在已安装依赖的环境中运行。PDF 导出与部分浏览器测试需要本机 Google Chrome。无需云主机或 API 密钥即可开始配载。
 
-### 2.3 启动
+1. 打开 [本机前端](http://127.0.0.1:8611/)（后端 8612），选择 **任务管理 → 新建任务 → 使用构造示例 → 开始配载**。也可以导入[30 票示例](templates/四方向实验订单示例.xlsx)。
+2. 等待独立复核通过，确认 30 票全部发出。点 **保存到作业档案**，再从档案查看作业过程、单车装载和经营分析。新克隆会建立本机运行目录，初始没有其他人的任务。
+3. 换用[四方向 73 票](datasets/four_direction/四方向_73票.xlsx)检查重轻搭配，用 3、7、21 天输入研究跨日积压。记录输入版本、规则、策略、时域与未发票，先固定同一批货再比较费用。
+4. 如端口被旧工作区占用，可先完成离线检查。一次只启动一份日常工作台，退出时在所属终端按 Ctrl+C。请勿把旧机的数据库、密钥或虚拟环境复制到仓库。
 
-双击 `启动独立展示工作台.bat`，或执行：
+## 一班货物怎样变成一张发车清单
 
-```text
-python -B launch.py
+| 作业环节 | 日常工作台的判定 | 实现或核验位置 |
+| --- | --- | --- |
+| 开单、扫描入库 | 按票合并多行装载单元。订单未入库时只能用于预告，同票同车，整票运费只计一次 | [输入契约](workbench/competition/input.py) |
+| 分线集货 | 兰州、哈尔滨、沈阳于洪、长春各绑定一个月台。看本线已到货物，优先可服务的早到整票，再补重货或轻货 | [比赛入口](src/CompetitionRun.tsx) · [调度内核](warehouse_execution/competition_docks/economic_20h/) |
+| 选车和预约 | 比较 6.8、9.6、13.75、17.5 米车型。默认按需叫社会车辆，模拟响应 30 分钟。预约前先判断是否值得叫车并试装，车辆到场后重新核对 | [车型和报价](warehouse_execution/competition_docks/economic_20h/fleet.py) |
+| 复核与开装 | 重量或容积利用率至少 50%，同时预计贡献至少 3,000 元，或最早入选票入库满 20 小时。仍须车到、月台与班组可用、三维布局可行、来得及发车 | [经营放行](warehouse_execution/competition_docks/economic_20h/pricing_gate.py) |
+| 供货、装车、离场 | 每车至多 80 个单元，循环使用至多 4 个周转货位。车辆到场后前 30 分钟免等，之后每小时 120 元。装毕至离场 600 秒 | [事件和费用账本](warehouse_execution/competition_docks/economic_20h/shared_sim.py) |
+| 复盘与比较 | 单车贡献为已装整票运费减模拟报价和已计车辆等待费。全局还要看截止仍在等待的车、未发票和时效。未包含全部经营成本 | [独立复核](warehouse_execution/competition_docks/independent_check.py) · [指标投影](workbench/competition/replay.py) |
+
+日常新任务保存 `S1_BATCH_V2`、`ECONOMIC_20H_V1`、`UNLIMITED_SOCIAL`。**20 小时是经营放行条件。** 日常工作台的 21 天输入另留 48 小时统一收尾。28 线演练则从每票首次入库扫描起算 48 小时，要求车辆离场。两种时钟不可互换。通用调度的 `S1`、`COST_NATIVE`、`COST_V2` 使用独立的双表契约，见[兼容入口](docs/工作台开发指南.md#32-通用调度与兼容入口)。
+
+## 按研究问题选择环境
+
+| 要研究的问题 | 独立入口 | 范围与限制 |
+| --- | --- | --- |
+| 多个方向如何共享月台，预约后还能否补货 | [28 线规则与业务过程](docs/plans/LoadAgent_大创28条专线业务与装车规则_20261225.md) · [参数和交接示例](docs/operations/README.md) | 28 个方向、46 个候选交接标签、4 个共享月台。25 个方向使用分时汇总，3 个采用假设到货。页面调用 279 份预计算布局 |
+| 仓内设备怎样交接一托货 | [离线三维演示](experiments/linyi_demo/offline/设备交接三维联调.html) · [AnyLogic 工程](experiments/linyi_demo/anylogic/LinyiAutomatedHub.alp) · [自动化仓复算](docs/research/TEAM.md) | 正常教学班次 40 票、46 托、369 件，另含扰动与核算场景。运行模型需要相应软件，阅读离线页面和核算账本可单独完成 |
+| 几何、通行和设备占用如何影响吞吐 | [仓储执行内核](warehouse_execution/README.md) · [冻结几何和路径](tests/fixtures/warehouse_execution/p0/) | 独立场景运行、恢复与回放，使用独立输出目录 |
+| 可见余货是否足以改变发车 | [单线策略与反例](docs/single-lane/README.md) · [历史证据](docs/evidence/README.md) | 468 A/B 的 9 个不可回补车额只适用于该组研究。468B 的最少未发票数仍在 3 至 4 票之间 |
+| 自己组车和向专线买舱位如何比较 | [临沂仓配仿真](docs/research/linyi-simulation/README.md) · [12 线核算](experiments/linyi_public_case/README.md) | 在相同订单义务下分开计算收入和采购。应验证舱位可得性、未发尾货和新增成本 |
+| 如何对比叫车、补货和时效保护 | [Sandcovery 实验环境](docs/sandcovery/README.md) · [结果和重建工具](docs/sandcovery/results/README.md) | 回收快照有 48,901 组不同合成输入、238,333 次完整策略仿真。另存重复试跑及未通过的 46 组。可离线复算 |
+| 多专线、多网点、拆票与调度如何联合优化 | [research/joint-v12 分支](https://github.com/Anyes666/LoadAgent-V-1.0.0/tree/research/joint-v12) | 独立分支保留研究后端、提案、复核与只读回放。请在独立目录按分支说明运行 |
+
+[![临沂合成教学班次中龙门接管托盘的三维画面](docs/research/linyi-simulation/gantry.png)](experiments/linyi_demo/offline/设备交接三维联调.html)
+
+## 数据与既有研究
+
+- [企业历史统计与数据字典](datasets/enterprise/README.md)涵盖 R32、R33 的到货、货物、登记发车、费用和时效。30 个分布、595 个统计格，合并小组并取整。R33 是 R32 的子集。跨表重复统计同一批票，不能累加为新样本量。
+- [四方向校准与工作簿](datasets/four_direction/README.md)保留分时和货物分组信息。73 票、7 天和 21 天由分组重新生成，3 天为已有合成计划。7 天与 21 天重叠。旧档案中直接用企业逐票回放得出的费用差无法在这些新样本上等值重现。
+- [通用合成实验库](datasets/synthetic/README.md)提供 11 个工作簿、100 个开发及验证场景和两套车池。请按各自输入契约使用。企业原单、可回查的旧脱敏行、私有映射、数据库和受限评测集留在受控环境。
+- 从[早期预测与 S01](research/early_history/README.md)到 [R01–R33 研究总览](research/README.md)，查各轮设问、对照、结果、未触发与未解决项。另有[滚动发车、三维试装和临沂文献资料](docs/history-1213/00_从这里开始.md)、[历史验收与失败例](docs/evidence/README.md)、[历版文档索引](docs/INDEX.md)。
+
+## 协同开发
+
+从最新的干净 `main` 创建个人分支。先按[项目准则](AGENTS.md)确认改动属于日常入口还是研究实验。新研究放入 `experiments/<主题>/`，小型共享输入放 `tests/fixtures/`，本机结果按[实验记录规范](artifacts/README.md)另存。需要同时查看联合优化时，可从克隆根运行以下命令。
+
+```powershell
+git switch -c feature/my-experiment
+git worktree add --detach ../LoadAgent-joint origin/research/joint-v12
 ```
 
-`launch.py` 先探测 8611/8612：已有同源服务时只打开浏览器，不会重复拉起；端口被未知进程占用时直接报错退出，**不停止任何进程**。启动器按应用身份、源码根和业务运行根核验已存在的服务，补启动缺失的后端或前端。按 Ctrl+C 结束本次补启动的服务。`python -B launch.py --no-browser` 可用于后台验收。
+日常校验脚本会检查合成数据清单、企业统计、四个工作簿、28 线页面重建、30 票隔离归档、仓储和教学模型。需要复算研究时再运行下方命令。会核对历史结果表并用 120 票实际跑五种策略，需至少 5 GiB 可用磁盘和干净的引擎源文件。不会申请云端资源。
 
-后端可单独运行。完成构建后，可用以下命令在备用端口运行比赛模式，测试数据库和输出放在独立目录。
-
-```text
-python -B backend.py --port 18612 --ui-port 18612 --db acceptance/local-smoke/showcase.sqlite3 --with-ui --competition-only
+```powershell
+.\.venv\Scripts\python.exe -B -X utf8 experiments/team_handoff/verify.py --research
 ```
 
-在浏览器打开 `http://127.0.0.1:18612/`，使用构造订单示例。
-
-### 2.4 健康检查
-
-```text
-http://127.0.0.1:8611/              首页
-http://127.0.0.1:8612/api/health    {"app":"showcase-ui01","port":8612,"status":"ok"}
-http://127.0.0.1:8611/api/health    经 Vite 代理，同样应返回 200
-```
-
----
-
-## 3. 使用方式
-
-### 3.1 主流程
-
-1. **导入计划**：上传一个 `.xlsx`，含「货物到场计划」与「车辆到场计划」两个 Sheet。可从 `/api/template` 下载基础模板（本地文件 `templates/LoadAgent_双Sheet计划模板.xlsx`）。
-2. **预览校验**：查看货物明细、车辆明细、校验结果（阻断错误／警告按类分组，可展开 Excel 行号）。
-3. **确认导入**：保存为独立数据集（`DS-…`），重复文件需显式选择「使用已有」或「创建新版本」。
-4. **新建调度运行**：在向导中锁定策略（`S1` / `COST_NATIVE` / `COST_V2`），策略创建后不可变。草稿为 `DRAFT-…`，运行为 `RUN-…`。
-5. **检查策略兼容性**：导入页点击“检查三种策略”，按当前数据和受控预设展示逐策略问题。S1 检查采用确认参考计费后的输入条件，正式运行在向导中确认。点击对应策略配置运行时自动绑定当前已保存数据集。
-6. **预检 → 启动**：预检返回 `available` 与 `issues[{code,message}]`，不执行求解；通过后启动，接口返回 202，任务在隔离子进程中执行，可用运行详情面板查看进度。
-7. **查看结果**：六页分别看仓储仿真、作业事件、智能分析、单车装载三维、运行档案。
-8. **归档导出**：PDF、八表 XLSX、UTF-8 CSV、单文件离线 HTML、ZIP，产物在 `exports/ui06/`。
-
-### 3.2 运行前置条件（代码硬约束）
-
-- `reference_economics_confirmed` 必须为 `true`（`adapter.py:111`）。
-- 参考计费只对登记为 `SYNTHETIC_DEMO` 的合成计划开放；企业计划需补充费用证据契约（`adapter.py:112`、`dispatch_config.py:130`）。
-- `dispatch_config.default_config()` 默认：策略 `S1`、确认位 `False`、`load_seconds=3`、`departure_seconds=10`、`horizon_seconds=3600`、`auto_accept=False`（`dispatch_config.py:55-59`）。**没有隐式默认策略**，向导必须显式选择。
-- COST 系列的受控预设只供已登记合成计划使用（`dispatch_config.py:62`）。
-
-### 3.3 离线回放
-
-`npm run build:offline` 生成 `assets/offline/viewer.js` + `viewer.css`（IIFE，无 Node 运行时依赖），供单文件离线 HTML 回放使用。`src/OfflineViewer.tsx` 是入口。
-
-### 3.4 独立子系统：仓储执行内核
-
-`warehouse_execution/` 是自带 README 与依赖声明的独立包，从工作区根运行：
-
-```text
-python -m warehouse_execution run --scenario tests/fixtures/warehouse_execution/b.json --p0 <冻结P0目录> --output <新证据目录>
-python -m warehouse_execution replay --run <新证据目录>
-python -m warehouse_execution resume --run <新证据目录>
-```
-
-完整用法与 P1-D 容量诊断见 [`warehouse_execution/README.md`](warehouse_execution/README.md)。
-
----
-
-## 4. 目录结构
-
-### 4.1 分层总览
-
-| 路径 | 用途 | 关键入口 |
-|---|---|---|
-| `启动独立展示工作台.bat`、`launch.py` | 启动编排 | `launch.py:12-29` |
-| `backend.py` | HTTP API 总入口、路由分派、Origin 校验、24 MiB 请求上限 | `backend.py:298`, `:361-363`, `:415` |
-| `src/` | React + TS 前端；`main.tsx` 承载六页导航与导入，`navigation.ts` 为 hash 路由 | `src/main.tsx:37`, `:200-235` |
-| `src/assets3d/`、`src/centre3d/` | 三维资产**唯一实现**在 `src/assets3d/`；`src/centre3d/assets3d/` 五个文件已改为兼容转发桩；`centre3d/` 另含 `world.ts`、`replay.ts`、`contactShadow.ts` 等场景与回放 | 2026-11-13 资产库合并 |
-| 顶层 `*.py` | API、启动器与待分批整理的后端模块 | 见 4.2 |
-| `workbench/` | 已按职责归并的新任务与 COST_V2 后端 | `competition/`、`cost_v2/` |
-| `engines/` | 版本固定的本地算法及来源哈希清单 | `engines/manifest.json` |
-| `v2-native/` | **COST_V2 专用**原生算法隔离副本 | `dispatch_config.py:24-26` |
-| `warehouse_execution/` | 独立仓储执行内核（自带 README + requirements） | `python -m warehouse_execution` |
-| `reference/` | 静态契约 JSON：站点／费率／双月台／2000 票计划配置、数据集来源登记、血缘 | `reference/dataset_sources.json` |
-| `runtime/` | 运行数据：4 个 SQLite、日志、`adapter/` `dispatch/` 隔离运行目录、`private/` | `backend.py:275-280` |
-| `artifacts/` | 实验与审计证据，按 `artifacts/<topic>/<run-id>/` | 见 [实验记录指南](artifacts/README.md) |
-| `acceptance/` | 验收批次证据，按 `<主题>_<YYYYMMDD_HHMMSS>` | 各批次独立保存 |
-| `dist/`、`assets/offline/`、`exports/ui06/`、`assets/ui02-p0-r2/` | 主构建产物、离线回放、UI06 导出报告、设计图 | `vite.offline.config.ts:2` |
-| `templates/` | 双 Sheet 导入模板 | `LoadAgent_双Sheet计划模板.xlsx` |
-| `tests/` | Python 与 Node 测试、Playwright 浏览器脚本、夹具 | 见第 7 节 |
-| `.Codex/plans/` | 历史实施计划 | 8 份 md |
-| `docs/` | 59 份冻结文档按 7 类归档，`INDEX.md` 为唯一活跃导航；根目录原件仍暂留 | 见第 8 节 |
-
-### 4.2 顶层 Python 模块分组
-
-| 前缀 | 职责 |
-|---|---|
-| `adapter.py` + `adapter_worker.py` | S1 外部源码桥：能力探针、预检、输入转换、隔离子进程执行 |
-| `dispatch_*.py` | 草稿／预检／运行／策略身份／安全校验／进度／轨迹／读取／worker |
-| `cost_*.py` | COST_NATIVE 输入、设备、回放、runner |
-| `cost_v2_*.py` | COST_V2 适配、协调、事件接入、滚动集货、场站配置 |
-| `*_service.py` / `*_api.py` | `analysis` / `archive` / `loading` / `dispatch` 业务服务与子路由 |
-| `backend.py`、`warehouse.py`、`event_index.py`、`run_management.py`、`dataset_management.py`、`archive_exports.py`、`deepseek_agent.py`、`prepare_lineage.py` | 单一职责主模块 |
-
-### 4.3 两个 `src/`，别搞混
-
-- 顶层 **`src/`** = 前端 TypeScript / TSX 源码，由 Vite 打包。
-- Python 的 `src.loadagent` 由算法子进程从对应的本地引擎根导入。前端 TypeScript 位于工作台根的 `src/`。
-- 两者**同名但完全无关**。新增 Python 代码时不要 `import` 顶层前端目录。
-
-### 4.4 双源码根
-
-| 策略 | 算法源码根 | 依据 |
-|---|---|---|
-| `S1`、`COST_NATIVE` | 本工作区 `engines/native/` | `adapter.py`、`dispatch_config.py` |
-| `COST_V2` | 本工作区 `v2-native/` | `dispatch_config.py:24,31` |
-
-`adapter.source_root()` 默认使用 `engines/native/`。`LOADAGENT_SOURCE_ROOT` 可显式覆盖，`LOADAGENT_COMPETITION_EXPERIMENTS` 可为隔离复现覆盖比赛引擎根。
-
-策略身份由 `dispatch_config.identity()` 对 `POLICIES` 清单**逐文件计算 sha256** 生成 `strategy_version`（`dispatch_config.py:29-43`）。本工作区无 git，版本身份**不用 commit hash**。
-
-### 4.5 数据与写入边界
-
-- `runtime/showcase.sqlite3`：数据集、Run、草稿、绑定、输入快照。
-- `runtime/warehouse.sqlite3`：仓储仿真与进度。
-- `runtime/event_index.sqlite3`：事件索引。
-- `runtime/agent.sqlite3`：智能分析会话（`deepseek_agent.AgentStore`）。
-- `runtime/adapter/`、`runtime/dispatch/`：每次运行的独立目录；`runtime/private/`：本地私有配置。
-
-`adapter_worker.py:11-30` 与 `dispatch_worker.py:5-23` 用 `sys.addaudithook` 把子进程写入限制在单一 Run 目录内，并**禁止** `subprocess.Popen`、`os.system`、`socket.connect`。子进程内 `TEMP`/`TMP`/`LOADAGENT_OUTPUT_ROOT`/`MPLCONFIGDIR` 被重定向（`adapter_worker.py:9`、`dispatch_worker.py:29`）。这是硬边界，改动时不得绕过。
-
----
-
-## 5. 外部依赖与引用
-
-### 5.1 第三方库（按声明文件原文记录，本轮未联网核验版本可用性）
-
-| 包 | 版本 | 声明位置 | 用途 |
-|---|---|---|---|
-| openpyxl | 3.1.5 | `requirements.txt` | Excel 双 Sheet 解析、模板、八表报告 |
-| playwright | 1.60.0 | `requirements.txt` | 本地 Chrome PDF／截图、浏览器验收 |
-| shapely | 2.1.2 | `warehouse_execution/requirements.txt` | 仓储执行内核几何判定 |
-| react / react-dom | 19.3.1 | `package.json` | 界面 |
-| three | 0.185.1 | `package.json` | 三维场景 |
-| typescript | 7.0.2 | `package.json` (dev) | `tsc --noEmit` |
-| vite | 8.2.0 | `package.json` (dev) | dev server、主构建、offline 构建 |
-| @types/react / react-dom / three | 19.3.0 / 19.3.0 / 0.185.0 | `package.json` (dev) | 类型声明 |
-
-HTTP 与 SQLite 接入使用 Python 标准库。安装依赖以 `requirements.txt`、`warehouse_execution/requirements.txt` 和 `package-lock.json` 为准。
-
-> 待核实：`v2-native/` 内部若引用其它第三方库，需单独解析后再补声明；本文不声称「仅上述依赖」。
-
-### 5.2 SDK 与外部服务
-
-| 对象 | 说明 |
-|---|---|
-| DeepSeek API | `deepseek_agent.py:13-25`，默认 `https://api.deepseek.com`，调用 `/chat/completions` 与 `/models`，`Bearer` 鉴权。运行时默认模型 `deepseek-flash`、超时 60 s。**可选能力**，未配置时分析页不可用 |
-| 远程求解器 | `v2-native/config.json:30-35` 列有 `http://localhost:8080/solve_loading_plan` 与 `fallback_to_local: true`。当前 `algorithm.mode = multi_start`，remote **未启用**；且运行 worker 禁止网络连接。属配置副本中的可选项，**不是展示路径的现行依赖** |
-| 本地 Chrome / Chromium | UI06 原生 PDF 导出与 `tests/*browser*.py` 验收脚本需要 |
-
-### 5.3 外部工程引用
-
-- `engines/native/` 和 `engines/competition/` — 通用策略与比赛任务的本地引擎根。历史决策轨迹保存在 `runtime/private/legacy-competition-traces/`。
-- 主工程 `启动LoadAgent.bat` — 被 `adapter.py:14` 读取以解析 `SOURCE=%~dp0…`。
-- `LOADAGENT_SOURCE_ROOT` — 通用引擎路径的可选覆盖，日常运行使用本地默认值。
-- 主工程 8521/8522 与科研管理台 8530 — 其它入口，**不属于本工作区**。
-
-### 5.4 环境配置
-
-| 变量 | 设置处 | 作用 |
-|---|---|---|
-| `LOADAGENT_SOURCE_ROOT` | `adapter.py:10`（读）、`dispatch_worker.py:29`（写） | 可选通用算法根覆盖 |
-| `LOADAGENT_OUTPUT_ROOT` / `TEMP` / `TMP` / `MPLCONFIGDIR` | `adapter_worker.py:9`、`dispatch_worker.py:29` | 子进程写入 confinement |
-| `PYTHONDONTWRITEBYTECODE` | `launch.py:19` | 不写 `__pycache__` |
-| `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` / `DEEPSEEK_TIMEOUT` | `deepseek_agent.py:14` | 环境变量**优先于** `runtime/private/deepseek.json` |
-
-密钥文件为 `runtime/private/deepseek.json`（本地私有，`runtime/` 已被忽略）。**不要在文档、日志、证据或提交中写入密钥内容**。
-
-### 5.5 端口与同源约束
-
-- 8611 = Vite，`/api` 代理到 8612（`vite.config.ts:2`）。
-- 8612 = 后端，默认绑定 `127.0.0.1`（`backend.py:415`），支持 `--port` / `--db` / `--ui-port`。
-- POST 请求校验 `Origin`，只接受 8611 或空（`backend.py:361`）。
-- `vite.config.ts:2` 的 `fs.deny` 显式屏蔽 `.env*`、`*.key/pem`、`.git`、`runtime/`、`acceptance/`、`reference/`、`exports/` 等目录。
-
----
-
-## 6. 运行身份与证据
-
-- ID 形态：数据集 `DS-<12位十六进制>`、草稿 `DRAFT-<12位十六进制>`、运行 `RUN-<16位十六进制>`、S1 计算 `CAL-<20位十六进制>`。
-- 每次运行须记录：身份、日期、模式、输入版本、代码哈希、生成命令、必要随机种子、状态与失败说明。同日多版本不得覆盖。
-- 冻结报告按日期与字节保留，**不改写**；需要导航时只加指针，不维护第二份活跃正文。
-- 新非业务结果统一进 `artifacts/<topic>/<run-id>/`，业务数据库只进 `runtime/`。
-- 证据目录的 run-id 目前存在四种形态（`RUN_YYYYMMDD_HHMMSS_<slug>`、`YYYYMMDD-HHMMSS`、纯日期、日期+slug）。新增统一按 `CONTRIBUTING.md` 的规则执行，历史目录不重命名。
-
----
-
-## 7. 验证与测试
-
-按变更范围选择验证，不把发布门禁无条件套到只读审计或纯文档修改。
-
-| 范围 | 建议检查 |
-|---|---|
-| 纯文档 | 核对引用路径、命令、端口、依赖声明与代码一致 |
-| Python 改动 | 对应聚焦用例，例如 `python -B -m pytest -q tests/test_dispatch_templates.py tests/test_dispatch_input_contract.py -o cache_dir=artifacts/cache/pytest`；早期 unittest 用例为 `python -B -m unittest discover -s tests -v` |
-| 前端改动 | `npm run build`（含 `tsc --noEmit`）；`tests/*.test.mjs` 为 `node:test` 用例 |
-| 浏览器验收 | 需在**允许启动 Playwright Chromium 的环境**执行 `tests/*browser*.py`；沙箱内 `spawn EPERM` 属环境限制，不得改写成通过 |
-| 发布级 | 需另行覆盖 integration / legacy / manual / network / llm 等被默认排除的 marker，不能拿默认 pytest 冒充「全部测试」 |
-
-测试入口包括 pytest、unittest、Node 和 Playwright。`package.json` 定义前端构建入口。安装 pytest 后，可使用 `python -B -m pytest -q tests/test_competition_run.py tests/test_dispatch_entry.py`。
-
----
-
-## 8. 文档导航
-
-59 份冻结 `.md` 已按 7 类复制到 [`docs/`](docs/INDEX.md)，原件已移入**工程外的可恢复隔离区**（非永久删除），根目录因此从 120 项降到 61 项。唯一可维护的归档导航是 [`docs/INDEX.md`](docs/INDEX.md)：分类索引、阅读顺序、23 条相对链接对照表，以及隔离区一键恢复方式都在那里。
-
-开发规范见 [CONTRIBUTING.md](CONTRIBUTING.md)，[三维重构方案](docs/plans/3D_REFACTOR_PLAN.md) 位于 `docs/plans/`。方案中的实测截图仍从 `assets/3d-review/` 读取。
-
-> 阶段编号消歧：`3D_REFACTOR_PLAN.md` 的 P0–P5 指三维视觉与建模阶段；`artifacts/structure-governance/` 的 P0-A/B/C/D 指文档治理阶段。两套编号同名不同义，不要混用。
-
-> 已知限制：`docs/` 归档副本有 **21 条相对链接会断**；隔离区平铺原件有 **9/23 条有效**（文档之间的同级链接），另 14 条指向 `assets/ui02-p0-r2/` 的仍断。若要 23 条全部有效，用 `docs/INDEX.md` 第 7 节脚本把原件一键移回工作区根目录。冻结文档字节未改；历史哈希清单里的文档名是整理前根路径快照，不用于当前校验。永久清理隔离区需第三次授权。
-
-下列按前缀索引仍可用于理解批次脉络：
-
-| 前缀 | 内容 |
-|---|---|
-| `UI01_*` | 首页面：数据契约、隔离、浏览器验收、实施报告、变更记录 |
-| `UI02_*` | 仓储场景与调度入口：事件契约、仓库模型、P0/P1 计划、决策登记、验收 |
-| `UI03_*` | 事件体系：事件审计、数据血缘、导航契约、验收 |
-| `UI04_*` | Agent 与风险规则：工具登记、审计、契约、验收 |
-| `UI05_*` | 三维引擎：数据审计、Placement schema、验收 |
-| `UI06_*` | 归档导出：数据库 schema、导出架构、验收 |
-| `DISPATCH_ENTRY_*` | 双入口接口与持久化契约、审计、验收、变更、实施报告 |
-| `DATASET_MANAGEMENT_*`、`RUN_MANAGEMENT_*` | 数据集与运行管理的契约、指南 |
-| `WAREHOUSE_*`、`FORKLIFT_*`、`P0_*`、`PERFORMANCE_*` | 仓储布局、资源容量、时间模型、性能专题 |
-
-另有 `delivery_manifest.json`（SHOWCASE-UI-01 冻结交付清单与代码哈希）、`.Codex/plans/`（历史实施计划）、`artifacts/agent-handoff/`（交接文档与核验快照）。阅读时先看对应 `*_CONTRACT.md`，再看 `*_IMPLEMENTATION_REPORT.md` 与 `*_BROWSER_ACCEPTANCE.md`。
-
----
-
-## 9. 边界与免责
-
-- 本项目为 **SIMULATION / 展示用途**，不是生产放行，也不构成企业现场验收结论。
-- 文件来源按已登记SHA识别；装载单元v2的规格、作业节拍和费用单独标记为仿真假设，保留用户导入的实际来源标签。
-- `S1` 的 2000 票／4000 件规模例外绑定单一文件 SHA（`adapter.py:8`），**属演示专用配置，不是通用能力**；重新生成输入需同步来源登记与专用规模配置。
-- 文中「已核实」指本轮审计读到对应文件／字节／接口返回；配置副本中的可选项、模型名口径差异等未验证项见 [CONTRIBUTING.md 附录](CONTRIBUTING.md#附录已知偏差与待查项)。
-- 本工作区使用独立的本地 Git 仓库；提交与发布按项目授权执行。
-
-## 2026-11-13 局部修复
-
-- Vite 依赖扫描入口限定为 `index.html`。文件监听排除 artifacts、acceptance、runtime、exports、v2-native 和 .Codex，启动与热更新聚焦前端资源。
-- 单车装载、离线回放及新导出分别列出声明最大容积、车厢几何容积和有效容积。有效容积取声明值与几何值的较小值，容积利用率使用有效容积为分母。
-- 仓储页按数据集与运行重置页面状态，档案筛选按数据集与运行保存。
-- 只读兼容检查使用 `POST /api/dispatch/compatibility`，请求提供 `dataset_id`，或提供 `filename` 与工作簿 `base64`。响应版本为 `showcase-strategy-compatibility-v1`，包含输入哈希及三个策略的预检结果。正式运行仍执行草稿预检。
-
-
-## 三类打包装载单元（loading-unit-plan-v2）
-
-计划导入页点击“三类打包单元模板”，或下载 `/api/template?format=loading-unit-plan-v2&strategy=COST_V2`。四个工作表包含6种仿真规格和6票/12单元样例（内部78件）。一行一个不可拆分单元；相同订单号的单元整单同车。净重由用户填写，系统加皮重和包材计算毛重，规格宽×长×高转换为计算长×宽×高。
-
-运行向导选择 COST_V2，勾选仿真规格和费用确认，应用“三类打包单元 · 六规格仿真”，预检后冻结运行。规格按版本核验，编辑后的工作簿无需逐文件SHA登记；实际文件来源和仿真假设分别保存。S1/COST_NATIVE继续读取旧契约，新单元契约使用COST_V2。
-
-正立水平旋转、累计顶部载荷、层数及笼框对位在原生候选和后检执行。一名共享辅助员在设备清场后10秒/单元复核，再60秒/车固定；离场检查20秒。人工60元/小时，仅计复核和固定，按车向上取整到分，纳入责任费用。样例3辆一次性车辆，逐车900元；参数均为已声明仿真假设。
-
-仓储、单车和离线回放按同一单元及规格构建模型。页面和XLSX/CSV分别显示票、单元、内部件、净毛重、包络体积；装载率使用单元外包络。完整契约与本批验收见 [装载单元说明](docs/contracts/LOADING_UNITS_V2.md)。
-
-本地工作区整理、归档位置及恢复方式见 [归档索引](docs/workspace-archive.md)。
+提交前在合并请求中说明输入、基线、规则版本、随机种子、测试和未覆盖范围。依赖受控原档、历史数据库或额外软件的用例可能跳过，保留跳过原因。旧批次名供追溯。当前说明优先查[系统架构与算法](系统架构与算法说明.md)及对应源码。

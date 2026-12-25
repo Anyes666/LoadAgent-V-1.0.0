@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632" role="img">
+<title>本仓订单的收入上界能否支付车费和每车目标？</title><desc>按本仓备货组的 30 天时钟，同一目的点的扫描间隔不超过 48 小时，包含重复模板。单位为元。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="632" rx="0" fill="#ffffff"/>
+<text x="38" y="49" fill="#153947" font-size="28" font-weight="700" text-anchor="start">本仓订单的收入上界能否支付车费和每车目标？</text>
+<text x="38" y="86" fill="#496779" font-size="19" font-weight="400" text-anchor="start">按本仓备货组的 30 天时钟，同一目的点的扫描间隔不超过 48 小时，包含重复模板。单位为元。</text>
+<rect x="36" y="113" width="20" height="17" rx="1" fill="#00796a"/>
+<text x="70" y="129" fill="#153947" font-size="18" font-weight="400" text-anchor="start">任意直立单层</text>
+<rect x="299" y="113" width="20" height="17" rx="1" fill="#82a9bf"/>
+<text x="333" y="129" fill="#153947" font-size="18" font-weight="400" text-anchor="start">只限载重与体积</text>
+<rect x="611" y="113" width="4" height="17" rx="1" fill="#ae412b"/>
+<text x="645" y="129" fill="#153947" font-size="18" font-weight="400" text-anchor="start">合同车费加 3,000 元</text>
+<rect x="164.0" y="160" width="1" height="356" rx="0" fill="#d9e5e8"/>
+<text x="164.0" y="548" fill="#496779" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<rect x="378.5" y="160" width="1" height="356" rx="0" fill="#d9e5e8"/>
+<text x="378.5" y="548" fill="#496779" font-size="17" font-weight="400" text-anchor="middle">3,000</text>
+<rect x="593.0" y="160" width="1" height="356" rx="0" fill="#d9e5e8"/>
+<text x="593.0" y="548" fill="#496779" font-size="17" font-weight="400" text-anchor="middle">6,000</text>
+<rect x="807.5" y="160" width="1" height="356" rx="0" fill="#d9e5e8"/>
+<text x="807.5" y="548" fill="#496779" font-size="17" font-weight="400" text-anchor="middle">9,000</text>
+<rect x="1021.9999999999999" y="160" width="1" height="356" rx="0" fill="#d9e5e8"/>
+<text x="1021.9999999999999" y="548" fill="#496779" font-size="17" font-weight="400" text-anchor="middle">12,000</text>
+<text x="37" y="198" fill="#153947" font-size="20" font-weight="650" text-anchor="start">4.2 米</text>
+<rect x="164" y="170" width="126.12599999999999" height="16" rx="2" fill="#00796a"/>
+<text x="280.126" y="183" fill="#ffffff" font-size="15" font-weight="650" text-anchor="end">1,764.00</text>
+<rect x="164" y="193" width="212.44866499999998" height="16" rx="2" fill="#82a9bf"/>
+<text x="366.448665" y="206" fill="#102c3d" font-size="15" font-weight="650" text-anchor="end">2,971.31</text>
+<rect x="782.6761999999999" y="163" width="3" height="56" rx="0" fill="#ae412b"/>
+<text x="37" y="269" fill="#153947" font-size="20" font-weight="650" text-anchor="start">6.8 米</text>
+<rect x="164" y="241" width="288.085655" height="16" rx="2" fill="#00796a"/>
+<text x="442.085655" y="254" fill="#ffffff" font-size="15" font-weight="650" text-anchor="end">4,029.17</text>
+<rect x="164" y="264" width="431.06706499999996" height="16" rx="2" fill="#82a9bf"/>
+<text x="585.067065" y="277" fill="#102c3d" font-size="15" font-weight="650" text-anchor="end">6,028.91</text>
+<rect x="820.298785" y="234" width="3" height="56" rx="0" fill="#ae412b"/>
+<text x="37" y="340" fill="#153947" font-size="20" font-weight="650" text-anchor="start">9.6 米</text>
+<rect x="164" y="312" width="336.33599999999996" height="16" rx="2" fill="#00796a"/>
+<text x="490.33599999999996" y="325" fill="#ffffff" font-size="15" font-weight="650" text-anchor="end">4,704.00</text>
+<rect x="164" y="335" width="578.2140649999999" height="16" rx="2" fill="#82a9bf"/>
+<text x="732.2140649999999" y="348" fill="#102c3d" font-size="15" font-weight="650" text-anchor="end">8,086.91</text>
+<rect x="860.8142599999999" y="305" width="3" height="56" rx="0" fill="#ae412b"/>
+<text x="37" y="411" fill="#153947" font-size="20" font-weight="650" text-anchor="start">13 米</text>
+<rect x="164" y="383" width="448.88557999999995" height="16" rx="2" fill="#00796a"/>
+<text x="602.8855799999999" y="396" fill="#ffffff" font-size="15" font-weight="650" text-anchor="end">6,278.12</text>
+<rect x="164" y="406" width="756.8925649999999" height="16" rx="2" fill="#82a9bf"/>
+<text x="890.4499999999999" y="419" fill="#102c3d" font-size="15" font-weight="650" text-anchor="end">10,585.91</text>
+<rect x="899.4499999999999" y="376" width="3" height="56" rx="0" fill="#ae412b"/>
+<text x="37" y="482" fill="#153947" font-size="20" font-weight="650" text-anchor="start">17.5 米</text>
+<rect x="164" y="454" width="527.7143299999999" height="16" rx="2" fill="#00796a"/>
+<text x="681.7143299999999" y="467" fill="#ffffff" font-size="15" font-weight="650" text-anchor="end">7,380.62</text>
+<rect x="164" y="477" width="897.2041649999999" height="16" rx="2" fill="#82a9bf"/>
+<text x="956.9793199999999" y="490" fill="#102c3d" font-size="15" font-weight="650" text-anchor="end">12,548.31</text>
+<rect x="965.9793199999999" y="447" width="3" height="56" rx="0" fill="#ae412b"/>
+<rect x="38" y="570" width="1124" height="1" rx="4" fill="#d9e5e8"/>
+<text x="38" y="608" fill="#496779" font-size="17" font-weight="400" text-anchor="start">LY-OWN-1.0    /    不扣装卸和等待。放宽后上界越过红线仅表示尚不能排除，不能证明存在可行摆位。</text>
+</svg>

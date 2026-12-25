@@ -1,0 +1,52 @@
+{
+  "version": "SL1-1.0",
+  "strategy": "FIFO_PREFIX_FIRST_FREE_4H",
+  "mode": "DEV_FEASIBILITY_ONLY",
+  "origin": "2025-07-01",
+  "days": 27,
+  "expected": {
+    "source": 64887,
+    "mapped": 1769,
+    "stop": "L09-P01",
+    "tickets": 662,
+    "pieces": 4829,
+    "grams": 226154000,
+    "volume": 765020000000
+  },
+  "prior": "LoadAgent_临沂V21_原票扩展_DEV_20261213_203117",
+  "shapes": "RUN_20261213_211321_models",
+  "pack": "LoadAgent_临沂专线货源与采购边界_DEV/RUN_20261216_104254_package/交付/data",
+  "pins": {
+    "source": "9fa1169bdf6e9927a9f949e3ee0ba82f5fe927ca9c85174689b273356dd14925",
+    "orders": "0bc31faadbb9b8ad5b8e7d98c8fe81a539343f8b9b3221cff3bda38d1dcbd2cc",
+    "batches": "f57f8539fe5d851b0ad6edd20268b4be6c5ed4566d0a9ab5fa470737c613cdcd",
+    "shape_manifest": "4f183ee2cb1302c4bc7689ce4875286a9d53fc7d692394f67c9a1ad0a4362c93",
+    "warehouse": "c0b3e2b5233b538e851b53ab8bae4652ee0e9a20b982d149b3a7304febbe8ff7",
+    "vehicles": "802a022ab7e990d6ca0c2d08e20d74b6f2d8f93f56cbd5b9ce011a65bf9f3d6f",
+    "terms": "501231163075861cb236f9fbb58a041d3b7890ed48d35cd9d6c3eaee981c0df6",
+    "inventory": "7814e58ce0e24ff3c2cbe43b9d3e94c1ed2abadc87de4bcd97306974264aeceb",
+    "strip": "e59a511e94f64321c4ca60a48734f8941038b826eedc6b1d04b68b7df66a88da",
+    "economics": "74e29451bc3eb381913cfde1bedba895eb60b400c9d96376a8dd829192d4cc4f"
+  },
+  "ready_offsets_s": [
+    1800,
+    0,
+    7200
+  ],
+  "profiles": [
+    "base",
+    "long",
+    "flat"
+  ],
+  "truck_mm": [
+    13000,
+    17500
+  ],
+  "lift_mm": 85,
+  "waves_s": 14400,
+  "allowed_s": 172800,
+  "docks": 1,
+  "seed": null,
+  "optimization": false,
+  "release": false
+}

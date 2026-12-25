@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="393pt" viewBox="0 0 518.740157 393" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>07-disruptions</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>07-disruptions</dc:title>
+    <dc:date>2026-12-14</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 393 
+L 518.740157 393 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 81.251969 31 
+L 131.376969 31 
+L 131.376969 53 
+L 81.251969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 133.376969 31 
+L 183.501969 31 
+L 183.501969 53 
+L 133.376969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 185.501969 31 
+L 235.626969 31 
+L 235.626969 53 
+L 185.501969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 237.626969 31 
+L 287.751969 31 
+L 287.751969 53 
+L 237.626969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 289.751969 31 
+L 339.876969 31 
+L 339.876969 53 
+L 289.751969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 341.876969 31 
+L 392.001969 31 
+L 392.001969 53 
+L 341.876969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 394.001969 31 
+L 444.126969 31 
+L 444.126969 53 
+L 394.001969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 446.126969 31 
+L 496.251969 31 
+L 496.251969 53 
+L 446.126969 53 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 81.251969 57 
+L 131.376969 57 
+L 131.376969 79 
+L 81.251969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e5f3ef"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 133.376969 57 
+L 183.501969 57 
+L 183.501969 79 
+L 133.376969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e5f3ef"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 185.501969 57 
+L 235.626969 57 
+L 235.626969 79 
+L 185.501969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 237.626969 57 
+L 287.751969 57 
+L 287.751969 79 
+L 237.626969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 289.751969 57 
+L 339.876969 57 
+L 339.876969 79 
+L 289.751969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 341.876969 57 
+L 392.001969 57 
+L 392.001969 79 
+L 341.876969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 394.001969 57 
+L 444.126969 57 
+L 444.126969 79 
+L 394.001969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #e9f1f8"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 446.126969 57 
+L 496.251969 57 
+L 496.251969 79 
+L 446.126969 79 
+z
+" clip-path="url(#p585440bea7)" style="fill: #fbeee3"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 10.251969 122 
+L 508.251969 122 
+" clip-path="url(#p585440bea7)" style="fill: none; stroke: #dae2e8; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text font-size="9.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="10.251969" y="11.681656" transform="rotate(-0 10.251969 11.681656)">a</text>
+   </g>
+   <g id="text_2">
+    <text font-size="8.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="24.251969" y="11.477617" transform="rotate(-0 24.251969 11.477617)">码托检修后，各车次出闸与签收比正常班次推迟的秒数</text>
+   </g>
+   <g id="text_3">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: end" x="71.251969" y="44.186133" transform="rotate(-0 71.251969 44.186133)">出闸</text>
+   </g>
+   <g id="text_4">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="106.314469" y="26.127836" transform="rotate(-0 106.314469 26.127836)">T01</text>
+   </g>
+   <g id="text_5">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="106.314469" y="44.302727" transform="rotate(-0 106.314469 44.302727)">+677</text>
+   </g>
+   <g id="text_6">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="158.439469" y="26.127836" transform="rotate(-0 158.439469 26.127836)">T02</text>
+   </g>
+   <g id="text_7">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="158.439469" y="44.302727" transform="rotate(-0 158.439469 44.302727)">+677</text>
+   </g>
+   <g id="text_8">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="210.564469" y="26.127836" transform="rotate(-0 210.564469 26.127836)">T03</text>
+   </g>
+   <g id="text_9">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="210.564469" y="44.302727" transform="rotate(-0 210.564469 44.302727)">+677</text>
+   </g>
+   <g id="text_10">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="262.689469" y="26.127836" transform="rotate(-0 262.689469 26.127836)">T04</text>
+   </g>
+   <g id="text_11">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="262.689469" y="44.302727" transform="rotate(-0 262.689469 44.302727)">+677</text>
+   </g>
+   <g id="text_12">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="314.814469" y="26.127836" transform="rotate(-0 314.814469 26.127836)">T05</text>
+   </g>
+   <g id="text_13">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="314.814469" y="44.302727" transform="rotate(-0 314.814469 44.302727)">+677</text>
+   </g>
+   <g id="text_14">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="366.939469" y="26.127836" transform="rotate(-0 366.939469 26.127836)">T06</text>
+   </g>
+   <g id="text_15">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="366.939469" y="44.302727" transform="rotate(-0 366.939469 44.302727)">+677</text>
+   </g>
+   <g id="text_16">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="419.064469" y="26.127836" transform="rotate(-0 419.064469 26.127836)">T07</text>
+   </g>
+   <g id="text_17">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="419.064469" y="44.302727" transform="rotate(-0 419.064469 44.302727)">+677</text>
+   </g>
+   <g id="text_18">
+    <text font-size="7.3" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="471.189469" y="26.127836" transform="rotate(-0 471.189469 26.127836)">T08</text>
+   </g>
+   <g id="text_19">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="471.189469" y="44.302727" transform="rotate(-0 471.189469 44.302727)">+677</text>
+   </g>
+   <g id="text_20">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: end" x="71.251969" y="70.186133" transform="rotate(-0 71.251969 70.186133)">交接</text>
+   </g>
+   <g id="text_21">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="106.314469" y="70.302727" transform="rotate(-0 106.314469 70.302727)">0</text>
+   </g>
+   <g id="text_22">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #006b63; text-anchor: middle" x="158.439469" y="70.302727" transform="rotate(-0 158.439469 70.302727)">0</text>
+   </g>
+   <g id="text_23">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="210.564469" y="70.302727" transform="rotate(-0 210.564469 70.302727)">+677</text>
+   </g>
+   <g id="text_24">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="262.689469" y="70.302727" transform="rotate(-0 262.689469 70.302727)">+677</text>
+   </g>
+   <g id="text_25">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="314.814469" y="70.302727" transform="rotate(-0 314.814469 70.302727)">+677</text>
+   </g>
+   <g id="text_26">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="366.939469" y="70.302727" transform="rotate(-0 366.939469 70.302727)">+677</text>
+   </g>
+   <g id="text_27">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="419.064469" y="70.302727" transform="rotate(-0 419.064469 70.302727)">+677</text>
+   </g>
+   <g id="text_28">
+    <text font-size="7.9" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: middle" x="471.189469" y="70.302727" transform="rotate(-0 471.189469 70.302727)">+677</text>
+   </g>
+   <g id="text_29">
+    <text font-size="7.4" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="80.251969" y="96.097438" transform="rotate(-0 80.251969 96.097438)">T01、T02 的预约前等待缩短，抵消了出闸延误。</text>
+   </g>
+   <g id="text_30">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: start" x="80.251969" y="110.186133" transform="rotate(-0 80.251969 110.186133)">T08 的交接余量仅 278 秒，延误 677 秒后，5 票均晚交 399 秒。</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="line2d_2">
+    <path d="M 80.251969 158 
+L 80.251969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 80.251969 183 
+L 80.251969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 80.251969 214 
+L 80.251969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 163.651969 158 
+L 163.651969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 163.651969 183 
+L 163.651969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 163.651969 214 
+L 163.651969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 247.051969 158 
+L 247.051969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 247.051969 183 
+L 247.051969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 247.051969 214 
+L 247.051969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 330.451969 158 
+L 330.451969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 330.451969 183 
+L 330.451969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 330.451969 214 
+L 330.451969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 413.851969 158 
+L 413.851969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 413.851969 183 
+L 413.851969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 413.851969 214 
+L 413.851969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 497.251969 158 
+L 497.251969 166 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 497.251969 183 
+L 497.251969 187 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 497.251969 214 
+L 497.251969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 105.434135 168 
+L 132.098969 168 
+L 132.098969 180 
+L 105.434135 180 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 132.098969 168 
+L 207.900302 168 
+L 207.900302 180 
+L 132.098969 180 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 207.900302 168 
+L 312.266135 168 
+L 312.266135 180 
+L 207.900302 180 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 312.266135 168 
+L 419.782635 168 
+L 419.782635 180 
+L 312.266135 180 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 111.387969 199 
+L 207.900302 199 
+L 207.900302 211 
+L 111.387969 211 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 207.900302 199 
+L 312.266135 199 
+L 312.266135 211 
+L 207.900302 211 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 312.266135 199 
+L 419.782635 199 
+L 419.782635 211 
+L 312.266135 211 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 419.782635 199 
+L 464.030969 199 
+L 464.030969 211 
+L 419.782635 211 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 80.251969 221 
+L 497.251969 221 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #425768; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 10.251969 256 
+L 508.251969 256 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #dae2e8; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 105.434135 157 
+L 105.434135 163.7 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #a64613; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 105.434135 167.5 
+L 103.460135 163.3 
+L 107.408135 163.3 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #a64613"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 174.934135 188 
+L 174.934135 194.7 
+" clip-path="url(#pd02cffe7f9)" style="fill: none; stroke: #a64613; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 174.934135 198.5 
+L 172.960135 194.3 
+L 176.908135 194.3 
+z
+" clip-path="url(#pd02cffe7f9)" style="fill: #a64613"/>
+   </g>
+   <g id="text_31">
+    <text font-size="9.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="10.251969" y="145.681656" transform="rotate(-0 10.251969 145.681656)">b</text>
+   </g>
+   <g id="text_32">
+    <text font-size="8.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="24.251969" y="145.477617" transform="rotate(-0 24.251969 145.477617)">T01 晚到后，N6 侧等候位的占用顺序发生变化</text>
+   </g>
+   <g id="text_33">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="80.251969" y="231.012406" transform="rotate(-0 80.251969 231.012406)">08:00</text>
+   </g>
+   <g id="text_34">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="163.651969" y="231.012406" transform="rotate(-0 163.651969 231.012406)">09:00</text>
+   </g>
+   <g id="text_35">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="247.051969" y="231.012406" transform="rotate(-0 247.051969 231.012406)">10:00</text>
+   </g>
+   <g id="text_36">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="330.451969" y="231.012406" transform="rotate(-0 330.451969 231.012406)">11:00</text>
+   </g>
+   <g id="text_37">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="413.851969" y="231.012406" transform="rotate(-0 413.851969 231.012406)">12:00</text>
+   </g>
+   <g id="text_38">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="497.251969" y="231.012406" transform="rotate(-0 497.251969 231.012406)">13:00</text>
+   </g>
+   <g id="text_39">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: end" x="71.251969" y="176.186133" transform="rotate(-0 71.251969 176.186133)">正常</text>
+   </g>
+   <g id="text_40">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: middle" x="118.766552" y="176.098688" transform="rotate(-0 118.766552 176.098688)">T01</text>
+   </g>
+   <g id="text_41">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="169.999635" y="176.098688" transform="rotate(-0 169.999635 176.098688)">T03</text>
+   </g>
+   <g id="text_42">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="260.083219" y="176.098688" transform="rotate(-0 260.083219 176.098688)">T05</text>
+   </g>
+   <g id="text_43">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="366.024385" y="176.098688" transform="rotate(-0 366.024385 176.098688)">T07</text>
+   </g>
+   <g id="text_44">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: end" x="71.251969" y="207.186133" transform="rotate(-0 71.251969 207.186133)">晚到</text>
+   </g>
+   <g id="text_45">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="159.644135" y="207.098688" transform="rotate(-0 159.644135 207.098688)">T03</text>
+   </g>
+   <g id="text_46">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="260.083219" y="207.098688" transform="rotate(-0 260.083219 207.098688)">T05</text>
+   </g>
+   <g id="text_47">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="366.024385" y="207.098688" transform="rotate(-0 366.024385 207.098688)">T07</text>
+   </g>
+   <g id="text_48">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: middle" x="441.906802" y="207.098688" transform="rotate(-0 441.906802 207.098688)">T01</text>
+   </g>
+   <g id="text_49">
+    <text font-size="7.35" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="80.251969" y="247.138391" transform="rotate(-0 80.251969 247.138391)">箭头标记 T01 到闸。晚到 3,000 秒后，T01 到闸时其余三车都已到场。</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="line2d_24">
+    <path d="M 80.251969 292 
+L 80.251969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_25">
+    <path d="M 80.251969 317 
+L 80.251969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 80.251969 348 
+L 80.251969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 132.376969 292 
+L 132.376969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 132.376969 317 
+L 132.376969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 132.376969 348 
+L 132.376969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 184.501969 292 
+L 184.501969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 184.501969 317 
+L 184.501969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_32">
+    <path d="M 184.501969 348 
+L 184.501969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_33">
+    <path d="M 236.626969 292 
+L 236.626969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_34">
+    <path d="M 236.626969 317 
+L 236.626969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_35">
+    <path d="M 236.626969 348 
+L 236.626969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_36">
+    <path d="M 288.751969 292 
+L 288.751969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 288.751969 317 
+L 288.751969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_38">
+    <path d="M 288.751969 348 
+L 288.751969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 340.876969 292 
+L 340.876969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_40">
+    <path d="M 340.876969 317 
+L 340.876969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_41">
+    <path d="M 340.876969 348 
+L 340.876969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 393.001969 292 
+L 393.001969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 393.001969 317 
+L 393.001969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_44">
+    <path d="M 393.001969 348 
+L 393.001969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_45">
+    <path d="M 445.126969 292 
+L 445.126969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_46">
+    <path d="M 445.126969 317 
+L 445.126969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_47">
+    <path d="M 445.126969 348 
+L 445.126969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_48">
+    <path d="M 497.251969 292 
+L 497.251969 300 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_49">
+    <path d="M 497.251969 317 
+L 497.251969 321 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_50">
+    <path d="M 497.251969 348 
+L 497.251969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #8097a9; stroke-width: 0.42; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 130.407802 302 
+L 144.611864 302 
+L 144.611864 314 
+L 130.407802 314 
+z
+" clip-path="url(#p4914319979)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 200.993739 302 
+L 225.796552 302 
+L 225.796552 314 
+L 200.993739 314 
+z
+" clip-path="url(#p4914319979)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 272.73801 302 
+L 296.932698 302 
+L 296.932698 314 
+L 272.73801 314 
+z
+" clip-path="url(#p4914319979)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 339.97926 302 
+L 368.99551 302 
+L 368.99551 314 
+L 339.97926 314 
+z
+" clip-path="url(#p4914319979)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 130.407802 333 
+L 144.611864 333 
+L 144.611864 345 
+L 130.407802 345 
+z
+" clip-path="url(#p4914319979)" style="fill: #e9f1f8; stroke: #27587f; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 200.993739 333 
+L 497.251969 333 
+L 497.251969 345 
+L 200.993739 345 
+z
+" clip-path="url(#p4914319979)" style="fill: #fbeee3; stroke: #a64613; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_51">
+    <path d="M 80.251969 355 
+L 497.251969 355 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #425768; stroke-width: 0.55; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_52">
+    <path d="M 225.217385 322 
+L 225.217385 328.7 
+" clip-path="url(#p4914319979)" style="fill: none; stroke: #a64613; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 225.217385 332.5 
+L 223.243385 328.3 
+L 227.191385 328.3 
+z
+" clip-path="url(#p4914319979)" style="fill: #a64613"/>
+   </g>
+   <g id="text_50">
+    <text font-size="9.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="10.251969" y="279.681656" transform="rotate(-0 10.251969 279.681656)">c</text>
+   </g>
+   <g id="text_51">
+    <text font-size="8.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: start" x="24.251969" y="279.477617" transform="rotate(-0 24.251969 279.477617)">装后复核未通过，T04 持续占用 N7 至班次截点</text>
+   </g>
+   <g id="text_52">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="80.251969" y="365.012406" transform="rotate(-0 80.251969 365.012406)">08:00</text>
+   </g>
+   <g id="text_53">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="132.376969" y="365.012406" transform="rotate(-0 132.376969 365.012406)">09:00</text>
+   </g>
+   <g id="text_54">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="184.501969" y="365.012406" transform="rotate(-0 184.501969 365.012406)">10:00</text>
+   </g>
+   <g id="text_55">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="236.626969" y="365.012406" transform="rotate(-0 236.626969 365.012406)">11:00</text>
+   </g>
+   <g id="text_56">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="288.751969" y="365.012406" transform="rotate(-0 288.751969 365.012406)">12:00</text>
+   </g>
+   <g id="text_57">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="340.876969" y="365.012406" transform="rotate(-0 340.876969 365.012406)">13:00</text>
+   </g>
+   <g id="text_58">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="393.001969" y="365.012406" transform="rotate(-0 393.001969 365.012406)">14:00</text>
+   </g>
+   <g id="text_59">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="445.126969" y="365.012406" transform="rotate(-0 445.126969 365.012406)">15:00</text>
+   </g>
+   <g id="text_60">
+    <text font-size="7.1" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: middle" x="497.251969" y="365.012406" transform="rotate(-0 497.251969 365.012406)">16:00</text>
+   </g>
+   <g id="text_61">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: end" x="71.251969" y="310.186133" transform="rotate(-0 71.251969 310.186133)">正常</text>
+   </g>
+   <g id="text_62">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="137.509833" y="310.098687" transform="rotate(-0 137.509833 310.098687)">T02</text>
+   </g>
+   <g id="text_63">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="213.395146" y="310.098687" transform="rotate(-0 213.395146 310.098687)">T04</text>
+   </g>
+   <g id="text_64">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="284.835354" y="310.098687" transform="rotate(-0 284.835354 310.098687)">T06</text>
+   </g>
+   <g id="text_65">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="354.487385" y="310.098687" transform="rotate(-0 354.487385 310.098687)">T08</text>
+   </g>
+   <g id="text_66">
+    <text font-size="7.5" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #142f44; text-anchor: end" x="71.251969" y="341.186133" transform="rotate(-0 71.251969 341.186133)">锁止</text>
+   </g>
+   <g id="text_67">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #27587f; text-anchor: middle" x="137.509833" y="341.098687" transform="rotate(-0 137.509833 341.098687)">T02</text>
+   </g>
+   <g id="text_68">
+    <text font-size="7.2" font-weight="700" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: middle" x="349.122854" y="341.098687" transform="rotate(-0 349.122854 341.098687)">T04</text>
+   </g>
+   <g id="text_69">
+    <text font-size="7.15" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #a64613; text-anchor: start" x="231.217385" y="328.026578" transform="rotate(-0 231.217385 328.026578)">复核结束，保留锁止</text>
+   </g>
+   <g id="text_70">
+    <text font-size="7.35" font-weight="400" font-family="'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Arial', 'DejaVu Sans', sans-serif" style="fill: #425768; text-anchor: start" x="80.251969" y="381.083266" transform="rotate(-0 80.251969 381.083266)">T04 的 5 票锁止，T06 与 T08 的 11 票待处理，合计 16 票未完成交接。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p585440bea7">
+   <rect x="4.251969" y="0" width="510.23622" height="125"/>
+  </clipPath>
+  <clipPath id="pd02cffe7f9">
+   <rect x="4.251969" y="134" width="510.23622" height="125"/>
+  </clipPath>
+  <clipPath id="p4914319979">
+   <rect x="4.251969" y="268" width="510.23622" height="125"/>
+  </clipPath>
+ </defs>
+</svg>

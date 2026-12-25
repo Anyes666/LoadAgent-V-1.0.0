@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-01T18:00:27.791565+00:00",
+  "policy": "VERIFIED requires at least two matching providers and no identifier conflict",
+  "results": [
+    {
+      "key": "Krebs2021",
+      "title": "Advanced loading constraints for 3D vehicle routing problems",
+      "status": "VERIFIED",
+      "checks": [
+        {
+          "provider": "Crossref",
+          "state": "matched",
+          "title": "Advanced loading constraints for 3D vehicle routing problems",
+          "year": 2021,
+          "identifier": "10.1007/s00291-021-00645-w",
+          "url": "https://doi.org/10.1007/s00291-021-00645-w",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "OpenAlex",
+          "state": "matched",
+          "title": "Advanced loading constraints for 3D vehicle routing problems",
+          "year": 2021,
+          "identifier": "https://doi.org/10.1007/s00291-021-00645-w",
+          "url": "https://openalex.org/W3198289115",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "Semantic Scholar",
+          "state": "unavailable",
+          "error": "HTTP 429"
+        },
+        {
+          "provider": "arXiv",
+          "state": "no_match",
+          "error": "no record"
+        }
+      ]
+    },
+    {
+      "key": "Tamke2026",
+      "title": "A branch-and-cut algorithm for vehicle routing problems with three-dimensional loading constraints",
+      "status": "VERIFIED",
+      "checks": [
+        {
+          "provider": "Crossref",
+          "state": "matched",
+          "title": "A branch-and-cut algorithm for vehicle routing problems with three-dimensional loading constraints",
+          "year": 2026,
+          "identifier": "10.1016/j.ejor.2025.10.010",
+          "url": "https://doi.org/10.1016/j.ejor.2025.10.010",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "OpenAlex",
+          "state": "matched",
+          "title": "A branch-and-cut algorithm for vehicle routing problems with three-dimensional loading constraints",
+          "year": 2025,
+          "identifier": "https://doi.org/10.1016/j.ejor.2025.10.010",
+          "url": "https://openalex.org/W7091674269",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "Semantic Scholar",
+          "state": "unavailable",
+          "error": "HTTP 429"
+        },
+        {
+          "provider": "arXiv",
+          "state": "matched",
+          "title": "A branch-and-cut algorithm for vehicle routing problems with three-dimensional loading constraints",
+          "year": 2024,
+          "identifier": "http://arxiv.org/abs/2402.14868v1",
+          "url": "http://arxiv.org/abs/2402.14868v1",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "key": "Kliewer2006",
+      "title": "A time–space network based exact optimization model for multi-depot bus scheduling",
+      "status": "VERIFIED",
+      "checks": [
+        {
+          "provider": "Crossref",
+          "state": "matched",
+          "title": "A time–space network based exact optimization model for multi-depot bus scheduling",
+          "year": 2006,
+          "identifier": "10.1016/j.ejor.2005.02.030",
+          "url": "https://doi.org/10.1016/j.ejor.2005.02.030",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "OpenAlex",
+          "state": "matched",
+          "title": "A time–space network based exact optimization model for multi-depot bus scheduling",
+          "year": 2005,
+          "identifier": "https://doi.org/10.1016/j.ejor.2005.02.030",
+          "url": "https://openalex.org/W1978902070",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "Semantic Scholar",
+          "state": "matched",
+          "title": "A time-space network based exact optimization model for multi-depot bus scheduling",
+          "year": 2006,
+          "identifier": "10.1016/j.ejor.2005.02.030",
+          "url": "https://www.semanticscholar.org/paper/8581777c771bc21c0c1735ef9c2c301e3dfb535c",
+          "title_similarity": 1.0,
+          "year_match": true,
+          "error": null
+        },
+        {
+          "provider": "arXiv",
+          "state": "no_match",
+          "error": "no record"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "VERIFIED": 3,
+    "PARTIAL": 0,
+    "CONFLICT": 0,
+    "UNVERIFIED": 0,
+    "UNAVAILABLE": 0
+  }
+}

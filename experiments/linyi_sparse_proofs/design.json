@@ -1,0 +1,22 @@
+{
+  "version": "LY-SPARSE-1.0",
+  "protocol_sha256": "074668caec0b48495c4554cfc69d7fcfe2f508fc15ffa23e55f6b34d1f218051",
+  "parent": "RUN_20261217_194930_margin",
+  "parent_sha256": "42ee34ad4a05f26feca67ba6e3ffcfe57897419fcb7a6b4d69822439826d9828",
+  "expected": 1457,
+  "unique": 756,
+  "missing": 72,
+  "shown": 40,
+  "failed": 40,
+  "waits": 67,
+  "initial": 297216,
+  "extra": 2097152,
+  "workers": 1,
+  "seed": 0,
+  "methods": [
+    "corner",
+    "slicing",
+    "corner_extra"
+  ],
+  "stage_seconds": 1800
+}

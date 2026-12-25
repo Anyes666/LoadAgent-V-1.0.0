@@ -45,17 +45,22 @@ def test_network_lock():
         network(dict(scope, network=[12, 24]))
 
 
+def test_team_network_lock():
+    scope = read(HERE / "scope.json")
+    hashes = read(ROOT / "tests/fixtures/linyi_public/shared_scope.json")
+    assert set(hashes) == set(scope["files"])
+    _assert_network(network(dict(scope, files=hashes)))
+
+
 def test_network_lock_controlled(monkeypatch):
     import os
     from pathlib import Path
     from experiments.linyi_v21 import inputs
-    scope = read(HERE/"scope.json")
     archive = os.environ.get("LY_RESEARCH_ARCHIVE")
-    if archive is not None:
-        monkeypatch.setattr(inputs, "ROOT", Path(archive).resolve(strict=True))
-    elif not any((ROOT / name).exists() for name in scope["files"]):
-        pytest.skip("Controlled V2.1 network check requires the frozen scope documents")
-    _assert_network(network(scope))
+    if archive is None:
+        pytest.skip("Original V2.1 scope requires LY_RESEARCH_ARCHIVE. Team documents have their own checks.")
+    monkeypatch.setattr(inputs, "ROOT", Path(archive).resolve(strict=True))
+    _assert_network(network(read(HERE / "scope.json")))
 
 
 def _assert_network(m):

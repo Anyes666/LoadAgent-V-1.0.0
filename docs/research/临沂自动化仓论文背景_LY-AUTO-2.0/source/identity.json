@@ -1,0 +1,48 @@
+{
+  "model": "LY-AUTO-2.0",
+  "class_of_data": "SYNTHETIC_TRAINING",
+  "original_runs": [
+    "RUN_20261214_025329_audit",
+    "RUN_20261214_030818_react"
+  ],
+  "engine": "8.9.10.202609231424",
+  "model_sha256": "b2bf700d9b88016af0c38a28a66ff0920b477b868d005792f80ed11b4ccac616",
+  "page_sha256": "efd111b42d4d5c98696bca999680dcb25b9ad475b79d8e2eeb7881f53873bd86",
+  "scene_sha256": "d1e0ed9c0ac97f913b73453c177e6328a71eca8946452dfea90d38429e37e22f",
+  "files": {
+    "parameters.json": "5a43f8039e2a63dc44d3da721fc99d07cde18125037e3587885f16f7ec3387c5",
+    "NORMAL.json": "431730f0ca1a7a62aa80bfdac30e637181c773af192d0043be78a2a822332e78",
+    "MAINT.json": "7aadc84215a52b434fd7604ac24f187a7a84d937a826844333fa28d077e2f27f",
+    "HOLD.json": "c512f417b09d41f9f976979d2cd6dee8597f1d5fd8ed21272e612cd0f58f57dc",
+    "TRUCK.json": "974fd051b666c8312b8a28ef21d9cd35519b9dba21dbd1aaa4da0fffc7fe7cb6",
+    "ARRIVE.json": "3a643f15d2c85b80087342c8223b94d7a269f43d64fd1c5d1bdc0f7ee334c593",
+    "SAFETY.json": "99392fa84cc471bc0eddf320dbc4e6893a566efdd248dce8bec564e57b05df2f",
+    "ROAD.json": "b03b781135e957e3fde49147c1f3569fb92c464a0ea5653ca12b7bdd7f0c7296",
+    "AGE.json": "ee45bd0f3242c87f177957a1985ed950b4ac8fcce7ff49eb0940d8ef2935e395",
+    "BILL.json": "86af8474355f70d3bc52ad95bf8582cd237060091e372881f409a74308269697"
+  },
+  "sources": {
+    "experiments/linyi_automation/Facility.java.txt": "d4433199ec4a96910e5d3a4a75f467b04a31892df4cd5aabe12540c69936900e",
+    "experiments/linyi_automation/Experiment.java.txt": "e4913cfeb429cd1b699dfacb63f51a27cd8e965fde322c7d7388938a3136179a",
+    "experiments/linyi_automation/View.java.txt": "255257b145d3b0b741ceb3bb149e9cee3986ecb5d1d8cd70a61df2e40a591442",
+    "experiments/linyi_automation/fixture.py": "c43b11b44ae0d6b210d136ae7c1f256f8a7dcf0c28287213fddb9d112f4237db",
+    "experiments/linyi_automation/accounting.py": "8ddf2e8589eae39c519ce25f218a6372873f5f38061f6849671608153f92ebb7",
+    "experiments/linyi_automation/scene.json": "d1e0ed9c0ac97f913b73453c177e6328a71eca8946452dfea90d38429e37e22f",
+    "src/linyiAutomation/simulate.ts": "e2af5f9331ab8cb6f6f81b3d95e8cec6c174d5e2298e7c804a60624c8c52cec9",
+    "src/linyiAutomation/facts.ts": "2ca5f740e267d0c80f8e04516872f97344b0e3da44be645291fcdfb07bfd03f1",
+    "src/linyiAutomation/view.ts": "4a2544871f1c253b0e2a2fd3b1fa893bef939cdb2ed49f6a98d52732766c7ffb",
+    "experiments/linyi_mech/supply.py": "4471ddd277940620d423acf8ee4b64919705f010a2cb980f774ee488c0a33551",
+    "experiments/linyi_mech/settings.json": "4789ef0935f381701175b1af8acfe61861ede1574fe9b37274d484a3a91407c8",
+    "experiments/linyi_foundation/fixture.py": "554dbeaa044a1a53dff817e8f403749464b92c97659945cb64b9be18ec96c515",
+    "docs/LoadAgent_临沂V2_企业数据校准_12条专线25点.md": "5f3b6e4a0f165ede3d89c3be716b7cf802baa614c693b3409c50ecd5d4560706",
+    "docs/research/LoadAgent_临沂V2.1_RSX科研场景基线_20261213.md": "c1b694ca6621814f4da848c86c8d7df50e7c6a2c657f73d3ee0d23321fa33272"
+  },
+  "evidence_hashes": {
+    "checks/business.json": "362f06346078f89ea084a1213a9a8681f168fcdd187cf212cf7f99ae8ee20229",
+    "checks/equipment.json": "8be18cfcfe769c19146c8f6168226ef4aae4c562bb96913367975bd9f698b26e",
+    "checks/mechanical.json": "de3a385fd97079776772276589f6fec3e33d83b60b635484a957b0b892620449",
+    "checks/native.json": "e6e1c5318133180f7dd6d1268868ec815a2e89bd088eec84ec4c93c285062e06",
+    "双端交叉核验.json": "b2ac060f6c1460be48f9d8e0837452d2446cd49c8e508b0d89b1431aa14d80bc"
+  },
+  "gate_status": "PASS"
+}

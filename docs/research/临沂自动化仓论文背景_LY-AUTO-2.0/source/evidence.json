@@ -1,0 +1,513 @@
+{
+  "crosscheck": {
+    "counts": {
+      "tickets": 360,
+      "journeys": 72,
+      "waits": 7258,
+      "ops": 6914,
+      "legs": 93564,
+      "reservations": 8878,
+      "events": 2330,
+      "stock": 348,
+      "centroids": 72
+    },
+    "clock_instants": 2710,
+    "frame_readings": 13481,
+    "attachment_pairs": 19023,
+    "actuators": 26398,
+    "max_mm": 1.539319782750681e-09,
+    "max_rad": 0,
+    "tolerance_mm": 1e-06
+  },
+  "equipment": {
+    "low_detail": {
+      "swept_solids": {
+        "pop": 208,
+        "pop_jack": 104,
+        "pad": 8,
+        "pad_jack": 4,
+        "liftTray": 19,
+        "shutter": 4,
+        "truckLock": 4,
+        "level": 10,
+        "curtain": 2,
+        "tail": 2,
+        "plunger": 2,
+        "stock": 1
+      },
+      "candidate_pairs": 6458,
+      "collisions": {},
+      "penetration_count": 0,
+      "first_witness": {},
+      "jacks_seated": 108,
+      "min_slide_overlap_mm": 400.0,
+      "rear_bar_interfaces": 8,
+      "truck_strokes": 8,
+      "truck_parts": 778,
+      "portal_clearance_with_web_roof_mm": 177,
+      "rolled_shutter_above_sill_mm": 2988
+    },
+    "high_detail": {
+      "swept_solids": {
+        "pop": 1144,
+        "pop_jack": 104,
+        "pad": 44,
+        "pad_jack": 4,
+        "liftTray": 19,
+        "shutter": 4,
+        "truckLock": 4,
+        "level": 68,
+        "curtain": 2,
+        "tail": 2,
+        "plunger": 2,
+        "stock": 1
+      },
+      "candidate_pairs": 63107,
+      "collisions": {},
+      "penetration_count": 0,
+      "first_witness": {},
+      "jacks_seated": 108,
+      "min_slide_overlap_mm": 400.0,
+      "rear_bar_interfaces": 8,
+      "truck_strokes": 8,
+      "truck_parts": 1786,
+      "portal_clearance_with_web_roof_mm": 177,
+      "rolled_shutter_above_sill_mm": 2988
+    }
+  },
+  "mechanical": {
+    "motion_sha256": "be24dce0b8d1e8432a0ac46f5ce911b54c8936b10391cd1cd421a8656e8dd03c",
+    "scenario": "NORMAL",
+    "wrapping": {
+      "cycles": 34,
+      "wraps_per_cycle": 6,
+      "web_width_mm": 234,
+      "min_fork_slot_gap_mm": 4,
+      "minimum_nominal_overlap_mm": 21.666666666666657,
+      "proof_of_strength": false
+    },
+    "handling": {
+      "case": "NORMAL",
+      "units": "second / mm",
+      "status": "PASS",
+      "clearances": {
+        "positive_bearing_engagement_mm": 199,
+        "open_jaw_clearance_mm": 86,
+        "fork_block_side_clearance_mm": 68.5,
+        "side_fork_block_clearance_mm": 92.5,
+        "side_fork_lower_clearance_mm": 33,
+        "front_fork_lower_clearance_mm": 35
+      },
+      "handoffs": {
+        "dock_interlocked_loads": 46,
+        "vacuum_pose_evaluations": 5187,
+        "carton_carton_intervals": 8685,
+        "vacuum_cases": 273,
+        "pose_evaluations": 5888,
+        "inbound_couplings": 46,
+        "load_couplings": 46,
+        "outbound_couplings": 46,
+        "exit_couplings": 46,
+        "cart_couplings": 46
+      },
+      "continuous_volumes": {
+        "load_load_intervals": 99453,
+        "load_body_station_intervals": 102519,
+        "fork_material_narrowphase_pairs": 4324,
+        "machine_machine_intervals": 5814,
+        "tool_machine_intervals": 63330,
+        "tool_tool_intervals": 46772,
+        "machine_station_intervals": 276800,
+        "truck_truck_intervals": 18,
+        "payload_entities": 80,
+        "seat_supports": 46,
+        "plant_broadphase_candidates": 0,
+        "plant_indexed_pairs": 774982,
+        "truck_plant_broadphase_candidates": 0,
+        "truck_components_intervals": 349453,
+        "fixed_boxes": 7806,
+        "truck_plant_indexed_pairs": 63184,
+        "level_balance_model": {
+          "assumption": "同托箱件等重，余重居中；只检验水平静置时合重心投影。",
+          "minimum_support_margins": {
+            "cart": {
+              "margin_mm": 190.975,
+              "unit": "S028.1"
+            },
+            "side_forks": {
+              "margin_mm": 44.475,
+              "unit": "S028.1"
+            },
+            "front_forks": {
+              "margin_mm": 230.376,
+              "unit": "S031.2"
+            },
+            "nest": {
+              "margin_mm": 259.475,
+              "unit": "S028.1"
+            }
+          }
+        },
+        "template_bearing_areas": {
+          "AMR_mm2": 155744.0,
+          "PAD_mm2": 79800.0,
+          "G_mm2": 91540.0,
+          "F_mm2": 265190.0,
+          "least_staging_mm2": 230000.0,
+          "staging_positions": 56
+        }
+      },
+      "scope": "分段二次轴向运动、承托叉孔、台面、车厢与主要移动包络。急刹载荷、刚度、摩擦和实机误差另需数据。"
+    },
+    "conveyors": {
+      "scenario": "NORMAL",
+      "scope": "rigid upstream geometry and event order",
+      "engineering_safety_verified": false,
+      "continuous_tools": 71,
+      "driven_moves": 1680,
+      "lifted_moves": 516,
+      "vacuum_cases": 273,
+      "attachment_samples": 5187,
+      "pallets_issued": 34,
+      "empty_remaining": 6,
+      "carrier_segments": 2652,
+      "carrier_pair_tests": 58461,
+      "structure_low": {
+        "static_components": 1790,
+        "static_narrow_tests": 0
+      },
+      "structure_high": {
+        "static_components": 7828,
+        "static_narrow_tests": 0
+      },
+      "table_phases": 3504,
+      "table_narrow_tests": 872
+    },
+    "components": {
+      "scenario": "NORMAL",
+      "engineering_safety_verified": false,
+      "contact_basis": "full nominal carton dimensions shared by the corrected native and React views",
+      "internal_attachment_interfaces_not_tested": [
+        "vacuum head/Z rod",
+        "Z rod/trolley"
+      ],
+      "geometric_tolerance_mm": 1e-06,
+      "low_detail": {
+        "full_angle_separation_proofs": 39976,
+        "unresolved_rotary_pairs": 0,
+        "rotary_sampled_frames": 0,
+        "rotary_sampled_pairs": 0,
+        "maximum_sample_seconds": 0.0,
+        "maximum_sample_degrees": 0.0,
+        "maximum_sample_rise_mm": 0.0,
+        "head_fixed_pairs": 0,
+        "mounted_tool_structure_pairs": 0,
+        "print_drive_join_gap_mm": 0.0,
+        "telescopic_check": "conservative maximum extension per declared segment"
+      },
+      "high_detail": {
+        "full_angle_separation_proofs": 156598,
+        "unresolved_rotary_pairs": 0,
+        "rotary_sampled_frames": 0,
+        "rotary_sampled_pairs": 0,
+        "maximum_sample_seconds": 0.0,
+        "maximum_sample_degrees": 0.0,
+        "maximum_sample_rise_mm": 0.0,
+        "head_fixed_pairs": 0,
+        "mounted_tool_structure_pairs": 0,
+        "print_drive_join_gap_mm": 0.0,
+        "telescopic_check": "conservative maximum extension per declared segment"
+      },
+      "label_cycles": 34,
+      "label_continuous_pairs": 4095,
+      "minimum_nominal_label_contact_mm2": 13500.0,
+      "splitter_activity_phases": 256,
+      "splitter_material_pairs": 248040,
+      "splitter_structure_pairs": 0,
+      "vacuum_head_phases": 1672,
+      "vacuum_head_carton_pairs": 163185,
+      "wrapper_entry_and_print_pairs": 10982,
+      "whole_run_cell_axis_separations_mm": {
+        "grip_splitter": 817.5,
+        "grip_wrapper": 1935.9180223008807,
+        "grip_printer": 2494.5,
+        "parked_wrapper_printer": 288.0
+      },
+      "mast_bridge_members_checked": 8
+    }
+  },
+  "browser": {
+    "render_times": 8329,
+    "elapsed_seconds": 64.0031000000015,
+    "jack_parts": 16696,
+    "magazine_pallets": 10340,
+    "finishing": 1412,
+    "read_matrices": 1406618,
+    "datum_comparisons": 1240547,
+    "material_device_pairs": 2209,
+    "distinct_gantry_pallets": 46,
+    "actions": {
+      "CHAIN_DOWN": 218,
+      "CHAIN_UP": 218,
+      "LIFT_CASE": 273,
+      "CARRY_CASE": 273,
+      "SET_CASE": 273,
+      "RETURN_LIFT_UP": 34,
+      "PAD_LOWER": 46,
+      "AGV_PICK": 46,
+      "CARRY": 184,
+      "WEST_X": 46,
+      "CART_BRAKE": 46,
+      "G_HOIST": 92,
+      "G_CROSS": 92,
+      "G_SET": 92,
+      "FORK_PICK": 46,
+      "FORK_CARRY": 46,
+      "SIDE_SHIFT": 46,
+      "INSIDE": 46,
+      "FORK_SET": 46,
+      "ON_BOARD": 46
+    },
+    "actuators": {
+      "SPLIT": 459,
+      "TRAY_LIFT": 158,
+      "FILM": 1412,
+      "LABEL": 1088,
+      "PAD": 133,
+      "C1": 724,
+      "G1": 897,
+      "GRIP": 395,
+      "C2": 536,
+      "N6.LOCK": 11,
+      "N6.DOOR": 14,
+      "G2": 843,
+      "N6.LIP": 34,
+      "F1": 575,
+      "N7.LOCK": 11,
+      "N7.DOOR": 13,
+      "N7.LIP": 15,
+      "F2": 892
+    },
+    "wheel_checks": {
+      "C1base": 724,
+      "C2base": 536,
+      "F1base": 575,
+      "T01": 6,
+      "F2base": 892,
+      "T02": 4,
+      "T03": 7,
+      "T04": 6,
+      "T05": 5,
+      "T06": 6,
+      "T07": 6,
+      "T08": 6
+    },
+    "max_mm": 0.003876288734318223,
+    "max_rad": 5.3395025045185615e-08,
+    "carrier_examples": [
+      {
+        "time": 2282.5,
+        "phase": "G_HOIST",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          61000,
+          9000,
+          730.0000113568136
+        ],
+        "expected": [
+          61000,
+          9000,
+          730
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 2286.5,
+        "phase": "G_CROSS",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          62599.998474121094,
+          9000,
+          1050.0000042042564
+        ],
+        "expected": [
+          62600,
+          9000,
+          1050
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 2291,
+        "phase": "G_SET",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          64199.99694824219,
+          9000,
+          634.9999827465841
+        ],
+        "expected": [
+          64200,
+          9000,
+          635
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 3624.5,
+        "phase": "G_HOIST",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          64199.99694824219,
+          9000,
+          634.9999827465841
+        ],
+        "expected": [
+          64200,
+          9000,
+          635
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 3628.5,
+        "phase": "G_CROSS",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          65849.9984741211,
+          9000,
+          1050.0000042042564
+        ],
+        "expected": [
+          65850,
+          9000,
+          1050
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 3633,
+        "phase": "G_SET",
+        "material": "S006.1",
+        "carrier": "G2",
+        "observed": [
+          67500,
+          9000,
+          525.0000280461142
+        ],
+        "expected": [
+          67500,
+          9000,
+          525
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 3667,
+        "phase": "FORK_CARRY",
+        "material": "S006.1",
+        "carrier": "F2",
+        "observed": [
+          67500,
+          6574.999809265137,
+          210.00000062797753
+        ],
+        "expected": [
+          67500,
+          6575,
+          210
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 3687.5,
+        "phase": "INSIDE",
+        "material": "S006.1",
+        "carrier": "F2",
+        "observed": [
+          66949.99694824219,
+          -2615.000009536743,
+          210.00000062797753
+        ],
+        "expected": [
+          66950,
+          -2615,
+          210
+        ],
+        "offset": [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      {
+        "time": 4425,
+        "phase": "ON_BOARD",
+        "material": "S006.1",
+        "carrier": "T02",
+        "observed": [
+          66949.99694824219,
+          -23889.999389648438,
+          -7.71667274523935e-06
+        ],
+        "expected": [
+          66950,
+          -23890,
+          -0.0
+        ],
+        "offset": [
+          -550,
+          -8900,
+          -0.0
+        ]
+      }
+    ],
+    "mm_limit": 0.02,
+    "rad_limit": 1e-05
+  },
+  "experiments": [
+    "Audit",
+    "FilmDetail",
+    "SupplyDetail",
+    "DockDetail",
+    "HandoffDetail",
+    "PickFaceDetail",
+    "PackingDetail",
+    "TransferDetail",
+    "BlockedBay",
+    "Simulation"
+  ]
+}

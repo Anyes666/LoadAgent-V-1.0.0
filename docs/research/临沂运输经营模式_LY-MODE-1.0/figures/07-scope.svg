@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" role="img" aria-label="多少采购额度可以通用，才能覆盖原班单">
+<title>多少采购额度可以通用，才能覆盖原班单</title><desc>C4-E  ·  30 天  ·  每格上行是缺口班数，下行是按原顺序受影响的票次。所有班车仍按原点、原类、原档装货。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="580.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">多少采购额度可以通用，才能覆盖原班单</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   07</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">C4-E  ·  30 天  ·  每格上行是缺口班数，下行是按原顺序受影响的票次。所有班车仍按原点、原类、原档装货。</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="290.00" y="148.00" fill="#173554" font-size="18" font-weight="650" text-anchor="middle">同类同档</text>
+<text x="525.00" y="148.00" fill="#173554" font-size="18" font-weight="650" text-anchor="middle">同类不限档</text>
+<text x="760.00" y="148.00" fill="#173554" font-size="18" font-weight="650" text-anchor="middle">同档不限类</text>
+<text x="995.00" y="148.00" fill="#173554" font-size="18" font-weight="650" text-anchor="middle">不限类档</text>
+<text x="48.00" y="215.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">同点通用</text>
+<rect x="180.00" y="165.00" width="222.00" height="85.00" fill="#FBE9E5"/>
+<text x="291.00" y="202.00" fill="#AA462E" font-size="24" font-weight="700" text-anchor="middle">201 班</text>
+<text x="291.00" y="231.00" fill="#AA462E" font-size="16" font-weight="450" text-anchor="middle">697 票</text>
+<rect x="415.00" y="165.00" width="222.00" height="85.00" fill="#FBE9E5"/>
+<text x="526.00" y="202.00" fill="#AA462E" font-size="24" font-weight="700" text-anchor="middle">192 班</text>
+<text x="526.00" y="231.00" fill="#AA462E" font-size="16" font-weight="450" text-anchor="middle">675 票</text>
+<rect x="650.00" y="165.00" width="222.00" height="85.00" fill="#FDF0DF"/>
+<text x="761.00" y="202.00" fill="#945207" font-size="24" font-weight="700" text-anchor="middle">8 班</text>
+<text x="761.00" y="231.00" fill="#945207" font-size="16" font-weight="450" text-anchor="middle">15 票</text>
+<rect x="885.00" y="165.00" width="222.00" height="85.00" fill="#FDF0DF"/>
+<text x="996.00" y="202.00" fill="#945207" font-size="24" font-weight="700" text-anchor="middle">4 班</text>
+<text x="996.00" y="231.00" fill="#945207" font-size="16" font-weight="450" text-anchor="middle">11 票</text>
+<text x="48.00" y="310.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">同线通用</text>
+<rect x="180.00" y="260.00" width="222.00" height="85.00" fill="#FBE9E5"/>
+<text x="291.00" y="297.00" fill="#AA462E" font-size="24" font-weight="700" text-anchor="middle">93 班</text>
+<text x="291.00" y="326.00" fill="#AA462E" font-size="16" font-weight="450" text-anchor="middle">259 票</text>
+<rect x="415.00" y="260.00" width="222.00" height="85.00" fill="#FBE9E5"/>
+<text x="526.00" y="297.00" fill="#AA462E" font-size="24" font-weight="700" text-anchor="middle">87 班</text>
+<text x="526.00" y="326.00" fill="#AA462E" font-size="16" font-weight="450" text-anchor="middle">238 票</text>
+<rect x="650.00" y="260.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="761.00" y="297.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="761.00" y="326.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<rect x="885.00" y="260.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="996.00" y="297.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="996.00" y="326.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<text x="48.00" y="405.00" fill="#142A3D" font-size="19" font-weight="650" text-anchor="start">全网通用</text>
+<rect x="180.00" y="355.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="291.00" y="392.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="291.00" y="421.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<rect x="415.00" y="355.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="526.00" y="392.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="526.00" y="421.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<rect x="650.00" y="355.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="761.00" y="392.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="761.00" y="421.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<rect x="885.00" y="355.00" width="222.00" height="85.00" fill="#E1F4EF"/>
+<text x="996.00" y="392.00" fill="#00756E" font-size="24" font-weight="700" text-anchor="middle">0 班</text>
+<text x="996.00" y="421.00" fill="#00756E" font-size="16" font-weight="450" text-anchor="middle">0 票</text>
+<text x="41.00" y="495.00" fill="#173554" font-size="17" font-weight="500" text-anchor="start">同时扣减单窗和当日额度。采购权可跨类使用只改变付款额度的归属，不改变承运资质与货物相容性。</text>
+<line x1="32.00" y1="525.00" x2="1128.00" y2="525.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="560.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">绿格表示采购总额核对通过。所有结果都以原预约时刻的实际供应另有保证为前提。没有调班、增车或重排订单。</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 575" width="1200" height="575" role="img">
+<title>同一批货物，为什么从结余转为亏损</title>
+<style>text{font-family:"Microsoft YaHei UI", "Microsoft YaHei", sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0" width="1200.00" height="575" rx="0" fill="#ffffff"/>
+<text x="42.00" y="54" font-size="30" font-weight="700" fill="#18393a" text-anchor="start">同一批货物，为什么从结余转为亏损</text>
+<text x="1158.00" y="51" font-size="17" font-weight="600" fill="#34716a" text-anchor="end">LoadAgent    /    LY-ECO-1.0</text>
+<text x="42.00" y="95" font-size="18" font-weight="400" fill="#536c70" text-anchor="start">30 天固定流   /   41,334 票   /   净额 8,495,057 元保持不变   /   金额单位为元</text>
+<rect x="42.00" y="339" width="1116.00" height="1" rx="0" fill="#688185"/>
+<text x="29.00" y="344" font-size="15" font-weight="500" fill="#688185" text-anchor="end">0</text>
+<rect x="58.00" y="197.58652857142857" width="120.00" height="141.41347142857143" rx="3" fill="#14776d"/>
+<text x="118.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">直接委托</text>
+<text x="118.00" y="184.58652857142857" font-size="18" font-weight="650" fill="#14776d" text-anchor="middle">130,249.25</text>
+<path d="M178 197.58652857142857h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="217.00" y="197.58652857142857" width="120.00" height="91.28027771428572" rx="3" fill="#c88328"/>
+<text x="277.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">货物等待</text>
+<text x="277.00" y="184.58652857142857" font-size="18" font-weight="650" fill="#c88328" text-anchor="middle">-84,073.94</text>
+<path d="M337 288.8668062857143h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="376.00" y="288.8668062857143" width="120.00" height="59.432000000000016" rx="3" fill="#c88328"/>
+<text x="436.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">装具材料</text>
+<text x="436.00" y="275.8668062857143" font-size="18" font-weight="650" fill="#c88328" text-anchor="middle">-54,740.00</text>
+<path d="M496 348.2988062857143h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="535.00" y="348.2988062857143" width="120.00" height="31.94917314285715" rx="3" fill="#c88328"/>
+<text x="595.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">购位款</text>
+<text x="595.00" y="335.2988062857143" font-size="18" font-weight="650" fill="#c88328" text-anchor="middle">-29,426.87</text>
+<path d="M655 380.24797942857145h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="694.00" y="380.24797942857145" width="120.00" height="23.802233714285705" rx="3" fill="#c88328"/>
+<text x="754.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">原班补差</text>
+<text x="754.00" y="367.24797942857145" font-size="18" font-weight="650" fill="#c88328" text-anchor="middle">-21,923.11</text>
+<path d="M814 404.05021314285716h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="853.00" y="404.05021314285716" width="120.00" height="9.067885714285694" rx="3" fill="#c88328"/>
+<text x="913.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">排班工资</text>
+<text x="913.00" y="391.05021314285716" font-size="18" font-weight="650" fill="#c88328" text-anchor="middle">-8,352.00</text>
+<path d="M973 413.11809885714285h39" fill="none" stroke="#759395" stroke-dasharray="5 3"/>
+<rect x="1012.00" y="339.0" width="120.00" height="74.11809885714285" rx="3" fill="#923f27"/>
+<text x="1072.00" y="481" font-size="19" font-weight="600" fill="#18393a" text-anchor="middle">制备退回</text>
+<text x="1072.00" y="440.11809885714285" font-size="18" font-weight="650" fill="#923f27" text-anchor="middle">-68,266.67</text>
+<rect x="42.00" y="508" width="1116.00" height="52" rx="6" fill="#edf6f4"/>
+<text x="59.00" y="541" font-size="18" font-weight="500" fill="#18393a" text-anchor="start">同收入增支 198,515.92 元。等待占 42.4%，材料占 27.6%。两次都保留全量委托，交接费用相同。</text>
+</svg>

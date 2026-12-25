@@ -6,7 +6,7 @@ __pycache__/
 # Large local evidence and acceptance batches
 /artifacts/*
 !/artifacts/README.md
-acceptance/
+/acceptance/
 # Rebuild with: npm run build:offline
 assets/offline/
 
@@ -40,3 +40,18 @@ assets/ui02-p0-r2/
 # Local-only enterprise research references
 **/fixtures/enterprise_arrival_reference_v1.json
 **/fixtures/enterprise_order_reference_manifest_v2.json
+
+# Machine-local coordination, private evidence and enterprise row-level exports
+/AI_COLLAB.md
+/research/r32_real_data_audit/data/
+/research/r32_real_data_audit/manifests/
+/research/r32_real_data_audit/logs/
+/research/r33_transport_chain/data/
+/research/r33_transport_chain/logs/
+/datasets/private/
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite-journal
+*.sqlite3-journal

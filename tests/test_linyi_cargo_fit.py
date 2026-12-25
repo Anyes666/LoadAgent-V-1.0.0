@@ -144,16 +144,26 @@ def test_replay_services_no_shared_time(monkeypatch):
         confirm_reference(scene, ledger)
 
 
+def test_team_replay_services():
+    # Only the unused teaching label changed. Keep both frozen event tables pinned.
+    scene = AUTO / "scene.json"
+    paper = ROOT / CONTRACT["paper"]
+    normal = paper / "source/NORMAL.json"
+    assert reference.digest(scene) == "a4fe67ee77e5a1f2842a07c3ae72099ec4eb9dc1cda55b3b39563b0509593f49"
+    for path in (normal, paper / "data/steps.csv"):
+        assert reference.digest(path) == CONTRACT["sha256"][path.relative_to(ROOT).as_posix()]
+    _assert_service_demand(confirm_reference(read(scene), read(normal)))
+
+
 def test_replay_services_no_shared_time_controlled(monkeypatch):
     import os
     from pathlib import Path
-    # The distributed teaching input has a renamed point. An original audit requires the original scene.
     archive = os.environ.get("LY_RESEARCH_ARCHIVE")
-    base = Path(archive).resolve(strict=True) if archive is not None else ROOT
+    if archive is None:
+        pytest.skip("Original teaching replay requires LY_RESEARCH_ARCHIVE. Team inputs have their own checks.")
+    base = Path(archive).resolve(strict=True)
     paper = base / CONTRACT["paper"]
     normal, steps = paper / "source/NORMAL.json", paper / "data/steps.csv"
-    if archive is None and not normal.exists() and not steps.exists():
-        pytest.skip("Controlled teaching replay requires NORMAL.json and steps.csv")
     scene = base / AUTO.relative_to(ROOT) / "scene.json"
     for path in (scene, normal, steps):
         assert reference.digest(path) == CONTRACT["sha256"][path.relative_to(base).as_posix()]

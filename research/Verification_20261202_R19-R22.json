@@ -1,0 +1,185 @@
+{
+  "checked_local": "2026-12-02T02:58:35.545975+08:00",
+  "git_head": "27514a7a7a5cbbc7c8b0fccf69d987eaaad1c27f",
+  "preexisting_tracked_modifications": [
+    " M AGENTS.md",
+    " M CONTRIBUTING.md",
+    " M README.md",
+    " M artifacts/README.md"
+  ],
+  "previous": {
+    "path": "research/Verification_20261202_R14-R18.json",
+    "sha256": "18bd11ec4e757b6d75bff088f6b574f074d6feef226c95caca28953877d3fba5",
+    "batch_count": 5,
+    "checked_frozen_documents": 22
+  },
+  "batches": {
+    "RUN_20261202_022000_prospective-mixed": {
+      "files": 356,
+      "evidence_manifest_sha256": "077febedbd0a508d0aeac238a99ad5efbf15281e160f9017a73195d9e9ee0c30",
+      "manifest_sha256": "c166b77795dd9b59a6610a5aaa68810fe0d51bc078b12c820b5eb5060a25ccd1",
+      "source_count": 428,
+      "data_and_configs_checked": true,
+      "complete_inventory_checked": true,
+      "standard_validation": "PASS"
+    },
+    "RUN_20261202_022850_first-call-choice": {
+      "files": 216,
+      "evidence_manifest_sha256": "aa695f1f67250c04e8407b311df699f36c94c1b9616905981f482350d4c29053",
+      "manifest_sha256": "ed8ed01e09535b84e77e1cdfd098efea6ae5a260ccb1c1306bcbdb28931730d2",
+      "source_count": 419,
+      "data_and_configs_checked": true,
+      "complete_inventory_checked": true,
+      "standard_validation": "PASS"
+    },
+    "RUN_20261202_023900_equal-quote-identity": {
+      "files": 208,
+      "evidence_manifest_sha256": "829f6baf415455d8ae1860a0c6460b9652310c12e0849f5d8343fa74249a705b",
+      "manifest_sha256": "6893beae96d7670096eebb64ab0139863fc0adf7c6f38a9599eccd07dc35e43b",
+      "source_count": 424,
+      "data_and_configs_checked": true,
+      "complete_inventory_checked": true,
+      "standard_validation": "PASS"
+    },
+    "RUN_20261202_024300_dense-admission": {
+      "files": 111,
+      "evidence_manifest_sha256": "1be7f95b9d7b56758236812055f71154e50e7687b1d8345f715f0fbc66ef702a",
+      "manifest_sha256": "5a6a6fc2d12a7a883c1a298a244a2998ffc6ee9cb45504cc445b980fa929f5b9",
+      "source_count": 26,
+      "data_and_configs_checked": true,
+      "complete_inventory_checked": true,
+      "standard_validation": "PASS"
+    }
+  },
+  "total_sealed_files": 891,
+  "formal_full_worlds": {
+    "R19": 8,
+    "R20": 8,
+    "R21": 8,
+    "R22": 0
+  },
+  "instrument_free_formal_repeat": 1,
+  "development_full_worlds": {
+    "R19": 4,
+    "R20": 1,
+    "R21": 1,
+    "R22": 0
+  },
+  "R22_static_offer_calls": 8,
+  "R22_truck_and_full_manifest_cases": 16,
+  "holdout_clusters_R19_R21": 4,
+  "holdout_lanes_R22": 4,
+  "primary_aggregates": {
+    "r19": {
+      "orders": 288,
+      "missing": 0,
+      "within24": 280,
+      "within48": 288,
+      "cost_cents": 52865000,
+      "trips": 64,
+      "calls": 64,
+      "cleared": 8,
+      "valid_new_witness": 8,
+      "size": 8,
+      "original_manifest_MEASUREMENT_INDETERMINATE": 8,
+      "booking_ROUND_ORIGINS_1E6_CM": 10,
+      "booking_RAW": 45,
+      "booking_SOURCE_DIMENSIONS": 9,
+      "departed_SOURCE_DIMENSIONS": 19,
+      "departed_RAW": 45,
+      "max_wait_s": 163415
+    },
+    "r20": {
+      "orders": 288,
+      "missing": 0,
+      "within24": 277,
+      "within48": 288,
+      "cost_cents": 53375000,
+      "trips": 64,
+      "calls": 64,
+      "cleared": 8,
+      "valid_new_witness": 8,
+      "size": 8,
+      "original_manifest_MEASUREMENT_INDETERMINATE": 8,
+      "booking_ROUND_ORIGINS_1E6_CM": 10,
+      "booking_RAW": 45,
+      "booking_SOURCE_DIMENSIONS": 9,
+      "departed_SOURCE_DIMENSIONS": 19,
+      "departed_RAW": 45,
+      "max_wait_s": 165012,
+      "EXECUTED_ALTERNATE": 8,
+      "other_model": 8
+    },
+    "r21": {
+      "orders": 288,
+      "missing": 0,
+      "within24": 280,
+      "within48": 288,
+      "cost_cents": 53545000,
+      "trips": 64,
+      "calls": 64,
+      "cleared": 8,
+      "valid_new_witness": 8,
+      "size": 8,
+      "original_manifest_MEASUREMENT_INDETERMINATE": 8,
+      "booking_ROUND_ORIGINS_1E6_CM": 10,
+      "booking_RAW": 45,
+      "booking_SOURCE_DIMENSIONS": 9,
+      "departed_SOURCE_DIMENSIONS": 19,
+      "departed_RAW": 45,
+      "max_wait_s": 164916,
+      "EXECUTED_MATCHED_IDENTITY": 8,
+      "matched_other_route_rights": 8
+    },
+    "r20_to_r19": {
+      "paired_departured": 288,
+      "earlier": 4,
+      "equal": 281,
+      "later": 3,
+      "accrued_cost_variant_minus_baseline_cents": 510000,
+      "max_relative_delay_s": 92070,
+      "bands_positive_cash_and_paired_service": 0
+    },
+    "r21_to_r20": {
+      "paired_departured": 288,
+      "earlier": 8,
+      "equal": 275,
+      "later": 5,
+      "accrued_cost_variant_minus_baseline_cents": 170000,
+      "max_relative_delay_s": 92130,
+      "bands_positive_cash_and_paired_service": 0
+    }
+  },
+  "dense_certificate": {
+    "budget_extra_negative": 6,
+    "total_excluded": 10,
+    "total_unknown": 6,
+    "certified_native_partials": 16,
+    "added_positive": 0
+  },
+  "links_checked": 382,
+  "links_to_this_receipt": 1,
+  "round_documents": {
+    "research/round-19-prospective-mixed/Diagnostic.md": "af1d95540c08dd3192b378d3603eb94c3601154049eaab99cbcdcd9883b56fd5",
+    "research/round-19-prospective-mixed/Independent_Review.md": "e6ec7639790a5d65c67101280d312a3c747ae30b09380a95e0028f9d4723d4de",
+    "research/round-19-prospective-mixed/Simulation.md": "5557b08412dd48fd0dfc56a35f8549e1b9fc62cf16d275acccda185fc7232891",
+    "research/round-20-first-call-choice/First_Call.md": "f6fe436119a1a1c94ad530f975e14b1004c836bdd3721a8c08b2918453195e34",
+    "research/round-21-quote-identity/Mechanism.md": "0329e1b2a188890bf64fb4030104908f061d837947fb919f3791eb4151d939ba",
+    "research/round-21-quote-identity/Research_Position.md": "d74f5d7779b504959b47001be6860c1c8d72e2af8d5a278b705d9c3abb4c4c04",
+    "research/round-22-dense-admission/Comparison.md": "13a8664f366316cc0bd340bed427cf86b26ab650b59b5040cdb0c711e824e575",
+    "research/round-22-dense-admission/Independent_Review.md": "4530b5cdf13e2223404e6ee4cf5a3a54269e03476966e9ee59ddc53e8ef4fda4",
+    "research/reports/叫车承诺与整票可服务性的立项决策.md": "b44063b32ff3c54cc4efb489f5b8fea6b325d030ef2ed153467acd8697caecfa",
+    "research/reports/科研目标与证据索引.md": "4e25c5e287a781c43377af5c1e9607021374a0eb365f2139f1428e015b47dbda"
+  },
+  "tests": {
+    "python -B -m unittest discover -s tests -p test_serviceability*.py -q": 23,
+    "python -B -m unittest discover -s tests -p test_finite_fleet_certificate.py -q": 7
+  },
+  "field_outcomes": {
+    "enterprise_signed_delivery": null,
+    "enterprise_savings": null,
+    "incidence": null,
+    "operator_minutes": null
+  },
+  "research_decision": "本次选题和小型独立验证已结项；保留具名车承诺与整票可服务性，按需使用严格支撑否证，未晋级两种普遍改选首车规则。"
+}

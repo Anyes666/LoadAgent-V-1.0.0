@@ -1,0 +1,203 @@
+{
+  "alternate_minus_selected_quote_cents": 170000,
+  "checks": {
+    "archived_on_alternate": {
+      "cargo_cg_cm": [
+        608.548277,
+        100.835301,
+        85.573786
+      ],
+      "cg_allowed_xy_cm": [
+        [
+          525.0,
+          1225.0
+        ],
+        [
+          49.0,
+          196.0
+        ]
+      ],
+      "depth_counts": {
+        "1": 30,
+        "2": 16,
+        "3": 4
+      },
+      "far_xyz_cm": [
+        1375.0,
+        245.0,
+        298.0
+      ],
+      "front_gap_cm": 375.0,
+      "layout_sha256": "cc3602db8439f86df587bc244c617dcd95baff28d9945a2fcc47a1c1a0d215af",
+      "max_supported_kg": 380.0,
+      "min_used_support_margin_kg": 4.0,
+      "passed": true,
+      "sequence_sha256": "c3f2f79b03c6844249ab93e8a1bd5016e1b727ea907e3f83e6d3fcaea296d691",
+      "shift_xy_cm": [
+        0,
+        0
+      ],
+      "support_sha256": "5d222f2d88dab6defcaab64726aa361d6a03dc5368cf3d4304ef37208881983d",
+      "vehicle_id": "V1-04"
+    },
+    "archived_on_selected": {
+      "cargo_cg_cm": [
+        608.548277,
+        100.835301,
+        85.573786
+      ],
+      "cg_allowed_xy_cm": [
+        [
+          412.5,
+          962.5
+        ],
+        [
+          49.0,
+          196.0
+        ]
+      ],
+      "depth_counts": {
+        "1": 30,
+        "2": 16,
+        "3": 4
+      },
+      "far_xyz_cm": [
+        1375.0,
+        245.0,
+        298.0
+      ],
+      "front_gap_cm": 0.0,
+      "layout_sha256": "cc3602db8439f86df587bc244c617dcd95baff28d9945a2fcc47a1c1a0d215af",
+      "max_supported_kg": 380.0,
+      "min_used_support_margin_kg": 4.0,
+      "passed": true,
+      "sequence_sha256": "c3f2f79b03c6844249ab93e8a1bd5016e1b727ea907e3f83e6d3fcaea296d691",
+      "shift_xy_cm": [
+        0,
+        0
+      ],
+      "support_sha256": "5d222f2d88dab6defcaab64726aa361d6a03dc5368cf3d4304ef37208881983d",
+      "vehicle_id": "V2-03"
+    },
+    "center_delta_on_alternate": {
+      "cargo_cg_cm": [
+        796.048277,
+        100.835301,
+        85.573786
+      ],
+      "cg_allowed_xy_cm": [
+        [
+          525.0,
+          1225.0
+        ],
+        [
+          49.0,
+          196.0
+        ]
+      ],
+      "depth_counts": {
+        "1": 30,
+        "2": 16,
+        "3": 4
+      },
+      "far_xyz_cm": [
+        1562.5,
+        245.0,
+        298.0
+      ],
+      "front_gap_cm": 187.5,
+      "layout_sha256": "b20af146179432627f8051ea6fb86476d51704c980054e45eea8042b897f801c",
+      "max_supported_kg": 380.0,
+      "min_used_support_margin_kg": 4.0,
+      "passed": true,
+      "sequence_sha256": "c3f2f79b03c6844249ab93e8a1bd5016e1b727ea907e3f83e6d3fcaea296d691",
+      "shift_xy_cm": [
+        187.5,
+        0.0
+      ],
+      "support_sha256": "5d222f2d88dab6defcaab64726aa361d6a03dc5368cf3d4304ef37208881983d",
+      "vehicle_id": "V1-04"
+    }
+  },
+  "prefix": {
+    "dim_pattern_count": 8,
+    "hu_count": 50,
+    "line": 377,
+    "mass_kg": 9785,
+    "oldest_at_projected_arrival_s": 72281,
+    "oldest_ready": 86419,
+    "prior_event_counts": {
+      "ORDER_OPEN": 186,
+      "ORDER_READY": 186,
+      "RESOURCE_BLOCK": 4
+    },
+    "route": "\u54c8\u5c14\u6ee8",
+    "scheduled_arrival": 158700,
+    "source_hu_sha256": "3cc13b01d649b3a17d50b42fa39fef11e493c014a83bcb4485d9686cc0f3c9b7",
+    "t": 156900,
+    "ticket_count": 40,
+    "whole_ticket_set_sha256": "4903e411e51e030213df72f07ea39390fc5affbedcc214aabd610f85ef8ed3ce"
+  },
+  "scope": "archived BASE first booking; no native menu reconstruction or World run",
+  "source": {
+    "archived_shared_sim_sha256": "c9edc350a4ce8f5385567e8916d1e2652a9a4e88d821ba8cbb49c63ac07e95f3",
+    "booking_validator": "multi-stop-explicit-v2",
+    "config_sha256": "4736ddaee753ed8d6bcab9d644aae039d25be683fffa21ead3b47700138109f3",
+    "current_shared_sim_sha256": "cb632e8da2aa2feb2f57d176a3853498e05c4fafe340ad8226f2963ad0900735",
+    "events_sha256": "cc9aa013e0c35f3507b419d453733d31fbb7f1be9bbd992985d82254a42dc0a5",
+    "matched_modules_sha256": {
+      "constraints.py": "f0ec14bb89d990e90119164eebf344d37efb8151800418fc0e542cb19e4a9618",
+      "fleet.py": "74bb09b32aa38bca00aa6530d153908d230e1c24368a57eb1a4eae52ca0be03c",
+      "loading_sequence.py": "974906872cfb2d18a035366c811dbd06f141401b23e2c6cc719859fefeb28cb4",
+      "pricing_gate.py": "06b9c1aa99b5a057894ccb125dbd2f1e25eab2e9525d1d8229d7b813fed865b7"
+    },
+    "normalized_orders_sha256": "6314929ebcf62828125363fdd5939eee0cdd3d64b853a8c4a78bd78a8e42c2d2",
+    "raw_order_rows_sha256": "16347d96e9b780f67393d67140ddcbedc7692b6303b843f33b51406489eacbb3",
+    "xlsx_sha256": "f875552b03179eaee6ec60f32a2bb6fffef1a1e329639c4a333807869140e27d"
+  },
+  "vehicles": {
+    "V1-04": {
+      "eligible_routes": [
+        "\u5170\u5dde",
+        "\u54c8\u5c14\u6ee8"
+      ],
+      "first_observed_call": {
+        "cycle": 1,
+        "line": 383,
+        "t": 157500
+      },
+      "gate": "AGED_SERVICE",
+      "lead_seconds": 1800,
+      "pre_call_cycle": 0,
+      "pre_call_state_reconstructed": "MARKET",
+      "quote_cents": 1465000,
+      "vehicle_size_cm": [
+        1750,
+        245,
+        300
+      ],
+      "vehicle_type": "17.5\u7c73"
+    },
+    "V2-03": {
+      "eligible_routes": [
+        "\u54c8\u5c14\u6ee8"
+      ],
+      "first_observed_call": {
+        "cycle": 1,
+        "line": 377,
+        "t": 156900
+      },
+      "gate": "AGED_SERVICE",
+      "lead_seconds": 1800,
+      "pre_call_cycle": 0,
+      "pre_call_state_reconstructed": "MARKET",
+      "quote_cents": 1295000,
+      "vehicle_size_cm": [
+        1375,
+        245,
+        300
+      ],
+      "vehicle_type": "13.75\u7c73"
+    }
+  }
+}

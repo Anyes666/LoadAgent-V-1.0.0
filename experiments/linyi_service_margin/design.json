@@ -1,0 +1,24 @@
+{
+  "version": "LY-SERVICE-MARGIN-1.0",
+  "protocol_sha256": "820332728f2f20abdc535e1a8fc0af8eae3ceeb22b2d7ddd33e82a461437822b",
+  "parent": "RUN_20261217_193507_tiling",
+  "parent_sha256": "5bfd4c7ff9c21bf9e73b1ab38779b93e8aaa9f1ff19c047fb102817f5d2831b9",
+  "modes": [
+    "volume",
+    "area",
+    "flat"
+  ],
+  "cases": [
+    "412B",
+    "414A",
+    "474B"
+  ],
+  "max_delta": 14400,
+  "quantum": 30,
+  "expected_all": 80,
+  "expected_full": 40,
+  "expected_models": 600,
+  "workers": 1,
+  "seed": 0,
+  "wall_time": 1800
+}

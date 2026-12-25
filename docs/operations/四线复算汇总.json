@@ -1,0 +1,265 @@
+{
+  "scope": "旧四线仿真存档的三次同输入复核摘要，仅首轮含分方向汇总。原始事件、逐票和逐车记录保留在本地。",
+  "sample": {
+    "rows": 4006,
+    "vol_missing": 4,
+    "entered": 4002,
+    "units": 5276,
+    "days": [
+      "2025-07-05",
+      "2025-07-25"
+    ]
+  },
+  "checks": [
+    {
+      "control": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 6840.0,
+          "TRANSPORT": 1491800.0
+        },
+        "balance_before_others": -577682.0,
+        "lanes": {
+          "兰州": {
+            "n": 1135,
+            "origin_n": 1135,
+            "peak_hour_count": [
+              16,
+              125
+            ],
+            "trips": 35,
+            "total": 451700.0,
+            "wait_h": 0.0
+          },
+          "哈尔滨": {
+            "n": 872,
+            "origin_n": 872,
+            "peak_hour_count": [
+              17,
+              116
+            ],
+            "trips": 28,
+            "total": 386680.0,
+            "wait_h": 19.5
+          },
+          "沈阳于洪": {
+            "n": 1218,
+            "origin_n": 1220,
+            "peak_hour_count": [
+              17,
+              166
+            ],
+            "trips": 35,
+            "total": 326780.0,
+            "wait_h": 19.525
+          },
+          "长春": {
+            "n": 777,
+            "origin_n": 779,
+            "peak_hour_count": [
+              16,
+              95
+            ],
+            "trips": 29,
+            "total": 333480.0,
+            "wait_h": 19.5
+          }
+        },
+        "overlap_count": 3,
+        "overlap_summary": [
+          {
+            "lane": "长春",
+            "shared": 32,
+            "candidate": 33
+          },
+          {
+            "lane": "沈阳于洪",
+            "shared": 33,
+            "candidate": 35
+          },
+          {
+            "lane": "哈尔滨",
+            "shared": 22,
+            "candidate": 26
+          }
+        ]
+      },
+      "C": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 0.0,
+          "TRANSPORT": 1489250.0
+        },
+        "balance_before_others": -568292.0,
+        "lanes": {
+          "兰州": {
+            "n": 1135,
+            "origin_n": 1135,
+            "peak_hour_count": [
+              16,
+              125
+            ],
+            "trips": 35,
+            "total": 451700.0,
+            "wait_h": 0.0
+          },
+          "哈尔滨": {
+            "n": 872,
+            "origin_n": 872,
+            "peak_hour_count": [
+              17,
+              116
+            ],
+            "trips": 28,
+            "total": 384400.0,
+            "wait_h": 0.0
+          },
+          "沈阳于洪": {
+            "n": 1218,
+            "origin_n": 1220,
+            "peak_hour_count": [
+              17,
+              166
+            ],
+            "trips": 35,
+            "total": 323350.0,
+            "wait_h": 0.025
+          },
+          "长春": {
+            "n": 777,
+            "origin_n": 779,
+            "peak_hour_count": [
+              16,
+              95
+            ],
+            "trips": 29,
+            "total": 329800.0,
+            "wait_h": 0.0
+          }
+        },
+        "overlap_count": 0,
+        "overlap_summary": []
+      },
+      "paired_departure_seconds_equal": 4002
+    },
+    {
+      "control": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 6840.0,
+          "TRANSPORT": 1491800.0
+        },
+        "balance_before_others": -577682.0,
+        "overlap_count": 3,
+        "overlap_summary": [
+          {
+            "lane": "长春",
+            "shared": 32,
+            "candidate": 33
+          },
+          {
+            "lane": "沈阳于洪",
+            "shared": 33,
+            "candidate": 35
+          },
+          {
+            "lane": "哈尔滨",
+            "shared": 22,
+            "candidate": 26
+          }
+        ]
+      },
+      "C": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 0.0,
+          "TRANSPORT": 1489250.0
+        },
+        "balance_before_others": -568292.0,
+        "overlap_count": 0,
+        "overlap_summary": []
+      },
+      "paired_departure_seconds_equal": 4002
+    },
+    {
+      "control": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 6840.0,
+          "TRANSPORT": 1491800.0
+        },
+        "balance_before_others": -577682.0,
+        "overlap_count": 3,
+        "overlap_summary": [
+          {
+            "lane": "长春",
+            "shared": 32,
+            "candidate": 33
+          },
+          {
+            "lane": "沈阳于洪",
+            "shared": 33,
+            "candidate": 35
+          },
+          {
+            "lane": "哈尔滨",
+            "shared": 22,
+            "candidate": 26
+          }
+        ]
+      },
+      "C": {
+        "orders": 4002,
+        "trips": 127,
+        "freight_proxy": 920958.0,
+        "release": {
+          "AGED_SERVICE": 127
+        },
+        "expenses_yuan": {
+          "VEHICLE_WAIT": 0.0,
+          "TRANSPORT": 1489250.0
+        },
+        "balance_before_others": -568292.0,
+        "overlap_count": 0,
+        "overlap_summary": []
+      },
+      "paired_departure_seconds_equal": 4002
+    }
+  ],
+  "engine_existing_base_same_hash": {
+    "batch_pack.py": true,
+    "constraints.py": true,
+    "economic_check.py": true,
+    "fleet.py": true,
+    "freight_selection.py": true,
+    "loading_sequence.py": true,
+    "pricing_gate.py": true,
+    "s1_policy.py": true,
+    "shared_sim.py": true
+  }
+}

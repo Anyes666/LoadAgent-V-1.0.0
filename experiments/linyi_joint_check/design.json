@@ -1,0 +1,51 @@
+{
+  "version": "OVGU-2X2-1.0",
+  "mode": "STAGE2_DEVELOPMENT_COMPARISON",
+  "base": "artifacts/linyi_public_fifo/RUN_20261216_231120_fifo",
+  "base_hash": "66410b7addab459a35170c9b09ff61858553d666d419f992715d5314f2e989a7",
+  "first_review": "acceptance/临沂两组传统调度验收_20261216_230540/验收清单.json",
+  "first_review_hash": "211b70a32fdf77d32a1e1a245bfa563ab71e91620a84420825709fe485d022a4",
+  "initial_screen": "公开算例40组必要条件.csv",
+  "screen_sha256": "72672393085aee0da80b3c7621fa49dadc16ccb514d629ea77e0a874793425b3",
+  "archive_filter": "_n060_m400_bt10.txt",
+  "n_files": 40,
+  "profiles": [
+    "A",
+    "B"
+  ],
+  "arms": [
+    "V0",
+    "V1",
+    "G0",
+    "G1"
+  ],
+  "rules": "ONE_LANE_SAME_TYPE_TWO_LAYERS_V1",
+  "pack": "AREA_DESC_LONG_DESC_TYPE_ASC_THEN_X_Y_0_90",
+  "clock": {
+    "anchor": "2025-07-01",
+    "time_zone": "Asia/Shanghai",
+    "windows": {
+      "A": [
+        11,
+        12
+      ],
+      "B": [
+        19,
+        21
+      ]
+    },
+    "ready": 1800,
+    "due": 172800,
+    "step": 14400,
+    "response": 1800,
+    "gate": 45,
+    "work": 415,
+    "each": 30
+  },
+  "scope": "one run per file, time profile, arm; include all failures; report separately before pairing",
+  "selection": "ready head mandatory, all prefixes or one internal skip, longer then earlier IDs",
+  "wait": "one slot per queue head if a known pending order can join the confirmed current list",
+  "release": "same type, up to two layers, cross-bill; same fixed packer; remove last until certified",
+  "computation": "single process; exhaustive prescribed list scan; no tuning, wall stop, randomization or shared caches",
+  "evaluation": "service first, common complete and pairwise records, file as unit; positive stability criteria in protocol.md"
+}

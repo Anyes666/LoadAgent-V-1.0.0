@@ -1,0 +1,42 @@
+[
+  {
+    "key": "Krebs2021",
+    "title": "Advanced loading constraints for 3D vehicle routing problems",
+    "authors": [
+      "Corinna Krebs",
+      "Jan Fabian Ehmke",
+      "Henriette Koch"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00291-021-00645-w",
+    "venue": "OR Spectrum",
+    "locator": "§4, §6, §7, publisher full text; load bearing, axle weights, published test set."
+  },
+  {
+    "key": "Tamke2026",
+    "title": "A branch-and-cut algorithm for vehicle routing problems with three-dimensional loading constraints",
+    "authors": [
+      "Felix Tamke",
+      "Florian Linß",
+      "Leopold Kuttner",
+      "Udo Buscher"
+    ],
+    "year": 2026,
+    "doi": "10.1016/j.ejor.2025.10.010",
+    "venue": "European Journal of Operational Research",
+    "locator": "Author preprint arXiv:2402.14868, §2.2 Definition 1 and Figure 2, §§4.2 and 5; issue volume 331 (3) pp790–808 in 2026; original preprint in 2024."
+  },
+  {
+    "key": "Kliewer2006",
+    "title": "A time–space network based exact optimization model for multi-depot bus scheduling",
+    "authors": [
+      "Natalia Kliewer",
+      "Taieb Mellouli",
+      "Leena Suhl"
+    ],
+    "year": 2006,
+    "doi": "10.1016/j.ejor.2005.02.030",
+    "venue": "European Journal of Operational Research",
+    "locator": "Publisher abstract; first author FU-Berlin bibliography; first author original doctoral summary at Paderborn on trip coverage and multiple types."
+  }
+]

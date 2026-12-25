@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="593" viewBox="0 0 1200 593" role="img">
+<title>本仓运费不重复入账，结余差额来自成本变化</title><desc>同一批基础货、相同本仓需求和排班。正数表示节省，负数表示多支出，单位为元。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1200" height="593" rx="0" fill="#ffffff"/>
+<text x="38" y="49" fill="#153947" font-size="28" font-weight="700" text-anchor="start">本仓运费不重复入账，结余差额来自成本变化</text>
+<text x="38" y="86" fill="#496779" font-size="19" font-weight="400" text-anchor="start">同一批基础货、相同本仓需求和排班。正数表示节省，负数表示多支出，单位为元。</text>
+<text x="353" y="144" fill="#153947" font-size="22" font-weight="650" text-anchor="start">只加装 1 票</text>
+<rect x="544" y="166" width="1" height="266" rx="0" fill="#9cb4bf"/>
+<text x="38" y="198" fill="#153947" font-size="20" font-weight="400" text-anchor="start">加装票自身</text>
+<rect x="544" y="183" width="6.2985" height="17" rx="2" fill="#00796a"/>
+<text x="715" y="198" fill="#00796a" font-size="20" font-weight="600" text-anchor="end">+19.50</text>
+<text x="38" y="249" fill="#153947" font-size="20" font-weight="400" text-anchor="start">车辆等待和目的站作业</text>
+<rect x="537.35266" y="234" width="6.64734" height="17" rx="2" fill="#ae412b"/>
+<text x="715" y="249" fill="#ae412b" font-size="20" font-weight="600" text-anchor="end">-20.58</text>
+<text x="38" y="300" fill="#153947" font-size="20" font-weight="400" text-anchor="start">其余本仓订单等待</text>
+<rect x="544" y="285" width="4.2765200000000005" height="17" rx="2" fill="#00796a"/>
+<text x="715" y="300" fill="#00796a" font-size="20" font-weight="600" text-anchor="end">+13.24</text>
+<text x="38" y="351" fill="#153947" font-size="20" font-weight="400" text-anchor="start">委托班次补差</text>
+<rect x="544" y="336" width="10.982000000000001" height="17" rx="2" fill="#00796a"/>
+<text x="715" y="351" fill="#00796a" font-size="20" font-weight="600" text-anchor="end">+34.00</text>
+<text x="38" y="402" fill="#153947" font-size="20" font-weight="400" text-anchor="start">在岗工资</text>
+<rect x="544" y="387" width="0.0" height="17" rx="2" fill="#496779"/>
+<text x="715" y="402" fill="#496779" font-size="20" font-weight="600" text-anchor="end">0.00</text>
+<rect x="351" y="444" width="376" height="60" rx="4" fill="#ecf6f4"/>
+<text x="708" y="483" fill="#00796a" font-size="25" font-weight="650" text-anchor="end">+46.16</text>
+<text x="778" y="144" fill="#153947" font-size="22" font-weight="650" text-anchor="start">每周加装，共 5 票</text>
+<rect x="969" y="166" width="1" height="266" rx="0" fill="#9cb4bf"/>
+<rect x="969" y="183" width="22.95561" height="17" rx="2" fill="#00796a"/>
+<text x="1140" y="198" fill="#00796a" font-size="20" font-weight="600" text-anchor="end">+71.07</text>
+<rect x="940.15287" y="234" width="28.84713" height="17" rx="2" fill="#ae412b"/>
+<text x="1140" y="249" fill="#ae412b" font-size="20" font-weight="600" text-anchor="end">-89.31</text>
+<rect x="795.62652" y="285" width="173.37348" height="17" rx="2" fill="#ae412b"/>
+<text x="1140" y="300" fill="#ae412b" font-size="20" font-weight="600" text-anchor="end">-536.76</text>
+<rect x="910.00728" y="336" width="58.99272" height="17" rx="2" fill="#ae412b"/>
+<text x="1140" y="351" fill="#ae412b" font-size="20" font-weight="600" text-anchor="end">-182.64</text>
+<rect x="969" y="387" width="0.0" height="17" rx="2" fill="#496779"/>
+<text x="1140" y="402" fill="#496779" font-size="20" font-weight="600" text-anchor="end">0.00</text>
+<rect x="776" y="444" width="376" height="60" rx="4" fill="#fcf1ec"/>
+<text x="1133" y="483" fill="#ae412b" font-size="25" font-weight="650" text-anchor="end">-737.64</text>
+<text x="38" y="484" fill="#153947" font-size="22" font-weight="700" text-anchor="start">同货源结余变化</text>
+<rect x="38" y="531" width="1124" height="1" rx="4" fill="#d9e5e8"/>
+<text x="38" y="569" fill="#496779" font-size="17" font-weight="400" text-anchor="start">LY-OWN-1.0    /    30 天开发回放。只移走加装票并固定其他班次时，两组分别为 −1.08 元与 −18.24 元。</text>
+</svg>

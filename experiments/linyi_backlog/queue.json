@@ -1,0 +1,13 @@
+{
+  "version": "BL-Q-1.0",
+  "parent": "RUN_20261216_215818_backlog",
+  "parent_hash": "be67908a3eff64e10f2a29a662434a02f7e8be5c10d4a0c37cf6cb41f481f9de",
+  "sensitivity": ["D2","B","D3"],
+  "step": 14400,
+  "ready": 1800,
+  "allow_pass": 1,
+  "no_fill": true,
+  "new_trucks": 0,
+  "solver": null,
+  "seed": null
+}

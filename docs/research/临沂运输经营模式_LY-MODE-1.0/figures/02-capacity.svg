@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="604" viewBox="0 0 1160 604" role="img" aria-label="按时发车仍可能超过外部待发区容量">
+<title>按时发车仍可能超过外部待发区容量</title><desc>30 天  ·  横条为同时在外等班的票数峰值，右侧列出交接窗口与超限时数</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1160.00" height="604.00" fill="#FFFFFF"/>
+<rect x="32.00" y="27.00" width="6.00" height="34.00" fill="#00756E"/>
+<text x="54.00" y="54.00" fill="#142A3D" font-size="27" font-weight="700" text-anchor="start">按时发车仍可能超过外部待发区容量</text>
+<text x="1124.00" y="50.00" fill="#00756E" font-size="16" font-weight="700" text-anchor="end">LY-MODE   /   02</text>
+<text x="54.00" y="91.00" fill="#4C6376" font-size="18" font-weight="400" text-anchor="start">30 天  ·  横条为同时在外等班的票数峰值，右侧列出交接窗口与超限时数</text>
+<line x1="32.00" y1="112.00" x2="1128.00" y2="112.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="35.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="start">情景</text>
+<text x="260.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="start">待发峰值 / 票</text>
+<text x="921.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="end">单窗接货 / 票</text>
+<text x="1119.00" y="146.00" fill="#4C6376" font-size="16" font-weight="600" text-anchor="end">待发超限 / 小时</text>
+<text x="36.00" y="195.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">A</text>
+<text x="102.00" y="195.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">双班定额</text>
+<rect x="260.00" y="175.00" width="431.73" height="25.00" fill="#AA462E"/>
+<text x="701.73" y="195.00" fill="#AA462E" font-size="17" font-weight="650" text-anchor="start">1,210</text>
+<text x="921.00" y="195.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">1,079</text>
+<text x="1119.00" y="195.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">169.81</text>
+<text x="36.00" y="258.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">M2</text>
+<text x="102.00" y="258.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">双班备用</text>
+<rect x="260.00" y="238.00" width="423.88" height="25.00" fill="#AA462E"/>
+<text x="693.88" y="258.00" fill="#AA462E" font-size="17" font-weight="650" text-anchor="start">1,188</text>
+<text x="921.00" y="258.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">1,113</text>
+<text x="1119.00" y="258.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">116.97</text>
+<text x="36.00" y="321.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">M3</text>
+<text x="102.00" y="321.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">自组后双班</text>
+<rect x="260.00" y="301.00" width="424.95" height="25.00" fill="#AA462E"/>
+<text x="694.95" y="321.00" fill="#AA462E" font-size="17" font-weight="650" text-anchor="start">1,191</text>
+<text x="921.00" y="321.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">1,117</text>
+<text x="1119.00" y="321.00" fill="#AA462E" font-size="19" font-weight="600" text-anchor="end">116.56</text>
+<text x="36.00" y="384.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">C4-E</text>
+<text x="102.00" y="384.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">四小时直采</text>
+<rect x="260.00" y="364.00" width="235.13" height="25.00" fill="#00756E"/>
+<text x="505.13" y="384.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">659</text>
+<text x="921.00" y="384.00" fill="#00756E" font-size="19" font-weight="600" text-anchor="end">399</text>
+<text x="1119.00" y="384.00" fill="#00756E" font-size="19" font-weight="600" text-anchor="end">0.00</text>
+<text x="36.00" y="447.00" fill="#4C6376" font-size="17" font-weight="600" text-anchor="start">C4-I</text>
+<text x="102.00" y="447.00" fill="#173554" font-size="18" font-weight="600" text-anchor="start">自组后四小时</text>
+<rect x="260.00" y="427.00" width="235.49" height="25.00" fill="#00756E"/>
+<text x="505.49" y="447.00" fill="#00756E" font-size="17" font-weight="650" text-anchor="start">660</text>
+<text x="921.00" y="447.00" fill="#00756E" font-size="19" font-weight="600" text-anchor="end">399</text>
+<text x="1119.00" y="447.00" fill="#00756E" font-size="19" font-weight="600" text-anchor="end">0.00</text>
+<line x1="544.73" y1="160.00" x2="544.73" y2="465.00" stroke="#173554" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="544.73" y="492.00" fill="#173554" font-size="16" font-weight="600" text-anchor="middle">待发上限 798 票</text>
+<text x="921.00" y="492.00" fill="#173554" font-size="16" font-weight="600" text-anchor="end">上限 399 票</text>
+<text x="35.00" y="531.00" fill="#4C6376" font-size="17" font-weight="400" text-anchor="start">超限时长取重、方、票任一越限的并集。已发票与未发票均参与统计，逾期未发继续占位。</text>
+<line x1="32.00" y1="549.00" x2="1128.00" y2="549.00" stroke="#D6E1E6" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="584.00" fill="#4C6376" font-size="16" font-weight="400" text-anchor="start">首日和各窗口不可累加。C4 复用了原预约时刻，实际供应、资质、货物形状与固定方式有待核实。</text>
+</svg>

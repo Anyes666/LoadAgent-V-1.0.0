@@ -1,0 +1,17 @@
+{
+  "version": "LY-INFORMATION-1.0",
+  "protocol_sha256": "ddf1889b107838bf7060d2b045554e8c79a1d11359dd836d7982e84d4f8d071b",
+  "parent": "RUN_20261217_200742_sparse",
+  "parent_sha256": "e76692bcc3895c32cd2bdc16a075747b73bdc8b635f2a20641e1f48c2d7de2c6",
+  "expected": 67,
+  "complete": 40,
+  "seed": 0,
+  "cap": 128,
+  "budget": {
+    "max_nodes": 297216,
+    "deterministic_limit": 2,
+    "seed": 0
+  },
+  "seconds": 600,
+  "synthetic": "All registered orders unchanged. Next registered batches use same suffix, evenly spaced after clearance. Read protocol."
+}

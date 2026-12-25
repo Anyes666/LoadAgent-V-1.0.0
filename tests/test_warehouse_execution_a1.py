@@ -10,7 +10,7 @@ from warehouse_execution.__main__ import Journal
 from warehouse_execution.admission import load_p0, preflight, read
 
 ROOT=Path(__file__).resolve().parents[1]
-P0=ROOT/"artifacts/warehouse-rack-p0/20261112-011041"
+P0=ROOT/"tests/fixtures/warehouse_execution/p0"
 FIXTURE=ROOT/"tests/fixtures/warehouse_execution/a1.json"
 
 

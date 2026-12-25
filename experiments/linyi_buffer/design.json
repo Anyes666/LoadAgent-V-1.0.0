@@ -1,0 +1,16 @@
+{
+  "version": "LY-BUFFER-1.0",
+  "protocol_sha256": "25aee83d172c87c192cf8601dd1971fc45c2d850e6713ab661b347e9b2bf2d70",
+  "parent": "RUN_20261217_204250_window",
+  "parent_sha256": "9f1da17d0de83837627891ecadc4c36f2b5f94f95ee190e520a5b2b32426b76a",
+  "lag_s": 600,
+  "original": 34,
+  "exposed": 10,
+  "preserved": 24,
+  "workers": 1,
+  "seed": 0,
+  "nodes": 297216,
+  "per_offer": 16,
+  "max_checks": 160,
+  "stage_seconds": 900
+}

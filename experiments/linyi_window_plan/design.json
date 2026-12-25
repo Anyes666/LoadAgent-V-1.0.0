@@ -1,0 +1,23 @@
+{
+  "version": "LY-WINDOW-1.0",
+  "protocol_sha256": "621f846b037f81dca623a9dd6455b668592656ed946ab8d4f1aa0b378a8e7dc1",
+  "parent": "RUN_20261217_203644_notice",
+  "parent_sha256": "8d3b04ce0f50b07a055cde0c8deb6087d60e7c5485bf874df3210ec75dd55c05",
+  "shown": 40,
+  "failed": 40,
+  "waits": 67,
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "workers": 1,
+  "seed": 0,
+  "nodes": 297216,
+  "per_offer": 16,
+  "max_checks": 400,
+  "stage_seconds": 1200
+}

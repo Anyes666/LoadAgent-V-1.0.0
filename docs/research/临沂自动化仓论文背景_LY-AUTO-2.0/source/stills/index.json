@@ -1,0 +1,90 @@
+[
+  {
+    "movie": "散箱组托与包装",
+    "sha256": "2459088285ed3cf95577329d6ee712ca17614807f53e945b6db8157b62d66b50",
+    "chapter": "拆垛供托",
+    "unit": "S001.1",
+    "movie_frame_zero_based": 733,
+    "movie_fps": 20,
+    "simulation_s": 307.0,
+    "still": "0307.png",
+    "still_sha256": "b0d9512cdf563a8e3e27f1447577c54cff259af8c2531addb45643462ed42e50"
+  },
+  {
+    "movie": "散箱组托与包装",
+    "sha256": "2459088285ed3cf95577329d6ee712ca17614807f53e945b6db8157b62d66b50",
+    "chapter": "完成九箱码垛",
+    "unit": "S001.1",
+    "movie_frame_zero_based": 1233,
+    "movie_fps": 20,
+    "simulation_s": 433.0,
+    "still": "0433.png",
+    "still_sha256": "dcdaec25250c9904bc99b8504ebe83bce0db0a36a2ecb3a0cbe958f7045474a3"
+  },
+  {
+    "movie": "散箱组托与包装",
+    "sha256": "2459088285ed3cf95577329d6ee712ca17614807f53e945b6db8157b62d66b50",
+    "chapter": "升降旋臂缠膜",
+    "unit": "S001.1",
+    "movie_frame_zero_based": 1578,
+    "movie_fps": 20,
+    "simulation_s": 517.0,
+    "still": "0517.png",
+    "still_sha256": "585ebbcb5d68697ae98ec7a9d322ccf29ccb5674c79781818a4eb6aba14d2648"
+  },
+  {
+    "movie": "散箱组托与包装",
+    "sha256": "2459088285ed3cf95577329d6ee712ca17614807f53e945b6db8157b62d66b50",
+    "chapter": "压贴标签",
+    "unit": "S001.1",
+    "movie_frame_zero_based": 1868,
+    "movie_fps": 20,
+    "simulation_s": 555.0,
+    "still": "0555.png",
+    "still_sha256": "8bb2cd5c87794f4085bd399d6217c859a213303e57677e36ac172378863e4c49"
+  },
+  {
+    "movie": "整托移载与装车",
+    "sha256": "7cf86bdb8a766698ddfce444385df848ea7e2489d14ff174b430478db489f425",
+    "chapter": "顶板接触、起升",
+    "unit": "S006.1",
+    "movie_frame_zero_based": 310,
+    "movie_fps": 20,
+    "simulation_s": 2205.0,
+    "still": "2205.png",
+    "still_sha256": "e199541a6d43f00253b147b1fcf5137405de80d305926f189e078b625b46b772"
+  },
+  {
+    "movie": "整托移载与装车",
+    "sha256": "7cf86bdb8a766698ddfce444385df848ea7e2489d14ff174b430478db489f425",
+    "chapter": "龙门起升、带托横移",
+    "unit": "S006.1",
+    "movie_frame_zero_based": 843,
+    "movie_fps": 20,
+    "simulation_s": 2286.0,
+    "still": "2286.png",
+    "still_sha256": "9db3ea9c280b7e828d5e0dd724fdecf607b3a9ca6e27d6f2a82780ba0743d969"
+  },
+  {
+    "movie": "整托移载与装车",
+    "sha256": "7cf86bdb8a766698ddfce444385df848ea7e2489d14ff174b430478db489f425",
+    "chapter": "龙门出托",
+    "unit": "S006.1",
+    "movie_frame_zero_based": 2025,
+    "movie_fps": 20,
+    "simulation_s": 3629.0,
+    "still": "3629.png",
+    "still_sha256": "950fbcea9f85edcc4271c3d78f4a3bdc51d51fd5c3a94ce23bb92004bcc6f022"
+  },
+  {
+    "movie": "整托移载与装车",
+    "sha256": "7cf86bdb8a766698ddfce444385df848ea7e2489d14ff174b430478db489f425",
+    "chapter": "跨过桥板、进入车厢",
+    "unit": "S006.1",
+    "movie_frame_zero_based": 2435,
+    "movie_fps": 20,
+    "simulation_s": 3686.0,
+    "still": "3686.png",
+    "still_sha256": "a0d2404f93aedd81c2d3a9cff5835602f0f1b0df4dce5ee2848170c165523bd9"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "version": "LY-GUARDED-1.0",
+  "protocol_hash": "4cf4081da6ca5af836d4916d9ed4172a78c88fcb21125abf9f49fc341080d127",
+  "previous_signal": "RUN_20261217_194352_online",
+  "previous_hash": "5e6fb08f1adf071664bea3f14d0344859fc472cc887ac9b53ae10b2bc8a1c421",
+  "methods": [
+    "R",
+    "V",
+    "D",
+    "V1",
+    "C1",
+    "D1",
+    "A1",
+    "U1"
+  ],
+  "primary": [
+    "R_V1",
+    "R_C1",
+    "R_D1",
+    "R_A1",
+    "R_U1",
+    "V_V1",
+    "D_D1",
+    "V1_C1",
+    "C1_A1",
+    "A1_D1",
+    "A1_U1"
+  ],
+  "added": [
+    "V1",
+    "C1",
+    "D1",
+    "A1",
+    "U1"
+  ],
+  "synthetic_cases": 35,
+  "n_series": 80,
+  "max_fresh": 100,
+  "workers": 1,
+  "seed": 0,
+  "max_nodes": 297216,
+  "deterministic_limit": 2,
+  "cap": 128,
+  "max_wall_s": 2700
+}

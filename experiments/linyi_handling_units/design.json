@@ -1,0 +1,91 @@
+{
+  "version": "HU-1",
+  "parent": "RUN_20261216_203216_diagnostic",
+  "manifest": "35baf633f9c57ae8c5d668a1b80f8c857a9a562ab2c89cf7d91f7b83ba322b5e",
+  "rule_source": "docs/research/临沂装载包装与采购_LY-LOAD-1.0/装入与固定条件.md",
+  "rule_hash": "2a6017b1c789e9965c4ecc8bd879622b2243892065a5b69b59afe171b074d4ca",
+  "plate": [
+    "板",
+    "板材"
+  ],
+  "possible": [
+    "模板"
+  ],
+  "light": [
+    "餐盒",
+    "塑料"
+  ],
+  "cable": "电缆",
+  "drum_mm": [
+    1400,
+    982,
+    1400
+  ],
+  "drum_tare_g": 115000,
+  "limit_by_group_mm": 990,
+  "base_mm": [
+    2440,
+    1220
+  ],
+  "small_mm": [
+    1830,
+    915
+  ],
+  "height_ratio": 3,
+  "ready_s": 1800,
+  "roles": [
+    "original",
+    "panel_only",
+    "two_only",
+    "panel_two",
+    "panel_three",
+    "small_two",
+    "package_two",
+    "template_two"
+  ],
+  "cases": {
+    "B": [
+      "legacy",
+      1,
+      0
+    ],
+    "D": [
+      "base",
+      1,
+      0
+    ],
+    "L": [
+      "legacy",
+      2,
+      60000
+    ],
+    "D2": [
+      "base",
+      2,
+      60000
+    ],
+    "D3": [
+      "base",
+      3,
+      120000
+    ],
+    "S2": [
+      "small",
+      2,
+      60000
+    ],
+    "M2": [
+      "package",
+      2,
+      60000
+    ],
+    "T2": [
+      "including_template",
+      2,
+      60000
+    ]
+  },
+  "optimization": false,
+  "release": false,
+  "seed": null
+}

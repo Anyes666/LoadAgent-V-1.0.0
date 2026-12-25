@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-01T23:03:24+08:00",
+  "batch": "RUN_20261201_224127_first-round-audit",
+  "validator": {
+    "verdict": "PASS",
+    "errors": [],
+    "advisories": []
+  },
+  "integrity_files": 70,
+  "evidence_manifest_sha256": "edbca9938cbd08df6bceebbb34548fe5feee1e788a23189bc21fcce72ace97fc",
+  "report_files": 11,
+  "claims": 10,
+  "local_link_targets": 238,
+  "source_line_targets": 117,
+  "missing_or_bad_targets": [],
+  "doi_identities_verified": 18,
+  "core_test_log": "57 passed, 51 subtests passed in 12.05s",
+  "local_study_artifacts": "research reports plus isolated batch. No new optimization benchmark or field test."
+}

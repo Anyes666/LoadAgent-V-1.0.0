@@ -1,0 +1,22 @@
+{
+  "version": "LY-REJOIN-1.0",
+  "protocol_sha256": "d881800034083cdbc0253f967c8e98eb528bb35c25e8e573080d2885c8bcc245",
+  "parent": "RUN_20261217_200742_sparse",
+  "parent_sha256": "e76692bcc3895c32cd2bdc16a075747b73bdc8b635f2a20641e1f48c2d7de2c6",
+  "shown": 40,
+  "failed": 40,
+  "waits": 67,
+  "horizons": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    null
+  ],
+  "seed": 0,
+  "workers": 1,
+  "stage_seconds": 1200
+}

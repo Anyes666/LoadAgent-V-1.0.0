@@ -1,0 +1,324 @@
+{
+  "version": "linyi-v2.1-audit-proposal-20261213",
+  "status": "PROPOSED_STRUCTURE_ONLY",
+  "production_enabled": false,
+  "benchmark_ready": false,
+  "source_sha256": {
+    "v2": "5f3b6e4a0f165ede3d89c3be716b7cf802baa614c693b3409c50ecd5d4560706",
+    "archive": "cede27e7d3dc0e7ca72f2b2e3f52bb9cacf5824099ecedc3184061bc9cb48ef8"
+  },
+  "interpretation": "稳定位号只用于研究。候选点顺序不表示卸货顺序，标签不证明实址。主站与二程尚未指派。",
+  "time_zone": "Asia/Shanghai",
+  "unit_system": {
+    "time": "integer_seconds",
+    "length": "mm",
+    "mass": "g",
+    "money": "CNY_fen"
+  },
+  "origin": {
+    "id": "O",
+    "label": "临沂常温集拼仓",
+    "status": "fictional"
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "label": "兰州线",
+      "candidate_stops": [
+        {
+          "id": "L01-P01",
+          "label": "兰州"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "哈尔滨线",
+      "candidate_stops": [
+        {
+          "id": "L02-P01",
+          "label": "哈尔滨"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "沈阳线",
+      "candidate_stops": [
+        {
+          "id": "L03-P01",
+          "label": "沈阳"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "label": "长春线",
+      "candidate_stops": [
+        {
+          "id": "L04-P01",
+          "label": "长春"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "label": "河西线",
+      "candidate_stops": [
+        {
+          "id": "L05-P01",
+          "label": "武威"
+        },
+        {
+          "id": "L05-P02",
+          "label": "金昌"
+        },
+        {
+          "id": "L05-P03",
+          "label": "张掖"
+        },
+        {
+          "id": "L05-P04",
+          "label": "酒泉"
+        },
+        {
+          "id": "L05-P05",
+          "label": "嘉峪关"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "label": "东胜线",
+      "candidate_stops": [
+        {
+          "id": "L06-P01",
+          "label": "东胜一站"
+        },
+        {
+          "id": "L06-P02",
+          "label": "东胜二站"
+        },
+        {
+          "id": "L06-P03",
+          "label": "薛家湾"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "label": "二连线",
+      "candidate_stops": [
+        {
+          "id": "L07-P01",
+          "label": "二连浩特"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "label": "五原前旗线",
+      "candidate_stops": [
+        {
+          "id": "L08-P01",
+          "label": "五原"
+        },
+        {
+          "id": "L08-P02",
+          "label": "乌拉特前旗"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "label": "呼伦贝尔线",
+      "candidate_stops": [
+        {
+          "id": "L09-P01",
+          "label": "呼伦贝尔主站"
+        },
+        {
+          "id": "L09-P02",
+          "label": "扎兰屯"
+        },
+        {
+          "id": "L09-P03",
+          "label": "满洲里"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "label": "锦州葫芦岛线",
+      "candidate_stops": [
+        {
+          "id": "L10-P01",
+          "label": "锦州"
+        },
+        {
+          "id": "L10-P02",
+          "label": "葫芦岛"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "label": "成都重庆线",
+      "candidate_stops": [
+        {
+          "id": "L11-P01",
+          "label": "成都"
+        },
+        {
+          "id": "L11-P02",
+          "label": "重庆"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "label": "福建线",
+      "candidate_stops": [
+        {
+          "id": "L12-P01",
+          "label": "福州"
+        },
+        {
+          "id": "L12-P02",
+          "label": "厦门"
+        },
+        {
+          "id": "L12-P03",
+          "label": "泉州"
+        }
+      ]
+    }
+  ],
+  "rules_from_discussion": {
+    "target_trip_margin_fen": 300000,
+    "applies_to": "physical_trip",
+    "accounting_formula": null,
+    "compare_side_by_side": [
+      "freight_less_confirmed_vehicle_quote",
+      "reported_vehicle_gross_margin_if_observed"
+    ],
+    "incomplete_money": "unverified",
+    "eligibility_for_exception": null,
+    "clock_start": "warehouse_scan",
+    "late_after_seconds": 172800,
+    "comparison": ">",
+    "overdue_penalty_applies": true,
+    "penalty_formula": null
+  },
+  "proposed_research_defaults": {
+    "clock_end": "actual_origin_departure",
+    "split": "whole_order_only",
+    "partial_scan": "keep_first_and_last_separate_require_explicit_policy",
+    "cross_line_mix": false,
+    "roll_over_midnight": true,
+    "unloading_rehandling": false,
+    "rotation": "fixed_orientation",
+    "article": "ambient_rectangular_handling_units",
+    "loading": "single_full_support_and_cumulative_load_limits",
+    "plan_authority": "simulation_only",
+    "economic_proxy": "labelled_sensitivity_only",
+    "if_conflict": "review_or_unresolved_keep_in_denominator",
+    "if_solver_unknown": "verified_fallback_or_unresolved",
+    "if_unknown_penalty": "report_late_counts_hours_and_break_even",
+    "time_fields": [
+      "order_created",
+      "warehouse_scan",
+      "physical_ready",
+      "known_at",
+      "booking_confirmed",
+      "vehicle_arrived",
+      "load_start",
+      "load_end",
+      "depart",
+      "stop_arrival",
+      "unloaded",
+      "handoff"
+    ],
+    "event_units": "origin_departure_clock_distinct_from_handoff_and_tail",
+    "service_equivalence": "same_final_handoff_node_per_original_order",
+    "required_ids": [
+      "parent_order_id",
+      "hu_id",
+      "lane_id",
+      "required_handoff_node_id",
+      "vehicle_id",
+      "trip_id",
+      "leg_id",
+      "stop_id",
+      "stop_sequence",
+      "mode"
+    ],
+    "excluded_interpretations": [
+      "one_batch_equals_one_trip",
+      "one_task_equals_one_vehicle",
+      "candidate_point_equals_final_address",
+      "C0_20h_means_margin_waiver",
+      "retroactive_observation"
+    ]
+  },
+  "modes": {
+    "S": {
+      "type": "direct_separate",
+      "trunk_stops": 1
+    },
+    "M0": {
+      "type": "hub_transfer",
+      "trunk_stops": 1,
+      "requires_hub_assignment": true,
+      "requires_all_onward_legs": true
+    },
+    "M1": {
+      "type": "same_lane_direct",
+      "trunk_stops_min": 1,
+      "trunk_stops_max": 3,
+      "requires_permitted_ordered_stops": true
+    },
+    "M2": {
+      "type": "stress_of_M1",
+      "lane": "L05",
+      "additional_stop_counts": [
+        4,
+        5
+      ],
+      "included_in_primary_effect": false
+    }
+  },
+  "comparisons": {
+    "C0": "4-line legacy contract regression only",
+    "policy_test": "Hold service mode fixed. Vary only the action enabled by preloading information.",
+    "mode_test": "Hold policy fixed. Compare S/M0/M1 on the same eligible original demand, or report unsupported modes separately.",
+    "exclude_synthetic_data_as_actuals": true,
+    "retain_all_unserved": true
+  },
+  "checks_before_comparative_use": [
+    "exact_stop_to_lane_origin_and_eligibility",
+    "order_cohorts_time_versioned_information_and_disjoint_windows",
+    "fleet_calendar_vehicle_profiles_and_dock_eligibility",
+    "package_dimensions_compatibility_and_stop_checks",
+    "direct_and_transfer_edges_times_windows_service_and_costs",
+    "pricing_scope_exception_and_priorities",
+    "common_fallback_resource_and_compute_budgets",
+    "target_metrics_and_noninferiority_thresholds",
+    "holdout_and_input_hashes"
+  ],
+  "unresolved": {
+    "dock_count": null,
+    "dock_by_lane": null,
+    "fleet_schedule": null,
+    "load_rate": null,
+    "daily_demand": null,
+    "delivery_windows": null,
+    "road_graph": null,
+    "stop_sequence": null,
+    "transfer_hubs": null,
+    "physical_vehicle_parameters": null,
+    "price_book": null,
+    "exception_rule": null,
+    "holdout": null
+  }
+}

@@ -1,0 +1,42 @@
+seed, arrival seed, n: 20261215 20261216 5000 {'vw_pass': 3372, 'cheap_pass': 3200, 'fit': 3116, 'pass_and_unfit': 256, 'B_late': 1023}
+budget 4 search_only: {'yes_fit': 1734, 'unknown_fit': 1382, 'no_unfit': 10, 'unknown_unfit': 74} sum_nodes 10588
+now trips,delay,late,cost 10000 0 0 5000000 better/equal/worse_vs_cheap 700 1800 2500
+volume trips,delay,late,cost 7500 74070 663 3951180 better/equal/worse_vs_cheap 0 4828 172
+cheap trips,delay,late,cost 7500 70290 629 3940900 better/equal/worse_vs_cheap 0 5000 0
+fallback trips,delay,late,cost 7500 70050 625 3940100 better/equal/worse_vs_cheap 10 4990 0
+split trips,delay,late,cost 8635 38370 369 4423760 better/equal/worse_vs_cheap 331 3534 1135
+full trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+break_even_cost_per_call_vs_cheap 0.25
+budget 8 search_only: {'yes_fit': 3112, 'no_unfit': 23, 'unknown_fit': 4, 'unknown_unfit': 61} sum_nodes 13287
+now trips,delay,late,cost 10000 0 0 5000000 better/equal/worse_vs_cheap 700 1800 2500
+volume trips,delay,late,cost 7500 74070 663 3951180 better/equal/worse_vs_cheap 0 4828 172
+cheap trips,delay,late,cost 7500 70290 629 3940900 better/equal/worse_vs_cheap 0 5000 0
+fallback trips,delay,late,cost 7500 69770 623 3939380 better/equal/worse_vs_cheap 23 4977 0
+split trips,delay,late,cost 7502 68380 614 3936880 better/equal/worse_vs_cheap 86 4912 2
+full trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+break_even_cost_per_call_vs_cheap 0.475
+budget 16 search_only: {'yes_fit': 3116, 'no_unfit': 35, 'unknown_unfit': 49} sum_nodes 13732
+now trips,delay,late,cost 10000 0 0 5000000 better/equal/worse_vs_cheap 700 1800 2500
+volume trips,delay,late,cost 7500 74070 663 3951180 better/equal/worse_vs_cheap 0 4828 172
+cheap trips,delay,late,cost 7500 70290 629 3940900 better/equal/worse_vs_cheap 0 5000 0
+fallback trips,delay,late,cost 7500 69500 620 3938600 better/equal/worse_vs_cheap 35 4965 0
+split trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+full trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+break_even_cost_per_call_vs_cheap 0.71875
+budget 32 search_only: {'yes_fit': 3116, 'no_unfit': 51, 'unknown_unfit': 33} sum_nodes 14388
+now trips,delay,late,cost 10000 0 0 5000000 better/equal/worse_vs_cheap 700 1800 2500
+volume trips,delay,late,cost 7500 74070 663 3951180 better/equal/worse_vs_cheap 0 4828 172
+cheap trips,delay,late,cost 7500 70290 629 3940900 better/equal/worse_vs_cheap 0 5000 0
+fallback trips,delay,late,cost 7500 69170 619 3937860 better/equal/worse_vs_cheap 51 4949 0
+split trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+full trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+break_even_cost_per_call_vs_cheap 0.95
+budget 128 search_only: {'yes_fit': 3116, 'no_unfit': 80, 'unknown_unfit': 4} sum_nodes 15603
+now trips,delay,late,cost 10000 0 0 5000000 better/equal/worse_vs_cheap 700 1800 2500
+volume trips,delay,late,cost 7500 74070 663 3951180 better/equal/worse_vs_cheap 0 4828 172
+cheap trips,delay,late,cost 7500 70290 629 3940900 better/equal/worse_vs_cheap 0 5000 0
+fallback trips,delay,late,cost 7500 68570 617 3936500 better/equal/worse_vs_cheap 80 4920 0
+split trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+full trips,delay,late,cost 7500 68480 616 3936240 better/equal/worse_vs_cheap 84 4916 0
+break_even_cost_per_call_vs_cheap 1.375
+examples_budget_8: {"yes_fit_20":{"index":0,"a":9,"pallets":[[16,400,450],[11,600,350],[10,500,450],[10,500,450],[9,350,0],[15,600,600],[11,450,450],[13,300,0],[12,400,600],[15,550,350],[16,400,0],[15,500,350],[12,550,350]],"dock_pairs":[[5,4]]},"yes_fit_60":{"index":9,"a":9,"pallets":[[11,550,450],[13,600,450],[13,550,600],[10,550,0],[12,350,600],[14,450,0],[12,400,450],[16,300,450],[14,550,350],[9,400,600],[15,550,350],[12,400,450],[11,400,350],[9,400,450],[15,300,0]],"dock_pairs":[[10,9],[14,13],[1,12]]},"no_unfit_20":{"index":11,"a":11,"pallets":[[13,500,0],[12,300,350],[15,450,0],[11,400,450],[16,600,600],[12,500,0],[15,400,450],[13,300,450],[9,300,350],[10,600,600],[16,500,600],[14,400,350],[16,350,450],[14,500,350],[16,300,600],[10,400,0],[16,400,450],[10,300,0]],"dock_pairs":null},"unknown_fit_60":{"index":46,"a":12,"pallets":[[9,450,450],[10,600,350],[13,300,350],[11,550,350],[9,300,350],[12,500,0],[11,400,350],[13,450,350],[15,300,0],[9,300,450],[10,450,450],[15,300,450],[9,550,600],[12,300,450],[11,500,450],[12,400,450],[13,400,350],[11,350,0],[16,300,350],[9,300,0]],"dock_pairs":[[8,0],[11,4],[2,3],[7,14],[16,17],[5,12],[13,15],[6,10]]},"unknown_unfit_20":{"index":120,"a":12,"pallets":[[12,500,0],[13,600,600],[9,400,0],[11,550,350],[16,400,0],[12,450,350],[11,600,600],[10,400,0],[11,350,350],[16,300,0],[16,500,450],[16,450,0],[9,550,0],[9,500,350],[10,300,600],[16,550,600],[16,500,350]],"dock_pairs":null},"no_unfit_60":{"index":1550,"a":10,"pallets":[[15,400,600],[13,600,0],[13,600,450],[10,400,350],[16,300,600],[14,500,350],[12,400,0],[13,450,0],[12,400,600],[16,300,0],[16,450,0],[12,400,0],[14,550,350],[11,300,0],[16,500,450]],"dock_pairs":null},"unknown_unfit_60":{"index":1627,"a":10,"pallets":[[14,400,0],[10,500,350],[16,350,0],[9,350,600],[13,500,450],[15,300,450],[10,450,350],[15,550,350],[11,550,0],[9,400,0],[11,400,600],[11,400,350],[13,600,350],[13,600,350],[12,350,600],[15,350,450],[9,550,0],[15,300,350]],"dock_pairs":null},"unknown_fit_20":{"index":2596,"a":10,"pallets":[[15,500,450],[13,400,600],[13,400,350],[11,300,350],[15,300,600],[9,350,450],[11,500,0],[12,450,450],[9,350,450],[13,450,450],[9,300,0],[14,550,350],[13,300,600],[11,350,450],[15,400,600],[10,300,0],[14,450,600],[11,300,600],[12,450,450],[12,300,350]],"dock_pairs":[[0,5],[4,8],[14,10],[11,15],[1,3],[2,13],[9,17],[12,6]]}}
