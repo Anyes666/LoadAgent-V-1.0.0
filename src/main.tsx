@@ -47,9 +47,9 @@ async function api(path:string,body?:unknown,notifyDataset=true){const r=await f
 const fmt=(v:unknown)=>v==null?'—':typeof v==='number'?v.toLocaleString('zh-CN',{maximumFractionDigits:3}):typeof v==='object'?JSON.stringify(v):String(v);
 const time=(v:string|null|undefined)=>v?v.replace('T',' ').replace('+08:00',''):'UNKNOWN';
 const openingDefaultTask = !location.hash;
-if (openingDefaultTask) {
- history.replaceState(history.state, '', '#page-1?dataset=DS-0898e339edd5&key=RUN-EXP-c92e8a6b00aa4b4ea3ea867d504da98c');
-}
+const showcaseDataset = 'DS-0898e339edd5';
+const showcaseRun = 'RUN-EXP-c92e8a6b00aa4b4ea3ea867d504da98c';
+if (openingDefaultTask) history.replaceState(history.state, '', '#page-1');
 function App(){
  const [dispatchOpen,setDispatchOpen]=useState(()=>!openingDefaultTask&&readRoute().page!==0&&!!sessionStorage.getItem('showcase.dispatch.draft')),[dispatchRevision,setDispatchRevision]=useState(0);
  const [page,setPage]=useState(()=>readRoute().page),[plan,setPlan]=useState<Plan|null>(null),[datasets,setDatasets]=useState<Dataset[]>([]),[run,setRun]=useState<Run|null>(null),[tab,setTab]=useState(0),[selected,setSelected]=useState<Row|null>(null),[query,setQuery]=useState(''),[province,setProvince]=useState(''),[applied,setApplied]=useState({q:'',p:''}),[lane,setLane]=useState(''),[day,setDay]=useState(''),[match,setMatch]=useState('partial'),[current,setCurrent]=useState(1),[size,setSize]=useState(20),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[upload,setUpload]=useState<{filename:string;base64:string}|null>(null),[duplicate,setDuplicate]=useState(false);
@@ -146,8 +146,18 @@ function App(){
 
 
  useEffect(()=>{
-  api('datasets').then((rows:Dataset[])=>{setDatasets(rows)}).catch(e=>setMessage(e.message));
   const linked=readRoute().datasetId;
+  const initialVersion=restoreVersion.current;
+  const stillOpening=()=>openingDefaultTask && location.hash==='#page-1' && restoreVersion.current===initialVersion;
+  api('datasets').then(async(rows:Dataset[])=>{
+   setDatasets(rows);
+   // An imported dataset may outlive its local demonstration run.
+   if(!stillOpening() || !rows.some(row=>row.id===showcaseDataset))return;
+   const active:Run[]=await api('runs');
+   if(stillOpening() && active.some(r=>r.id===showcaseRun && r.dataset_id===showcaseDataset)){
+    location.replace('#page-1?dataset='+showcaseDataset+'&key='+showcaseRun);
+   }
+  }).catch(e=>setMessage(e.message));
   if(linked)restore(linked);
  },[]);
  function resetPlanContext(){
