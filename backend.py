@@ -333,6 +333,18 @@ def serve(port=8612,db_path=None,ui_port=8611,*,with_ui=False,competition_only=F
                     if not asset.is_relative_to(root) or not asset.is_file():
                         return self.reply({'error':'页面文件不存在'},404)
                     return self.reply(asset.read_bytes(),content_type=mimetypes.guess_type(asset.name)[0] or 'application/octet-stream')
+                replay_path = self.path.split('?', 1)[0]
+                if replay_path in ('/api/research/joint-replay', '/api/research/joint-replay/catalog',
+                                   '/api/research/joint-replay/view'):
+                    from urllib.parse import parse_qs,urlsplit
+                    from workbench.joint_research.replay import query
+                    params={key:value[-1] for key,value in parse_qs(urlsplit(self.path).query).items()}
+                    if replay_path.endswith('/view'):
+                        from workbench.joint_research.replay_view import render
+                        return self.reply(render(params), content_type='text/html; charset=utf-8',
+                                          extra_headers={'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'})
+                    return self.reply(query({} if replay_path.endswith('/catalog') else params),
+                                      extra_headers={'Cache-Control':'no-store'})
                 if self.path=='/api/social-fleet/cost-contract':
                     from cost_social_fleet import bundle,sample
                     return self.reply({**bundle(),'sample':sample()})

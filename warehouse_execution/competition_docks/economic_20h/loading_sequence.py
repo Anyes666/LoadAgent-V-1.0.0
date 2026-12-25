@@ -1,7 +1,10 @@
 """Order certified upright units for straight insertion from the rear door."""
 import heapq
 import numpy as np
-from constraints import AXES, DIMS, EPS, require
+if __package__:
+    from .constraints import AXES, DIMS, EPS, require
+else:
+    from constraints import AXES, DIMS, EPS, require
 
 DEFAULT_TRUCK=dict(length_cm=1375.,width_cm=245.,height_cm=300.,max_kg=33000,max_m3=101.)
 

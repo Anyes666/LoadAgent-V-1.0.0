@@ -1,0 +1,17 @@
+{
+  "schema_version": "J12-PACKAGE-1",
+  "source": "synthetic",
+  "reviewed_on": "2026-11-25",
+  "owner": "研究情景维护人",
+  "scope": "封装完整的普通长方体HU，竖直姿态。单件水平旋转许可单列。所有标称值和承载规程均为模拟参数。",
+  "units": {"l": "mm", "w": "mm", "h": "mm", "kg": "kg", "top_load_kg": "kg"},
+  "templates": [
+    {"id": "CASE", "version": 1, "packaging": "纸箱", "l": 800, "w": 580, "h": 620, "kg": 80, "rotate": true, "can_stack": true, "top_load_kg": 200, "group": "ordinary", "fragile": false},
+    {"id": "WRAPPED", "version": 1, "packaging": "缠膜托盘", "l": 1250, "w": 1000, "h": 1160, "kg": 770, "rotate": true, "can_stack": true, "top_load_kg": 1200, "group": "ordinary", "fragile": false},
+    {"id": "FOOD", "version": 1, "packaging": "托盘箱货", "l": 1180, "w": 1040, "h": 1260, "kg": 500, "rotate": true, "can_stack": true, "top_load_kg": 750, "group": "food", "fragile": false},
+    {"id": "SENSITIVE", "version": 1, "packaging": "箱装长件", "l": 2450, "w": 980, "h": 1510, "kg": 480, "rotate": false, "can_stack": false, "top_load_kg": 0, "group": "ordinary", "fragile": true},
+    {"id": "ODOR", "version": 1, "packaging": "密封托盘箱", "l": 1380, "w": 1120, "h": 1330, "kg": 620, "rotate": true, "can_stack": false, "top_load_kg": 0, "group": "odor", "fragile": false},
+    {"id": "WIDE", "version": 1, "packaging": "宽幅托盘箱", "l": 1900, "w": 2270, "h": 1530, "kg": 1320, "rotate": false, "can_stack": false, "top_load_kg": 0, "group": "ordinary", "fragile": true},
+    {"id": "MACHINE", "version": 1, "packaging": "整体设备底座", "l": 2650, "w": 1980, "h": 1410, "kg": 14200, "rotate": false, "can_stack": false, "top_load_kg": 0, "group": "ordinary", "fragile": false}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "method": "J",
+  "world": {
+    "period": "dev",
+    "scale": "four",
+    "family": "normal",
+    "seed": 101,
+    "quality": "accurate",
+    "split_mode": "mixed"
+  },
+  "config": {}
+}

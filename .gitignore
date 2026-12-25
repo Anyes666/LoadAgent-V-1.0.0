@@ -40,3 +40,5 @@ assets/ui02-p0-r2/
 # Local-only enterprise research references
 **/fixtures/enterprise_arrival_reference_v1.json
 **/fixtures/enterprise_order_reference_manifest_v2.json
+
+/AI_COLLAB.md

@@ -13,8 +13,12 @@ import time
 from pathlib import Path
 import sys
 
-from constraints import AXES, DIMS, VERSION, Rejected, digest, mass_center, metrics, ordered_check, require
-from loading_sequence import DEFAULT_TRUCK, sequence
+if __package__:
+    from .constraints import AXES, DIMS, VERSION, Rejected, digest, mass_center, metrics, ordered_check, require
+    from .loading_sequence import DEFAULT_TRUCK, sequence
+else:
+    from constraints import AXES, DIMS, VERSION, Rejected, digest, mass_center, metrics, ordered_check, require
+    from loading_sequence import DEFAULT_TRUCK, sequence
 
 
 CLEARANCE = .001  # cm between horizontal floor columns

@@ -1,0 +1,977 @@
+{
+  "schema_version": "J12-WORLD-1",
+  "profile_version": "J12-PROFILE-1",
+  "mode": "SIMULATION",
+  "seed": 101,
+  "family": "normal",
+  "scale": "four",
+  "quality": "accurate",
+  "split_mode": "mixed",
+  "period": "dev",
+  "lines": [
+    {
+      "id": "兰州",
+      "dock": "D01",
+      "base_route": "兰州",
+      "nodes": [
+        "兰州/研究网点1",
+        "兰州/研究网点2"
+      ],
+      "travel": [
+        1310,
+        50
+      ],
+      "node_windows": {
+        "兰州/研究网点1": [
+          0,
+          1440
+        ],
+        "兰州/研究网点2": [
+          0,
+          1440
+        ]
+      },
+      "prices": {
+        "6.8米": 795000,
+        "9.6米": 1030000,
+        "13.75米": 1205000,
+        "17.5米": 1365000
+      },
+      "currency": "CNY",
+      "quote_version": "LINYI-MARKET-20261119-v1",
+      "route_version": "J12-STOPS-1",
+      "route_km_profile": 1586,
+      "dock_map_source": "existing_simulation"
+    },
+    {
+      "id": "哈尔滨",
+      "dock": "D02",
+      "base_route": "哈尔滨",
+      "nodes": [
+        "哈尔滨/研究网点1"
+      ],
+      "travel": [
+        1462
+      ],
+      "node_windows": {
+        "哈尔滨/研究网点1": [
+          0,
+          1440
+        ]
+      },
+      "prices": {
+        "6.8米": 855000,
+        "9.6米": 1110000,
+        "13.75米": 1295000,
+        "17.5米": 1465000
+      },
+      "currency": "CNY",
+      "quote_version": "LINYI-MARKET-20261119-v1",
+      "route_version": "J12-STOPS-1",
+      "route_km_profile": 1705,
+      "dock_map_source": "existing_simulation"
+    },
+    {
+      "id": "沈阳于洪",
+      "dock": "D03",
+      "base_route": "沈阳于洪",
+      "nodes": [
+        "沈阳于洪/研究网点1",
+        "沈阳于洪/研究网点2"
+      ],
+      "travel": [
+        928,
+        50
+      ],
+      "node_windows": {
+        "沈阳于洪/研究网点1": [
+          0,
+          1440
+        ],
+        "沈阳于洪/研究网点2": [
+          0,
+          1440
+        ]
+      },
+      "prices": {
+        "6.8米": 570000,
+        "9.6米": 740000,
+        "13.75米": 865000,
+        "17.5米": 980000
+      },
+      "currency": "CNY",
+      "quote_version": "LINYI-MARKET-20261119-v1",
+      "route_version": "J12-STOPS-1",
+      "route_km_profile": 1141,
+      "dock_map_source": "existing_simulation"
+    },
+    {
+      "id": "长春",
+      "dock": "D04",
+      "base_route": "长春",
+      "nodes": [
+        "长春/研究网点1",
+        "长春/研究网点2"
+      ],
+      "travel": [
+        1162,
+        50
+      ],
+      "node_windows": {
+        "长春/研究网点1": [
+          0,
+          1440
+        ],
+        "长春/研究网点2": [
+          0,
+          1440
+        ]
+      },
+      "prices": {
+        "6.8米": 705000,
+        "9.6米": 920000,
+        "13.75米": 1075000,
+        "17.5米": 1215000
+      },
+      "currency": "CNY",
+      "quote_version": "LINYI-MARKET-20261119-v1",
+      "route_version": "J12-STOPS-1",
+      "route_km_profile": 1414,
+      "dock_map_source": "existing_simulation"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "6.8米",
+      "l": 6800,
+      "w": 2450,
+      "h": 3000,
+      "kg": 10000,
+      "rated_m3": 50,
+      "effective_m3": 49.98,
+      "door_w": 2400,
+      "door_h": 2900,
+      "door_position": "rear_x0",
+      "floor_max_kg_m2": 4000,
+      "axles": {
+        "x_mm": [
+          1360.0,
+          5440.0
+        ],
+        "tare_kg": [
+          1500.0,
+          1500.0
+        ],
+        "limits_kg": [
+          9000.0,
+          9000.0
+        ],
+        "minimum_kg": [
+          0,
+          0
+        ]
+      },
+      "load_model_source": "synthetic",
+      "price": 795000,
+      "price_by_line": {
+        "兰州": 795000,
+        "哈尔滨": 855000,
+        "沈阳于洪": 570000,
+        "长春": 705000
+      },
+      "lead_min": 30,
+      "spec_version": "J12-VEHICLE-1",
+      "quote_version": "LINYI-MARKET-20261119-v1"
+    },
+    {
+      "id": "9.6米",
+      "l": 9600,
+      "w": 2450,
+      "h": 3000,
+      "kg": 18000,
+      "rated_m3": 71,
+      "effective_m3": 70.56,
+      "door_w": 2400,
+      "door_h": 2900,
+      "door_position": "rear_x0",
+      "floor_max_kg_m2": 4000,
+      "axles": {
+        "x_mm": [
+          1920.0,
+          7680.0
+        ],
+        "tare_kg": [
+          2700.0,
+          2700.0
+        ],
+        "limits_kg": [
+          16200.0,
+          16200.0
+        ],
+        "minimum_kg": [
+          0,
+          0
+        ]
+      },
+      "load_model_source": "synthetic",
+      "price": 1030000,
+      "price_by_line": {
+        "兰州": 1030000,
+        "哈尔滨": 1110000,
+        "沈阳于洪": 740000,
+        "长春": 920000
+      },
+      "lead_min": 30,
+      "spec_version": "J12-VEHICLE-1",
+      "quote_version": "LINYI-MARKET-20261119-v1"
+    },
+    {
+      "id": "13.75米",
+      "l": 13750,
+      "w": 2450,
+      "h": 3000,
+      "kg": 33000,
+      "rated_m3": 101,
+      "effective_m3": 101,
+      "door_w": 2400,
+      "door_h": 2900,
+      "door_position": "rear_x0",
+      "floor_max_kg_m2": 4000,
+      "axles": {
+        "x_mm": [
+          2750.0,
+          11000.0
+        ],
+        "tare_kg": [
+          4950.0,
+          4950.0
+        ],
+        "limits_kg": [
+          29700.0,
+          29700.0
+        ],
+        "minimum_kg": [
+          0,
+          0
+        ]
+      },
+      "load_model_source": "synthetic",
+      "price": 1205000,
+      "price_by_line": {
+        "兰州": 1205000,
+        "哈尔滨": 1295000,
+        "沈阳于洪": 865000,
+        "长春": 1075000
+      },
+      "lead_min": 30,
+      "spec_version": "J12-VEHICLE-1",
+      "quote_version": "LINYI-MARKET-20261119-v1"
+    },
+    {
+      "id": "17.5米",
+      "l": 17500,
+      "w": 2450,
+      "h": 3000,
+      "kg": 40000,
+      "rated_m3": 131,
+      "effective_m3": 128.625,
+      "door_w": 2400,
+      "door_h": 2900,
+      "door_position": "rear_x0",
+      "floor_max_kg_m2": 4000,
+      "axles": {
+        "x_mm": [
+          3500.0,
+          14000.0
+        ],
+        "tare_kg": [
+          6000.0,
+          6000.0
+        ],
+        "limits_kg": [
+          36000.0,
+          36000.0
+        ],
+        "minimum_kg": [
+          0,
+          0
+        ]
+      },
+      "load_model_source": "synthetic",
+      "price": 1365000,
+      "price_by_line": {
+        "兰州": 1365000,
+        "哈尔滨": 1465000,
+        "沈阳于洪": 980000,
+        "长春": 1215000
+      },
+      "lead_min": 30,
+      "spec_version": "J12-VEHICLE-1",
+      "quote_version": "LINYI-MARKET-20261119-v1"
+    }
+  ],
+  "orders": [
+    {
+      "id": "O-01-00-01",
+      "line": "兰州",
+      "node": "兰州/研究网点1",
+      "due": 1917,
+      "ultimate_destination": "兰州/模拟收货地1",
+      "eligible_line_ids": [
+        "兰州"
+      ],
+      "split": "never",
+      "min_qty": 1,
+      "max_parts": 1,
+      "max_gap": 10080,
+      "total_hus": 2,
+      "quantity": 2,
+      "quantity_unit": "HU",
+      "cross_line_allowed": false,
+      "revenue_cents": null,
+      "rule_version": "J12-SPLIT-1",
+      "source": "synthetic"
+    },
+    {
+      "id": "O-01-00-05",
+      "line": "兰州",
+      "node": "兰州/研究网点1",
+      "due": 2081,
+      "ultimate_destination": "兰州/模拟收货地1",
+      "eligible_line_ids": [
+        "兰州"
+      ],
+      "split": "necessary",
+      "min_qty": 1,
+      "max_parts": 3,
+      "max_gap": 10080,
+      "total_hus": 3,
+      "quantity": 3,
+      "quantity_unit": "HU",
+      "cross_line_allowed": false,
+      "revenue_cents": null,
+      "rule_version": "J12-SPLIT-1",
+      "source": "synthetic"
+    },
+    {
+      "id": "O-02-00-01",
+      "line": "哈尔滨",
+      "node": "哈尔滨/研究网点1",
+      "due": 2020,
+      "ultimate_destination": "哈尔滨/模拟收货地1",
+      "eligible_line_ids": [
+        "哈尔滨"
+      ],
+      "split": "allowed",
+      "min_qty": 1,
+      "max_parts": 3,
+      "max_gap": 10080,
+      "total_hus": 3,
+      "quantity": 3,
+      "quantity_unit": "HU",
+      "cross_line_allowed": false,
+      "revenue_cents": null,
+      "rule_version": "J12-SPLIT-1",
+      "source": "synthetic"
+    },
+    {
+      "id": "O-03-00-01",
+      "line": "沈阳于洪",
+      "node": "沈阳于洪/研究网点1",
+      "due": 1675,
+      "ultimate_destination": "沈阳于洪/模拟收货地1",
+      "eligible_line_ids": [
+        "沈阳于洪"
+      ],
+      "split": "necessary",
+      "min_qty": 1,
+      "max_parts": 3,
+      "max_gap": 10080,
+      "total_hus": 3,
+      "quantity": 3,
+      "quantity_unit": "HU",
+      "cross_line_allowed": false,
+      "revenue_cents": null,
+      "rule_version": "J12-SPLIT-1",
+      "source": "synthetic"
+    },
+    {
+      "id": "O-04-00-01",
+      "line": "长春",
+      "node": "长春/研究网点1",
+      "due": 1650,
+      "ultimate_destination": "长春/模拟收货地1",
+      "eligible_line_ids": [
+        "长春"
+      ],
+      "split": "never",
+      "min_qty": 1,
+      "max_parts": 1,
+      "max_gap": 10080,
+      "total_hus": 2,
+      "quantity": 2,
+      "quantity_unit": "HU",
+      "cross_line_allowed": false,
+      "revenue_cents": null,
+      "rule_version": "J12-SPLIT-1",
+      "source": "synthetic"
+    }
+  ],
+  "hus": [
+    {
+      "id": "H-01-00-01-01",
+      "order_id": "O-01-00-01",
+      "node": "兰州/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "SENSITIVE",
+      "template_version": 1,
+      "packaging": "箱装长件",
+      "fragile": true,
+      "special_class": "normal",
+      "arrival": 12,
+      "ready": 20,
+      "known": 30,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": false,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "ordinary",
+      "l": 2420,
+      "w": 970,
+      "h": 1500,
+      "kg": 492,
+      "observed": {
+        "l": 2420,
+        "w": 970,
+        "h": 1500,
+        "kg": 492,
+        "rotate": false,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-01-00-01-02",
+      "order_id": "O-01-00-01",
+      "node": "兰州/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "WRAPPED",
+      "template_version": 1,
+      "packaging": "缠膜托盘",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 17,
+      "ready": 28,
+      "known": 33,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 1200,
+      "can_stack": true,
+      "group": "ordinary",
+      "l": 1220,
+      "w": 1040,
+      "h": 1200,
+      "kg": 762,
+      "observed": {
+        "l": 1220,
+        "w": 1040,
+        "h": 1200,
+        "kg": 762,
+        "rotate": true,
+        "top_load_kg": 1200,
+        "can_stack": true,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-01-00-05-01",
+      "order_id": "O-01-00-05",
+      "node": "兰州/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "MACHINE",
+      "template_version": 1,
+      "packaging": "整体设备底座",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 108,
+      "ready": 121,
+      "known": 126,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": false,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "ordinary",
+      "l": 2670,
+      "w": 2020,
+      "h": 1410,
+      "kg": 14318,
+      "observed": {
+        "l": 2670,
+        "w": 2020,
+        "h": 1410,
+        "kg": 14318,
+        "rotate": false,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-01-00-05-02",
+      "order_id": "O-01-00-05",
+      "node": "兰州/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "MACHINE",
+      "template_version": 1,
+      "packaging": "整体设备底座",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 131,
+      "ready": 148,
+      "known": 148,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": false,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "ordinary",
+      "l": 2640,
+      "w": 1980,
+      "h": 1380,
+      "kg": 14175,
+      "observed": {
+        "l": 2640,
+        "w": 1980,
+        "h": 1380,
+        "kg": 14175,
+        "rotate": false,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-01-00-05-03",
+      "order_id": "O-01-00-05",
+      "node": "兰州/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "MACHINE",
+      "template_version": 1,
+      "packaging": "整体设备底座",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 108,
+      "ready": 114,
+      "known": 116,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": false,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "ordinary",
+      "l": 2670,
+      "w": 1980,
+      "h": 1410,
+      "kg": 14284,
+      "observed": {
+        "l": 2670,
+        "w": 1980,
+        "h": 1410,
+        "kg": 14284,
+        "rotate": false,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-02-00-01-01",
+      "order_id": "O-02-00-01",
+      "node": "哈尔滨/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "WRAPPED",
+      "template_version": 1,
+      "packaging": "缠膜托盘",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 38,
+      "ready": 55,
+      "known": 55,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 1200,
+      "can_stack": true,
+      "group": "ordinary",
+      "l": 1270,
+      "w": 970,
+      "h": 1150,
+      "kg": 766,
+      "observed": {
+        "l": 1270,
+        "w": 970,
+        "h": 1150,
+        "kg": 766,
+        "rotate": true,
+        "top_load_kg": 1200,
+        "can_stack": true,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-02-00-01-02",
+      "order_id": "O-02-00-01",
+      "node": "哈尔滨/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "WRAPPED",
+      "template_version": 1,
+      "packaging": "缠膜托盘",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 49,
+      "ready": 59,
+      "known": 64,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 1200,
+      "can_stack": true,
+      "group": "ordinary",
+      "l": 1240,
+      "w": 990,
+      "h": 1200,
+      "kg": 778,
+      "observed": {
+        "l": 1240,
+        "w": 990,
+        "h": 1200,
+        "kg": 778,
+        "rotate": true,
+        "top_load_kg": 1200,
+        "can_stack": true,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-02-00-01-03",
+      "order_id": "O-02-00-01",
+      "node": "哈尔滨/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "SENSITIVE",
+      "template_version": 1,
+      "packaging": "箱装长件",
+      "fragile": true,
+      "special_class": "normal",
+      "arrival": 60,
+      "ready": 74,
+      "known": 74,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": false,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "ordinary",
+      "l": 2440,
+      "w": 970,
+      "h": 1510,
+      "kg": 475,
+      "observed": {
+        "l": 2440,
+        "w": 970,
+        "h": 1510,
+        "kg": 475,
+        "rotate": false,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-03-00-01-01",
+      "order_id": "O-03-00-01",
+      "node": "沈阳于洪/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "ODOR",
+      "template_version": 1,
+      "packaging": "密封托盘箱",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 51,
+      "ready": 59,
+      "known": 59,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "odor",
+      "l": 1380,
+      "w": 1120,
+      "h": 1350,
+      "kg": 602,
+      "observed": {
+        "l": 1380,
+        "w": 1120,
+        "h": 1350,
+        "kg": 602,
+        "rotate": true,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "odor"
+      }
+    },
+    {
+      "id": "H-03-00-01-02",
+      "order_id": "O-03-00-01",
+      "node": "沈阳于洪/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "ODOR",
+      "template_version": 1,
+      "packaging": "密封托盘箱",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 67,
+      "ready": 80,
+      "known": 82,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "odor",
+      "l": 1370,
+      "w": 1110,
+      "h": 1330,
+      "kg": 633,
+      "observed": {
+        "l": 1370,
+        "w": 1110,
+        "h": 1330,
+        "kg": 633,
+        "rotate": true,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "odor"
+      }
+    },
+    {
+      "id": "H-03-00-01-03",
+      "order_id": "O-03-00-01",
+      "node": "沈阳于洪/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "ODOR",
+      "template_version": 1,
+      "packaging": "密封托盘箱",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 55,
+      "ready": 63,
+      "known": 63,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 0,
+      "can_stack": false,
+      "group": "odor",
+      "l": 1400,
+      "w": 1110,
+      "h": 1320,
+      "kg": 640,
+      "observed": {
+        "l": 1400,
+        "w": 1110,
+        "h": 1320,
+        "kg": 640,
+        "rotate": true,
+        "top_load_kg": 0,
+        "can_stack": false,
+        "group": "odor"
+      }
+    },
+    {
+      "id": "H-04-00-01-01",
+      "order_id": "O-04-00-01",
+      "node": "长春/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "CASE",
+      "template_version": 1,
+      "packaging": "纸箱",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 51,
+      "ready": 67,
+      "known": 69,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 200,
+      "can_stack": true,
+      "group": "ordinary",
+      "l": 820,
+      "w": 600,
+      "h": 590,
+      "kg": 80,
+      "observed": {
+        "l": 820,
+        "w": 600,
+        "h": 590,
+        "kg": 80,
+        "rotate": true,
+        "top_load_kg": 200,
+        "can_stack": true,
+        "group": "ordinary"
+      }
+    },
+    {
+      "id": "H-04-00-01-02",
+      "order_id": "O-04-00-01",
+      "node": "长春/研究网点1",
+      "qty": 1,
+      "quantity_unit": "HU",
+      "template_id": "CASE",
+      "template_version": 1,
+      "packaging": "纸箱",
+      "fragile": false,
+      "special_class": "normal",
+      "arrival": 75,
+      "ready": 87,
+      "known": 97,
+      "physical_source": "synthetic",
+      "observation_source": "synthetic",
+      "observation_basis": "accurate",
+      "observation_version": "J12-OBS-1",
+      "mass_certified": true,
+      "dimensions_certified": true,
+      "rotate": true,
+      "top_load_kg": 200,
+      "can_stack": true,
+      "group": "ordinary",
+      "l": 770,
+      "w": 580,
+      "h": 620,
+      "kg": 80,
+      "observed": {
+        "l": 770,
+        "w": 580,
+        "h": 620,
+        "kg": 80,
+        "rotate": true,
+        "top_load_kg": 200,
+        "can_stack": true,
+        "group": "ordinary"
+      }
+    }
+  ],
+  "settings": {
+    "review_min": 30,
+    "tail_minutes": 10080,
+    "lead_min": 30,
+    "staging_slots": 92,
+    "yard_slots": 4,
+    "forklifts": 3,
+    "crews": 3,
+    "standard_forklift_max_kg": 2500,
+    "heavy_forklifts": 1,
+    "forklift_max_kg": 16000,
+    "node_lift_max_kg": 16000,
+    "booking_slots": 8,
+    "node_servers": 1,
+    "shift_open": 0,
+    "shift_close": 1440,
+    "node_open": 0,
+    "node_close": 1440,
+    "origin_free_min": 30,
+    "node_free_min": 15,
+    "booking_cents": 1200,
+    "stop_cents": 5000,
+    "load_hu_cents": 160,
+    "unload_hu_cents": 140,
+    "origin_wait_cents_per_min": 200,
+    "node_wait_cents_per_min": 100,
+    "overflow_cents_per_hu_min": 3,
+    "split_cents": 1800,
+    "rework_cents_per_hu": 900,
+    "late_cents_per_min": 10,
+    "exception_cents": 50000,
+    "cancel_cents": 3000
+  },
+  "provenance": {
+    "business_facts": "four existing line IDs and dedicated dock mapping",
+    "reused_simulation": "LINYI-MARKET-20261119-v1",
+    "template_set": "J12-PACKAGE-1",
+    "observation_regime": "accurate",
+    "source_class": "synthetic",
+    "units": {
+      "length": "mm",
+      "mass": "kg",
+      "time": "min",
+      "cash": "CNY cents",
+      "qty": "HU"
+    },
+    "example_selection": "seed=101, all first orders plus O-01-00-05; schema demonstration"
+  }
+}
